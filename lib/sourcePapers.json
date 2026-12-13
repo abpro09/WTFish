@@ -1,0 +1,1551 @@
+[
+  {
+    "id": "2d413b42-8f9f-58e7-9b28-44dd80e7edef",
+    "exam": "BITSAT",
+    "year": 2025,
+    "label": "Exam paper"
+  },
+  {
+    "id": "24147ed7-db18-5c39-98f4-c274fbb53e53",
+    "exam": "NEET",
+    "year": 2025,
+    "label": "Exam paper",
+    "localSlug": "neet-2025-45"
+  },
+  {
+    "id": "111df176-0d4a-51d2-aeb3-72f0540a55b4",
+    "exam": "NEET",
+    "year": 2026,
+    "label": "Re-exam"
+  },
+  {
+    "id": "805d420a-1c64-525f-b609-975fa6f18cec",
+    "exam": "NEET",
+    "year": 2026,
+    "label": "Exam paper"
+  },
+  {
+    "id": "198f333c-00c7-5a48-939a-2125cf5f7a59",
+    "exam": "BITSAT",
+    "year": 2026,
+    "label": "Exam paper"
+  },
+  {
+    "id": "dbf96ea4-b9d2-546a-ba65-01b49159a044",
+    "exam": "JEE Advanced",
+    "year": 2025,
+    "label": "Paper 2 Online",
+    "localSlug": "advanced-2025-p2"
+  },
+  {
+    "id": "882f2ae3-eccc-550c-828d-ed092a4807e8",
+    "exam": "JEE Advanced",
+    "year": 2026,
+    "label": "Paper 2 Online",
+    "localSlug": "advanced-2026-p2"
+  },
+  {
+    "id": "6d5fd2a8-d1da-514d-8e2b-b7d3f1c380e9",
+    "exam": "JEE Advanced",
+    "year": 2025,
+    "label": "Paper 1 Online",
+    "localSlug": "advanced-2025-p1"
+  },
+  {
+    "id": "2d235440-9706-51f7-8c5f-6abd9e4a4e30",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "7th April Morning Shift"
+  },
+  {
+    "id": "d8c155df-d455-52e2-80a0-53cdbbd9adb2",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "7th April Evening Shift"
+  },
+  {
+    "id": "d31bce6a-5f49-5939-ac9b-d5f9357d96f6",
+    "exam": "JEE Advanced",
+    "year": 2026,
+    "label": "Paper 1 Online",
+    "localSlug": "advanced-2026-p1"
+  },
+  {
+    "id": "f3fd7f91-20d3-5ac2-98f4-9605525c3ccc",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "4th April Evening Shift"
+  },
+  {
+    "id": "b2722094-0f20-56b2-83a6-bf8c48d9d914",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "4th April Morning Shift"
+  },
+  {
+    "id": "c212d950-4fb6-57e6-839d-96f065382880",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "3rd April Evening Shift"
+  },
+  {
+    "id": "2edcdcad-beb2-5bab-86c4-5dc2fd380333",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "3rd April Morning Shift"
+  },
+  {
+    "id": "5ae9bc0b-cff7-5bcb-af40-40ace8753198",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "2nd April Evening Shift"
+  },
+  {
+    "id": "b75656b9-5ce4-564c-803e-8b1e074f72f4",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "2nd April Morning Shift"
+  },
+  {
+    "id": "05cb6ff0-cd1f-5560-946a-d1ec5b5f4aef",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "29th January Morning Shift"
+  },
+  {
+    "id": "cb9585bc-7a16-5b94-84d5-1a6df55e1fb0",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "29th January Evening Shift"
+  },
+  {
+    "id": "d6005b54-2144-5699-8f19-4f260d3e0bdc",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "28th January Evening Shift"
+  },
+  {
+    "id": "1fdee531-6ba5-5009-abf1-5795dc542c37",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "28th January Morning Shift"
+  },
+  {
+    "id": "a47a8f0d-7e5e-5436-a15e-4aede7b5f099",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "24th January Evening Shift"
+  },
+  {
+    "id": "2c6aa5ee-881a-5ea6-a32b-d6c0869c6ef4",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "24th January Morning Shift"
+  },
+  {
+    "id": "886671f7-9003-5b4d-bbc9-10eafbb4eab4",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "23rd January Evening Shift"
+  },
+  {
+    "id": "81109b31-6c64-52e2-a011-2e4a444adabe",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "23rd January Morning Shift"
+  },
+  {
+    "id": "c78f8d69-152c-5ad2-9664-404b8a71d4fe",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "22nd January Evening Shift"
+  },
+  {
+    "id": "b04f9839-f89b-54d4-9b2b-4cbe7f7757aa",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "22nd January Morning Shift"
+  },
+  {
+    "id": "aa5d3dbb-b62c-5121-bb8a-603af75e4027",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "8th April Evening Shift"
+  },
+  {
+    "id": "a73c844e-aef8-5e55-856e-8eb79c12a29d",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "6th April Evening Shift"
+  },
+  {
+    "id": "8c3a684a-9098-5434-9c71-37252831a6a1",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "6th April Morning Shift"
+  },
+  {
+    "id": "acfdda1a-e161-5c51-a68c-b5d86e916b1f",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "5th April Evening Shift"
+  },
+  {
+    "id": "26837cb7-b0f9-53c4-a76d-d3868d889c4c",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "5th April Morning Shift"
+  },
+  {
+    "id": "4d6616a7-ee37-5003-a8bd-6171401049dc",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "4th April Morning Shift"
+  },
+  {
+    "id": "3d4b97ce-e06c-5462-8c0b-dbb7f3866adb",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "4th April Evening Shift"
+  },
+  {
+    "id": "a5d2d594-380a-5c9e-b63d-5d02e274fbc7",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "2nd April Evening Shift"
+  },
+  {
+    "id": "81540ea1-f65e-50fe-9158-711736d75ffc",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "2nd April Morning Shift"
+  },
+  {
+    "id": "79e66204-f3f0-5f0c-bc8d-26d648745e68",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "22nd January Morning Shift"
+  },
+  {
+    "id": "a5be7013-59bf-5080-b76d-0a8e6653e5b6",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "22nd January Evening Shift"
+  },
+  {
+    "id": "56e0a66d-f00f-5377-8437-130574873c94",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "28th January Evening Shift"
+  },
+  {
+    "id": "9a0ee681-8af3-559c-8081-4b83f09d4edd",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "28th January Morning Shift"
+  },
+  {
+    "id": "1e8320ca-2dec-5294-9e8e-3ffb4f172d9d",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "24th January Morning Shift"
+  },
+  {
+    "id": "219dc6f2-fb4c-5283-aa34-f096ab99c3ae",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "24th January Evening Shift"
+  },
+  {
+    "id": "2463a15f-c5b6-5961-bc6e-7e22dd1acfea",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "23rd January Morning Shift"
+  },
+  {
+    "id": "952f7a3c-3665-56e6-aa96-5982268e23d7",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "23rd January Evening Shift"
+  },
+  {
+    "id": "cbe3c0a5-4b17-5ca5-b995-ec05b1d72573",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "21st January Morning Shift"
+  },
+  {
+    "id": "65ac6247-cf91-5c8e-962a-e5c7d4f1d1b9",
+    "exam": "JEE Main",
+    "year": 2026,
+    "label": "21st January Evening Shift"
+  },
+  {
+    "id": "6859348b-18d1-54f4-9798-d8c9ebf53418",
+    "exam": "JEE Main",
+    "year": 2025,
+    "label": "8th April Evening Shift"
+  },
+  {
+    "id": "ea796dc1-636a-56c7-8bb7-6ad4bd78c214",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "1st February Evening Shift",
+    "localSlug": "1s2"
+  },
+  {
+    "id": "c49dc967-b979-5bd1-849d-5d4214b8c128",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "1st February Morning Shift",
+    "localSlug": "1s1"
+  },
+  {
+    "id": "3b62e584-636e-56c7-b42d-1d610eb0fbd6",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "31st January Evening Shift",
+    "localSlug": "31s2"
+  },
+  {
+    "id": "ea2db01b-de0c-5ef3-b5c1-f09eab71a405",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "31st January Morning Shift",
+    "localSlug": "31s1"
+  },
+  {
+    "id": "1cd11aa3-6217-54ef-bf4b-4438e2fda38c",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "30th January Evening Shift",
+    "localSlug": "30s2"
+  },
+  {
+    "id": "2ea34c8a-2176-54fd-8a94-67c74bc80f4e",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "30th January Morning Shift",
+    "localSlug": "30s1"
+  },
+  {
+    "id": "307e0097-c53d-56f5-a3a8-d0ec666c3540",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "29th January Evening Shift",
+    "localSlug": "29s2"
+  },
+  {
+    "id": "fa0e21e6-7d3b-51a8-859b-10ecf50d9b75",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "29th January Morning Shift",
+    "localSlug": "29s1"
+  },
+  {
+    "id": "2b5a57d6-27c1-5578-9009-02be012bb832",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "27th January Evening Shift",
+    "localSlug": "27s2"
+  },
+  {
+    "id": "d64b61df-01da-581c-8b88-af23cb610edc",
+    "exam": "JEE Main",
+    "year": 2024,
+    "label": "27th January Morning Shift",
+    "localSlug": "27s1"
+  },
+  {
+    "id": "214782bb-4fc7-5483-9f33-1550fdee485a",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "15th April Morning Shift"
+  },
+  {
+    "id": "25de74b0-d4d6-54a9-bfa9-52a344596dc3",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "13th April Evening Shift"
+  },
+  {
+    "id": "03544e3a-1c3b-587e-9192-c5b0270d0b40",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "13th April Morning Shift"
+  },
+  {
+    "id": "b1799668-a20e-5c90-933b-fafae15dc02b",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "12th April Morning Shift"
+  },
+  {
+    "id": "f1c9ecee-8e97-57ff-9c7e-17514d1e2a06",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "11th April Evening Shift"
+  },
+  {
+    "id": "05091ea8-b151-5dcd-8abe-6cbc361faca5",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "11th April Morning Shift"
+  },
+  {
+    "id": "5da25ae5-a3f6-5aba-984f-2a9a200cdff8",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "10th April Evening Shift"
+  },
+  {
+    "id": "83187747-767c-5dca-b247-5c86bc45acf2",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "10th April Morning Shift"
+  },
+  {
+    "id": "2bc74f47-2789-571a-9d49-0a3a13a0e2f5",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "8th April Evening Shift"
+  },
+  {
+    "id": "db3c0039-c7c7-53c6-9494-9925c0a6776f",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "8th April Morning Shift"
+  },
+  {
+    "id": "827f5667-ea8e-5044-95d0-4a7760764334",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "6th April Evening Shift"
+  },
+  {
+    "id": "d023dad4-5840-5ce5-a78d-d671c80f44e2",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "6th April Morning Shift"
+  },
+  {
+    "id": "c2b73d8e-8665-5eb6-bd8a-f6f6f576df83",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "1st February Evening Shift"
+  },
+  {
+    "id": "d6881fef-53fa-5751-b44f-86e1bbaeedd2",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "1st February Morning Shift"
+  },
+  {
+    "id": "1e58889f-25a1-5fd2-aea2-e7eb5802d596",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "31st January Evening Shift"
+  },
+  {
+    "id": "07d129c2-8f32-52e5-96a7-8a21cbe99909",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "31st January Morning Shift"
+  },
+  {
+    "id": "c53339db-3578-56b1-96ca-e0d6a1be5a1d",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "30th January Evening Shift"
+  },
+  {
+    "id": "2c4e100f-768f-5211-adcb-846e8eff7876",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "30th January Morning Shift"
+  },
+  {
+    "id": "07bdb7d4-3b64-55ef-bf2c-c22d7d022477",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "29th January Evening Shift"
+  },
+  {
+    "id": "d1e21085-2808-52df-ab8b-630934b76170",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "29th January Morning Shift"
+  },
+  {
+    "id": "1cb73baf-6c91-58f9-9949-2c3d7fe051a3",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "25th January Evening Shift"
+  },
+  {
+    "id": "6a42357e-eb5d-5482-a9ba-5e16ccfa0aca",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "25th January Morning Shift"
+  },
+  {
+    "id": "d407a814-eb83-5c65-9854-3995946f755f",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "24th January Evening Shift"
+  },
+  {
+    "id": "30e4a735-f594-5f84-99d5-6006668eefaf",
+    "exam": "JEE Main",
+    "year": 2023,
+    "label": "24th January Morning Shift"
+  },
+  {
+    "id": "1588d960-afa9-5d1d-9ccd-e20422d6bb8c",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "29th July Evening Shift"
+  },
+  {
+    "id": "b3817898-5247-5b43-8fcb-0578ee143481",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "29th July Morning Shift"
+  },
+  {
+    "id": "8787d575-281f-513f-85fa-973379bdf07e",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "28th July Evening Shift"
+  },
+  {
+    "id": "922acd97-f770-56c9-b8c8-c8a31be71599",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "28th July Morning Shift"
+  },
+  {
+    "id": "71fa1725-1418-50d7-b69d-5e30058022bd",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "27th July Evening Shift"
+  },
+  {
+    "id": "737bc454-981b-5f7e-8f8a-55269aa5527f",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "27th July Morning Shift"
+  },
+  {
+    "id": "07545fbb-a1dd-589d-b360-1c41282f0a55",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "26th July Evening Shift"
+  },
+  {
+    "id": "3d262d90-4bcd-5de0-a06f-cba5e073b88b",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "26th July Morning Shift"
+  },
+  {
+    "id": "8d27577d-fb76-53d2-b7ba-f17d7accd9b7",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "25th July Evening Shift"
+  },
+  {
+    "id": "94db8154-cd3e-5551-9850-c58f7feff354",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "25th July Morning Shift"
+  },
+  {
+    "id": "e9b08a45-e32f-505c-831a-870a4cf8dd40",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "30th June Morning Shift"
+  },
+  {
+    "id": "866f4ab8-85b0-5d68-92c6-98969b1084d2",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "29th June Evening Shift"
+  },
+  {
+    "id": "45a6d9f0-ae63-5345-b01f-c9bfdd05d05e",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "29th June Morning Shift"
+  },
+  {
+    "id": "e548943e-2e9d-5284-811f-03a369f9df00",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "28th June Evening Shift"
+  },
+  {
+    "id": "eec17d19-cb08-5018-bf34-f2ef27cfc92f",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "28th June Morning Shift"
+  },
+  {
+    "id": "75f42733-5c49-5817-912b-13b0a3aabe3d",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "27th June Evening Shift"
+  },
+  {
+    "id": "4922102f-f2e8-5a4c-90ca-824d90af9c96",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "27th June Morning Shift"
+  },
+  {
+    "id": "b2d8e90c-522a-514b-960a-55e3d0d20def",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "26th June Evening Shift"
+  },
+  {
+    "id": "64fe97e8-5f68-58ec-9785-96e42fd0abe4",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "26th June Morning Shift"
+  },
+  {
+    "id": "d7a93cc9-bd5f-5cd3-bfaf-a405b1c2e76f",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "25th June Evening Shift"
+  },
+  {
+    "id": "8c568b64-5c08-5655-998c-8c3b32baab20",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "25th June Morning Shift"
+  },
+  {
+    "id": "b62cab52-8f68-557d-98f1-c0080675c6e9",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "24th June Evening Shift"
+  },
+  {
+    "id": "3194fa1b-a37d-5b12-8959-f70a25a0555d",
+    "exam": "JEE Main",
+    "year": 2022,
+    "label": "24th June Morning Shift"
+  },
+  {
+    "id": "eda8bf69-34ca-5fb1-9eb4-ca8c115d5473",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "1st September Evening Shift"
+  },
+  {
+    "id": "87a4acb2-1ee0-5e2c-898a-c7bbcc5f39a8",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "31st August Evening Shift"
+  },
+  {
+    "id": "33126c70-1f09-564b-8928-d316bf3f15f3",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "31st August Morning Shift"
+  },
+  {
+    "id": "740d2f62-bb70-574b-84ac-334e1d5ccfec",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "27th August Evening Shift"
+  },
+  {
+    "id": "740985b6-b19d-53f0-b21e-7a8c619518dc",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "27th August Morning Shift"
+  },
+  {
+    "id": "5eae82cf-69e4-554e-a9d9-0fc81e34b9a6",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "26th August Evening Shift"
+  },
+  {
+    "id": "5b6df9c4-41f7-570e-b618-0e014dc29e71",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "26th August Morning Shift"
+  },
+  {
+    "id": "882d7b0b-b394-5a12-8391-efefee4f2676",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "27th July Evening Shift"
+  },
+  {
+    "id": "7cae717a-67a4-57ba-aacf-d2ccdbdbc1b2",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "27th July Morning Shift"
+  },
+  {
+    "id": "10521f31-1c30-509e-811f-5cd9ccc7068a",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "25th July Evening Shift"
+  },
+  {
+    "id": "c23db52c-3266-5b7b-8205-ae2d7785580f",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "25th July Morning Shift"
+  },
+  {
+    "id": "dcba11eb-58b0-5f8a-af84-5434ce197f78",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "22th July Evening Shift"
+  },
+  {
+    "id": "df064781-6af0-51fc-a2cf-ee28c7879605",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "20th July Evening Shift"
+  },
+  {
+    "id": "e4d7d22d-9228-5850-8bfe-2b1a5bb6f0e1",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "20th July Morning Shift"
+  },
+  {
+    "id": "54563b4f-908e-52f7-8813-333ade2ec997",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "18th March Evening Shift"
+  },
+  {
+    "id": "37c12830-9d24-519e-b25f-1fdd87934b37",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "18th March Morning Shift"
+  },
+  {
+    "id": "047bb28e-abca-5f62-b216-123abc50f338",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "17th March Evening Shift"
+  },
+  {
+    "id": "54dbf8f5-a523-56c0-88bc-fd9fc7bc8ee0",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "17th March Morning Shift"
+  },
+  {
+    "id": "c1cbcfc9-d07c-5466-b0f0-5e929bbf09c3",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "16th March Evening Shift"
+  },
+  {
+    "id": "3d435f6d-a965-52fa-8fa8-d7a7443d529c",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "16th March Morning Shift"
+  },
+  {
+    "id": "c99de933-f2f1-55c2-95ba-a787626e5e9f",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "26th February Evening Shift"
+  },
+  {
+    "id": "b97d3374-8387-51a6-906b-fe94cb34e9ab",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "26th February Morning Shift"
+  },
+  {
+    "id": "9d9c01f0-69ad-5a15-8a43-1e4703739456",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "25th February Evening Shift"
+  },
+  {
+    "id": "69a4e85a-464c-5b19-91a7-4fa368efe55d",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "25th February Morning Shift"
+  },
+  {
+    "id": "5bd7f327-b26e-5951-bc42-64f722556562",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "24th February Evening Shift"
+  },
+  {
+    "id": "bf5de6ba-33b7-5a8d-99d1-cd7f53ce8b34",
+    "exam": "JEE Main",
+    "year": 2021,
+    "label": "24th February Morning Shift"
+  },
+  {
+    "id": "045e403b-8c82-5f75-9657-fbced70c314e",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "6th September Evening Slot"
+  },
+  {
+    "id": "7e815f52-6383-5f54-8232-d1d1e3817a8c",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "6th September Morning Slot"
+  },
+  {
+    "id": "0a9b75a4-e5db-56bd-a400-7890deba3b25",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "5th September Evening Slot"
+  },
+  {
+    "id": "114950c0-2f3e-5456-8326-c060a8316ac2",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "5th September Morning Slot"
+  },
+  {
+    "id": "eb5ca258-dc02-5681-831e-d85f586c33cb",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "4th September Evening Slot"
+  },
+  {
+    "id": "35325825-f157-54c3-86a8-f2f5aa995865",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "4th September Morning Slot"
+  },
+  {
+    "id": "1b85f914-10a0-578b-bfcd-a16b755d4be5",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "3rd September Evening Slot"
+  },
+  {
+    "id": "bbf67c4f-5ac0-534b-a68d-95d5b8125d99",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "3rd September Morning Slot"
+  },
+  {
+    "id": "6aa07dea-5bc6-5812-b925-cc0257b9c637",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "2nd September Evening Slot"
+  },
+  {
+    "id": "4933bfcb-984d-523b-af45-3e9942470d10",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "2nd September Morning Slot"
+  },
+  {
+    "id": "1db4c4e2-ff06-5478-a323-128f7e8978ec",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "9th January Evening Slot"
+  },
+  {
+    "id": "4b43c2d9-b69c-51b0-ace7-894cfcbefe85",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "9th January Morning Slot"
+  },
+  {
+    "id": "60a8c2dd-be85-5706-b13a-86ebc369659b",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "8th January Evening Slot"
+  },
+  {
+    "id": "c823e73f-1810-54dc-a060-2c9913ec2ce8",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "8th January Morning Slot"
+  },
+  {
+    "id": "846bfdc9-7d10-58f8-be7c-2024909615ae",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "7th January Evening Slot"
+  },
+  {
+    "id": "c90d82f6-44bf-5eae-b089-b61b2ec55356",
+    "exam": "JEE Main",
+    "year": 2020,
+    "label": "7th January Morning Slot"
+  },
+  {
+    "id": "904541cd-6182-515e-80e8-fe513baacbd3",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "12th April Evening Slot"
+  },
+  {
+    "id": "6c579596-f3fb-51cb-9cd8-7699452b6311",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "12th April Morning Slot"
+  },
+  {
+    "id": "9367e860-d0aa-57e3-805a-e7020dee4ad0",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "10th April Evening Slot"
+  },
+  {
+    "id": "96ce72f8-d09c-561d-ad6c-8d708c469953",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "10th April Morning Slot"
+  },
+  {
+    "id": "afea45f1-e086-5cb2-b331-c8f242bdadb0",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "9th April Evening Slot"
+  },
+  {
+    "id": "b021ad2a-0f42-5c77-a9cb-035f6603d102",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "9th April Morning Slot"
+  },
+  {
+    "id": "928df3da-9a71-5dc8-ad5f-6fec4f281a54",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "8th April Evening Slot"
+  },
+  {
+    "id": "df84f097-aaf3-5735-8c23-ee7ad0322a6b",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "8th April Morning Slot"
+  },
+  {
+    "id": "bd85a73c-f338-51da-8236-77cad3658524",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "12th January Evening Slot"
+  },
+  {
+    "id": "0e51d14d-6390-5165-a007-46e676d027ff",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "12th January Morning Slot"
+  },
+  {
+    "id": "82510a35-9cf3-5832-bc50-11ed96f21d64",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "11th January Evening Slot"
+  },
+  {
+    "id": "d55b5069-21fd-5790-b39b-eb78bf54683f",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "11th January Morning Slot"
+  },
+  {
+    "id": "655185d8-0979-5339-a76e-cd3b78d5b046",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "10th January Evening Slot"
+  },
+  {
+    "id": "60c2e233-a623-5ec0-a41d-d583f5abaa05",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "10th January Morning Slot"
+  },
+  {
+    "id": "be3f7668-b002-51c8-b9b5-9c1430a7665a",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "9th January Evening Slot"
+  },
+  {
+    "id": "cfcdcfe4-75d2-5f87-a35c-81903ab3669f",
+    "exam": "JEE Main",
+    "year": 2019,
+    "label": "9th January Morning Slot"
+  },
+  {
+    "id": "454b9d80-053a-5927-8aac-e7f9634881ef",
+    "exam": "JEE Main",
+    "year": 2018,
+    "label": "16th April Morning Slot"
+  },
+  {
+    "id": "105337fa-3659-59e7-95d2-6de69443ecf7",
+    "exam": "JEE Main",
+    "year": 2018,
+    "label": "Offline paper"
+  },
+  {
+    "id": "4162312a-81a2-5e05-b125-ca9f56950eac",
+    "exam": "JEE Main",
+    "year": 2018,
+    "label": "15th April Evening Slot"
+  },
+  {
+    "id": "d8de1b9e-1bd1-57e5-b5a8-355748134aa8",
+    "exam": "JEE Main",
+    "year": 2018,
+    "label": "15th April Morning Slot"
+  },
+  {
+    "id": "de89a0f9-dd5c-52ef-8a2e-c9700c6228b9",
+    "exam": "JEE Main",
+    "year": 2017,
+    "label": "9th April Morning Slot"
+  },
+  {
+    "id": "37b74c99-a406-598f-b1f2-1661133e18e0",
+    "exam": "JEE Main",
+    "year": 2017,
+    "label": "8th April Morning Slot"
+  },
+  {
+    "id": "38b58b63-6211-512c-906e-f17f372b9c55",
+    "exam": "JEE Main",
+    "year": 2017,
+    "label": "Offline paper"
+  },
+  {
+    "id": "42bd8498-defd-5c7a-a1b9-d5aa73c192f0",
+    "exam": "JEE Main",
+    "year": 2016,
+    "label": "10th April Morning Slot"
+  },
+  {
+    "id": "a90fe8ad-e181-57c5-8058-d5c1c01e984d",
+    "exam": "JEE Main",
+    "year": 2016,
+    "label": "9th April Morning Slot"
+  },
+  {
+    "id": "88d81891-14ed-570d-8b82-83c72105756f",
+    "exam": "JEE Main",
+    "year": 2016,
+    "label": "Offline paper"
+  },
+  {
+    "id": "2fa6afc7-b208-58e7-b730-579afc81714b",
+    "exam": "JEE Main",
+    "year": 2015,
+    "label": "Offline paper"
+  },
+  {
+    "id": "9925c81b-2ed9-5c55-9150-27e86138d21d",
+    "exam": "JEE Main",
+    "year": 2014,
+    "label": "Offline paper"
+  },
+  {
+    "id": "0a6c36a0-d70f-569a-850e-eeab1b65af78",
+    "exam": "JEE Main",
+    "year": 2013,
+    "label": "Offline paper"
+  },
+  {
+    "id": "ce7620a1-69ce-5473-af74-b50a0187510b",
+    "exam": "AIEEE",
+    "year": 2012,
+    "label": "Exam paper"
+  },
+  {
+    "id": "47fbd3fc-fafe-5132-9ea3-e9ecfbd6fd6d",
+    "exam": "AIEEE",
+    "year": 2011,
+    "label": "Exam paper"
+  },
+  {
+    "id": "d07cdcf0-9b96-540b-b021-f2d93f6c1101",
+    "exam": "AIEEE",
+    "year": 2010,
+    "label": "Exam paper"
+  },
+  {
+    "id": "d621e092-035a-5b53-97dd-ba8171f30ac0",
+    "exam": "AIEEE",
+    "year": 2009,
+    "label": "Exam paper"
+  },
+  {
+    "id": "e578f907-1929-5772-9308-eab68c419dd4",
+    "exam": "AIEEE",
+    "year": 2008,
+    "label": "Exam paper"
+  },
+  {
+    "id": "d4a8dea0-8e75-546b-8e37-b47143e31816",
+    "exam": "AIEEE",
+    "year": 2007,
+    "label": "Exam paper"
+  },
+  {
+    "id": "937c4fef-de3f-55dc-a274-3736ecc6ff60",
+    "exam": "AIEEE",
+    "year": 2006,
+    "label": "Exam paper"
+  },
+  {
+    "id": "70930f33-12c0-504d-a11a-922b9441920e",
+    "exam": "AIEEE",
+    "year": 2005,
+    "label": "Exam paper"
+  },
+  {
+    "id": "9436b82c-9e76-5724-b7d2-d70d17109d53",
+    "exam": "AIEEE",
+    "year": 2004,
+    "label": "Exam paper"
+  },
+  {
+    "id": "c09a0ac4-12c5-5c97-bc98-2a5e28f68d34",
+    "exam": "AIEEE",
+    "year": 2003,
+    "label": "Exam paper"
+  },
+  {
+    "id": "3bf79812-5219-571d-805f-6874066c18b5",
+    "exam": "AIEEE",
+    "year": 2002,
+    "label": "Exam paper"
+  },
+  {
+    "id": "36549f67-09d3-5301-9d38-46bb22e80311",
+    "exam": "JEE Advanced",
+    "year": 2023,
+    "label": "Paper 2 Online",
+    "localSlug": "advanced-2023-p2"
+  },
+  {
+    "id": "0c7fae4a-3b47-5fbe-a9d3-fca8ab28c1c7",
+    "exam": "JEE Advanced",
+    "year": 2023,
+    "label": "Paper 1 Online",
+    "localSlug": "advanced-2023-p1"
+  },
+  {
+    "id": "1288585e-0c9e-5dc6-84aa-d334e918ff2e",
+    "exam": "JEE Advanced",
+    "year": 2022,
+    "label": "Paper 2 Online",
+    "localSlug": "advanced-2022-p2"
+  },
+  {
+    "id": "11a1e339-6dc3-5063-9601-59d31321b359",
+    "exam": "JEE Advanced",
+    "year": 2022,
+    "label": "Paper 1 Online",
+    "localSlug": "advanced-2022-p1"
+  },
+  {
+    "id": "d60051fe-4928-52c7-abf2-723674fde4c7",
+    "exam": "JEE Advanced",
+    "year": 2021,
+    "label": "Paper 2 Online",
+    "localSlug": "advanced-2021-p2"
+  },
+  {
+    "id": "9e4032fc-d606-5202-a9d5-227f09c71edf",
+    "exam": "JEE Advanced",
+    "year": 2021,
+    "label": "Paper 1 Online",
+    "localSlug": "advanced-2021-p1"
+  },
+  {
+    "id": "c0268d28-44d9-55a3-80d1-59a2dc99726e",
+    "exam": "JEE Advanced",
+    "year": 2020,
+    "label": "Paper 2 Offline",
+    "localSlug": "advanced-2020-p2"
+  },
+  {
+    "id": "ef6d3755-e34e-58f5-b231-4702f5fb2772",
+    "exam": "JEE Advanced",
+    "year": 2020,
+    "label": "Paper 1 Offline",
+    "localSlug": "advanced-2020-p1"
+  },
+  {
+    "id": "731795a9-7202-5aa8-956b-ae89c5c72436",
+    "exam": "JEE Advanced",
+    "year": 2019,
+    "label": "Paper 2 Offline",
+    "localSlug": "advanced-2019-p2"
+  },
+  {
+    "id": "969b4807-f10b-56ec-b086-ff72d793f0eb",
+    "exam": "JEE Advanced",
+    "year": 2019,
+    "label": "Paper 1 Offline",
+    "localSlug": "advanced-2019-p1"
+  },
+  {
+    "id": "f802076b-3aa9-58f2-8165-21cd21a2b87c",
+    "exam": "JEE Advanced",
+    "year": 2018,
+    "label": "Paper 2 Offline",
+    "localSlug": "advanced-2018-p2"
+  },
+  {
+    "id": "ee98f4c2-717b-5ec1-b42c-7f2536c8b174",
+    "exam": "JEE Advanced",
+    "year": 2018,
+    "label": "Paper 1 Offline",
+    "localSlug": "advanced-2018-p1"
+  },
+  {
+    "id": "014be169-4893-5d08-a744-5ca0749e3c20",
+    "exam": "JEE Advanced",
+    "year": 2017,
+    "label": "Paper 2 Offline",
+    "localSlug": "advanced-2017-p2"
+  },
+  {
+    "id": "2fab0844-6560-5642-bd66-03e247cd7ada",
+    "exam": "JEE Advanced",
+    "year": 2017,
+    "label": "Paper 1 Offline",
+    "localSlug": "advanced-2017-p1"
+  },
+  {
+    "id": "646b588d-a541-55c8-bf95-ff4ad8d5ce94",
+    "exam": "JEE Advanced",
+    "year": 2016,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "8f008a1f-2b4d-5deb-a4db-cdecc4c8756c",
+    "exam": "JEE Advanced",
+    "year": 2016,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "fcf60658-794f-54fe-9711-07201a55ebeb",
+    "exam": "JEE Advanced",
+    "year": 2015,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "fc2d384b-0d21-514e-b9e8-d2b009ed4da6",
+    "exam": "JEE Advanced",
+    "year": 2015,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "e0e067b4-c1b0-5f90-a59c-261812389aeb",
+    "exam": "JEE Advanced",
+    "year": 2014,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "f9150044-496a-5ff3-ab4a-6c6c09ba7907",
+    "exam": "JEE Advanced",
+    "year": 2014,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "72bd4b50-def0-5b4a-b3a2-2d1f2ed451f1",
+    "exam": "JEE Advanced",
+    "year": 2013,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "d6d0418b-af20-59ff-95c3-914915e33965",
+    "exam": "JEE Advanced",
+    "year": 2013,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "8c8ca5b8-9992-5526-a4bd-e48367bdbefb",
+    "exam": "IIT-JEE",
+    "year": 2012,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "321e8a88-32c6-5034-a81c-f01e0069bd8e",
+    "exam": "IIT-JEE",
+    "year": 2012,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "8e55c68d-cee5-58ad-a01d-f6377ba797a2",
+    "exam": "IIT-JEE",
+    "year": 2011,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "64401e29-885b-5044-8cea-a62fca900fee",
+    "exam": "IIT-JEE",
+    "year": 2011,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "76d138e2-06af-555c-8426-64ee1e174875",
+    "exam": "IIT-JEE",
+    "year": 2010,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "ab6555b8-2009-50af-a930-73f511cdb5d3",
+    "exam": "IIT-JEE",
+    "year": 2010,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "1a5ee191-3c8a-5e6f-9a93-0f355e166727",
+    "exam": "IIT-JEE",
+    "year": 2009,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "ff8a8025-27c9-5db0-b544-41165d6dbb98",
+    "exam": "IIT-JEE",
+    "year": 2009,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "93e7745d-c9d0-5082-8ccb-e4e309f148de",
+    "exam": "IIT-JEE",
+    "year": 2008,
+    "label": "Paper 2 Offline"
+  },
+  {
+    "id": "2d74b9c5-f3b4-57fb-8cc2-cc1aee7e57d0",
+    "exam": "IIT-JEE",
+    "year": 2008,
+    "label": "Paper 1 Offline"
+  },
+  {
+    "id": "3c48616f-298a-5f69-91d2-bcd59444c455",
+    "exam": "NEET",
+    "year": 2023,
+    "label": "Manipur"
+  },
+  {
+    "id": "cbfbed57-d7d8-5a07-9957-478e4cb62f17",
+    "exam": "NEET",
+    "year": 2023,
+    "label": "Exam paper",
+    "localSlug": "neet-2023"
+  },
+  {
+    "id": "8dd253c6-09a8-5875-b127-a0c00a165a1b",
+    "exam": "NEET",
+    "year": 2022,
+    "label": "Phase 2"
+  },
+  {
+    "id": "c7fb1fc7-cb24-58d1-99f5-4ced0111082d",
+    "exam": "NEET",
+    "year": 2022,
+    "label": "Phase 1"
+  },
+  {
+    "id": "2ff56f11-0061-566e-aeca-9cc14246e8fb",
+    "exam": "NEET",
+    "year": 2021,
+    "label": "Exam paper"
+  },
+  {
+    "id": "27ba990b-5085-5196-87dd-9727f95fc228",
+    "exam": "NEET",
+    "year": 2020,
+    "label": "Phase 1"
+  },
+  {
+    "id": "c3ae87e9-4094-514a-b2a4-b6e98b1d7ec3",
+    "exam": "NEET",
+    "year": 2019,
+    "label": "Exam paper"
+  },
+  {
+    "id": "ce68b80b-fff0-5db8-8d6a-668d729d487a",
+    "exam": "NEET",
+    "year": 2018,
+    "label": "Exam paper"
+  },
+  {
+    "id": "57222784-be0a-5653-930c-8ac44c689e21",
+    "exam": "NEET",
+    "year": 2017,
+    "label": "Exam paper"
+  },
+  {
+    "id": "80eef6f1-3522-515e-b73d-339d85018141",
+    "exam": "NEET",
+    "year": 2016,
+    "label": "Phase 2"
+  },
+  {
+    "id": "938f3847-eb62-525b-b1b0-02ee459e81f8",
+    "exam": "NEET",
+    "year": 2016,
+    "label": "Phase 1"
+  },
+  {
+    "id": "47778809-6194-57b2-868a-e4fedb6e9f3a",
+    "exam": "AIPMT",
+    "year": 2015,
+    "label": "Exam paper"
+  },
+  {
+    "id": "8713af28-1c8f-53cc-9230-bcc6ea3843c9",
+    "exam": "AIPMT",
+    "year": 2015,
+    "label": "Cancelled Paper"
+  },
+  {
+    "id": "8756d5f2-5c2a-506e-af0c-0198c9fc2187",
+    "exam": "AIPMT",
+    "year": 2014,
+    "label": "Exam paper"
+  },
+  {
+    "id": "1c4dc710-3261-5cd5-bb3e-ee281740f624",
+    "exam": "NEET",
+    "year": 2013,
+    "label": "(Karnataka)"
+  },
+  {
+    "id": "48007b77-2c75-5367-9ca7-98b53cceaca8",
+    "exam": "NEET",
+    "year": 2013,
+    "label": "Exam paper"
+  },
+  {
+    "id": "068d67b3-bca5-5dc4-af63-9dbf0f7ce7be",
+    "exam": "AIPMT",
+    "year": 2012,
+    "label": "Mains"
+  },
+  {
+    "id": "9bdb3f61-14cf-57d2-9324-5465da11de4d",
+    "exam": "AIPMT",
+    "year": 2012,
+    "label": "Prelims"
+  },
+  {
+    "id": "a3afa98f-582a-5a4c-ada4-d17ad73090be",
+    "exam": "AIPMT",
+    "year": 2011,
+    "label": "Mains"
+  },
+  {
+    "id": "dfc116dc-cf26-5489-aa89-99266a7512a9",
+    "exam": "AIPMT",
+    "year": 2011,
+    "label": "Prelims"
+  },
+  {
+    "id": "da3ac707-aeab-5c4d-807e-6a0705098929",
+    "exam": "AIPMT",
+    "year": 2010,
+    "label": "Mains"
+  },
+  {
+    "id": "b91bcb0a-a1ae-550b-a078-b25fcbd422ee",
+    "exam": "AIPMT",
+    "year": 2010,
+    "label": "Prelims"
+  },
+  {
+    "id": "b0e9a6d4-f603-58b1-9723-66c27d5c959b",
+    "exam": "AIPMT",
+    "year": 2009,
+    "label": "Exam paper"
+  },
+  {
+    "id": "4432d9cf-5356-5982-b930-2f9d9d752fef",
+    "exam": "AIPMT",
+    "year": 2008,
+    "label": "Exam paper"
+  },
+  {
+    "id": "4076c9ee-750f-5bd9-a821-c59bed8ab4fd",
+    "exam": "AIPMT",
+    "year": 2007,
+    "label": "Exam paper"
+  },
+  {
+    "id": "084ad628-cb2a-5390-80d1-ccc658633f19",
+    "exam": "AIPMT",
+    "year": 2006,
+    "label": "Exam paper"
+  },
+  {
+    "id": "6c2de931-ef9f-52bc-af22-bebe0c0ff520",
+    "exam": "AIPMT",
+    "year": 2005,
+    "label": "Exam paper"
+  },
+  {
+    "id": "e537df27-eaab-55a1-9a01-c84409f04935",
+    "exam": "AIPMT",
+    "year": 2004,
+    "label": "Exam paper"
+  },
+  {
+    "id": "9f3fa1a4-1199-5b24-b381-d7df26102489",
+    "exam": "AIPMT",
+    "year": 2003,
+    "label": "Exam paper"
+  },
+  {
+    "id": "3dbc2670-9688-5143-ae78-7fb777e3eaf6",
+    "exam": "AIPMT",
+    "year": 2002,
+    "label": "Exam paper"
+  },
+  {
+    "id": "762be6c6-de8f-548d-859d-3a2343237947",
+    "exam": "AIPMT",
+    "year": 2001,
+    "label": "Exam paper"
+  },
+  {
+    "id": "d594604a-f9e6-5929-b3bf-b720a34fabe3",
+    "exam": "AIPMT",
+    "year": 2000,
+    "label": "Exam paper"
+  },
+  {
+    "id": "ff6f9a9d-403d-56cb-a711-b2e745c6c1b8",
+    "exam": "BITSAT",
+    "year": 2022,
+    "label": "Exam paper",
+    "localSlug": "bitsat-2022"
+  },
+  {
+    "id": "d7aee13d-2f94-52c8-8f38-7c6b46bd536b",
+    "exam": "BITSAT",
+    "year": 2021,
+    "label": "Exam paper"
+  },
+  {
+    "id": "82743f3b-56e3-5316-be26-22cbec4d81c1",
+    "exam": "BITSAT",
+    "year": 2020,
+    "label": "Exam paper"
+  }
+]
