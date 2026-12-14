@@ -475,6 +475,7 @@ export default function ChapterTestBuilder({
           <>
             {tab === 1 && (
               <div className="note">
+                <a href="/pyqs">Browse all 193 papers, save a shortlist or build a custom test →</a>
                 <h2>
                   {format(links.reduce((sum, r) => sum + r.count, 0))} questions
                   on PYQBox ↗

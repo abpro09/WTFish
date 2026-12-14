@@ -22,6 +22,7 @@ export default async function PaperArchivePage() {
         <Link href="/" className="text-sm font-semibold text-violet-300">Back to home</Link>
         <h1 className="mt-5 text-3xl font-bold">Exam paper library</h1>
         <nav aria-label="More practice" className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-violet-300">
+          <Link href="/pyqs" className="underline">PYQBox · 193 papers</Link>
           <Link href="/chapter-test" className="underline">Create a chapter test</Link>
           <Link href="/saved-questions" className="underline">Saved questions</Link>
         </nav>

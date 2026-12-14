@@ -23,7 +23,7 @@ export default function Header() {
           <Link href="/chapter-test" className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-500">
             Chapter practice <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <a href="/paper-archive" className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore Papers</a>
+          <a href="/pyqs" className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">14,436 PYQs on PYQBox ↗</a>
         </div>
       </div>
     </header>
