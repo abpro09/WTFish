@@ -379,3 +379,33 @@
     box-shadow: 0 8px 28px #090912cc;
   }
 }
+.studio .tabs {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.studio .filters select {
+  flex: 1;
+  width: 45%;
+}
+.studio summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.studio details p {
+  margin: 12px 0;
+}
+.studio input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+}
+.studio .row label {
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  .studio .tabs button {
+    width: 46%;
+  }
+  .studio .tabs {
+    justify-content: space-around;
+  }
+}

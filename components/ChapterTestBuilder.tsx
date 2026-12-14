@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState, useRef } from "react";
+import { PaperDesk } from "./PaperDesk";
+import { privateBank, parseBank } from "../lib/pyqImport";
+import { useMemo, useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -30,12 +32,15 @@ import "./studio.css";
 export type TaggedQuestion = {
   id: string;
   exam: "JEE Main" | "JEE Advanced";
+  paper: string;
+  permission?: string;
+  suggested?: boolean;
   chapter: string;
   question: PaperQuestion & { subject: Subject };
 };
 const site = "https://pyqbox.com/jee/main/";
 const icons = [Atom, FlaskConical, Sigma];
-const tabs = ["Build a test", "PYQBox chapters", "Progress"];
+const tabs = ["Build a test", "PYQBox chapters", "Progress", "Papers & mix"];
 const format = (n: number) => n.toLocaleString("en-US");
 const uid = () => crypto.randomUUID?.() ?? Date.now() + "-" + Math.random();
 export default function ChapterTestBuilder({
@@ -43,6 +48,11 @@ export default function ChapterTestBuilder({
 }: {
   bank: TaggedQuestion[];
 }) {
+  const [extra, update] = useState<TaggedQuestion[]>([]);
+  const [hosted, setHosted] = useState<TaggedQuestion[]>([]);
+  const [status, report] = useState("");
+  const [year, selectYear] = useState("All years");
+  const [confirmed, strict] = useState(false);
   const [log, setLog] = useState<Log>({ history: [] });
   const [ready, setReady] = useState(false),
     [warning, warn] = useState("");
@@ -65,8 +75,39 @@ export default function ChapterTestBuilder({
       warn("Storage unavailable or invalid. This session is temporary.");
     }
     if (location.hash === "#library") show(1);
-    setReady(true);
-  }, []);
+    if (location.hash === "#papers") show(3);
+    let live = true;
+    async function restore() {
+      let shared: TaggedQuestion[] = [];
+      try {
+        if (process.env.NEXT_PUBLIC_WTFISH_PYQS === "enabled") {
+          const res = await fetch("/approved-pyqs.json", { cache: "no-store" });
+          if (!res.ok) throw Error();
+          shared = parseBank(await res.json(), bank).rows;
+          if (live) setHosted(shared);
+        }
+      } catch {
+        if (live)
+          report(
+            "Shared PYQ file unavailable or invalid. Check the deployment.",
+          );
+      }
+      try {
+        const personal = await privateBank();
+        if (live) update(personal);
+      } catch {
+        if (live)
+          report(
+            (v) => v + " Private imports are unavailable in this browser.",
+          );
+      }
+      if (live) setReady(true);
+    }
+    void restore();
+    return () => {
+      live = false;
+    };
+  }, [bank]);
   function save(next: Log) {
     setLog(next);
     if (warning) return;
@@ -82,11 +123,27 @@ export default function ChapterTestBuilder({
       warn("Unable to save. This session is temporary.");
     }
   }
-  const all = new Map(bank.map((r) => [r.id, r]));
+  const all = useMemo(
+    () => new Map([...extra, ...hosted, ...bank].map((r) => [r.id, r])),
+    [extra, hosted, bank],
+  );
+  const items = useMemo(() => Array.from(all.values()), [all]);
+  const years = Array.from(
+    new Set(
+      items
+        .filter((r) => r.exam === exam)
+        .map((r) => String(r.question.bank!.year)),
+    ),
+  )
+    .sort()
+    .reverse();
+
   const { seen, wrong } = due(log.history);
-  const eligible = Array.from(all.values()).filter(
+  const eligible = items.filter(
     (r) =>
       r.exam === exam &&
+      (year === "All years" || String(r.question.bank?.year) === year) &&
+      (!confirmed || (!r.suggested && !r.chapter.startsWith("Mixed ·"))) &&
       r.question.subject === subject &&
       (!fresh || !seen.has(r.id)),
   );
@@ -119,9 +176,16 @@ export default function ChapterTestBuilder({
       ) + "%"
     : "—";
   const retry = Array.from(wrong).filter((id) => all.has(id));
+  const weak = new Map<string, string[]>();
+  for (const id of retry) {
+    const r = all.get(id)!;
+    const label = r.question.subject + " · " + r.chapter;
+    if (!weak.has(label)) weak.set(label, []);
+    weak.get(label)!.push(id);
+  }
   const recent = history.find((r) => r.path);
   function start(ids: string[], title: string, minutes: number) {
-    if (!ids.length || active) return;
+    if (!ready || !ids.length || active) return;
     play({ id: uid(), ids, title, minutes });
     window.scrollTo(0, 0);
   }
@@ -155,6 +219,21 @@ export default function ChapterTestBuilder({
         minutes={session.minutes}
         title={session.title}
         resume={session.attempt}
+        onKeep={() => {
+          const title = prompt("Name this question set", session.title)
+            ?.trim()
+            .slice(0, 120);
+          if (!title) return;
+          const entry = { ...session, title };
+          save({
+            ...log,
+            papers: [
+              entry,
+              ...(log.papers || []).filter((p) => p.id !== entry.id),
+            ],
+          });
+        }}
+        kept={log.papers?.some((p) => p.id === session.id)}
         onProgress={(a) =>
           save(checkpoint(log, session, questions, a, Date.now()))
         }
@@ -200,8 +279,9 @@ export default function ChapterTestBuilder({
             </div>
           </div>
         </section>
+        {status && <p role="alert">{status}</p>}
         {warning && <p role="alert">{warning}</p>}
-        {active && (
+        {ready && active && (
           <section className="resume">
             <div>
               <small>IN PROGRESS</small>
@@ -212,7 +292,13 @@ export default function ChapterTestBuilder({
               </p>
             </div>
             {active.ids.every((id) => all.has(id)) ? (
-              <button className="cta" onClick={() => play(active)}>
+              <button
+                className="cta"
+                onClick={() => {
+                  play(active);
+                  window.scrollTo(0, 0);
+                }}
+              >
                 {active.attempt!.deadline <= Date.now()
                   ? "View expired test"
                   : "Resume test"}{" "}
@@ -224,7 +310,7 @@ export default function ChapterTestBuilder({
             <button
               onClick={() => {
                 if (confirm("Discard this unfinished test and its responses?"))
-                  save({ history });
+                  save({ ...log, active: undefined });
               }}
             >
               Discard
@@ -242,7 +328,53 @@ export default function ChapterTestBuilder({
             </button>
           ))}
         </div>
-        {tab === 2 ? (
+        {tab === 3 && !!log.papers?.length && (
+          <section className="panel">
+            <h2>My papers</h2>
+            {log.papers.map((p) => (
+              <article className="row" key={p.id}>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>
+                    {p.ids.length} questions · {p.minutes} minutes
+                  </p>
+                </div>
+                <button
+                  disabled={
+                    !!active || !ready || !p.ids.every((id) => all.has(id))
+                  }
+                  onClick={() => start(p.ids, p.title, p.minutes)}
+                >
+                  Take again
+                </button>
+                <button
+                  onClick={() => {
+                    if (
+                      confirm(
+                        "Remove this saved paper? Test results will stay in history.",
+                      )
+                    )
+                      save({
+                        ...log,
+                        papers: log.papers?.filter((x) => x.id !== p.id),
+                      });
+                  }}
+                >
+                  Remove
+                </button>
+              </article>
+            ))}
+          </section>
+        )}
+        {tab === 3 ? (
+          <PaperDesk
+            items={items}
+            update={update}
+            start={start}
+            locked={!ready || !!active}
+            seen={seen}
+          />
+        ) : tab === 2 ? (
           <section>
             <div className="resume">
               <div>
@@ -266,6 +398,30 @@ export default function ChapterTestBuilder({
                 <RotateCcw size={16} /> Retry {Math.min(30, retry.length)}
               </button>
             </div>
+            {weak.size > 0 && (
+              <details className="panel">
+                <summary>Chapters to revisit · {weak.size}</summary>
+                {Array.from(weak.entries())
+                  .sort((a, b) => b[1].length - a[1].length)
+                  .map(([chapter, ids]) => (
+                    <div key={chapter} className="row">
+                      <span>{chapter}</span>
+                      <button
+                        disabled={!!active || !ready}
+                        onClick={() =>
+                          start(
+                            ids.slice(0, 30),
+                            chapter,
+                            Math.min(60, ids.length * 2),
+                          )
+                        }
+                      >
+                        Retry {Math.min(ids.length, 30)}
+                      </button>
+                    </div>
+                  ))}
+              </details>
+            )}
             <h2>Session history</h2>
             <p>
               Summary above covers WTFish tests. PYQBox results are
@@ -291,6 +447,14 @@ export default function ChapterTestBuilder({
                   {r.correct} correct · {r.incorrect} wrong · {r.skipped}{" "}
                   skipped
                 </span>
+                {r.ids && r.ids.every((id) => all.has(id)) && (
+                  <button
+                    disabled={!ready || !!active}
+                    onClick={() => start(r.ids!, r.title, r.minutes || 60)}
+                  >
+                    Retake
+                  </button>
+                )}
                 {r.path && (
                   <button
                     onClick={() => {
@@ -401,7 +565,12 @@ export default function ChapterTestBuilder({
                               )
                             }
                           >
-                            <span>{name}</span>
+                            <span>
+                              {name}
+                              {rows.some((r) => r.suggested) && (
+                                <p>Includes suggested tags</p>
+                              )}
+                            </span>
                             <i>{selected && <Check size={14} />}</i>
                             <p>
                               {fresh
@@ -462,6 +631,7 @@ export default function ChapterTestBuilder({
                       value={exam}
                       onChange={(e) => {
                         selectExam(e.target.value);
+                        selectYear("All years");
                         pick([]);
                         find("");
                       }}
@@ -469,6 +639,31 @@ export default function ChapterTestBuilder({
                       <option>JEE Main</option>
                       <option>JEE Advanced</option>
                     </select>
+                  </label>
+                  <label>
+                    Year
+                    <select
+                      value={year}
+                      onChange={(e) => {
+                        selectYear(e.target.value);
+                        pick([]);
+                      }}
+                    >
+                      {["All years", ...years].map((y) => (
+                        <option key={y}>{y}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={confirmed}
+                      onChange={(e) => {
+                        strict(e.target.checked);
+                        pick([]);
+                      }}
+                    />{" "}
+                    Exclude suggested and unassigned tags
                   </label>
                   <label>
                     <input

@@ -59,7 +59,18 @@ export function getAnswerKey(question: PaperQuestion) {
   return answer;
 }
 
+export function matchesAnswer(answer: PracticeAnswer, response: string): boolean {
+  switch (answer.kind) {
+    case "option": return response.split(",").sort().join(",") === [...answer.value].sort().join(",");
+    case "number": return isCompleteNumber(response) && Number(response) === answer.value;
+    case "range": return isCompleteNumber(response) && Number(response) >= answer.min && Number(response) <= answer.max;
+    case "any_of": return answer.value.some((entry) => matchesAnswer(entry, response));
+    case "bonus": return false;
+  }
+}
+
 export function isCorrectResponse(question: PaperQuestion, response: string) {
+  if(question.practice_answer)return matchesAnswer(question.practice_answer,response);
   const answer = getAnswerKey(question);
   if (typeof answer === "number") {
     return isCompleteNumber(response) && Number(response) === answer;
@@ -109,7 +120,7 @@ export function scorePaper(questions: PaperQuestion[], responses: Partial<Record
   questions.forEach((question, index) => {
     const response = responses[index]?.saved;
     const subject = bySubject[getSubject(question)];
-    if (getAnswerKey(question) === undefined) {
+    if (!question.practice_answer && getAnswerKey(question) === undefined) {
       subject.ungraded++;
     } else if (response === undefined) {
       subject.skipped++;

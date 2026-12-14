@@ -22,6 +22,8 @@ export type Entry = {
   id: string;
   title: string;
   at: number;
+  ids?: string[];
+  minutes?: number;
   correct: number;
   incorrect: number;
   skipped: number;
@@ -29,13 +31,21 @@ export type Entry = {
   mistakes?: string[];
   seen?: string[];
 };
-export type Log = { active?: Session; history: Entry[] };
+export type Log = { papers?: Session[]; active?: Session; history: Entry[] };
 export const key = "wtfish.chapter.v1";
 export function readLog(raw: string | null): Log {
   if (!raw) return { history: [] };
   const log = JSON.parse(raw);
   if (
     !Array.isArray(log?.history) ||
+    (log.papers !== undefined &&
+      (!Array.isArray(log.papers) ||
+        log.papers.some(
+          (p: Session) =>
+            !Array.isArray(p?.ids) ||
+            typeof p.title !== "string" ||
+            !Number.isInteger(p.minutes),
+        ))) ||
     log.history.some(
       (r: Entry) =>
         !r ||
@@ -43,7 +53,7 @@ export function readLog(raw: string | null): Log {
         ![r.at, r.correct, r.incorrect, r.skipped].every(
           Number.isSafeInteger,
         ) ||
-        [r.seen, r.mistakes].some((v) => v && !Array.isArray(v)),
+        [r.seen, r.mistakes, r.ids].some((v) => v && !Array.isArray(v)),
     )
   )
     throw Error("Invalid history");
@@ -95,11 +105,14 @@ export function checkpoint(
     }
   });
   return {
+    papers: log.papers,
     history: [
       {
         id: s.id,
         title: s.title,
         at: now,
+        ids: s.ids,
+        minutes: s.minutes,
         correct,
         incorrect,
         skipped,

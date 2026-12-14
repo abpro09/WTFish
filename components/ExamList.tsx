@@ -7,6 +7,7 @@ export default function ExamList() {
     <main id="papers" className="mx-auto max-w-6xl space-y-10 px-5 py-12 sm:px-8">
       <nav aria-label="JEE practice" className="flex flex-wrap gap-3">
         <Link href="/chapter-test" className="rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-500">Create a chapter test</Link>
+        <Link href="/chapter-test#papers" className="rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Mix PYQ papers</Link>
         <Link href="/paper-archive" className="rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Browse papers</Link>
         <Link href="/saved-questions" className="rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Saved questions</Link>
       </nav>

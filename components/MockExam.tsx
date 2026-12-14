@@ -5,6 +5,7 @@ import { Check, ChevronDown, ChevronLeft, Clock, LayoutGrid, UserRound } from "l
 import { useEffect, useRef, useState } from "react";
 
 import ExamQuestion from "@/components/ExamQuestion";
+import {practiceAnswer,formatAnswer} from "@/lib/practiceAnswer";
 import SaveQuestion from "@/components/SaveQuestion";
 import {
   getOptions, getStatus, getSubject, isCompleteNumber, isTextOnly, scorePaper, statusLabels, subjects,
@@ -44,9 +45,9 @@ function StatusTile({ status, children }: { status: QuestionStatus; children: Re
 }
 
 export default function MockExam({
-  title, questions: paper, minutes = 180, allowTextOnly = false, onBack, resume, onProgress, onRetry, storageWarning,
+  title, questions: paper, minutes = 180, allowTextOnly = false, onBack, resume, onProgress, onRetry, storageWarning,onKeep,kept,
 }: {
-  resume?: Attempt; onProgress?: (a: Attempt)=>void; onRetry?: ()=>void; storageWarning?: string;
+  onKeep?:()=>void; kept?:boolean;resume?: Attempt; onProgress?: (a: Attempt)=>void; onRetry?: ()=>void; storageWarning?: string;
   title: string;
   questions: PaperQuestion[];
   minutes?: number;
@@ -150,7 +151,7 @@ export default function MockExam({
             {onProgress && <li>{storageWarning || "This browser saves your test. The timer keeps running if you leave."}</li>}
             <li>Use Save &amp; Next or Mark for Review &amp; Next to save your response.</li>
             <li>Saved responses count even when marked for review. The test submits when time expires.</li>
-            <li>Practice scoring covers every available question with an answer key. Correct +4, incorrect −1, unanswered 0.</li>
+            <li>Practice scoring uses exact answers, including all selected options. No partial credit. Correct +4, incorrect −1, unanswered 0.</li>
           </ul>
           {allowTextOnly && cleanQuestions.length > 0 && cleanQuestions.length < paper.length && (
             <label className="mb-5 flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 p-3 text-sm text-slate-800">
@@ -163,6 +164,7 @@ export default function MockExam({
               const first = questionOrder[0];
               setAttempt({ index: first, deadline: Date.now() + duration * 1000, responses: { [first]: {} } });
             }}>Start test</button>
+            {onKeep&&<button className={neutral} disabled={kept||!!storageWarning} onClick={onKeep}>{kept?"Saved in My papers":"Save paper for later"}</button>}
             {onBack ? (
               <button type="button" className={neutral} onClick={onBack}>Edit setup</button>
             ) : <Link href="/paper-archive" className="text-sm font-semibold text-slate-700 hover:text-blue-800">Back to papers</Link>}
@@ -389,6 +391,17 @@ function Results({ title, questions, attempt, onRestart, onBack }: {
           {onBack ? <button type="button" className={neutral} onClick={onBack}>Create another test</button> : <Link href="/paper-archive" className={neutral}>Back to papers</Link>}
           <button type="button" className={primary} onClick={onRestart}>Retake test</button>
         </div>
+        <h2 className="mt-8 mb-3 text-lg font-bold">Review answers</h2>
+        {questions.map((q,i)=>{
+          const answer=practiceAnswer(q)
+          const saved=attempt.responses[i]?.saved
+          return <details key={i} className="border-t py-3">
+            <summary className="cursor-pointer font-semibold">Q{i+1} · {q.subject} · {saved||'Skipped'} · Key {answer?formatAnswer(answer):'Unavailable'}</summary>
+            <p className="mb-3 text-xs text-slate-500">{q.source}</p>
+            <fieldset disabled><ExamQuestion question={q} value={saved||''} onChange={()=>{}}/></fieldset>
+            <SaveQuestion question={q}/>
+          </details>
+        })}
       </section>
     </main>
   );
