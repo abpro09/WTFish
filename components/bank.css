@@ -1,0 +1,64 @@
+.fish h1 {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  letter-spacing: -0.04em;
+  font-weight: 750;
+}
+.fish h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin-bottom: 1rem;
+}
+.fish p {
+  color: #bdb7cc;
+  font-size: 0.9rem;
+  margin: 0.6rem 0 1rem;
+}
+.fish .panel {
+  margin-top: 1.25rem;
+  background: #191620;
+  border: 1px solid #35303f;
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.6rem);
+}
+.fish button {
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.6rem;
+  border: 1px solid #51465e;
+  font-size: 0.9rem;
+}
+.fish button:not(:disabled):hover {
+  border-color: #c4b5fd;
+}
+.fish button:disabled {
+  opacity: 0.5;
+}
+.fish .primary {
+  background: #7439d8;
+  border-color: #8b5cf6;
+  color: white;
+}
+.fish .done {
+  background: #145343;
+}
+.fish .wrong {
+  background: #832d44;
+}
+.fish label {
+  display: block;
+}
+.fish :is(input, textarea, select):not(fieldset *) {
+  display: block;
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #484056;
+  border-radius: 0.55rem;
+  background: #100e16;
+  margin-top: 0.4rem;
+  color: #fafafa;
+}
+.fish input[type="file"] {
+  margin-bottom: 1rem;
+}
+.fish fieldset label {
+  display: flex;
+}

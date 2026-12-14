@@ -5,12 +5,12 @@ export const OtherExams = [
     Day: true,
   },
   {
-    Title: "Neet 2022 , May 7",
+    Title: "NEET 2023 · 7 May",
     RedirectValue: "neet-2023",
     Day: true,
   },
   {
-    Title: "Jee Advance 2023",
+    Title: "JEE Advanced 2023",
     RedirectValue: "jee-advance-2023",
     Day: true,
   },
@@ -43,7 +43,7 @@ export const Jee = [
     Day: true,
   },
   {
-    Title: "31th Shift 1 Morning",
+    Title: "31st Shift 1 Morning",
     RedirectValue: "31s1",
     Day: true,
   },
@@ -68,7 +68,7 @@ export const Jee = [
     Day: false,
   },
   {
-    Title: "31th Shift 2 Evening",
+    Title: "31st Shift 2 Evening",
     RedirectValue: "31s2",
     Day: false,
   },

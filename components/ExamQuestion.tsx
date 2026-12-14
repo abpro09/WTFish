@@ -19,7 +19,7 @@ function Picture({ src, alt }: { src: string; alt: string }) {
   return <img src={src} alt={alt} loading="lazy" className="my-2 h-auto max-w-full object-contain" />;
 }
 
-function Content({ content, alt }: { content: QuestionContent; alt: string }) {
+export function Content({ content, alt }: { content: QuestionContent; alt: string }) {
   const parts = (content.text ?? "").split(/\[((?:P?FIG)_[A-Z0-9]+)\]/g);
   return (
     <>
