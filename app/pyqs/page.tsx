@@ -1,10 +1,7 @@
-import PyqDesk from "@/components/PyqDesk";
-import "@/components/pyqDesk.css";
-export const metadata = {
-  title: "14,436 PYQs · WTFish",
-  description:
-    "Find previous-year papers and chapter practice on PYQBox, save a shortlist and track your scores.",
-};
-export default function Page() {
-  return <PyqDesk />;
+import type { Metadata } from "next";
+import ChapterTestBuilder from "@/components/ChapterTestBuilder";
+import { localPapers } from "@/lib/localPapers";
+export const metadata: Metadata = { title: "Question bank | WTFish.site" };
+export default async function ChapterTestPage() {
+  return <ChapterTestBuilder initialTab={1} bank={await localPapers()} />;
 }

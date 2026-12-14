@@ -10,12 +10,9 @@ The import reformats each question for the practice player, keeps its source num
 
 To add a reusable paper, put its questions in `public/sqp/<slug>.json` and add the exam, year, display label, mode and question count to `lib/importedPapers.json`. Use the question types in `lib/mockExam.ts`. Add chapter mappings in `lib/chapterTags.ts` using the paper slug and original question numbers. Keep answer provenance and asset permissions with the source files.
 
-## PyqHub catalog
+## Local practice routes
 
-The paper library includes the 253 public paper listings from [PyqHub](https://jeehub.vercel.app/home).
-`lib/sourcePapers.json` records exam metadata and the identifiers for PyqHub’s public practice and timed-test pages.
-WTFish opens those pages in an embedded player and offers a direct link. The player loads the questions, scoring and history from PyqHub.
-Where a catalog entry matches an existing WTFish paper, the library includes the local practice option on the same row.
+The JEE archive and question picker use localPapers and authorised imports. The legacy catalogue in lib/sourcePapers.json is retained for matching old IDs to local routes. Unsupported IDs return to the local library. The JEE practice bank excludes missing keys, bonus items and external images. Some papers are partial and some chapter labels are suggestions. Confirm publication rights independently before production.
 
 ## NEET practice papers
 

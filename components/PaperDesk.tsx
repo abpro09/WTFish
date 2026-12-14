@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { subjects } from "../lib/mockExam";
 import { parseBank, privateBank } from "../lib/pyqImport";
@@ -21,6 +21,9 @@ export function PaperDesk({
   const [exam, setExam] = useState("All exams"),
     [year, setYear] = useState("All years"),
     [filter, setFilter] = useState("");
+  useEffect(() => {
+    setFilter(new URLSearchParams(window.location.search).get("set") || "");
+  }, []);
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const [chosen, select] = useState<string[]>([]);
@@ -123,11 +126,10 @@ export function PaperDesk({
         <h2>Paper library</h2>
         <p>
           {items.length.toLocaleString("en-US")} testable records ·{" "}
-          {papers.length} paper sets. Some sets are partial. Use the original
-          archive to check the source and marking scheme. Practice tests use +4
-          / −1 with exact matching and no partial credit.
+          {papers.length} paper sets. Some sets are partial. Practice tests use
+          +4 / −1 with exact matching and no partial credit.
         </p>
-        <Link href="/paper-archive">Open full archive ↗</Link>
+        <Link href="/pyqs">Pick individual questions →</Link>
       </div>
       <details className="panel">
         <summary>Import authorised previous-year questions</summary>

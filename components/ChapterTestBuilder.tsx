@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
+import QuestionPicker from "./QuestionPicker";
 import { PaperDesk } from "./PaperDesk";
 import { privateBank, parseBank } from "../lib/pyqImport";
 import { useMemo, useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
-  ArrowUpRight,
   Atom,
   FlaskConical,
   Sigma,
@@ -26,7 +26,6 @@ import {
   type Session,
   type Log,
 } from "@/lib/studyLog";
-import links from "@/lib/chapterLinks.json";
 import "./studio.css";
 
 export type TaggedQuestion = {
@@ -38,14 +37,15 @@ export type TaggedQuestion = {
   chapter: string;
   question: PaperQuestion & { subject: Subject };
 };
-const site = "https://pyqbox.com/jee/main/";
 const icons = [Atom, FlaskConical, Sigma];
-const tabs = ["Build a test", "PYQBox chapters", "Progress", "Papers & mix"];
+const tabs = ["Build a test", "Question bank", "Progress", "Papers & mix"];
 const format = (n: number) => n.toLocaleString("en-US");
 const uid = () => crypto.randomUUID?.() ?? Date.now() + "-" + Math.random();
 export default function ChapterTestBuilder({
   bank,
+  initialTab = 0,
 }: {
+  initialTab?: number;
   bank: TaggedQuestion[];
 }) {
   const [extra, update] = useState<TaggedQuestion[]>([]);
@@ -60,13 +60,12 @@ export default function ChapterTestBuilder({
   const [session, play] = useState<Session>();
   const [subject, choose] = useState<Subject>("Physics");
   const [exam, selectExam] = useState("JEE Main");
-  const [tab, show] = useState(0),
+  const [tab, show] = useState(initialTab),
     [search, find] = useState("");
   const [picked, pick] = useState<string[]>([]);
   const [size, setSize] = useState("10"),
     [time, setTime] = useState("20");
   const [fresh, setFresh] = useState(false);
-  const [external, edit] = useState<(typeof links)[number]>();
   useEffect(() => {
     try {
       version.current = localStorage.getItem(key);
@@ -74,8 +73,8 @@ export default function ChapterTestBuilder({
     } catch {
       warn("Storage unavailable or invalid. This session is temporary.");
     }
-    if (location.hash === "#library") show(1);
     if (location.hash === "#papers") show(3);
+    if (location.hash === "#library") show(1);
     let live = true;
     async function restore() {
       let shared: TaggedQuestion[] = [];
@@ -161,12 +160,6 @@ export default function ChapterTestBuilder({
     Number.isInteger(Number(time)) &&
     +time >= 1 &&
     +time <= 180;
-  const remote = links.filter(
-    (r) =>
-      r.path.startsWith(
-        ["physics/", "chemistry/", "maths/"][subjects.indexOf(subject)],
-      ) && matches(r.name),
-  );
   const { history, active } = log;
   const local = history.filter((r) => !r.path);
   const answers = local.reduce((sum, r) => sum + r.correct + r.incorrect, 0);
@@ -183,7 +176,6 @@ export default function ChapterTestBuilder({
     if (!weak.has(label)) weak.set(label, []);
     weak.get(label)!.push(id);
   }
-  const recent = history.find((r) => r.path);
   function start(ids: string[], title: string, minutes: number) {
     if (!ready || !ids.length || active) return;
     play({ id: uid(), ids, title, minutes });
@@ -205,7 +197,6 @@ export default function ChapterTestBuilder({
   function switchTab(i: number) {
     show(i);
     find("");
-    edit(undefined);
   }
   if (session) {
     const questions = session.ids.map((id, i) => ({
@@ -253,15 +244,21 @@ export default function ChapterTestBuilder({
           <Link href="/" className="brand">
             <Fish /> WTFish
           </Link>
-          <Link href="/paper-archive">Papers</Link>
+          <button onClick={() => switchTab(3)}>Papers</button>
           <Link href="/saved-questions">
             <Bookmark size={16} /> Saved
           </Link>
         </nav>
         <section className="hero">
           <div>
-            <small>JEE / CHAPTER PRACTICE</small>
-            <h1>Study room</h1>
+            <small>WTFISH / JEE PRACTICE</small>
+            <h1>
+              {
+                ["Study room", "Question bank", "My progress", "Paper library"][
+                  tab
+                ]
+              }
+            </h1>
             <p>
               {format(all.size)} questions on WTFish · Progress saved in this
               browser
@@ -374,6 +371,13 @@ export default function ChapterTestBuilder({
             locked={!ready || !!active}
             seen={seen}
           />
+        ) : tab === 1 ? (
+          <QuestionPicker
+            items={items}
+            locked={!ready || !!active}
+            seen={seen}
+            start={start}
+          />
         ) : tab === 2 ? (
           <section>
             <div className="resume">
@@ -424,8 +428,8 @@ export default function ChapterTestBuilder({
             )}
             <h2>Session history</h2>
             <p>
-              Summary above covers WTFish tests. PYQBox results are
-              self-reported.
+              Accuracy uses submitted answers. Earlier manual entries stay
+              separate.
             </p>
             {!history.length && (
               <p className="panel">
@@ -439,7 +443,7 @@ export default function ChapterTestBuilder({
                   <p>
                     {new Date(r.at).toLocaleString()} ·{" "}
                     {r.path
-                      ? "PYQBox · manual"
+                      ? "Earlier manual entry"
                       : "WTFish · " + (4 * r.correct - r.incorrect) + " marks"}
                   </p>
                 </div>
@@ -473,33 +477,6 @@ export default function ChapterTestBuilder({
           </section>
         ) : (
           <>
-            {tab === 1 && (
-              <div className="note">
-                <a href="/pyqs">Browse all 193 papers, save a shortlist or build a custom test →</a>
-                <h2>
-                  {format(links.reduce((sum, r) => sum + r.count, 0))} questions
-                  on PYQBox ↗
-                </h2>
-                <p>
-                  93 chapter links · 2010–2026, including earlier AIEEE papers.
-                  Choose 2013 onwards for JEE Main. Counts are from the{" "}
-                  <a href={site} target="_blank" rel="noreferrer">
-                    source index
-                  </a>
-                  . Questions and automatic answer tracking stay on PYQBox. Log
-                  your result here after practice.
-                </p>
-                {recent && (
-                  <a
-                    href={site + recent.path + "/"}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Last logged · {recent.title} ↗
-                  </a>
-                )}
-              </div>
-            )}
             <div className="layout">
               <section>
                 <div className="subjects">
@@ -513,7 +490,6 @@ export default function ChapterTestBuilder({
                           choose(s);
                           pick([]);
                           find("");
-                          edit(undefined);
                         }}
                       >
                         <Icon size={19} />
@@ -531,262 +507,163 @@ export default function ChapterTestBuilder({
                     onChange={(e) => find(e.target.value)}
                   />
                 </label>
-                {tab === 0 ? (
-                  <>
-                    <div className="bar">
-                      <h2>{visible.length} chapters</h2>
-                      <button
-                        onClick={() =>
-                          pick(picked.length ? [] : visible.slice())
-                        }
-                      >
-                        {picked.length ? "Clear selection" : "Select visible"}
-                      </button>
-                    </div>
-                    {valid && !active && (
-                      <button className="cta mobile-start" onClick={build}>
-                        Preview {count} questions · {time} min{" "}
-                        <ArrowRight size={16} />
-                      </button>
-                    )}
-                    <div className="gridlist">
-                      {visible.map((name) => {
-                        const rows = eligible.filter((r) => r.chapter === name),
-                          done = rows.filter((r) => seen.has(r.id)).length;
-                        const selected = picked.includes(name);
-                        return (
-                          <button
-                            key={name}
-                            aria-pressed={selected}
-                            onClick={() =>
-                              pick(
-                                selected
-                                  ? picked.filter((n) => n !== name)
-                                  : [...picked, name],
-                              )
-                            }
-                          >
-                            <span>
-                              {name}
-                              {rows.some((r) => r.suggested) && (
-                                <p>Includes suggested tags</p>
-                              )}
-                            </span>
-                            <i>{selected && <Check size={14} />}</i>
-                            <p>
-                              {fresh
-                                ? rows.length + " unseen"
-                                : done + " / " + rows.length + " attempted"}
-                            </p>
-                            <progress
-                              value={done}
-                              max={rows.length}
-                              aria-label={name}
-                            />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </>
-                ) : (
-                  remote.map((r) => (
-                    <article key={r.path} className="row">
-                      <a
-                        href={site + r.path + "/"}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <span>
-                          {r.name} <ArrowUpRight size={15} />
-                          <p>{r.count} questions · PYQBox</p>
-                        </span>
-                      </a>
-                      <button
-                        onClick={() => {
-                          edit(r);
-                          document
-                            .getElementById("log-entry")
-                            ?.scrollIntoView({ block: "center" });
-                        }}
-                      >
-                        Log score
-                      </button>
-                    </article>
-                  ))
-                )}
-                {(tab ? remote : visible).length === 0 && (
+                <>
+                  <div className="bar">
+                    <h2>{visible.length} chapters</h2>
+                    <button
+                      onClick={() => pick(picked.length ? [] : visible.slice())}
+                    >
+                      {picked.length ? "Clear selection" : "Select visible"}
+                    </button>
+                  </div>
+                  {valid && !active && (
+                    <button className="cta mobile-start" onClick={build}>
+                      Preview {count} questions · {time} min{" "}
+                      <ArrowRight size={16} />
+                    </button>
+                  )}
+                  <div className="gridlist">
+                    {visible.map((name) => {
+                      const rows = eligible.filter((r) => r.chapter === name),
+                        done = rows.filter((r) => seen.has(r.id)).length;
+                      const selected = picked.includes(name);
+                      return (
+                        <button
+                          key={name}
+                          aria-pressed={selected}
+                          onClick={() =>
+                            pick(
+                              selected
+                                ? picked.filter((n) => n !== name)
+                                : [...picked, name],
+                            )
+                          }
+                        >
+                          <span>
+                            {name}
+                            {rows.some((r) => r.suggested) && (
+                              <p>Includes suggested tags</p>
+                            )}
+                          </span>
+                          <i>{selected && <Check size={14} />}</i>
+                          <p>
+                            {fresh
+                              ? rows.length + " unseen"
+                              : done + " / " + rows.length + " attempted"}
+                          </p>
+                          <progress
+                            value={done}
+                            max={rows.length}
+                            aria-label={name}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+                {visible.length === 0 && (
                   <p className="panel">
                     No matching chapters. Try another subject or change your
                     filters.
                   </p>
                 )}
               </section>
-              {tab === 0 ? (
-                <aside className="panel">
-                  <small>TEST SETUP</small>
-                  <h2>{pool.length} available</h2>
-                  <p>{picked.length} chapters selected</p>
-                  <label>
-                    Exam
-                    <select
-                      value={exam}
-                      onChange={(e) => {
-                        selectExam(e.target.value);
-                        selectYear("All years");
-                        pick([]);
-                        find("");
-                      }}
-                    >
-                      <option>JEE Main</option>
-                      <option>JEE Advanced</option>
-                    </select>
-                  </label>
-                  <label>
-                    Year
-                    <select
-                      value={year}
-                      onChange={(e) => {
-                        selectYear(e.target.value);
-                        pick([]);
-                      }}
-                    >
-                      {["All years", ...years].map((y) => (
-                        <option key={y}>{y}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={confirmed}
-                      onChange={(e) => {
-                        strict(e.target.checked);
-                        pick([]);
-                      }}
-                    />{" "}
-                    Exclude suggested and unassigned tags
-                  </label>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={fresh}
-                      onChange={(e) => {
-                        setFresh(e.target.checked);
-                        pick([]);
-                      }}
-                    />{" "}
-                    Unseen questions only
-                  </label>
-                  <div className="pair">
-                    <label>
-                      Questions
-                      <input
-                        type="number"
-                        min={1}
-                        max={100}
-                        value={size}
-                        onChange={(e) => setSize(e.target.value)}
-                      />
-                    </label>
-                    <label>
-                      Minutes
-                      <input
-                        type="number"
-                        min={1}
-                        max={180}
-                        value={time}
-                        onChange={(e) => setTime(e.target.value)}
-                      />
-                    </label>
-                  </div>
-                  <p>+4 correct · −1 wrong · 0 skipped</p>
-                  <button
-                    className="cta"
-                    disabled={!valid || !!active}
-                    onClick={build}
+              <aside className="panel">
+                <small>TEST SETUP</small>
+                <h2>{pool.length} available</h2>
+                <p>{picked.length} chapters selected</p>
+                <label>
+                  Exam
+                  <select
+                    value={exam}
+                    onChange={(e) => {
+                      selectExam(e.target.value);
+                      selectYear("All years");
+                      pick([]);
+                      find("");
+                    }}
                   >
-                    {active
-                      ? "Test in progress"
-                      : valid
-                        ? "Preview " + count + " questions"
-                        : pool.length
-                          ? "Check limits"
-                          : "Pick a chapter"}{" "}
-                    <ArrowRight size={17} />
-                  </button>
-                  <p>
-                    <Clock size={14} /> 1–100 questions · 1–180 min
-                  </p>
-                </aside>
-              ) : (
-                <aside id="log-entry" className="panel">
-                  <small>EXTERNAL PRACTICE</small>
-                  <h2>{external?.name || "Save a result"}</h2>
-                  {external ? (
-                    <form
-                      key={external.path}
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const fields = new FormData(e.currentTarget);
-                        const correct = Number(fields.get("correct")),
-                          incorrect = Number(fields.get("incorrect")),
-                          skipped = Number(fields.get("skipped"));
-                        if (
-                          correct + incorrect + skipped < 1 ||
-                          correct + incorrect + skipped > external.count
-                        ) {
-                          alert(
-                            "Enter a total between 1 and " + external.count,
-                          );
-                          return;
-                        }
-                        save({
-                          ...log,
-                          history: [
-                            {
-                              id: uid(),
-                              path: external.path,
-                              title: external.name,
-                              at: Date.now(),
-                              correct,
-                              incorrect,
-                              skipped,
-                            },
-                            ...history,
-                          ],
-                        });
-                        switchTab(2);
-                        window.scrollTo(0, 0);
-                      }}
-                    >
-                      {["Correct", "Incorrect", "Skipped"].map((n) => (
-                        <label key={n}>
-                          {n}
-                          <input
-                            type="number"
-                            name={n.toLowerCase()}
-                            required
-                            min="0"
-                            max={external.count}
-                            defaultValue="0"
-                          />
-                        </label>
-                      ))}
-                      <button className="cta" disabled={!ready}>
-                        Save result
-                      </button>
-                    </form>
-                  ) : (
-                    <p>
-                      Open a chapter in a new tab. Return and choose Log score
-                      to record a session on this device.
-                    </p>
-                  )}
-                  <a href={site} target="_blank" rel="noreferrer">
-                    All PYQBox chapters ↗
-                  </a>
-                </aside>
-              )}
+                    <option>JEE Main</option>
+                    <option>JEE Advanced</option>
+                  </select>
+                </label>
+                <label>
+                  Year
+                  <select
+                    value={year}
+                    onChange={(e) => {
+                      selectYear(e.target.value);
+                      pick([]);
+                    }}
+                  >
+                    {["All years", ...years].map((y) => (
+                      <option key={y}>{y}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={confirmed}
+                    onChange={(e) => {
+                      strict(e.target.checked);
+                      pick([]);
+                    }}
+                  />{" "}
+                  Exclude suggested and unassigned tags
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={fresh}
+                    onChange={(e) => {
+                      setFresh(e.target.checked);
+                      pick([]);
+                    }}
+                  />{" "}
+                  Unseen questions only
+                </label>
+                <div className="pair">
+                  <label>
+                    Questions
+                    <input
+                      type="number"
+                      min={1}
+                      max={100}
+                      value={size}
+                      onChange={(e) => setSize(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Minutes
+                    <input
+                      type="number"
+                      min={1}
+                      max={180}
+                      value={time}
+                      onChange={(e) => setTime(e.target.value)}
+                    />
+                  </label>
+                </div>
+                <p>+4 correct · −1 wrong · 0 skipped</p>
+                <button
+                  className="cta"
+                  disabled={!valid || !!active}
+                  onClick={build}
+                >
+                  {active
+                    ? "Test in progress"
+                    : valid
+                      ? "Preview " + count + " questions"
+                      : pool.length
+                        ? "Check limits"
+                        : "Pick a chapter"}{" "}
+                  <ArrowRight size={17} />
+                </button>
+                <p>
+                  <Clock size={14} /> 1–100 questions · 1–180 min
+                </p>
+              </aside>
             </div>
           </>
         )}

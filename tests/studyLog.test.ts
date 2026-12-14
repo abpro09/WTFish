@@ -7,7 +7,7 @@ import {
   type Attempt,
 } from "../lib/studyLog";
 import type { PaperQuestion } from "../lib/mockExam";
-import links from "../lib/chapterLinks.json";
+
 const s: Session = {
   id: "one",
   title: "Physics",
@@ -61,14 +61,4 @@ const retry = checkpoint(
 );
 assert.equal(due(retry.history).wrong.size, 0);
 assert.equal(due(retry.history).seen.size, 2);
-assert.equal(new Set(links.map((x) => x.path)).size, 93);
-assert.equal(
-  links.reduce((n, x) => n + x.count, 0),
-  14436,
-);
-assert.ok(
-  links.every((x) => /^(physics|chemistry|maths)\/[a-z0-9-]+$/.test(x.path)),
-);
-console.log(
-  "Checkpoint, reload, scoring, timeout, duplicate submit, retry and link manifest passed",
-);
+console.log("Checkpoint, reload, scoring, timeout, duplicate submit and retry passed")

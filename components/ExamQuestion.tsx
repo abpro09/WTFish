@@ -15,6 +15,7 @@ type ExamQuestionProps = {
 };
 
 function Picture({ src, alt }: { src: string; alt: string }) {
+  if (!/^\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:png|webp|jpg|jpeg|gif|svg)$/i.test(src)) return <span>Image unavailable in this saved version.</span>;
   // eslint-disable-next-line @next/next/no-img-element -- Figures already use exam-paper dimensions.
   return <img src={src} alt={alt} loading="lazy" className="my-2 h-auto max-w-full object-contain" />;
 }

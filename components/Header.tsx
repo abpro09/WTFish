@@ -10,20 +10,20 @@ export default function Header() {
         <Link href="/" className="text-lg font-bold tracking-tight text-white">
           WTFish<span className="text-violet-300">.site</span>
         </Link>
-        <a href="#papers" className="text-sm font-medium text-zinc-300 hover:text-white">Paper library</a>
+        <a href="/paper-archive" className="text-sm font-medium text-zinc-300 hover:text-white">Paper library</a>
       </div>
       <div className="mx-auto max-w-5xl px-5 pb-16 pt-12 text-center sm:pb-24 sm:pt-20">
         <h1 className="bg-gradient-to-br from-white via-violet-100 to-violet-400 bg-clip-text text-5xl font-bold leading-[1.08] tracking-tight text-transparent sm:text-7xl">
           Your JEE practice room
         </h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-7 text-zinc-300 sm:text-lg">
-          Build a chapter test, pick up where you left off or sit a full previous-year paper.
+          Build a chapter test, pick up where you left off or practise a previous-year paper.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/chapter-test" className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-500">
             Chapter practice <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <a href="/pyqs" className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">14,436 PYQs on PYQBox ↗</a>
+          <a href="/pyqs" className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Browse questions</a>
         </div>
       </div>
     </header>

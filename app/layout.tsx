@@ -7,8 +7,8 @@ import { Analytics } from "@vercel/analytics/react";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "JeeHub",
-  description: "Pyq solve karo auur maze karo",
+  title: "WTFish.site",
+  description: "Practise previous-year questions, build tests and review your results on WTFish.",
 };
 
 export default function RootLayout({
