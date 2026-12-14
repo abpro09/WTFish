@@ -35,3 +35,13 @@ A minimal JSON shape for editing follows. Replace all example values before revi
 ## Limits
 
 All imported rows start as drafts. No new redistribution rights are implied by public availability. The 35 legacy Advanced questions may overlap other papers. Inspect the two missing keys and 111 external-image records. Archive entries count papers, not questions. Complete paper coverage, official section limits and partial-credit rules need reconciliation before representing a practice score as an official exam score. Existing browser bookmarks remain available separately. New attempts use the latest saved responses at the deadline, with finalization on the next request. Recent analytics cover the latest 100 attempts. A full independent rollout still requires authorised content, editorial review and migration of legacy routes.
+
+## Original paper registration
+
+The dashboard counts published questions once per unique normalized fingerprint. It counts a complete paper only when every approved question version remains published. A paper references a list of IDs in original exam order. The same approved question can appear in multiple sessions without creating another question. The original source and official question count require manual confirmation. Do not submit a manifest for reconstructed sets or mock exams.
+
+Use the admin panel to register one JSON object per session. Provide exam (JEE Main or JEE Advanced), date (YYYY-MM-DD), session (Shift 1, Shift 2, Single session, Paper 1 or Paper 2), minutes, expected (official question count), officialSource (public attribution), permissionReference (internal evidence reference), originalChecked (boolean true after checking) and ids (ordered array of published bank IDs). This is an editorial declaration. The software cannot establish copyright or paper authenticity by itself.
+
+To correct a paper, withdraw its session ID, then register the corrected manifest. Session IDs follow JEE-Main-YYYY-MM-DD-Shift-1 or JEE-Advanced-YYYY-MM-DD-Paper-2. A withdrawn paper stops accepting attempts. Already started attempts retain their snapshots. Review any linked papers again after changing the question version. Keep the attribution for every asset. Only use authorised diagrams stored with the project. Do not count third-party player listings, uncategorised legacy sets, or synthetic capacity fixtures as hosted papers.
+
+Run the schema initializer again in staging when upgrading from the bank pilot to add the paper registry and availability view. Set WTFISH_SINGLE_CONNECTION=1 for local single-connection database emulators.

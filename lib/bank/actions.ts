@@ -1,3 +1,4 @@
+import { registerPaper, openPaper } from "./papers";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { stage, type Query } from "./store";
@@ -21,7 +22,16 @@ export async function action(
   b: any,
 ) {
   const uid = user.id;
+  if (b.op === "paper") return openPaper(db, uid, b.id);
   if (user.admin) {
+    if (b.op === "registerPaper") return registerPaper(db, b.raw, uid);
+    if (b.op === "disablePaper") {
+      await db("update fish.papers set enabled=false where id=$1", [
+        id.parse(b.id),
+      ]);
+      return {};
+    }
+
     if (b.op === "upload") {
       const data = Buffer.from(z.string().max(3000000).parse(b.data), "base64");
       if (
@@ -52,7 +62,7 @@ export async function action(
         ],
       );
       const [counts] = await db(
-        "select count(*)::int as total,count(*) filter(where published)::int as live from fish.questions",
+        "select count(*)::int as total,count(*) filter(where published)::int as live,(select count(*)::int from fish.available_papers) as papers from fish.questions",
       );
       return {
         ...counts,
@@ -125,9 +135,15 @@ export async function action(
     const facets = await db(
       `select distinct body->>'exam' exam,body->>'year' as year,body->>'paper' paper,body->>'subject' subject,body->>'chapter' chapter,body->>'topic' topic,body->>'difficulty' difficulty from fish.questions where published`,
     );
-    return { history, saved, facets };
+    const papers = await db(
+      "select * from fish.available_papers order by day desc,session",
+    );
+    const [counts] = await db(
+      "select count(*)::int as questions from fish.questions where published",
+    );
+    return { history, saved, facets, papers, ...counts };
   }
-  if (b.op === "count" || b.op === "start") {
+  if (b.op === "count" || b.op === "start" || b.op === "browse") {
     const f = filters.parse(b.filter);
     const params = [
       f.exam,
@@ -142,19 +158,32 @@ export async function action(
     ];
     const where = `from fish.questions where published and ${["exam", "year", "paper", "subject", "chapter", "topic", "difficulty"].map((k, i) => "($" + (i + 1) + "='' or body->>'" + k + "'=$" + (i + 1) + ")").join(" and ")}
  and ($9='' or ($9='Bookmarks' and id in(select id from fish.saved where owner=$8)) or ($9='Mistakes' and id in(select r->>'id' from fish.attempts a cross join lateral jsonb_array_elements(a.result) r where a.owner=$8 and r->>'status' in ('Incorrect','Skipped'))))`;
+    if (b.op === "browse") {
+      const offset = z.number().int().nonnegative().parse(b.offset);
+      const rows = await db(
+        "select body " + where + " order by id limit 10 offset $10",
+        [...params, offset],
+      );
+      return { rows: rows.map((r) => publicItem(r.body)) };
+    }
     if (b.op === "count")
       return (await db("select count(*)::int as count " + where, params))[0];
     const n = z.number().int().min(1).max(200).parse(b.n),
       minutes = z.number().int().min(1).max(360).parse(b.minutes);
-    const rows = await db(
-      "select body " +
-        where +
-        (f.paper && f.exam && f.year
-          ? " order by (body->>'question_number')::int,id"
-          : " order by random()") +
-        " limit $10",
-      [...params, n],
-    );
+    const single = b.questionId ? id.parse(b.questionId) : null;
+    const rows = single
+      ? await db("select body from fish.questions where published and id=$1", [
+          single,
+        ])
+      : await db(
+          "select body " +
+            where +
+            (f.paper && f.exam && f.year
+              ? " order by (body->>'question_number')::int,id"
+              : " order by random()") +
+            " limit $10",
+          [...params, n],
+        );
     if (rows.length !== n) throw Error("Insufficient published questions");
     const key = randomUUID();
     await db(

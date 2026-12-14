@@ -124,3 +124,69 @@ test("20,000 synthetic rows in an isolated database remain drafts", async () => 
     await pg.close();
   }
 });
+
+test("Only complete, reviewed sessions count and edited questions invalidate the session", async () => {
+  const pg = new PGlite();
+  const db: Query = async (sql, args) => (await pg.query(sql, args)).rows;
+  try {
+    await pg.exec(readFileSync("scripts/bank.sql", "utf8"));
+    await db("insert into fish.users values('a','operator','x',true)");
+    const send = (op: string, args = {}) =>
+      action(db, { admin: true, id: "a" }, { op, ...args });
+    const all = inventory();
+    const qs = ["Physics", "Chemistry", "Mathematics"].map((subject) => ({
+      ...all.find(
+        (q) =>
+          q.exam === "JEE Main" &&
+          q.subject === subject &&
+          q.practice_answer &&
+          !issues(q).includes("external or invalid asset"),
+      )!,
+      verified: true,
+      rights: "local fixture",
+      topic: "test",
+      chapter: "test",
+      difficulty: "Easy" as const,
+    }));
+    await stage(db, qs, true);
+    for (const body of qs) await send("edit", { body, live: true, version: 1 });
+    const m = {
+      exam: "JEE Main",
+      date: "2024-01-27",
+      session: "Shift 1",
+      minutes: 180,
+      expected: 3,
+      officialSource: "fixture only",
+      permissionReference: "fixture only",
+      originalChecked: true,
+      ids: qs.map((q) => q.id),
+    };
+    const register = (o = {}) =>
+      send("registerPaper", { raw: JSON.stringify({ ...m, ...o }) });
+    await assert.rejects(register({ expected: 4 }));
+    await assert.rejects(register({ ids: [m.ids[0], m.ids[0], m.ids[2]] }));
+    await assert.rejects(register({ permissionReference: "" }));
+    const { id } = await register();
+    await assert.rejects(register());
+    const home = await send("home");
+    assert.equal(home.papers.length, 1);
+    assert.equal(home.questions, 3);
+    const a = await send("paper", { id });
+    const started = await send("resume", { id: a.id });
+    assert.deepEqual(
+      started.items.map((i: any) => i.id),
+      m.ids,
+    );
+    const item = (
+      await send("browse", { offset: 0, filter: { subject: "Physics" } })
+    ).rows[0];
+    assert.equal(item.practice_answer, undefined);
+    await send("start", { n: 1, minutes: 5, filter: {}, questionId: item.id });
+    await send("edit", { body: qs[0], live: false, version: 2 });
+    assert.equal((await send("home")).papers.length, 0);
+    await assert.rejects(send("paper", { id }));
+    assert.equal((await send("resume", { id: a.id })).items.length, 3);
+  } finally {
+    await pg.close();
+  }
+});

@@ -119,6 +119,8 @@ export default function Workspace({ admin }: { admin: boolean }) {
   );
 }
 function Admin({ send }: { send: Send }) {
+  const [manifest, setManifest] = useState(""),
+    [paperId, setPaperId] = useState("");
   const [data, set] = useState<Row>(),
     [search, find] = useState(""),
     [state, filter] = useState(""),
@@ -156,8 +158,66 @@ function Admin({ send }: { send: Send }) {
     <>
       <h1>Question management</h1>
       <p>
-        {data?.total} records · {data?.live} published
+        {data?.total} records · {data?.live} published questions / 20,000 ·{" "}
+        {data?.papers} complete papers / 250–300
       </p>
+      <section className="panel">
+        <details>
+          <summary className="cursor-pointer font-semibold">
+            Register an original JEE paper
+          </summary>
+          <p>
+            Check the official source, reuse permission, duration and order
+            against the original before uploading a paper manifest. All
+            referenced IDs must already be published.
+          </p>
+          <label>
+            Paper manifest (.json)
+            <input
+              type="file"
+              accept=".json"
+              onChange={async (e) => {
+                setManifest((await e.target.files?.[0]?.text()) || "");
+              }}
+            />
+          </label>
+          <button
+            className="primary"
+            disabled={!manifest}
+            onClick={async () => {
+              const r = await send("registerPaper", { raw: manifest });
+              if (r) {
+                setPaperId(r.id);
+                setManifest("");
+                await load();
+              }
+            }}
+          >
+            Register verified paper
+          </button>
+          <label className="mt-5">
+            Session ID
+            <input
+              value={paperId}
+              onChange={(e) => setPaperId(e.target.value)}
+            />
+          </label>
+          <button
+            disabled={!paperId}
+            onClick={async () => {
+              if (
+                confirm("Withdraw this paper from new attempts?") &&
+                (await send("disablePaper", { id: paperId }))
+              ) {
+                setPaperId("");
+                await load();
+              }
+            }}
+          >
+            Withdraw paper
+          </button>
+        </details>
+      </section>
       <section className="panel">
         <h2>Import drafts</h2>
         <input
@@ -317,6 +377,71 @@ function Admin({ send }: { send: Send }) {
     </>
   );
 }
+function BrowserList({
+  send,
+  filter,
+  resume,
+}: {
+  send: Send;
+  filter: Row;
+  resume: (id: string) => Promise<void>;
+}) {
+  const [results, show] = useState<Row[]>([]),
+    [offset, page] = useState(0);
+  async function browse(start: number) {
+    const r = await send("browse", { filter, offset: start });
+    if (r) {
+      show(r.rows);
+      page(start);
+    }
+  }
+  return (
+    <details
+      className="mt-5"
+      onToggle={(e) => {
+        if (e.currentTarget.open) void browse(0);
+      }}
+    >
+      <summary className="cursor-pointer font-semibold">
+        Browse individual questions
+      </summary>
+      {results.map((q) => (
+        <article key={q.id} className="mt-4 border-t border-white/10 pt-3">
+          <p>
+            {q.exam} · {q.year} · {q.paper} · Q{q.question_number} · {q.subject}
+          </p>
+          <div className="mb-3 rounded-lg bg-white p-4 text-slate-900">
+            <Content content={q.question_value} alt="Question diagram" />
+          </div>
+          <button
+            onClick={async () => {
+              const r = await send("start", {
+                filter: {},
+                questionId: q.id,
+                n: 1,
+                minutes: 10,
+              });
+              if (r) await resume(r.id);
+            }}
+          >
+            Practise question · 10 min
+          </button>
+        </article>
+      ))}
+      <div className="mt-4">
+        <button disabled={!offset} onClick={() => browse(offset - 10)}>
+          Previous
+        </button>{" "}
+        <button
+          disabled={results.length < 10}
+          onClick={() => browse(offset + 10)}
+        >
+          Next
+        </button>
+      </div>
+    </details>
+  );
+}
 function Student({ send }: { send: Send }) {
   const [home, set] = useState<Row>(),
     [filter, choose] = useState<Row>({}),
@@ -372,6 +497,44 @@ function Student({ send }: { send: Send }) {
   return (
     <>
       <h1>Practice dashboard</h1>
+      <section className="panel">
+        <h2>WTFish question library</h2>
+        <p>
+          {home.papers.length} complete previous-year papers ·{" "}
+          {home.questions.toLocaleString("en-IN")} published questions
+        </p>
+        {home.papers.length > 0 ? (
+          <details>
+            <summary className="cursor-pointer">
+              Choose a previous-year paper
+            </summary>
+            <p>Questions appear in exam order. Results use practice scoring.</p>
+            {home.papers.map((p: Row) => (
+              <div
+                key={p.id}
+                className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 py-3"
+              >
+                <div>
+                  {p.exam} · {p.day} · {p.session}
+                  <p>
+                    {p.expected} questions · {p.minutes} min
+                  </p>
+                </div>
+                <button
+                  onClick={async () => {
+                    const r = await send("paper", { id: p.id });
+                    if (r) await resume(r.id);
+                  }}
+                >
+                  Start paper
+                </button>
+              </div>
+            ))}
+          </details>
+        ) : (
+          <p>Complete papers will appear here after review.</p>
+        )}
+      </section>
       <p>
         {home.saved.length} bookmarks · {history.length} recent attempts
       </p>
@@ -462,6 +625,14 @@ function Student({ send }: { send: Send }) {
           >
             Start test
           </button>
+          {count > 0 && (
+            <BrowserList
+              key={JSON.stringify(filter)}
+              send={send}
+              filter={filter}
+              resume={resume}
+            />
+          )}
         </section>
         <aside>
           <section className="panel">

@@ -32,4 +32,18 @@ CREATE TABLE IF NOT EXISTS fish.attempts (
 );
 CREATE INDEX IF NOT EXISTS fish_history ON fish.attempts(owner,started DESC);
 CREATE TABLE IF NOT EXISTS fish.limits (key text PRIMARY KEY, hits integer NOT NULL, until_at timestamptz NOT NULL);
+CREATE TABLE IF NOT EXISTS fish.papers (
+ id text PRIMARY KEY, exam text NOT NULL, exam_date date NOT NULL, session text NOT NULL,
+ minutes integer NOT NULL CHECK(minutes between 1 and 360),
+ expected integer NOT NULL CHECK(expected between 1 and 200),
+ source text NOT NULL, permission text NOT NULL, items jsonb NOT NULL,
+ reviewer text NOT NULL REFERENCES fish.users, reviewed timestamptz NOT NULL DEFAULT now(),
+ enabled boolean NOT NULL DEFAULT true,
+ UNIQUE(exam,exam_date,session), CHECK(jsonb_array_length(items)=expected)
+);
+CREATE OR REPLACE VIEW fish.available_papers AS
+ SELECT p.id,p.exam,p.exam_date::text AS day,p.session,p.minutes,p.expected,p.source
+ FROM fish.papers p CROSS JOIN LATERAL jsonb_array_elements(p.items) i
+ JOIN fish.questions q ON q.id=i->>'id' AND q.version=(i->>'version')::int AND q.published
+ WHERE p.enabled GROUP BY p.id HAVING count(*)=p.expected;
 COMMIT;
