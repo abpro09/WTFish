@@ -8,7 +8,7 @@ import ExamQuestion from "@/components/ExamQuestion";
 import SaveQuestion from "@/components/SaveQuestion";
 import {
   getOptions, getStatus, getSubject, isCompleteNumber, isTextOnly, scorePaper, statusLabels, subjects,
-  type PaperQuestion, type QuestionStatus, type ResponseState,
+  type PaperQuestion, type QuestionStatus,
 } from "@/lib/mockExam";
 
 const button = "rounded-md border px-3.5 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-40";
@@ -23,13 +23,7 @@ const statusColors: Record<QuestionStatus, string> = {
 };
 const statuses = Object.keys(statusLabels) as QuestionStatus[];
 
-type Attempt = {
-  deadline: number;
-  index: number;
-  responses: Partial<Record<number, ResponseState>>;
-  submitted?: "manual" | "timeout";
-  invalid?: boolean;
-};
+import type { Attempt } from "@/lib/studyLog";
 
 function clockText(seconds: number) {
   return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
@@ -50,8 +44,9 @@ function StatusTile({ status, children }: { status: QuestionStatus; children: Re
 }
 
 export default function MockExam({
-  title, questions: paper, minutes = 180, allowTextOnly = false, onBack,
+  title, questions: paper, minutes = 180, allowTextOnly = false, onBack, resume, onProgress, onRetry, storageWarning,
 }: {
+  resume?: Attempt; onProgress?: (a: Attempt)=>void; onRetry?: ()=>void; storageWarning?: string;
   title: string;
   questions: PaperQuestion[];
   minutes?: number;
@@ -62,11 +57,14 @@ export default function MockExam({
   const cleanQuestions = allowTextOnly ? paper.filter(isTextOnly) : [];
   const questions = textOnly ? cleanQuestions : paper;
   const duration = minutes * 60;
-  const [attempt, setAttempt] = useState<Attempt | null>(null);
-  const [remaining, setRemaining] = useState(duration);
+  const [attempt, setAttempt] = useState<Attempt | null>(resume ?? null);
+  const [remaining, setRemaining] = useState(resume ? Math.max(0,Math.ceil((resume.deadline-Date.now())/1000)) : duration);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const confirmation = useRef<HTMLDialogElement>(null);
   const questionPanel = useRef<HTMLElement>(null);
+  const saveRef=useRef(onProgress);
+  useEffect(()=>{saveRef.current=onProgress},[onProgress]);
+  useEffect(()=>{if(attempt)saveRef.current?.(attempt)},[attempt]);
   const deadline = attempt?.deadline;
   const index = attempt?.index;
   const submitted = attempt?.submitted;
@@ -149,6 +147,7 @@ export default function MockExam({
             ))}
           </div>
           <ul className="my-6 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+            {onProgress && <li>{storageWarning || "This browser saves your test. The timer keeps running if you leave."}</li>}
             <li>Use Save &amp; Next or Mark for Review &amp; Next to save your response.</li>
             <li>Saved responses count even when marked for review. The test submits when time expires.</li>
             <li>Practice scoring covers every available question with an answer key. Correct +4, incorrect −1, unanswered 0.</li>
@@ -175,6 +174,7 @@ export default function MockExam({
 
   if (attempt.submitted) {
     return <Results title={title} questions={questions} attempt={attempt} onBack={onBack} onRestart={() => {
+      if(onRetry)return onRetry();
       setRemaining(duration);
       setPaletteOpen(false);
       setAttempt(null);
@@ -201,7 +201,7 @@ export default function MockExam({
           <h1 className="text-base font-bold sm:text-lg">{title}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm sm:gap-6">
-          <span className="inline-flex items-center gap-2 text-blue-100"><UserRound size={16} aria-hidden="true" /> Candidate <strong className="text-white">Guest</strong></span>
+          {onProgress ? <button className="underline" onClick={onBack}>{storageWarning || "Exit · timer continues"}</button> : <span className="inline-flex items-center gap-2 text-blue-100"><UserRound size={16} aria-hidden="true" /> Candidate <strong className="text-white">Guest</strong></span>}
           <span role="timer" aria-label="Time remaining" className={`inline-flex items-center gap-2 rounded-md px-3 py-2 font-mono font-semibold tabular-nums ${remaining <= 300 ? "bg-red-800" : "bg-[#233d61]"}`}>
             <Clock size={16} aria-hidden="true" /> {clockText(remaining)}
           </span>

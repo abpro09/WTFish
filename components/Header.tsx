@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Jee } from "@/lib/examInfo";
+
 
 export default function Header() {
   return (
@@ -14,16 +14,16 @@ export default function Header() {
       </div>
       <div className="mx-auto max-w-5xl px-5 pb-16 pt-12 text-center sm:pb-24 sm:pt-20">
         <h1 className="bg-gradient-to-br from-white via-violet-100 to-violet-400 bg-clip-text text-5xl font-bold leading-[1.08] tracking-tight text-transparent sm:text-7xl">
-          Prepare. Practice. Perform.
+          Your JEE practice room
         </h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-7 text-zinc-300 sm:text-lg">
-          Attempt JEE Main previous-year papers in a timed computer-based test.
+          Build a chapter test, pick up where you left off or sit a full previous-year paper.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href={`/mock-test/${Jee[0].RedirectValue}`} className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-500">
-            Start Practising <ArrowRight size={16} aria-hidden="true" />
+          <Link href="/chapter-test" className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-5 py-3 text-sm font-semibold text-white hover:bg-violet-500">
+            Chapter practice <ArrowRight size={16} aria-hidden="true" />
           </Link>
-          <a href="#papers" className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore Papers</a>
+          <a href="/paper-archive" className="inline-flex items-center rounded-lg border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10">Explore Papers</a>
         </div>
       </div>
     </header>
