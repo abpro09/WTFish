@@ -1,0 +1,92 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node wtfish-deploy/build.cjs",
+  "outputDirectory": "out/wtfish",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/study",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/study/index.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/chapter-test",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pyqs",
+      "destination": "/?view=questions",
+      "permanent": false
+    },
+    {
+      "source": "/paper-archive",
+      "destination": "/?view=papers",
+      "permanent": false
+    },
+    {
+      "source": "/paper-archive/:id",
+      "destination": "/?view=papers",
+      "permanent": false
+    },
+    {
+      "source": "/mock-test/:slug",
+      "destination": "/?view=papers",
+      "permanent": false
+    },
+    {
+      "source": "/saved-questions",
+      "destination": "/?view=saved",
+      "permanent": false
+    },
+    {
+      "source": "/progress",
+      "destination": "/?view=progress",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/(pics|fonts|n26|jee-advanced)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}

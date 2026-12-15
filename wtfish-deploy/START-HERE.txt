@@ -1,0 +1,60 @@
+WTFish   /   Study room    •    Deployment kit    •    15 December 2026
+
+This kit is for the existing WTFish project. Keep the extracted WTFish-Study package in public/study. The kit uses your local bank and images, so you only need the small deployment ZIP. The build uses Node.js and does not install packages, contact a third party or push changes.
+
+1. Open the project in VS Code
+
+Use the folder containing package.json and public. In PowerShell, check your location.
+
+    git branch --show-current
+    Test-Path .\public\study\bank.js
+
+Expected results are study-room and True. Keep any other work in your checkout. If you have a different branch open, verify which checkout contains the bank before continuing.
+
+2. Prepare the release locally
+
+Run these commands from the repository root. Skip the extraction if you already see wtfish-deploy\prepare.cjs.
+
+    Expand-Archive -LiteralPath "$HOME\Downloads\WTFish-Deploy.zip" -DestinationPath .\wtfish-deploy
+    node .\wtfish-deploy\prepare.cjs
+
+Open http://127.0.0.1:4173/ after the checks finish. Press Ctrl+C when finished. For later previews, run the node command again. To prepare without starting the server, use node .\wtfish-deploy\prepare.cjs --build-only
+
+The script validates the original files and builds out/wtfish. It creates vercel.json at the project root. It stops if that file already has different settings. It never replaces your Next.js source, deletes existing files, changes Git branches or publishes anything. Reserve out/wtfish for generated files. The old npm run dev command previews the original Next.js application. Use this kit's preview for the release.
+
+3. Verify the preview
+
+The homepage should open the study room. Check the counts, open a paper, view an image, start a chapter test, save one answer, reload, resume, submit and review. Try /paper-archive, /pyqs, /saved-questions and /progress. Old individual paper and mock links lead to the internal paper library so students can choose the session there.
+
+Progress is local to each browser and origin. The preview port, Vercel preview hostname and production domain have separate storage. Your previous localhost progress may not appear. Keep the same production hostname and browser for continued progress. The keys are included in the browser for personal practice.
+
+4. Check publication permissions before pushing
+
+The GitHub repository abpro09/WTFish is public. Any push to any branch can publicly expose the question bank and diagrams. Verify permission to redistribute the data first. See public/study/CREDITS.txt. Keep this release local if those permissions are still pending.
+
+5. Deploy through your existing Vercel Git integration after clearance
+
+Confirm the Vercel project is connected to abpro09/WTFish with the repository root as its Root Directory and main as its production branch. In VS Code PowerShell, stop the preview and run the following commands from the project root. The output directory is generated during deployment and should stay untracked.
+
+    git branch --show-current
+    git status --short
+    git add -- vercel.json wtfish-deploy public/study
+    git diff --cached --shortstat
+    git diff --cached --name-only -- . ':(exclude)public/study' ':(exclude)wtfish-deploy'
+
+Expect study-room as the branch. The last command should show only vercel.json. Check for unrelated staged files before committing. An earlier local edit to next.config.mjs is unnecessary for this release. Leave it unstaged. Keep the ZIP files outside the repo.
+
+    git commit -m "Serve WTFish study room as the static homepage"
+    git push -u origin study-room
+
+Open Vercel, choose the existing project and open the new preview deployment. Verify the build log shows node wtfish-deploy/build.cjs and the correct totals. If your preview uses the old npm build instead, check that vercel.json is at the configured project root. A Vercel build reads the files committed to Git. An untracked bank will fail the checks.
+
+After verifying the preview, create a GitHub pull request from study-room into the production branch. Merge only when ready to publish. Check the production domain again after Vercel finishes. No new domain or DNS changes are necessary for the same project. The old Next.js source is retained. Its old dependency audit issues are still present there, so review them before re-enabling that server. Vercel uses the static build for this release.
+
+If a published release needs rollback, use Vercel's rollback action for the last known working deployment and revert the release commit in Git. A rollback will not erase publicly pushed files from Git history.
+
+Validation and maintenance
+
+The tested release uses React and React DOM 19.3.1, KaTeX 0.19.1, lucide-react 1.92.0 and esbuild 0.28.2. The small release toolchain returned zero reported vulnerabilities in its npm audit. The deployed site uses static files only. The kit does not repair the original Next.js dependencies. The manifest verifies files against this exact study bank, so a different edition or a later edit needs a new manifest and updated integrity values.
+
+Total 15,100 records, 192 source sets including partial sets, 14,399 keyed and 701 ungraded. All 8,018 question and option images are local. Formula rendering was checked programmatically. This does not verify every transcription or answer. Six early sets contain fewer than ten questions.
