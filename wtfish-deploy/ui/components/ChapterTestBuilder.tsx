@@ -1,0 +1,748 @@
+"use client";
+import Link from "next/link";
+import QuestionPicker from "./QuestionPicker";
+import { PaperDesk } from "./PaperDesk";
+import { privateBank, parseBank } from "../lib/pyqImport";
+import { useMemo, useEffect, useState, useRef } from "react";
+import {
+  ArrowRight,
+  Atom,
+  FlaskConical,
+  Sigma,
+  Check,
+  Search,
+  Bookmark,
+  Clock,
+  RotateCcw,
+  Fish,
+} from "lucide-react";
+import MockExam from "./MockExam";
+import { subjects, type PaperQuestion, type Subject } from "@/lib/mockExam";
+import {
+  readLog,
+  checkpoint,
+  key,
+  due,
+  type Session,
+  type Log,
+} from "@/lib/studyLog";
+import { sampleSections, splitQuestions } from "../lib/subjectMix";
+import "./studio.css";
+
+type Selection = Record<Subject, string[]>;
+const emptySelection = (): Selection => ({ Physics: [], Chemistry: [], Mathematics: [] });
+const shortName = (s:Subject) => s === "Mathematics" ? "Maths" : s;
+
+export type TaggedQuestion = {
+  id: string;
+  exam: "JEE Main" | "JEE Advanced";
+  paper: string;
+  permission?: string;
+  suggested?: boolean;
+  chapter: string;
+  question: PaperQuestion & { subject: Subject };
+};
+const icons = [Atom, FlaskConical, Sigma];
+const tabs = ["Build a test", "Question bank", "Progress", "Papers & mix"];
+const format = (n: number) => n.toLocaleString("en-US");
+const uid = () => crypto.randomUUID?.() ?? Date.now() + "-" + Math.random();
+export default function ChapterTestBuilder({
+  bank,
+  initialTab = 0,
+}: {
+  initialTab?: number;
+  bank: TaggedQuestion[];
+}) {
+  const [extra, update] = useState<TaggedQuestion[]>([]);
+  const [hosted, setHosted] = useState<TaggedQuestion[]>([]);
+  const [status, report] = useState("");
+  const [year, selectYear] = useState("All years");
+  const [confirmed, strict] = useState(false);
+  const [log, setLog] = useState<Log>({ history: [] });
+  const [ready, setReady] = useState(false),
+    [warning, warn] = useState("");
+  const version = useRef<string | null>(null);
+  const [session, play] = useState<Session>();
+  const [subject, choose] = useState<Subject>("Physics");
+  const [exam, selectExam] = useState("JEE Main");
+  const [tab, show] = useState(initialTab),
+    [search, find] = useState("");
+  const [selection, selectChapters] = useState<Selection>(emptySelection);
+  const [custom, setCustom] = useState<Partial<Record<Subject,string>> | null>(null);
+  function resetMix() {
+    selectChapters(emptySelection());
+    setCustom(null);
+  }
+  function changeSubject(s: Subject) {
+    choose(s);
+    find("");
+  }
+  function pick(chapters: string[]) {
+    selectChapters(prev => ({ ...prev, [subject]: chapters }));
+    setCustom(null);
+  }
+  const [size, setSize] = useState("10"),
+    [time, setTime] = useState("20");
+  const [scored,setScored]=useState(true);const [fresh, setFresh] = useState(false);
+  useEffect(() => {
+    try {
+      version.current = localStorage.getItem(key);
+      setLog(readLog(version.current));
+    } catch {
+      warn("Storage unavailable or invalid. This session is temporary.");
+    }
+    if (location.hash === "#papers") show(3);
+    if (location.hash === "#library") show(1);
+    let live = true;
+    async function restore() {
+      let shared: TaggedQuestion[] = [];
+      try {
+        if (process.env.NEXT_PUBLIC_WTFISH_PYQS === "enabled") {
+          const res = await fetch("/approved-pyqs.json", { cache: "no-store" });
+          if (!res.ok) throw Error();
+          shared = parseBank(await res.json(), bank).rows;
+          if (live) setHosted(shared);
+        }
+      } catch {
+        if (live)
+          report(
+            "Shared PYQ file unavailable or invalid. Check the deployment.",
+          );
+      }
+      try {
+        const personal = await privateBank();
+        if (live) update(personal);
+      } catch {
+        if (live)
+          report(
+            (v) => v + " Private imports are unavailable in this browser.",
+          );
+      }
+      if (live) setReady(true);
+    }
+    void restore();
+    return () => {
+      live = false;
+    };
+  }, [bank]);
+  function save(next: Log) {
+    setLog(next);
+    if (warning) return;
+    try {
+      if (localStorage.getItem(key) !== version.current) {
+        warn("Another tab changed progress. Reload before continuing.");
+        return;
+      }
+      const value = JSON.stringify(next);
+      localStorage.setItem(key, value);
+      version.current = value;
+    } catch {
+      warn("Unable to save. This session is temporary.");
+    }
+  }
+  const all = useMemo(
+    () => new Map([...extra, ...hosted, ...bank].map((r) => [r.id, r])),
+    [extra, hosted, bank],
+  );
+  const items = useMemo(() => Array.from(all.values()), [all]);
+  const years = Array.from(
+    new Set(
+      items
+        .filter((r) => r.exam === exam)
+        .map((r) => String(r.question.bank!.year)),
+    ),
+  )
+    .sort()
+    .reverse();
+
+  const { seen, wrong } = due(log.history);
+  const available = items.filter(
+    (r) =>
+      r.exam === exam &&
+      (year === "All years" || String(r.question.bank?.year) === year) &&
+      (!confirmed || (!r.suggested && !r.chapter.startsWith("Mixed ·"))) &&
+      (!scored || !!r.question.practice_answer || typeof r.question.correct_answer === "number") &&
+      (!fresh || !seen.has(r.id)),
+  );
+  const groups = subjects.map(s => {
+    const rows = available.filter(r => r.question.subject === s);
+    const chapters = Array.from(new Set(rows.map(r => r.chapter))).sort();
+    const selected = chapters.filter(name => selection[s].includes(name));
+    const pickedNames = new Set(selected);
+    const ids = rows.filter(r => pickedNames.has(r.chapter)).map(r => r.id);
+    return { s, rows, chapters, selected, ids };
+  });
+  const { rows: eligible, chapters, selected: picked } = groups[subjects.indexOf(subject)];
+  const visible = chapters.filter(name => name.toLowerCase().includes(search.trim().toLowerCase()));
+  const allVisible = visible.length > 0 && visible.every(name => picked.includes(name));
+  const selectedChapters = groups.flatMap(g => g.selected);
+  const capacity = groups.map(g => g.ids.length);
+  const availableCount = capacity.reduce((sum,n) => sum+n, 0);
+  const numSubjects = groups.filter(g => g.ids.length).length;
+  const balanced = splitQuestions(capacity, Number(size));
+  const manual = !!custom && numSubjects > 1;
+  const counts = groups.map(({s,ids},i) => manual && ids.length ? Number(custom?.[s] ?? balanced[i]) : balanced[i]);
+  const count = counts.reduce((sum,n) => sum+n, 0);
+  const validSplit = counts.every((n,i) => !capacity[i] || (Number.isInteger(n) && n>=1 && n<=capacity[i]));
+  const valid = ready && validSplit && count > 0 && count <= 100 &&
+    Number.isInteger(+time) && +time >= 1 && +time <= 180;
+
+  function allSubjects() {
+    const next = emptySelection();
+    for(const g of groups) next[g.s]=g.chapters;
+    selectChapters(next);
+    setCustom(null);
+    find("");
+  }
+  const { history, active } = log;
+  const local = history.filter((r) => !r.path);
+  const answers = local.reduce((sum, r) => sum + r.correct + r.incorrect, 0);
+  const accuracy = answers
+    ? Math.round(
+        (100 * local.reduce((sum, r) => sum + r.correct, 0)) / answers,
+      ) + "%"
+    : "—";
+  const retry = Array.from(wrong).filter((id) => all.has(id));
+  const weak = new Map<string, string[]>();
+  for (const id of retry) {
+    const r = all.get(id)!;
+    const label = r.question.subject + " · " + r.chapter;
+    if (!weak.has(label)) weak.set(label, []);
+    weak.get(label)!.push(id);
+  }
+  function start(ids: string[], title: string, minutes: number) {
+    if (!ready || !ids.length || active) return;
+    play({ id: uid(), ids, title, minutes });
+    window.scrollTo(0, 0);
+  }
+  function build() {
+    if (!valid) return;
+    const ids = sampleSections(groups.map(g => g.ids), counts);
+    const label = selectedChapters.length === 1 ? selectedChapters[0]
+      : groups.filter(g => g.ids.length).map(g => shortName(g.s)).join(" + ");
+    start(ids, exam + " · " + label, +time);
+  }
+  function switchTab(i: number) {
+    const path=["/","/pyqs","/progress","/paper-archive"][i];
+    if(location.hash!=="#"+path) window.history.pushState(null,"","#"+path);
+    show(i);
+    find("");
+  }
+  if (session) {
+    const questions = session.ids.map((id, i) => ({
+      ...all.get(id)!.question,
+      question_number: i + 1,
+    }));
+    return (
+      <MockExam
+        key={session.id}
+        questions={questions}
+        minutes={session.minutes}
+        title={session.title}
+        resume={session.attempt}
+        onKeep={() => {
+          const title = prompt("Name this question set", session.title)
+            ?.trim()
+            .slice(0, 120);
+          if (!title) return;
+          const entry = { ...session, title };
+          save({
+            ...log,
+            papers: [
+              entry,
+              ...(log.papers || []).filter((p) => p.id !== entry.id),
+            ],
+          });
+        }}
+        kept={log.papers?.some((p) => p.id === session.id)}
+        onProgress={(a) =>
+          save(checkpoint(log, session, questions, a, Date.now()))
+        }
+        onRetry={() => start(session.ids, session.title, session.minutes)}
+        onBack={() => {
+          play(undefined);
+          window.scrollTo(0, 0);
+        }}
+        storageWarning={warning}
+      />
+    );
+  }
+  return (
+    <main className="studio">
+      <div className="frame">
+        <nav>
+          <Link href="/" className="brand">
+            <Fish /> WTFish
+          </Link>
+          <button onClick={() => switchTab(3)}>Papers</button>
+          <Link href="/saved-questions">
+            <Bookmark size={16} /> Saved
+          </Link>
+        </nav>
+        <section className="hero">
+          <div>
+            <small>WTFISH / JEE · PREVIOUS YEARS</small>
+            <h1>
+              {
+                ["Study room", "Question bank", "My progress", "Paper library"][
+                  tab
+                ]
+              }
+            </h1>
+            <p>
+              {format(all.size)} questions · {new Set(items.map(r=>r.paper)).size} paper sets · Progress saved in this
+              browser
+            </p>
+          </div>
+          <div className="stats">
+            <div>
+              <b>{local.length}</b>Tests
+            </div>
+            <div>
+              <b>{seen.size}</b>Attempted
+            </div>
+            <div>
+              <b>{accuracy}</b>Accuracy
+            </div>
+          </div>
+        </section>
+        {status && <p role="alert">{status}</p>}
+        {warning && <p role="alert">{warning}</p>}
+        {ready && active && (
+          <section className="resume">
+            <div>
+              <small>IN PROGRESS</small>
+              <h3>{active.title}</h3>
+              <p>
+                Question {(active.attempt?.index ?? 0) + 1} of{" "}
+                {active.ids.length} · Timer continues while away
+              </p>
+            </div>
+            {active.ids.every((id) => all.has(id)) ? (
+              <button
+                className="cta"
+                onClick={() => {
+                  play(active);
+                  window.scrollTo(0, 0);
+                }}
+              >
+                {active.attempt!.deadline <= Date.now()
+                  ? "View expired test"
+                  : "Resume test"}{" "}
+                <ArrowRight size={17} />
+              </button>
+            ) : (
+              <p>Question bank has changed.</p>
+            )}
+            <button
+              onClick={() => {
+                if (confirm("Discard this unfinished test and its responses?"))
+                  save({ ...log, active: undefined });
+              }}
+            >
+              Discard
+            </button>
+          </section>
+        )}
+        <div className="tabs">
+          {tabs.map((t, i) => (
+            <button
+              key={t}
+              aria-pressed={i === tab}
+              onClick={() => switchTab(i)}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        {tab === 3 && !!log.papers?.length && (
+          <section className="panel">
+            <h2>My papers</h2>
+            {log.papers.map((p) => (
+              <article className="row" key={p.id}>
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>
+                    {p.ids.length} questions · {p.minutes} minutes
+                  </p>
+                </div>
+                <button
+                  disabled={
+                    !!active || !ready || !p.ids.every((id) => all.has(id))
+                  }
+                  onClick={() => start(p.ids, p.title, p.minutes)}
+                >
+                  Take again
+                </button>
+                <button
+                  onClick={() => {
+                    if (
+                      confirm(
+                        "Remove this saved paper? Test results will stay in history.",
+                      )
+                    )
+                      save({
+                        ...log,
+                        papers: log.papers?.filter((x) => x.id !== p.id),
+                      });
+                  }}
+                >
+                  Remove
+                </button>
+              </article>
+            ))}
+          </section>
+        )}
+        {tab === 3 ? (
+          <PaperDesk
+            items={items}
+            update={update}
+            start={start}
+            locked={!ready || !!active}
+            seen={seen}
+          />
+        ) : tab === 1 ? (
+          <QuestionPicker
+            items={items}
+            locked={!ready || !!active}
+            seen={seen}
+            start={start}
+          />
+        ) : tab === 2 ? (
+          <section>
+            <div className="resume">
+              <div>
+                <h2>Review mistakes</h2>
+                <p>
+                  {retry.length} questions to retry · A correct answer clears
+                  each one.
+                </p>
+              </div>
+              <button
+                className="cta"
+                disabled={!retry.length || !!active}
+                onClick={() =>
+                  start(
+                    retry.slice(0, 30),
+                    "Mistake review",
+                    Math.min(60, retry.length * 2),
+                  )
+                }
+              >
+                <RotateCcw size={16} /> Retry {Math.min(30, retry.length)}
+              </button>
+            </div>
+            {weak.size > 0 && (
+              <details className="panel">
+                <summary>Chapters to revisit · {weak.size}</summary>
+                {Array.from(weak.entries())
+                  .sort((a, b) => b[1].length - a[1].length)
+                  .map(([chapter, ids]) => (
+                    <div key={chapter} className="row">
+                      <span>{chapter}</span>
+                      <button
+                        disabled={!!active || !ready}
+                        onClick={() =>
+                          start(
+                            ids.slice(0, 30),
+                            chapter,
+                            Math.min(60, ids.length * 2),
+                          )
+                        }
+                      >
+                        Retry {Math.min(ids.length, 30)}
+                      </button>
+                    </div>
+                  ))}
+              </details>
+            )}
+            <div className="bar"><h2>Session history</h2>
+            {!!local.length && <button onClick={()=>{
+              const data=JSON.stringify({version:1,history:local,papers:log.papers||[]},null,2);
+              const a=document.createElement("a");
+              a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
+              a.download="WTFish-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+            }}>Export progress</button>}</div>
+            <p>
+              Accuracy uses graded responses. Review a test to see your answers and the available keys.
+            </p>
+            {!history.length && (
+              <p className="panel">
+                Your first completed test will appear here.
+              </p>
+            )}
+            {history.map((r) => (
+              <article key={r.id} className="row">
+                <div>
+                  <h3>{r.title}</h3>
+                  <p>
+                    {new Date(r.at).toLocaleString()} ·{" "}
+                    {r.path
+                      ? "Earlier manual entry"
+                      : "WTFish · " + (4 * r.correct - r.incorrect) + " marks"}
+                  </p>
+                </div>
+                <span>
+                  {r.correct} correct · {r.incorrect} wrong · {r.skipped}{" "}
+                  skipped {r.ungraded ? " · "+r.ungraded+" ungraded" : ""}
+                </span>
+                {r.ids && r.result?.submitted && r.ids.every(id=>all.has(id)) && <button disabled={!ready||!!active} onClick={()=>{play({id:r.id,title:r.title,ids:r.ids!,minutes:r.minutes||60,attempt:r.result});window.scrollTo(0,0)}}>Review</button>}
+                {r.ids && r.ids.every((id) => all.has(id)) && (
+                  <button
+                    disabled={!ready || !!active}
+                    onClick={() => start(r.ids!, r.title, r.minutes || 60)}
+                  >
+                    Retake
+                  </button>
+                )}
+                {r.path && (
+                  <button
+                    onClick={() => {
+                      if (confirm("Remove this manual entry?"))
+                        save({
+                          ...log,
+                          history: history.filter((e) => e.id !== r.id),
+                        });
+                    }}
+                  >
+                    Remove
+                  </button>
+                )}
+              </article>
+            ))}
+          </section>
+        ) : (
+          <>
+            <div className="layout">
+              <section>
+                <div className="mix-heading">
+                  <span>Pick chapters from one or more subjects.</span>
+                  <button type="button" onClick={allSubjects} disabled={groups.some(g=>!g.chapters.length)}>
+                    Select all 3 subjects
+                  </button>
+                </div>
+                <div className="subjects">
+                  {subjects.map((s, i) => {
+                    const Icon = icons[i];
+                    return (
+                      <button
+                        key={s}
+                        aria-pressed={s === subject}
+                        onClick={() => changeSubject(s)}
+                        aria-label={shortName(s)}
+                      >
+                        <Icon size={19} />
+                        <span>{shortName(s)}
+                          {groups[i].selected.length > 0 && <b className="mix-badge">{groups[i].selected.length}</b>}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <label className="search">
+                  <Search size={18} />
+                  <input
+                    aria-label="Search chapters"
+                    placeholder="Search chapters"
+                    value={search}
+                    onChange={(e) => find(e.target.value)}
+                  />
+                </label>
+                <>
+                  <div className="bar">
+                    <h2>{visible.length} chapters</h2>
+                    <button
+                      disabled={!visible.length}
+                      onClick={() => pick(allVisible
+                        ? picked.filter(name => !visible.includes(name))
+                        : Array.from(new Set([...picked, ...visible])))}
+                    >
+                      {allVisible ? "Clear visible" : "Select visible"}
+                    </button>
+                  </div>
+                  {valid && !active && (
+                    <button className="cta mobile-start" onClick={build}>
+                      Preview {count} questions · {time} min{" "}
+                      <ArrowRight size={16} />
+                    </button>
+                  )}
+                  <div className="gridlist">
+                    {visible.map((name) => {
+                      const rows = eligible.filter((r) => r.chapter === name),
+                        done = rows.filter((r) => seen.has(r.id)).length;
+                      const selected = picked.includes(name);
+                      return (
+                        <button
+                          key={name}
+                          aria-pressed={selected}
+                          onClick={() =>
+                            pick(
+                              selected
+                                ? picked.filter((n) => n !== name)
+                                : [...picked, name],
+                            )
+                          }
+                        >
+                          <span>
+                            {name}
+                            {rows.some((r) => r.suggested) && (
+                              <p>Includes suggested tags</p>
+                            )}
+                          </span>
+                          <i>{selected && <Check size={14} />}</i>
+                          <p>
+                            {fresh
+                              ? rows.length + " unseen"
+                              : done + " / " + rows.length + " attempted"}
+                          </p>
+                          <progress
+                            value={done}
+                            max={rows.length}
+                            aria-label={name}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+                {visible.length === 0 && (
+                  <p className="panel">
+                    No matching chapters. Try another subject or change your
+                    filters.
+                  </p>
+                )}
+              </section>
+              <aside className="panel">
+                <small>TEST SETUP</small>
+                <div className="mix-heading">
+                  <h2>{format(availableCount)} available</h2>
+                  {selectedChapters.length > 0 && <button onClick={resetMix}>Clear all</button>}
+                </div>
+                <p aria-live="polite">{selectedChapters.length} {selectedChapters.length === 1 ? "chapter" : "chapters"} · {numSubjects} {numSubjects === 1 ? "subject" : "subjects"}</p>
+                <label>
+                  Exam
+                  <select
+                    value={exam}
+                    onChange={(e) => {
+                      selectExam(e.target.value);
+                      selectYear("All years");
+                      resetMix();
+                      find("");
+                    }}
+                  >
+                    <option>JEE Main</option>
+                    <option>JEE Advanced</option>
+                  </select>
+                </label>
+                <label>
+                  Year
+                  <select
+                    value={year}
+                    onChange={(e) => {
+                      selectYear(e.target.value);
+                      setCustom(null);
+                    }}
+                  >
+                    {["All years", ...years].map((y) => (
+                      <option key={y}>{y}</option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={confirmed}
+                    onChange={(e) => {
+                      strict(e.target.checked);
+                      setCustom(null);
+                    }}
+                  />{" "}
+                  Exclude suggested and unassigned tags
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={fresh}
+                    onChange={(e) => {
+                      setFresh(e.target.checked);
+                      setCustom(null);
+                    }}
+                  />{" "}
+                  Unseen questions only</label><label><input type="checkbox" checked={scored} onChange={e=>{setScored(e.target.checked);setCustom(null)}}/> Scored questions only
+                </label>
+                {numSubjects > 0 && <div className="mix-breakdown">
+                  <div className="mix-heading">
+                    <strong>Question split</strong>
+                    {numSubjects > 1 && <button onClick={() => setCustom(manual ? null :
+                      Object.fromEntries(groups.map(({s},i) => [s, String(balanced[i])])) )}>
+                      {manual ? "Split evenly" : "Customize"}
+                    </button>}
+                  </div>
+                  {groups.map(({s,ids},i) => ids.length === 0 ? null :
+                    <div key={s} className="mix-section">
+                      <button onClick={() => changeSubject(s)} title={"Browse "+s+" chapters"}>{shortName(s)}</button>
+                      {manual ? <input type="number" aria-label={s+" questions"} min={1} max={Math.min(ids.length,100)}
+                        value={custom?.[s] ?? balanced[i]}
+                        onChange={e => setCustom({...custom,[s]: e.target.value})} />
+                       : <b>{counts[i]}</b>}
+                      <span>of {ids.length}</span>
+                    </div>
+                  )}
+                </div>}
+                <div className="pair">
+                  <label>
+                    {manual ? "Total questions" : "Questions"}
+                    <input
+                      type="number"
+                      min={Math.max(1,numSubjects)}
+                      max={100}
+                      readOnly={manual}
+                      value={manual ? count : size}
+                      onChange={(e) => setSize(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    Minutes
+                    <input
+                      type="number"
+                      min={1}
+                      max={180}
+                      value={time}
+                      onChange={(e) => setTime(e.target.value)}
+                    />
+                  </label>
+                </div>
+                {numSubjects > 0 && (!validSplit || count > 100) && <p role="alert" className="mix-warning">
+                  {manual ? "Choose at least one per subject, within each pool and 100 total." :
+                    "Enter a total from "+numSubjects+" to 100 to include every selected subject."}
+                </p>}
+                <p>+4 correct · −1 wrong · 0 skipped</p>
+                <button
+                  className="cta"
+                  disabled={!valid || !!active}
+                  onClick={build}
+                >
+                  {active
+                    ? "Test in progress"
+                    : valid
+                      ? "Preview " + count + " questions"
+                      : availableCount
+                        ? "Check limits"
+                        : "Pick a chapter"}{" "}
+                  <ArrowRight size={17} />
+                </button>
+                <p>
+                  <Clock size={14} /> 1–100 questions · 1–180 min
+                </p>
+              </aside>
+            </div>
+          </>
+        )}
+        <details className="sources"><summary>Sources and scoring</summary>
+        <p>JEE Main 2013–2025 comes from the HostServer001 v007 archive, with ExamGoal transcriptions and figures. Additional numerical keys come from the ruh-ai Grafite dataset. The April 2026 Main questions and final keys come from the National Testing Agency, Government of India. JEE Advanced 2017–2026 uses propar2750’s transcriptions of the organising IITs’ papers.</p>
+        <p>Dates and shifts follow the source where available. Record IDs identify transcriptions. A practice question number may differ from its original position. Some sessions are incomplete. Scores use +4 and −1 for practice. Unkeyed questions are excluded. Check disputed answers against the official key.</p>
+        </details>
+      </div>
+    </main>
+  );
+}
