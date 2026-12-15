@@ -1,0 +1,65 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+
+import PracticePaper from "@/components/PracticePaper";
+import { type PaperQuestion } from "@/lib/mockExam";
+import { useSavedQuestions } from "@/lib/savedQuestions";
+
+export default function SavedQuestionsPage() {
+  const saved = useSavedQuestions();
+  const [tag, setTag] = useState("");
+  const [practice, setPractice] = useState<PaperQuestion[]>();
+  const tags = Array.from(new Set(saved?.map((item) => item.tag).filter(Boolean))).sort();
+  const entries = saved?.filter((item) => !tag || item.tag === tag) ?? [];
+
+  if (practice?.length) {
+    return <PracticePaper title="Saved questions" questions={practice} onBack={() => {
+      setPractice(undefined);
+      if (!tags.includes(tag)) setTag("");
+    }} />;
+  }
+
+  function practiseShuffled() {
+    const questions = entries.map((item) => item.question);
+    for (let i = questions.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [questions[i], questions[j]] = [questions[j], questions[i]];
+    }
+    setPractice(questions);
+  }
+
+  return (
+    <main className="min-h-screen bg-[#0d0b12] px-5 py-8 text-zinc-100">
+      <div className="mx-auto max-w-3xl">
+        <Link href="/paper-archive" className="text-sm font-semibold text-violet-300">Back to papers</Link>
+        <h1 className="mt-5 text-3xl font-bold">Saved questions</h1>
+        <p className="mt-2 text-sm text-zinc-300">Questions and tags are saved in this browser.</p>
+        {saved === null ? <p role="status" className="mt-4">Loading saved questions…</p> : saved.length ? (
+          <>
+            <div className="my-5 flex flex-wrap items-center gap-3">
+              <label htmlFor="saved-tag" className="text-sm font-semibold">Filter by tag</label>
+              <select id="saved-tag" value={tag} onChange={(event) => setTag(event.target.value)} className="rounded border border-white/20 bg-[#191424] px-3 py-2 text-sm [color-scheme:dark]">
+                <option value="">All tags</option>
+                {tags.map((name) => <option key={name}>{name}</option>)}
+              </select>
+              <button type="button" disabled={!entries.length} onClick={practiseShuffled} className="rounded bg-violet-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-50">Shuffle and practise</button>
+            </div>
+            <ul className="divide-y divide-white/10 rounded-lg border border-white/10">
+              {entries.map(({ question, tag: personalTag }) => (
+                <li key={question.bank?.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm">
+                  <div>
+                    <p>{question.source}</p>
+                    {(personalTag || question.bank?.chapter) && <p className="mt-1 text-xs text-violet-300">{[personalTag, question.bank?.chapter].filter(Boolean).join(" · ")}</p>}
+                  </div>
+                  <button type="button" onClick={() => setPractice([question])} className="font-semibold text-violet-300 hover:underline">Practise</button>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : <p className="mt-6 text-sm text-zinc-300">Open a paper and choose <strong>Save question</strong> to build your revision list.</p>}
+      </div>
+    </main>
+  );
+}
