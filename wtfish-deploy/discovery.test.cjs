@@ -13,7 +13,7 @@ const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]
 const html=url=>read((url.slice(origin.length+1)||'index')+'.html');
 
 test('crawlable sitemap and resource links cover exactly the public routes',()=>{
-  assert.deepEqual(urls,['','jee-main-pyqs','jee-advanced-pyqs','chapter-wise-jee-pyqs','jee-mock-tests','about'].map(p=>origin+'/'+p));
+  assert.deepEqual(urls,['','jee-main-pyqs','jee-main-2026-question-papers','jee-advanced-pyqs','chapter-wise-jee-pyqs','jee-mock-tests','about'].map(p=>origin+'/'+p));
   const robots=read('robots.txt');
   assert.match(robots,/User-agent: \*\s+Allow: \//);
   assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));
@@ -82,4 +82,25 @@ test('application, bank and style sheets retain original integrity checks',()=>{
   const matches=[...html(urls[0]).matchAll(/\.\/([\w.]+)\?v=[a-f0-9]+" integrity="sha384-([^"]+)"/g)];
   assert.equal(matches.length,4);
   for(const [,name,sri] of matches) assert.equal(crypto.createHash('sha384').update(bytes(name)).digest('base64'),sri);
+});
+
+test('the 2026 guide and chapter directory select exactly the published groups',()=>{
+  const rows=JSON.parse(read('bank.js').slice(12,-1)).filter(r=>r.exam==='JEE Main'&&r.question.practice_answer);
+  for(const year of [null,'2026']){
+    const page=read(year?'jee-main-2026-question-papers.html':'chapter-wise-jee-pyqs.html');
+    const expected=new Map();
+    for(const r of rows)if(!year||String(r.question.bank.year)===year){
+      const k=r.question.subject+'|'+r.chapter;
+      expected.set(k,1+(expected.get(k)||0));
+    }
+    for(const [,href,n]of page.matchAll(/<td><a href="(\/\?subject=[^"]+)">[^<]+<\/a><\/td><td>([\d,]+)<\/td>/g)){
+      const params=new URL(href.replaceAll('&amp;','&'),origin).searchParams;
+      assert.equal(params.get('year'),year);
+      const k=params.get('subject')+'|'+params.get('chapter');
+      assert.equal(expected.get(k),Number(n.replaceAll(',','')),k);
+      expected.delete(k);
+    }
+    assert.equal(expected.size,0);
+    if(year)assert.equal((page.match(/<a href="\/\?set=JEE%20Main%202026%20/g)||[]).length,19);
+  }
 });

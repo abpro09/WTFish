@@ -4,6 +4,7 @@ const path = require('node:path');
 const {createHash} = require('node:crypto');
 const manifest = require('./files.json');
 const update = require('./main-update.cjs');
+const supplement=require('./supplement.cjs');
 const discovery = require('./discovery.cjs');
 const project = path.dirname(__dirname);
 const study = path.join(project,'public','study');
@@ -63,6 +64,8 @@ function build() {
       }
       update.backfill(bank);
       bank.push(...update.januaryRows(write));
+      supplement.tag2026(bank);
+      supplement.restore(bank,write);
       update.checkEdition(bank);
       continue;
     }

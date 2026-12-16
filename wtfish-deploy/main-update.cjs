@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const assert = require('node:assert/strict');
+const supplement=require('./supplement.cjs');
 const january = require('./main-data/january.json');
 const fixes = require('./main-data/keys.json');
 const exam = 'JEE Main';
@@ -11,6 +12,7 @@ const dropped = 'RKOYBPFhHRD07iuEMO1kmipsnfx';
 const keyURL = 'https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/02/202602161216637872.pdf';
 const jpg = (id,pos) => 'n26/jan-'+id+'-'+pos+'.jpg';
 const images = new Set(january.flatMap(p=>p.rows.flatMap(([,id,,, ,sizes])=>sizes.map((_,pos)=>jpg(id,pos)))));
+for(const file of supplement.images) images.add(file);
 const sha = data => createHash('sha256').update(data).digest('hex');
 
 function oneOf(entries) {
@@ -130,7 +132,7 @@ function checkEdition(rows) {
   assert.equal(new Set(rows.map(r=>r.id)).size,rows.length);
   const ungraded=rows.filter(r=>!r.question.practice_answer).map(r=>r.id);
   assert.deepEqual(ungraded,['main:'+dropped],'Unexpected missing key or invalid drop list');
-  assert.equal(rows.length,15840);
+  assert.equal(rows.length,16053);
   assert.equal(new Set(rows.map(r=>r.paper)).size,202);
 }
 
@@ -141,4 +143,4 @@ function sources(base) {
   return JSON.stringify(result,null,2)+'\n';
 }
 
-module.exports={images,backfill,januaryRows,inventory,checkEdition,sources,parseAnswer};
+module.exports={keyURL,images,backfill,januaryRows,inventory,checkEdition,sources,parseAnswer};

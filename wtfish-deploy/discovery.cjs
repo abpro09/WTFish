@@ -8,6 +8,8 @@ const routes = [
     'Practise JEE Main and Advanced previous-year questions for free. Build chapter-wise tests, take timed CBT mock papers and review your answers on WTFish.'],
   ['jee-main-pyqs', 'JEE Main PYQs', 'JEE Main PYQs by Year – Free Online Practice | WTFish',
     'Find JEE Main previous-year questions by year and shift. Check paper and answer-key coverage, then open a set for timed practice.'],
+  ['jee-main-2026-question-papers', 'JEE Main 2026', 'JEE Main 2026 Question Papers – January & April Shifts | WTFish',
+    'Practise all 19 JEE Main 2026 shifts online for free. Compare question counts and practice marks, or choose a 2026 chapter test in Physics, Chemistry or Maths.'],
   ['jee-advanced-pyqs', 'JEE Advanced PYQs', 'JEE Advanced Previous Year Questions – Papers 1 & 2 | WTFish',
     'Choose JEE Advanced Paper 1 or Paper 2 by year. Practise online for free and learn how to review multi-correct questions and compare both papers.'],
   ['chapter-wise-jee-pyqs', 'Chapter-wise PYQs', 'Chapter-wise JEE PYQs – Physics, Chemistry & Maths | WTFish',
@@ -84,7 +86,7 @@ a,summary{color:#87efd1;text-underline-offset:4px}a:hover{color:white}
 a:focus-visible,summary:focus-visible{outline:3px solid #e4b8ff;outline-offset:3px}
 .start{display:inline-block;background:#87efd1;color:#10241e;font-weight:700;border-radius:10px;text-decoration:none;padding:12px 17px}
 .start:hover{background:white;color:#10241e}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
+td,th,header{overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.95rem}
 th,td{padding:12px 8px;border-bottom:1px solid #373547;text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead,details{background:#1a1926}caption{text-align:left;font-size:.9rem;padding:8px 0;color:#c4c2d4}
@@ -140,6 +142,52 @@ function byYear(rows,advanced) {
   }).join('\n');
 }
 
+function chapterLink(subject,chapter,year) {
+  const params=new URLSearchParams({subject,chapter});
+  if(year) params.set('year',String(year));
+  return '/?'+esc(params.toString());
+}
+
+function main2026(main) {
+  const rows=main.filter(r=>r.question.bank.year===2026);
+  const sessions=['January','April'].map(month=>{
+    const pool=rows.filter(r=>r.paper.includes(month));
+    const shifts=[...new Set(pool.map(r=>r.paper))].sort();
+    const cells=shifts.map(paper=>{
+      const items=pool.filter(r=>r.paper===paper);
+      const score=items.filter(keyed).length;
+      return `<tr><th scope="row"><a href="${paperLink(paper)}">${esc(paper.split(' · ').slice(1).join(' · '))}</a></th><td>${score}</td><td>${4*score}</td></tr>`;
+    });
+    return `<h2>${month} 2026</h2>
+<table><caption>${shifts.length} shifts with ${pool.length} questions available for practice</caption>
+<thead><tr><th scope="col">Date and shift</th><th scope="col">PYQs</th><th scope="col">Max marks</th></tr></thead><tbody>${cells.join('')}</tbody></table>`;
+  });
+  const prompts={
+    Physics:'Try a units check before substituting numbers. For a prism at minimum deviation with a 60° angle, the internal angles are both 30°. If the refractive index is √2, the sine of the incident angle is √2 × sin 30° = 1/√2, so enter 45 in a box asking for degrees.',
+    Chemistry:'Write the concentration unit beside every value. For example, 0.020 mol in 250 mL of solution gives 0.080 mol/L. If a question asks for molality, you need the mass of solvent in kilograms instead.',
+    Mathematics:'When solving a logarithmic equation, record the domain before simplifying. For example, log(x − 1) + log(x + 1) = log 8 gives x² = 9. Only 3 keeps both arguments positive.'
+  };
+  const topics=Object.entries(prompts).map(([subject,prompt])=>{
+    const counts=new Map();
+    for(const r of rows) if(r.question.subject===subject)
+      counts.set(r.chapter,1+(counts.get(r.chapter)||0));
+    const list=[...counts].sort(([a,x],[b,y])=>y-x || a.localeCompare(b)).map(([name,n])=>
+      `<tr><td><a href="${chapterLink(subject,name,2026)}">${esc(name)}</a></td><td>${n}</td></tr>`);
+    return `<details><summary>${subject} · ${counts.size} chapters</summary><p>${prompt}</p>
+<table><thead><tr><th scope="col">Chapter</th><th scope="col">2026 PYQs</th></tr></thead><tbody>${list.join('')}</tbody></table></details>`;
+  });
+  return `<h1>JEE Main 2026 question papers by shift</h1>
+<p>Practise ${count(rows.length)} questions from both sessions for free. Choose a shift and select <strong>Take set</strong>, or <a href="#topics">practise one chapter</a>. Opening a link lets you review your selection before starting the clock.</p>
+<p>Each correct answer earns 4 marks and each wrong answer costs 1 mark. The maximum below reflects the questions included in that practice set. Dropped or unrestricted questions are omitted. Check the NTA final keys for <a href="${require('./main-update.cjs').keyURL}">January</a> and <a href="https://nta.gov.in/cms/uploads/Notice_20260420132025_be7324c2bd.pdf">April</a> by question ID, since option order can vary.</p>
+${sessions.join('')}
+<h2 id="topics">Chapter-wise JEE Main 2026 practice</h2>
+<p>Choose a chapter to open a test with the 2026 filter applied. Each question has one suggested primary chapter. A question can involve several concepts, so these counts describe the practice collection and cannot predict next year’s paper.</p>
+${topics.join('')}
+<h2>How to compare shifts of different lengths</h2>
+<p>Divide net marks by the maximum for that set. For example, 50 correct and 8 wrong give 192 marks. That is 64% of a 300-mark set or 66.7% of a 288-mark set. To check accuracy separately, divide 50 by the 58 attempts to get 86.2%.</p>
+<p>Use <a href="/#/progress">Progress</a> to find mistakes. Retry a weak chapter with <strong>Unseen questions only</strong>, then try an unused shift. For earlier years, see <a href="/jee-main-pyqs">all JEE Main papers</a>.</p>`;
+}
+
 function mainGuide(rows) {
   return `<h1>JEE Main previous year questions by year</h1>
 <p>Practise ${count(rows.length)} JEE Main questions across Physics, Chemistry and Mathematics. Choose a year below, find a date and shift, then select <strong>Take set</strong> to start a timed attempt.</p>
@@ -148,7 +196,8 @@ function mainGuide(rows) {
 <table><caption>“With key” counts the questions WTFish can score. Coverage varies by year.</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">Sets</th><th scope="col">PYQs</th><th scope="col">With key</th></tr></thead>
 <tbody>${byYear(rows,false)}</tbody></table>
-<p>For 2026, choose <a href="${paperLink('January · Shift')}">January (10 shifts)</a> or <a href="${paperLink('April · Shift')}">April (9 shifts)</a>. The January sets contain 740 scored questions. Nine dropped questions and one with every option accepted are omitted. Older sets may be incomplete or use practice numbering.</p>
+<p>For <a href="/jee-main-2026-question-papers">2026 shift and chapter counts</a>, choose <a href="${paperLink('January · Shift')}">January (10 shifts)</a> or <a href="${paperLink('April · Shift')}">April (9 shifts)</a>. The January sets contain 740 scored questions. Nine dropped questions and one with every option accepted are omitted. Older sets may be incomplete or use practice numbering.</p>
+<p>The online sets for <a href="${paperLink('2014 (Online)')}">2014</a> and <a href="${paperLink('2015 (Online)')}">2015</a> contain 29 to 48 questions each. Use them as short practice sets. For full papers and answer keys, see the MathonGo archives for <a href="https://www.mathongo.com/iit-jee/jee-main-previous-year-question-paper-2014">2014</a> and <a href="https://www.mathongo.com/iit-jee/jee-main-previous-year-question-paper-2015">2015</a>.</p>
 <h2>How to use two shifts for revision</h2>
 <ol><li>Keep one shift unseen. On the first, mark any question you could solve but spent too long on. Record where the time went, such as choosing a formula or finishing arithmetic.</li>
 <li>Use <a href="/chapter-wise-jee-pyqs">chapter practice</a> for the step that slowed you down. For example, if converting units cost marks in Current Electricity, write the resistance and current in SI units before calculating power.</li>
@@ -182,15 +231,15 @@ function chapterGuide(rows) {
       chapters.set(r.chapter,1+(chapters.get(r.chapter)||0));
     }
     const cells=[...chapters].sort(([a],[b])=>a.localeCompare(b)).map(([chapter,n])=>
-      `<tr><td>${esc(chapter)}</td><td>${count(n)}</td></tr>`);
+      `<tr><td><a href="${chapterLink(subject,chapter)}">${esc(chapter)}</a></td><td>${count(n)}</td></tr>`);
     return `<details><summary>${subject} · ${chapters.size} chapter labels</summary>
 <p>${prompt}</p><table><thead><tr><th scope="col">Chapter</th><th scope="col">Scored PYQs</th></tr></thead><tbody>${cells.join('')}</tbody></table></details>`;
   });
   return `<h1>Chapter-wise JEE PYQs</h1>
-<p>Choose a subject below to see how many JEE Main questions have answer keys for each chapter. In <strong>Build a test</strong>, choose the same subject and search for the chapter label.</p>
+<p>Choose a subject below to see how many JEE Main questions have answer keys for each chapter. Select a chapter to open <strong>Build a test</strong> with that topic selected. For recent questions only, use the <a href="/jee-main-2026-question-papers#topics">2026 chapter list</a>.</p>
 <a href="/" class="start">Build a chapter test</a>
 <h2>JEE Main chapter directory</h2>
-<p>Counts include all years and exclude unassigned questions. Similar names appear separately when different papers use different labels. Select both labels to practise both groups.</p>
+<p>Counts include all years and the suggested 2026 tags. Similar names appear separately when different papers use different labels. Select both labels to practise both groups.</p>
 ${subjects.join('\n')}
 <h2>A focused 20-minute session</h2>
 <p>Pick ten questions from one chapter. Keep <strong>Scored questions only</strong> selected. After the attempt, write one sentence explaining each error. Two days later, turn on <strong>Unseen questions only</strong> and check whether you can apply the same ideas to fresh questions.</p>
@@ -224,7 +273,7 @@ function about(rows) {
 <p>WTFish is an independent, free JEE practice website for students preparing for JEE Main and JEE Advanced. No account or payment is required. You can <a href="/#/pyqs">browse questions</a>, build a timed test and review your responses in the same browser.</p>
 <h2>Where the questions come from</h2>
 <p>This edition includes ${count(rows.length)} questions. WTFish can score ${count(rows.filter(keyed).length)} of them. The evening set of 16 March 2021 retains one question dropped by NTA. It is excluded from scores and mistakes.</p>
-<ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The January and April 2026 sets use NTA question and option IDs matched to final keys. Earlier keys include additional ID matches from PYQ Studio and individually reviewed answers.</li>
+<ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The January and April 2026 sets use NTA question and option IDs matched to final keys. Earlier papers include additional keys and 213 questions from PYQ Studio. The 2026 chapter tags are editorial suggestions.</li>
 <li><a href="/jee-advanced-pyqs">JEE Advanced</a> uses English transcriptions by propar2750 of papers set by the organising IITs. See the <a href="/CREDITS.txt">source credits</a> for details.</li></ul>
 <h2>Checking a question</h2>
 <p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. Use the <a href="https://jeemain.nta.nic.in/">NTA JEE Main site</a> or <a href="https://jeeadv.ac.in/archive.html">JEE Advanced archive</a> for authoritative exam information. WTFish is independent of NTA and the IITs.</p>
@@ -239,6 +288,7 @@ function render(rows,template) {
   const pages={
     'index.html':home(template,summary),
     'jee-main-pyqs.html':mainGuide(main),
+    'jee-main-2026-question-papers.html':main2026(main),
     'jee-advanced-pyqs.html':advancedGuide(advanced),
     'chapter-wise-jee-pyqs.html':chapterGuide(main),
     'jee-mock-tests.html':mocks,
@@ -265,7 +315,7 @@ ${routes.map(r=>`- [${r.label}](${r.url}): ${r.description}`).join('\n')}
 
 ## Coverage and limits
 
-The collection includes ${count(main.length)} JEE Main questions and ${count(advanced.length)} JEE Advanced questions. The 2026 JEE Main collection covers ten January shifts and nine April shifts. Older sets may be incomplete. The guides above can be read without JavaScript. Interactive practice requires JavaScript. Progress is saved in the student's browser.
+The collection includes ${count(main.length)} JEE Main questions and ${count(advanced.length)} JEE Advanced questions. The 2026 JEE Main collection covers ten January shifts and nine April shifts. All 2026 Main questions have suggested chapter tags. Older sets may be incomplete. The guides above can be read without JavaScript. Interactive practice requires JavaScript. Progress is saved in the student's browser.
 
 WTFish uses practice scoring with exact answers and no partial credit. ${count(rows.filter(keyed).length)} questions have practice keys. Check the official exam paper and final key for disputes. WTFish is independent of NTA and the IITs.
 `;

@@ -225,7 +225,7 @@ export function PaperDesk({
                 />
                 {title}
                 <p>
-                  {rows.length} questions · {rows.filter(r=>r.question.practice_answer||typeof r.question.correct_answer==="number").length} keyed ·{" "}
+                  {rows.length} questions {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>r.question.practice_answer||typeof r.question.correct_answer==="number").length} keyed ·{" "}
                   {rows.filter((r) => seen.has(r.id)).length} attempted
                 </p>
               </label>

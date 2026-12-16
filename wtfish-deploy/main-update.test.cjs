@@ -23,7 +23,14 @@ test('preserves every historical position, label, choice and existing key',()=>{
   let added=0;
   for(const [i,old] of base.entries()){
     const row=rows[i];
-    if(old.question.practice_answer)assert.deepEqual(row,old);
+    if(old.id.startsWith('nta26:')){
+      const copy=structuredClone(row);
+      assert.equal(copy.suggested,true);
+      assert.equal(copy.chapter,copy.question.bank.chapter);
+      delete copy.suggested;
+      copy.chapter=copy.question.bank.chapter=old.chapter;
+      assert.deepEqual(copy,old);
+    } else if(old.question.practice_answer)assert.deepEqual(row,old);
     else {
       const copy=structuredClone(row);
       if(copy.question.practice_answer) {
@@ -37,7 +44,7 @@ test('preserves every historical position, label, choice and existing key',()=>{
     }
   }
   assert.equal(added,700);
-  assert.equal(rows.length-base.length,740);
+  assert.equal(rows.length-base.length,740+213);
   const bad=[...rows];
   bad[0]={...rows[0],question:{...rows[0].question,practice_answer:null}};
   assert.throws(()=>checkEdition(bad),/Unexpected missing/);
@@ -98,5 +105,40 @@ test('published paper counts match all audited Main sessions',()=>{
     const [name,source,omit,repeat,count,scored]=line.split(',');
     assert.equal(+source-omit-repeat,+count);
     assert.ok(csv.some(r=>r.startsWith([name,count,scored,''].join(','))),name);
+  }
+});
+
+test('the six partial sets gain scored, unique records without moving previous questions',()=>{
+  const records=require('./main-data/supplement.json').rows;
+  const subjects=new Map();
+  for(const [qid,paper,subject,chapter,key,stem,...choices]of records){
+    const q=questions.get('main:'+qid);
+    assert.equal(q.subject,subject);
+    assert.equal(q.bank.year,Number(paper.split(' ')[2]));
+    assert.equal(q.bank.chapter,chapter);
+    assert.deepEqual(q.question_value,stem);
+    assert.deepEqual(Object.values(q.options),choices);
+    for(const letter of 'ABCD')assert.equal(isCorrectResponse(q,letter),key===letter);
+    for(const value of [stem,...choices])for(const url of Object.values(value.figures||{}))
+      assert.ok(fs.statSync(path.join(dir,url)).size>12);
+    if(!subjects.has(paper))subjects.set(paper,new Set());
+    subjects.get(paper).add(subject);
+  }
+  assert.equal(subjects.size,6);
+  for(const [name,group]of subjects){
+    assert.equal(group.size,3);
+    const set=rows.filter(r=>r.paper===name);
+    assert.equal(new Set(set.map(r=>r.question.question_number)).size,set.length);
+  }
+});
+
+test('every Main 2026 ID has exactly one suggested primary chapter',()=>{
+  const recent=rows.filter(r=>r.id.startsWith('nta26:'));
+  assert.equal(recent.length,1413);
+  assert.equal(new Set(recent.map(r=>r.paper)).size,19);
+  for(const r of recent){
+    assert.equal(r.suggested,true);
+    assert.ok(!r.chapter.startsWith('Mixed'));
+    assert.equal(r.chapter,r.question.bank.chapter);
   }
 });

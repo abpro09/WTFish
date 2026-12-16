@@ -91,6 +91,25 @@ export default function ChapterTestBuilder({
     } catch {
       warn("Storage unavailable or invalid. This session is temporary.");
     }
+    // Only preselect published topics. Opening a guide link never starts a test.
+    if (!location.hash && initialTab === 0) {
+      const params = new URLSearchParams(location.search);
+      const topic = params.get("chapter");
+      const filter = params.get("year");
+      const requested = params.get("subject");
+      if (topic && requested && (!filter || filter === "2026")) {
+        const target = bank.find(r => r.exam === "JEE Main" &&
+          r.question.subject === requested && r.chapter === topic &&
+          (!filter || String(r.question.bank?.year) === filter) && r.question.practice_answer);
+        if (target) {
+          const s = target.question.subject;
+          choose(s);
+          selectChapters({ ...emptySelection(), [s]: [target.chapter] });
+          find(target.chapter);
+          if (filter) selectYear(filter);
+        }
+      }
+    }
     if (location.hash === "#papers") show(3);
     if (location.hash === "#library") show(1);
     let live = true;
@@ -124,7 +143,7 @@ export default function ChapterTestBuilder({
     return () => {
       live = false;
     };
-  }, [bank]);
+  }, [bank, initialTab]);
   function save(next: Log) {
     setLog(next);
     if (warning) return;
