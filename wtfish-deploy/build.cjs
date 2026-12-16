@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const manifest = require('./files.json');
+const update = require('./main-update.cjs');
 const discovery = require('./discovery.cjs');
 const project = path.dirname(__dirname);
 const study = path.join(project,'public','study');
@@ -12,7 +13,7 @@ function verifyTarget(dir, prefix='') {
   for(const item of fs.readdirSync(dir,{withFileTypes:true})) {
     const relative = prefix + item.name;
     if(item.isDirectory()) verifyTarget(path.join(dir,item.name),relative+'/');
-    else check(item.isFile() && (Object.hasOwn(manifest,relative) || discovery.outputs.has(relative)), 'Unexpected output file. Move it before building: '+relative);
+    else check(item.isFile() && (Object.hasOwn(manifest,relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
   }
 }
 function build() {
@@ -23,7 +24,7 @@ function build() {
     if(fs.existsSync(dir)) check(fs.lstatSync(dir).isDirectory(),'Unexpected output location: '+dir);
   }
   if (fs.existsSync(output)) verifyTarget(output);
-  let images=0, bank, template;
+  let images=0, bank, template, app;
   function write(name,bytes) {
     const dest=path.join(output,name);
     fs.mkdirSync(path.dirname(dest),{recursive:true});
@@ -60,13 +61,37 @@ function build() {
           }
         }
       }
-      console.log('15,100 questions | 192 paper sets | 14,399 keyed | 701 ungraded');
+      update.backfill(bank);
+      bank.push(...update.januaryRows(write));
+      update.checkEdition(bank);
+      continue;
     }
     if(/^(n26|jee-advanced|pics)\//.test(name)) images++;
     if(name==='index.html') template=bytes.toString('utf8');
+    else if(name==='app.js') app=bytes.toString('utf8');
+    else if(name==='papers.csv') continue;
+    else if(name==='sources26.json') write(name,update.sources(bytes));
+    else if(name==='CREDITS.txt') write(name,bytes+'\n\n'+fs.readFileSync(path.join(__dirname,'main-data/credits.txt'),'utf8'));
     else write(name,bytes);
   }
   check(images===8018 && known.size===images,'Image count mismatch.');
+  // The verified static client pins the base edition size in its startup check.
+  // Only change that constant. Bind both generated assets to the HTML with SRI.
+  const guard='window.bank.length!==15100';
+  check(app.split(guard).length===2,'Expected one release-size guard in the client');
+  app=app.replace(guard,'window.bank.length!=='+bank.length);
+  for(const [name,body] of [['bank.js','window.bank='+JSON.stringify(bank)+';'],['app.js',app]]) {
+    const version=createHash('sha256').update(body).digest('hex').slice(0,14);
+    const sri=createHash('sha384').update(body).digest('base64');
+    const start='./'+name+'?v=';
+    const index=template.indexOf(start);
+    const end=template.indexOf('"',template.indexOf('integrity="sha384-',index)+18);
+    check(index>=0 && end>index && template.slice(index,end).includes('integrity="sha384-'),'Check script tag for '+name);
+    template=template.slice(0,index)+start+version+'" integrity="sha384-'+sri+template.slice(end);
+    write(name,body);
+  }
+  write('papers.csv',update.inventory(bank));
+  console.log(bank.length+' questions, 202 paper sets, one documented NTA drop.');
   const share=path.join(__dirname,'wtfish-share.png');
   check(fs.lstatSync(share).isFile(), 'Missing share image');
   const png=fs.readFileSync(share);
@@ -74,7 +99,7 @@ function build() {
   const pages=discovery.render(bank,template);
   pages['wtfish-share.png']=png;
   for(const name of discovery.outputs) write(name,pages[name]);
-  console.log('Verified 8,018 question images. Built out/wtfish.');
+  console.log('Verified '+(images+update.images.size)+' question images. Built out/wtfish.');
   return output;
 }
 module.exports=build;

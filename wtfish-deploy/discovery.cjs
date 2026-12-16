@@ -148,7 +148,7 @@ function mainGuide(rows) {
 <table><caption>“With key” counts the questions WTFish can score. Coverage varies by year.</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">Sets</th><th scope="col">PYQs</th><th scope="col">With key</th></tr></thead>
 <tbody>${byYear(rows,false)}</tbody></table>
-<p>The 2026 collection covers nine English shifts from April. Some older sets have missing keys or use practice numbering. Questions without keys are excluded from your score.</p>
+<p>For 2026, choose <a href="${paperLink('January · Shift')}">January (10 shifts)</a> or <a href="${paperLink('April · Shift')}">April (9 shifts)</a>. The January sets contain 740 scored questions. Nine dropped questions and one with every option accepted are omitted. Older sets may be incomplete or use practice numbering.</p>
 <h2>How to use two shifts for revision</h2>
 <ol><li>Keep one shift unseen. On the first, mark any question you could solve but spent too long on. Record where the time went, such as choosing a formula or finishing arithmetic.</li>
 <li>Use <a href="/chapter-wise-jee-pyqs">chapter practice</a> for the step that slowed you down. For example, if converting units cost marks in Current Electricity, write the resistance and current in SI units before calculating power.</li>
@@ -223,8 +223,8 @@ function about(rows) {
   return `<h1>About WTFish</h1>
 <p>WTFish is an independent, free JEE practice website for students preparing for JEE Main and JEE Advanced. No account or payment is required. You can <a href="/#/pyqs">browse questions</a>, build a timed test and review your responses in the same browser.</p>
 <h2>Where the questions come from</h2>
-<p>This edition includes ${count(rows.length)} questions. WTFish can score ${count(rows.filter(keyed).length)} of them. The remaining ${count(rows.filter(r=>!keyed(r)).length)} have no practice key and are excluded from marks and mistakes.</p>
-<ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The April 2026 sets use NTA papers and keys.</li>
+<p>This edition includes ${count(rows.length)} questions. WTFish can score ${count(rows.filter(keyed).length)} of them. The evening set of 16 March 2021 retains one question dropped by NTA. It is excluded from scores and mistakes.</p>
+<ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The January and April 2026 sets use NTA question and option IDs matched to final keys. Earlier keys include additional ID matches from PYQ Studio and individually reviewed answers.</li>
 <li><a href="/jee-advanced-pyqs">JEE Advanced</a> uses English transcriptions by propar2750 of papers set by the organising IITs. See the <a href="/CREDITS.txt">source credits</a> for details.</li></ul>
 <h2>Checking a question</h2>
 <p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. Use the <a href="https://jeemain.nta.nic.in/">NTA JEE Main site</a> or <a href="https://jeeadv.ac.in/archive.html">JEE Advanced archive</a> for authoritative exam information. WTFish is independent of NTA and the IITs.</p>
@@ -265,7 +265,7 @@ ${routes.map(r=>`- [${r.label}](${r.url}): ${r.description}`).join('\n')}
 
 ## Coverage and limits
 
-The collection includes ${count(main.length)} JEE Main questions and ${count(advanced.length)} JEE Advanced questions. Coverage varies by year. The guides above can be read without JavaScript. Interactive practice requires JavaScript. Progress is saved in the student's browser.
+The collection includes ${count(main.length)} JEE Main questions and ${count(advanced.length)} JEE Advanced questions. The 2026 JEE Main collection covers ten January shifts and nine April shifts. Older sets may be incomplete. The guides above can be read without JavaScript. Interactive practice requires JavaScript. Progress is saved in the student's browser.
 
 WTFish uses practice scoring with exact answers and no partial credit. ${count(rows.filter(keyed).length)} questions have practice keys. Check the official exam paper and final key for disputes. WTFish is independent of NTA and the IITs.
 `;
