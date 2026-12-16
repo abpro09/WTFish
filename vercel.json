@@ -4,7 +4,7 @@
   "installCommand": "",
   "buildCommand": "node wtfish-deploy/build.cjs",
   "outputDirectory": "out/wtfish",
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
     {
@@ -85,6 +85,24 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(bank\\.js|app\\.js|app\\.css|base\\.css|fish\\.svg|wtfish-share\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(papers\\.csv|sources26\\.json|CREDITS\\.txt)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
         }
       ]
     }

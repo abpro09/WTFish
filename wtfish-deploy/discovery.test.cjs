@@ -1,0 +1,83 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const crypto=require('node:crypto');
+const build=require('./build.cjs');
+const dir=build();
+const bytes=name=>fs.readFileSync(path.join(dir,name));
+const read=name=>bytes(name).toString('utf8');
+const origin='https://www.wtfish.site';
+const urls=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+const html=url=>read((url.slice(origin.length+1)||'index')+'.html');
+
+test('crawlable sitemap and resource links cover exactly the public routes',()=>{
+  assert.deepEqual(urls,['','jee-main-pyqs','jee-advanced-pyqs','chapter-wise-jee-pyqs','jee-mock-tests','about'].map(p=>origin+'/'+p));
+  const robots=read('robots.txt');
+  assert.match(robots,/User-agent: \*\s+Allow: \//);
+  assert.ok(robots.includes('Sitemap: '+origin+'/sitemap.xml'));
+  for(const url of urls) {
+    assert.ok(read('llms.txt').includes(']('+url+')'));
+    assert.ok(html(urls[0]).includes('href="'+new URL(url).pathname+'"') || url===urls[0]);
+  }
+});
+
+test('unique metadata, schema, sharing and lightweight guide HTML',()=>{
+  const titles=new Set(), descriptions=new Set();
+  assert.equal(bytes('wtfish-share.png').readUInt32BE(16),1200);
+  assert.equal(bytes('wtfish-share.png').readUInt32BE(20),630);
+  for(const url of urls) {
+    const page=html(url);
+    const one=pattern=>{
+      const matches=[...page.matchAll(pattern)];
+      assert.equal(matches.length,1,url+' '+pattern);
+      return matches[0][1];
+    };
+    titles.add(one(/<title>([^<]+)<\/title>/g));
+    descriptions.add(one(/<meta name="description" content="([^"]+)"/g));
+    assert.equal(one(/rel="canonical" href="([^"]+)"/g),url);
+    assert.equal(one(/property="og:url" content="([^"]+)"/g),url);
+    assert.equal(one(/property="og:image" content="([^"]+)"/g),origin+'/wtfish-share.png');
+    assert.match(page,/twitter:card" content="summary_large_image/);
+    assert.ok(!page.includes('noindex'));
+    const graph=JSON.parse(one(/<script type="application\/ld\+json">(.+?)<\/script>/g))['@graph'];
+    assert.equal(graph[1].url,url);
+    assert.equal(graph[0].name,'WTfish');
+    assert.equal((page.match(/<h1>/g)||[]).length,1);
+    if(url!==urls[0]){
+      assert.ok(Buffer.byteLength(page)<25000);
+      assert.doesNotMatch(page,/<script[^>]*src=|bank\.js/);
+      assert.equal(graph[1].breadcrumb.itemListElement[1].item,url);
+    }
+  }
+  assert.equal(titles.size,urls.length);
+  assert.equal(descriptions.size,urls.length);
+});
+
+test('local links resolve and all year and paper filters match the original data',()=>{
+  const rows=JSON.parse(read('bank.js').slice('window.bank='.length,-1));
+  const papers=new Set(rows.map(r=>r.paper));
+  const reached=new Set();
+  for(const url of urls){
+    for(const [,href] of html(url).matchAll(/<a [^>]*href="([^"]+)"/g)){
+      const link=new URL(href,url);
+      if(link.origin!==origin) continue;
+      assert.ok(urls.includes(origin+link.pathname)||link.pathname==='/CREDITS.txt',href);
+      if(!link.searchParams.has('set'))continue;
+      assert.equal(link.hash,'#/paper-archive');
+      const filter=link.searchParams.get('set');
+      const matching=[...papers].filter(p=>p.includes(filter));
+      assert.ok(matching.length>0,href);
+      if(filter.startsWith('JEE Advanced')) assert.deepEqual(matching,[filter]);
+      if(filter!=='JEE Main') matching.forEach(p=>reached.add(p));
+    }
+  }
+  assert.deepEqual(reached,papers);
+});
+
+test('application, bank and style sheets retain original integrity checks',()=>{
+  const matches=[...html(urls[0]).matchAll(/\.\/([\w.]+)\?v=[a-f0-9]+" integrity="sha384-([^"]+)"/g)];
+  assert.equal(matches.length,4);
+  for(const [,name,sri] of matches) assert.equal(crypto.createHash('sha384').update(bytes(name)).digest('base64'),sri);
+});
