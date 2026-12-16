@@ -70,7 +70,7 @@ function build() {
   const share=path.join(__dirname,'wtfish-share.png');
   check(fs.lstatSync(share).isFile(), 'Missing share image');
   const png=fs.readFileSync(share);
-  check(createHash('sha256').update(png).digest('hex')==='b07903524563bf322c20f7cc197f31d9d9e559c5d5872754dce9ba35dde34a27','Share image changed');
+  check(createHash('sha256').update(png).digest('hex')==='03c0a16b6534f2fc28a11c7128df6aaa7fcddb187601679bf159d7cd56785bef','Share image changed');
   const pages=discovery.render(bank,template);
   pages['wtfish-share.png']=png;
   for(const name of discovery.outputs) write(name,pages[name]);

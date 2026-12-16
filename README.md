@@ -1,4 +1,4 @@
-# [WTfish](https://www.wtfish.site/)
+# [WTFish](https://www.wtfish.site/)
 
 Free JEE Main and JEE Advanced previous-year question practice in a browser. Choose a chapter, sit a timed computer-based test, or revisit saved questions. Progress stays in the browser you use.
 

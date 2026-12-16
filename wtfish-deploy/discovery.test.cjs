@@ -29,6 +29,8 @@ test('unique metadata, schema, sharing and lightweight guide HTML',()=>{
   assert.equal(bytes('wtfish-share.png').readUInt32BE(20),630);
   for(const url of urls) {
     const page=html(url);
+    assert.doesNotMatch(page,/WTfish/);
+    assert.match(page,/<meta property="og:site_name" content="WTFish">/);
     const one=pattern=>{
       const matches=[...page.matchAll(pattern)];
       assert.equal(matches.length,1,url+' '+pattern);
@@ -38,12 +40,12 @@ test('unique metadata, schema, sharing and lightweight guide HTML',()=>{
     descriptions.add(one(/<meta name="description" content="([^"]+)"/g));
     assert.equal(one(/rel="canonical" href="([^"]+)"/g),url);
     assert.equal(one(/property="og:url" content="([^"]+)"/g),url);
-    assert.equal(one(/property="og:image" content="([^"]+)"/g),origin+'/wtfish-share.png');
+    assert.equal(one(/property="og:image" content="([^"]+)"/g),origin+'/wtfish-share.png?v=2');
     assert.match(page,/twitter:card" content="summary_large_image/);
     assert.ok(!page.includes('noindex'));
     const graph=JSON.parse(one(/<script type="application\/ld\+json">(.+?)<\/script>/g))['@graph'];
     assert.equal(graph[1].url,url);
-    assert.equal(graph[0].name,'WTfish');
+    assert.equal(graph[0].name,'WTFish');
     assert.equal((page.match(/<h1>/g)||[]).length,1);
     if(url!==urls[0]){
       assert.ok(Buffer.byteLength(page)<25000);

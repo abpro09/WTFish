@@ -4,18 +4,18 @@
 // routes are app state and intentionally have no separate index entries.
 const origin = 'https://www.wtfish.site';
 const routes = [
-  ['', 'WTfish', 'Free JEE Main & Advanced PYQs and Mock Tests | WTfish',
-    'Practise JEE Main and Advanced previous-year questions for free. Build chapter-wise tests, take timed CBT mock papers and review your answers on WTfish.'],
-  ['jee-main-pyqs', 'JEE Main PYQs', 'JEE Main PYQs by Year – Free Online Practice | WTfish',
+  ['', 'WTFish', 'Free JEE Main & Advanced PYQs and Mock Tests | WTFish',
+    'Practise JEE Main and Advanced previous-year questions for free. Build chapter-wise tests, take timed CBT mock papers and review your answers on WTFish.'],
+  ['jee-main-pyqs', 'JEE Main PYQs', 'JEE Main PYQs by Year – Free Online Practice | WTFish',
     'Find JEE Main previous-year questions by year and shift. Check paper and answer-key coverage, then open a set for timed practice.'],
-  ['jee-advanced-pyqs', 'JEE Advanced PYQs', 'JEE Advanced Previous Year Questions – Papers 1 & 2 | WTfish',
+  ['jee-advanced-pyqs', 'JEE Advanced PYQs', 'JEE Advanced Previous Year Questions – Papers 1 & 2 | WTFish',
     'Choose JEE Advanced Paper 1 or Paper 2 by year. Practise online for free and learn how to review multi-correct questions and compare both papers.'],
-  ['chapter-wise-jee-pyqs', 'Chapter-wise PYQs', 'Chapter-wise JEE PYQs – Physics, Chemistry & Maths | WTfish',
+  ['chapter-wise-jee-pyqs', 'Chapter-wise PYQs', 'Chapter-wise JEE PYQs – Physics, Chemistry & Maths | WTFish',
     'Explore JEE Main question counts by chapter in Physics, Chemistry and Mathematics. Choose a topic, build a free timed test and plan your next revision.'],
-  ['jee-mock-tests', 'Mock tests', 'Free JEE Mock Tests – Timed CBT Practice | WTfish',
+  ['jee-mock-tests', 'Mock tests', 'Free JEE Mock Tests – Timed CBT Practice | WTFish',
     'Take a short chapter test or a full JEE practice paper. Learn how the timer, saved responses and marks work, then print a worksheet for reviewing mistakes.'],
-  ['about', 'About WTfish', 'About WTfish – JEE Practice, Sources and Scoring',
-    'See what WTfish offers for free, where the JEE questions come from, which answers can be scored and how your browser stores progress.']
+  ['about', 'About WTFish', 'About WTFish – JEE Practice, Sources and Scoring',
+    'See what WTFish offers for free, where the JEE questions come from, which answers can be scored and how your browser stores progress.']
 ].map(([slug, label, title, description]) => ({
   slug, label, title, description, url: origin+'/'+slug, file:(slug || 'index')+'.html'
 }));
@@ -27,12 +27,12 @@ const paperLink = filter => '/?set='+encodeURIComponent(filter)+'#/paper-archive
 
 function head(page) {
   const {title,description,url,slug}=page;
-  const image=origin+'/wtfish-share.png';
-  const alt='WTfish – Free JEE Main and Advanced practice with chapter tests and timed mock papers';
-  const site={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'WTfish',alternateName:'WTFish',inLanguage:'en-IN'};
+  const image=origin+'/wtfish-share.png?v=2';
+  const alt='WTFish – Free JEE Main and Advanced practice with chapter tests and timed mock papers';
+  const site={'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'WTFish',inLanguage:'en-IN'};
   const graph=[site];
   if (!slug) {
-    graph.push({'@type':'WebApplication',name:'WTfish',url,description,image,
+    graph.push({'@type':'WebApplication',name:'WTFish',url,description,image,
       applicationCategory:'EducationalApplication',operatingSystem:'Any',isAccessibleForFree:true,
       offers:{'@type':'Offer',price:'0',priceCurrency:'INR'}});
   } else {
@@ -42,7 +42,7 @@ function head(page) {
         '@type':'ListItem',position:i+1,name:r.label,item:r.url
       }))}});
   }
-  const og={type:'website',site_name:'WTfish',locale:'en_IN',url,title,description,image,
+  const og={type:'website',site_name:'WTFish',locale:'en_IN',url,title,description,image,
     'image:type':'image/png','image:width':1200,'image:height':630,'image:alt':alt};
   const twitter={card:'summary_large_image',title,description,image,'image:alt':alt};
   return `<title>${esc(title)}</title>
@@ -65,7 +65,7 @@ const footerCSS=`
 .wt-opening img{background:none}
 `;
 function footer(current) {
-  return `<footer class="wt-guides"><strong>WTfish</strong> · Free JEE Main and Advanced practice
+  return `<footer class="wt-guides"><strong>WTFish</strong> · Free JEE Main and Advanced practice
 ${current.slug?'':'<p>Practise previous-year questions by chapter, take a timed CBT mock test or review a paper by year and shift. No account required.</p>'}
 <nav aria-label="Practice guides">${routes.filter(r=>r!==current).map(r=>
     `<a href="/${r.slug}">${r.slug?r.label:'Study room'}</a>`).join('')}</nav></footer>`;
@@ -101,7 +101,7 @@ function guide(page,content) {
 <link rel="icon" href="/fish.svg" type="image/svg+xml">
 ${head(page)}
 <style>${footerCSS}${guideCSS}</style></head>
-<body><header><a href="/"><img src="/fish.svg" alt="" width="34" height="34">WTfish</a> / ${page.label}</header>
+<body><header><a href="/"><img src="/fish.svg" alt="" width="34" height="34">WTFish</a> / ${page.label}</header>
 <main>${content}</main>${footer(page)}</body></html>\n`;
 }
 
@@ -109,7 +109,7 @@ function home(template,summary) {
   const opening=`<section class="wt-opening"><img src="/fish.svg" alt="" width="42" height="42">
 <h1>Free JEE Main and Advanced PYQs and mock tests</h1>
 <p>${summary} Choose a chapter, practise a previous paper or take a timed computer-based test. Review answers and track progress in this browser.</p>
-<p role="status">Opening the WTfish study room…</p><noscript>Enable JavaScript for interactive practice. The guides below work without it.</noscript></section>`;
+<p role="status">Opening the WTFish study room…</p><noscript>Enable JavaScript for interactive practice. The guides below work without it.</noscript></section>`;
   const html=template.replace(/<meta name="description"[^>]*>\s*/, '')
     .replace(/<title>[^<]+<\/title>/,()=>head(routes[0])+'\n<style>'+footerCSS+'</style>')
     .replace('defer src="./bank.js','defer fetchpriority="high" src="./bank.js')
@@ -145,7 +145,7 @@ function mainGuide(rows) {
 <p>Practise ${count(rows.length)} JEE Main questions across Physics, Chemistry and Mathematics. Choose a year below, find a date and shift, then select <strong>Take set</strong> to start a timed attempt.</p>
 <a class="start" href="${paperLink('JEE Main')}">Browse all JEE Main sets</a>
 <h2>Choose a paper</h2>
-<table><caption>“With key” counts the questions WTfish can score. Coverage varies by year.</caption>
+<table><caption>“With key” counts the questions WTFish can score. Coverage varies by year.</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">Sets</th><th scope="col">PYQs</th><th scope="col">With key</th></tr></thead>
 <tbody>${byYear(rows,false)}</tbody></table>
 <p>The 2026 collection covers nine English shifts from April. Some older sets have missing keys or use practice numbering. Questions without keys are excluded from your score.</p>
@@ -166,7 +166,7 @@ function advancedGuide(rows) {
 <p>Attempt both papers before looking up solutions. Keep separate notes for questions you skipped because of time and those where you could not choose a method. If the same concept caused trouble twice, make it the first topic in your next session.</p>
 <h2>Diagnose a multi-correct answer</h2>
 <p>For each option, write a reason to accept it or a counterexample that rules it out. If you chose A and C and the key lists A, C and D, focus on why you missed D. Test whether you assumed a special case, such as a positive variable when the question allows zero.</p>
-<p>WTfish uses exact matching with no partial credit. Check the paper’s marking rules in the <a href="https://jeeadv.ac.in/archive.html">official JEE Advanced archive</a> before interpreting your practice score. See <a href="/jee-mock-tests">how saved answers are scored</a>.</p>`;
+<p>WTFish uses exact matching with no partial credit. Check the paper’s marking rules in the <a href="https://jeeadv.ac.in/archive.html">official JEE Advanced archive</a> before interpreting your practice score. See <a href="/jee-mock-tests">how saved answers are scored</a>.</p>`;
 }
 
 function chapterGuide(rows) {
@@ -210,7 +210,7 @@ const mocks=`<h1>Free JEE mock tests and CBT practice</h1>
 <p>Use <strong>Save &amp; Next</strong> to record an answer. <strong>Mark for Review &amp; Next</strong> saves it and flags it to revisit. Only saved responses count when time expires.</p>
 <p>Each correct answer earns 4 marks. A wrong answer costs 1 mark. Skips earn zero and questions without keys are excluded. Multi-select questions require the exact set of correct options.</p>
 <p>With ten scored questions, seven correct, two wrong and one skipped give <strong>7 × 4 − 2 = 26 out of 40</strong>. This practice score does not predict a rank or percentile.</p>
-<section id="review"><h2>WTfish mock test review sheet</h2>
+<section id="review"><h2>WTFish mock test review sheet</h2>
 <p>Paper or chapter ____________________ &nbsp; Date __________</p>
 <p>Correct ____ &nbsp; Incorrect ____ &nbsp; Skipped ____ &nbsp; Time ____</p>
 <p>Print this page or copy the table. Include at least one correct guess. Record the first step where your reasoning went off track and a check to try on a new question.</p>
@@ -220,14 +220,14 @@ ${'<tr><td></td><td></td><td></td></tr>'.repeat(5)}
 </tbody></table><p>Retest date __________ &nbsp; Topic to revisit __________________</p><p>wtfish.site/jee-mock-tests</p></section>`;
 
 function about(rows) {
-  return `<h1>About WTfish</h1>
-<p>WTfish is an independent, free JEE practice website for students preparing for JEE Main and JEE Advanced. No account or payment is required. You can <a href="/#/pyqs">browse questions</a>, build a timed test and review your responses in the same browser.</p>
+  return `<h1>About WTFish</h1>
+<p>WTFish is an independent, free JEE practice website for students preparing for JEE Main and JEE Advanced. No account or payment is required. You can <a href="/#/pyqs">browse questions</a>, build a timed test and review your responses in the same browser.</p>
 <h2>Where the questions come from</h2>
-<p>This edition includes ${count(rows.length)} questions. WTfish can score ${count(rows.filter(keyed).length)} of them. The remaining ${count(rows.filter(r=>!keyed(r)).length)} have no practice key and are excluded from marks and mistakes.</p>
+<p>This edition includes ${count(rows.length)} questions. WTFish can score ${count(rows.filter(keyed).length)} of them. The remaining ${count(rows.filter(r=>!keyed(r)).length)} have no practice key and are excluded from marks and mistakes.</p>
 <ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The April 2026 sets use NTA papers and keys.</li>
 <li><a href="/jee-advanced-pyqs">JEE Advanced</a> uses English transcriptions by propar2750 of papers set by the organising IITs. See the <a href="/CREDITS.txt">source credits</a> for details.</li></ul>
 <h2>Checking a question</h2>
-<p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. Use the <a href="https://jeemain.nta.nic.in/">NTA JEE Main site</a> or <a href="https://jeeadv.ac.in/archive.html">JEE Advanced archive</a> for authoritative exam information. WTfish is independent of NTA and the IITs.</p>
+<p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. Use the <a href="https://jeemain.nta.nic.in/">NTA JEE Main site</a> or <a href="https://jeeadv.ac.in/archive.html">JEE Advanced archive</a> for authoritative exam information. WTFish is independent of NTA and the IITs.</p>
 <h2>What stays on this device?</h2>
 <p>Practice history is stored in your browser. Switching devices or clearing website data can leave you without your history. Use <a href="/#/progress">Progress</a> to download a backup before changing browsers.</p>`;
 }
@@ -235,7 +235,7 @@ function about(rows) {
 function render(rows,template) {
   const main=rows.filter(r=>r.exam==='JEE Main');
   const advanced=rows.filter(r=>r.exam==='JEE Advanced');
-  const summary=`WTfish offers ${count(rows.length)} previous-year questions from ${new Set(rows.map(r=>r.paper)).size} paper sets for free.`;
+  const summary=`WTFish offers ${count(rows.length)} previous-year questions from ${new Set(rows.map(r=>r.paper)).size} paper sets for free.`;
   const pages={
     'index.html':home(template,summary),
     'jee-main-pyqs.html':mainGuide(main),
@@ -255,7 +255,7 @@ Sitemap: ${origin}/sitemap.xml
 ${routes.map(r=>`  <url><loc>${r.url}</loc></url>`).join('\n')}
 </urlset>
 `;
-  pages['llms.txt']=`# WTfish
+  pages['llms.txt']=`# WTFish
 
 > ${summary} This independent study site covers JEE Main and JEE Advanced in Physics, Chemistry and Mathematics. Students can practise without an account.
 
@@ -267,7 +267,7 @@ ${routes.map(r=>`- [${r.label}](${r.url}): ${r.description}`).join('\n')}
 
 The collection includes ${count(main.length)} JEE Main questions and ${count(advanced.length)} JEE Advanced questions. Coverage varies by year. The guides above can be read without JavaScript. Interactive practice requires JavaScript. Progress is saved in the student's browser.
 
-WTfish uses practice scoring with exact answers and no partial credit. ${count(rows.filter(keyed).length)} questions have practice keys. Check the official exam paper and final key for disputes. WTfish is independent of NTA and the IITs.
+WTFish uses practice scoring with exact answers and no partial credit. ${count(rows.filter(keyed).length)} questions have practice keys. Check the official exam paper and final key for disputes. WTFish is independent of NTA and the IITs.
 `;
   return pages;
 }
