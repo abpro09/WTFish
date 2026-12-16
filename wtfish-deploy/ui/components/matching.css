@@ -1,0 +1,70 @@
+.match-scroll {
+  max-width: 100%;
+  margin-block: 0.85rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid #d8e1ec;
+  border-radius: 0.55rem;
+  scrollbar-width: thin;
+}
+.match-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.48;
+  text-align: left;
+  color: #17243a;
+}
+.match-table[data-columns="3"] { min-width: 38rem; }
+.match-table :is(th, td) {
+  padding: 0.7rem 0.85rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.match-table[data-columns="2"] th { width: 50%; }
+.match-table th {
+  background: #eef4fb;
+  color: #193a63;
+  font-weight: 650;
+  white-space: pre-line;
+}
+.match-table td { border-top: 1px solid #dce4ed; }
+.match-table :is(th, td) + :is(th, td) { border-left: 1px solid #e4eaf1; }
+.match-cell { display: grid; grid-template-columns: 2.45em auto; align-items: baseline; min-width: 7.4em; }
+.match-label {
+  font-weight: 600;
+  color: #395471;
+  white-space: nowrap;
+}
+.match-cell .match-text { min-width: min-content; }
+.match-cell .match-text:only-child { grid-column: 1 / -1; }
+.match-text .katex { display: inline-block; width: max-content; white-space: nowrap; overflow-wrap: normal; }
+.match-cell img {
+  width: clamp(7rem, 26vw, 19rem);
+  min-width: 7rem;
+  height: auto;
+  margin: 0;
+}
+.match-cell:has(img) { align-items: flex-start; }
+.match-explanation {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.5rem;
+  color: #105345;
+  background: #ecf9f4;
+  font-size: 0.95rem;
+}
+.match-explanation > div {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr);
+  gap: 0.5rem;
+  line-height: 2rem;
+}
+@media (max-width: 560px) {
+  .match-table { font-size: 0.84rem; }
+  .match-table :is(th,td) { padding: 0.55rem 0.32rem; }
+  .match-cell { grid-template-columns: 2.15em auto; min-width: 6.6em; }
+  .match-label { font-size: 0.94em; }
+  .studio .item:has(.match-scroll) { padding-inline: 0.65rem; }
+  .studio .item details > div:has(.match-scroll) { padding-inline: 0.5rem; }
+}

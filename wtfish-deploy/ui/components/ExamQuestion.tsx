@@ -2,7 +2,10 @@
 
 import "katex/dist/katex.min.css";
 import Latex from "./Formula";
-import { Fragment } from "react";
+import { Fragment, useMemo } from "react";
+import { parseMatching, type MatchTable } from "../lib/matching";
+import { practiceAnswer } from "../lib/practiceAnswer";
+import "./matching.css";
 
 import { getOptions, type PaperQuestion, type QuestionContent } from "@/lib/mockExam";
 import { NumericalBox } from "./NumericalBox";
@@ -12,6 +15,7 @@ type ExamQuestionProps = {
   value: string;
   onChange: (value: string) => void;
   invalid?: boolean;
+  revealAnswer?: boolean;
 };
 
 function Picture({ src, alt }: { src: string; alt: string }) {
@@ -20,11 +24,11 @@ function Picture({ src, alt }: { src: string; alt: string }) {
   return <img src={process.env.NEXT_PUBLIC_WTFISH_STATIC==='1'?'.'+src:src} alt={alt} loading="lazy" className="my-2 h-auto max-w-full object-contain" />;
 }
 
-function Content({ content, alt }: { content: QuestionContent; alt: string }) {
+function Content({ content, alt, inline }: { content: QuestionContent; alt: string; inline?: boolean }) {
   const parts = (content.text ?? "").split(/\[((?:P?FIG)_[A-Z0-9]+)\]/g);
   return (
     <>
-      <span className="block overflow-x-auto whitespace-pre-wrap break-words leading-8">
+      <span className={inline ? "match-text" : "block overflow-x-auto whitespace-pre-wrap break-words leading-8"}>
         {parts.map((part, index) => (
           <Fragment key={index}>
             {index % 2 === 1 ? (
@@ -38,7 +42,60 @@ function Content({ content, alt }: { content: QuestionContent; alt: string }) {
   );
 }
 
-export default function ExamQuestion({ question, value, onChange, invalid }: ExamQuestionProps) {
+function MatchingLists({ table, content, alt }: { table: MatchTable; content: QuestionContent; alt: string }) {
+  const render = (text: string, inline = false) =>
+    <Content content={{text, figures: content.figures, img_url: null}} alt={alt} inline={inline} />;
+  return <>
+    {table.before && render(table.before)}
+    <div className="match-scroll" role="region" aria-label="Matching lists" tabIndex={0}>
+      <table className="match-table" data-columns={table.headings.length}>
+        <thead><tr>
+          {table.headings.map((title, i) => <th key={i} scope="col">{render(title, true)}</th>)}
+        </tr></thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={i}>
+              {row.map((entry, j) => (
+                <td key={j}>
+                  {entry && <div className="match-cell">
+                    {entry.label && <span className="match-label">{entry.label}</span>}
+                    {render(entry.text, true)}
+                  </div>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {table.after && render(table.after)}
+    {content.img_url && <Picture src={content.img_url} alt={alt} />}
+  </>;
+}
+
+// Display the keyed choice verbatim. Never infer a solution from table positions.
+function MatchExplanation({ question }: { question: PaperQuestion }) {
+  const answer = practiceAnswer(question);
+  if (answer?.kind !== 'option') return null;
+  const choices = getOptions(question).filter(([key]) => answer.value.includes(key));
+  if (!choices.length) return null;
+  return (
+    <section className="match-explanation" aria-label="Explanation">
+      <strong>Correct matches</strong>
+      {choices.map(([key, choice]) => (
+        <div key={key}>
+          <b>{key}.</b>
+          <Content content={typeof choice === 'string' ? {text: choice, img_url: null} : choice} alt="Correct matches" />
+        </div>
+      ))}
+    </section>
+  );
+}
+
+export default function ExamQuestion({ question, value, onChange, invalid, revealAnswer }: ExamQuestionProps) {
+  const content = question.question_value;
+  const match = useMemo(() => parseMatching(content.text), [content.text]);
+  const alt = 'Diagram for question ' + question.question_number;
   const options = getOptions(question);
   const group = `question-${question.question_number}`;
   const selected = value.split(",");
@@ -53,7 +110,9 @@ export default function ExamQuestion({ question, value, onChange, invalid }: Exa
 
   return (
     <div className="text-slate-900">
-      <Content content={question.question_value} alt={`Diagram for question ${question.question_number}`} />
+      {match && "rows" in match
+        ? <MatchingLists table={match} content={content} alt={alt} />
+        : <Content content={content} alt={alt} />}
       {options.length ? (
         <fieldset className="mt-6 min-w-0 space-y-3">
           <legend className="sr-only">{question.multiple ? "Select all correct options" : "Choose one answer"}</legend>
@@ -80,6 +139,7 @@ export default function ExamQuestion({ question, value, onChange, invalid }: Exa
       ) : (
         <NumericalBox id={`${group}-answer`} value={value} onChange={onChange} invalid={invalid} />
       )}
+      {match && revealAnswer && <MatchExplanation question={question} />}
     </div>
   );
 }

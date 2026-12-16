@@ -395,10 +395,10 @@ function Results({ title, questions, attempt, onRestart, onBack }: {
         {questions.map((q,i)=>{
           const answer=practiceAnswer(q)
           const saved=attempt.responses[i]?.saved
-          return <details key={i} className="border-t py-3">
+          return <details key={i} className="border-t py-3 break-words">
             <summary className="cursor-pointer font-semibold">Q{i+1} · {q.subject} · {saved||'Skipped'} · Key {answer?formatAnswer(answer):'Unavailable'}</summary>
             <p className="mb-3 text-xs text-slate-500">{q.source}</p>
-            <fieldset disabled><ExamQuestion question={q} value={saved||''} onChange={()=>{}}/></fieldset>
+            <fieldset className="min-w-0" disabled><ExamQuestion revealAnswer question={q} value={saved||''} onChange={()=>{}}/></fieldset>
             <SaveQuestion question={q}/>
           </details>
         })}

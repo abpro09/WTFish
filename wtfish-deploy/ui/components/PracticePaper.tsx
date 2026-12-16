@@ -47,7 +47,7 @@ export default function PracticePaper({ title, questions, onBack }: {
               </div>
               <SaveQuestion key={question.bank?.id ?? index} question={question} />
             </div>
-            <ExamQuestion key={index} question={question} value={value} invalid={invalid} onChange={(next) => update({ value: next, checked: false })} />
+            <ExamQuestion revealAnswer={response?.checked && !invalid && !invalidInteger} key={index} question={question} value={value} invalid={invalid} onChange={(next) => update({ value: next, checked: false })} />
             {invalidInteger && <p role="alert" className="mt-2 text-sm text-red-800">Enter {question.answer_format === "single_digit_integer" ? "a single digit from 0 to 9" : "an integer"}.</p>}
             {response?.checked && !invalid && !invalidInteger && (
               <p role="status" className="mt-4 rounded-md bg-blue-50 p-3 text-sm font-semibold text-blue-950">
