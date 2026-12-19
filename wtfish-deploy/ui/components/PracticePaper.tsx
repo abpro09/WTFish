@@ -6,7 +6,8 @@ import { useState } from "react";
 import ExamQuestion from "@/components/ExamQuestion";
 import SaveQuestion from "@/components/SaveQuestion";
 import { getOptions, isCompleteNumber, type PaperQuestion } from "@/lib/mockExam";
-import { formatAnswer, matchesAnswer, practiceAnswer } from "@/lib/practiceAnswer";
+import { feedback, outcome, studyTip, topic } from "../lib/review";
+import { formatAnswer, practiceAnswer } from "@/lib/practiceAnswer";
 
 const button = "rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-40";
 
@@ -16,19 +17,24 @@ export default function PracticePaper({ title, questions, onBack }: {
   onBack?: () => void;
 }) {
   const [index, setIndex] = useState(0);
-  const [responses, setResponses] = useState<Record<number, { value?: string; checked?: boolean }>>({});
+  const [responses, setResponses] = useState<Record<number, { value?: string; checked?: boolean; status?: string }>>({});
   const question = questions[index];
   const response = responses[index];
   const value = response?.value ?? "";
   const answer = practiceAnswer(question);
   const numeric = !getOptions(question).length;
   const integer = question.answer_format === "integer" || question.answer_format === "single_digit_integer";
-  const invalid = response?.checked && value !== "" && numeric && !isCompleteNumber(value);
-  const invalidInteger = response?.checked && value !== "" && integer && isCompleteNumber(value) &&
+  const badNumber = value !== "" && numeric && !isCompleteNumber(value);
+  const badInteger = value !== "" && integer && isCompleteNumber(value) &&
     (!Number.isInteger(Number(value)) || (question.answer_format === "single_digit_integer" && (Number(value) < 0 || Number(value) > 9)));
 
+  const invalid = response?.checked && badNumber;
+  const invalidInteger = response?.checked && badInteger;
+  const status = response?.status;
+  const missed = questions.flatMap((_, i) => responses[i]?.status === "Incorrect" ? [i] : []);
+
   function update(next: { value?: string; checked?: boolean }) {
-    setResponses((previous) => ({ ...previous, [index]: { ...previous[index], ...next } }));
+    setResponses((previous) => ({ ...previous, [index]: { ...previous[index], ...next, status: next.checked && !badNumber && !badInteger && value && answer?.kind !== "bonus" ? outcome(question, {saved:value}) : undefined } }));
   }
 
   return (
@@ -50,11 +56,15 @@ export default function PracticePaper({ title, questions, onBack }: {
             <ExamQuestion revealAnswer={response?.checked && !invalid && !invalidInteger} key={index} question={question} value={value} invalid={invalid} onChange={(next) => update({ value: next, checked: false })} />
             {invalidInteger && <p role="alert" className="mt-2 text-sm text-red-800">Enter {question.answer_format === "single_digit_integer" ? "a single digit from 0 to 9" : "an integer"}.</p>}
             {response?.checked && !invalid && !invalidInteger && (
-              <p role="status" className="mt-4 rounded-md bg-blue-50 p-3 text-sm font-semibold text-blue-950">
+              <div role="status" data-state={status} className="wt-check mt-4 rounded-md bg-blue-50 p-3 text-sm font-semibold text-blue-950">
                 {!answer ? "Answer key unavailable." : answer.kind === "bonus" ? formatAnswer(answer) : (
-                  <>{value && (matchesAnswer(answer, value) ? "Correct. " : "Incorrect. ")}Answer: {formatAnswer(answer)}</>
+                  <>{value && (status === "Correct" ? "Correct. " : "Incorrect. ")}Answer: {formatAnswer(answer)}</>
                 )}
-              </p>
+                {status === "Incorrect" && <>
+                  <p>{feedback(question, {saved:value})}</p>
+                  <p>{studyTip(topic(question))}</p>
+                </>}
+              </div>
             )}
             <div className="mt-5 flex flex-wrap gap-2">
               <button type="button" className={button} disabled={index === 0} onClick={() => setIndex(index - 1)}>Previous</button>
@@ -63,13 +73,17 @@ export default function PracticePaper({ title, questions, onBack }: {
             </div>
           </section>
           <aside aria-label="Question navigator" className="rounded-xl border border-slate-200 bg-white p-4 lg:sticky lg:top-4">
+            {!!missed.length && <button className={button} onClick={() => {
+              setIndex(missed.find(i => i > index) ?? missed[0]);
+              window.scrollTo(0,0);
+            }}>Review mistakes ({missed.length})</button>}
             <details open>
               <summary className="cursor-pointer text-sm font-bold">Questions</summary>
               <div className="mt-3 grid grid-cols-6 gap-1.5">
                 {questions.map((entry, position) => (
-                  <button key={entry.bank?.id ?? position} type="button" aria-current={index === position ? "step" : undefined}
-                    className={`rounded border px-1 py-1.5 text-xs font-semibold ${index === position ? "border-blue-800 bg-blue-800 text-white" : "border-slate-300 text-slate-800 hover:bg-slate-100"}`}
-                    onClick={() => setIndex(position)}>{position + 1}</button>
+                  <button data-state={responses[position]?.status} aria-label={['Question '+(position+1), responses[position]?.status].filter(Boolean).join(' · ')} key={entry.bank?.id ?? position} type="button" aria-current={index === position ? "step" : undefined}
+                    className={`wt-check rounded border px-1 py-1.5 text-xs font-semibold ${index === position ? "border-blue-800 bg-blue-800 text-white" : "border-slate-300 text-slate-800 hover:bg-slate-100"}`}
+                    onClick={() => setIndex(position)}>{position + 1}{responses[position]?.status === "Incorrect" ? " ×" : responses[position]?.status === "Correct" ? " ✓" : ""}</button>
                 ))}
               </div>
             </details>

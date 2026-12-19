@@ -17,6 +17,9 @@ import {
   Fish,
 } from "lucide-react";
 import MockExam from "./MockExam";
+import { ChapterProgress } from "./MistakeReview";
+import { progress, type Topic } from "../lib/review";
+import { practiceAnswer } from "../lib/practiceAnswer";
 import { subjects, type PaperQuestion, type Subject } from "@/lib/mockExam";
 import {
   readLog,
@@ -174,7 +177,7 @@ export default function ChapterTestBuilder({
     .sort()
     .reverse();
 
-  const { seen, wrong } = due(log.history);
+  const { seen } = useMemo(() => due(log.history), [log.history]);
   const available = items.filter(
     (r) =>
       r.exam === exam &&
@@ -221,16 +224,49 @@ export default function ChapterTestBuilder({
         (100 * local.reduce((sum, r) => sum + r.correct, 0)) / answers,
       ) + "%"
     : "—";
-  const retry = Array.from(wrong).filter((id) => all.has(id));
-  const weak = new Map<string, string[]>();
-  for (const id of retry) {
-    const r = all.get(id)!;
-    const label = r.question.subject + " · " + r.chapter;
-    if (!weak.has(label)) weak.set(label, []);
-    weak.get(label)!.push(id);
+  const analysis = useMemo(() => progress(log.history, all), [log.history, all]);
+  const retry = analysis.chapters.flatMap(c => c.wrong);
+  const previousMisses = useMemo(() => {
+    if (!session) return new Set<string>();
+    const current = log.history.findIndex(e => e.id === session.id);
+    const previous = current < 0 ? analysis : progress(log.history.slice(current+1), all);
+    return new Set(previous.chapters.flatMap(c=>c.wrong));
+  }, [session, log.history, analysis, all]);
+  const [focusChapter, highlight] = useState<Topic>();
+  const target = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!focusChapter || session || tab !== 0 || !target.current) return;
+    target.current.focus({ preventScroll:true });
+    target.current.scrollIntoView({block:"center",behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+  }, [focusChapter, session, tab]);
+  function practiseChapter(t:Topic) {
+    if(active || !ready) return;
+    const pool=items.filter(r=>r.exam===t.exam && r.question.subject===t.subject &&
+      r.chapter===t.chapter && practiceAnswer(r.question));
+    const unseen=pool.filter(r=>!seen.has(r.id));
+    const n=Math.min(5,unseen.length||pool.length);
+    if(!n)return;
+    play(undefined);
+    switchTab(0);
+    selectExam(t.exam);
+    choose(t.subject);
+    strict(false);
+    setScored(true);
+    selectYear("All years");
+    setFresh(unseen.length>0);
+    selectChapters({...emptySelection(),[t.subject]:[t.chapter]});
+    setCustom(null);
+    setSize(String(n));
+    setTime(String(n*2));
+    highlight({...t});
+  }
+  function retryMisses(ids:string[],label:string) {
+    const subset=ids.filter(id=>all.has(id)).slice(0,30);
+    start(subset,label,subset.length*2);
   }
   function start(ids: string[], title: string, minutes: number) {
     if (!ready || !ids.length || active) return;
+    highlight(undefined);
     play({ id: uid(), ids, title, minutes });
     window.scrollTo(0, 0);
   }
@@ -242,12 +278,14 @@ export default function ChapterTestBuilder({
     start(ids, exam + " · " + label, +time);
   }
   function switchTab(i: number) {
+    highlight(undefined);
     const path=["/","/pyqs","/progress","/paper-archive"][i];
     if(location.hash!=="#"+path) window.history.pushState(null,"","#"+path);
     show(i);
     find("");
   }
   if (session) {
+    const entry = log.history.find(r=>r.id===session.id);
     const questions = session.ids.map((id, i) => ({
       ...all.get(id)!.question,
       question_number: i + 1,
@@ -259,6 +297,17 @@ export default function ChapterTestBuilder({
         minutes={session.minutes}
         title={session.title}
         resume={session.attempt}
+        reviewTools={{
+          bank:all, freshResult:!session.attempt?.submitted, entry, previousMisses,
+          practice:practiseChapter, retry:retryMisses, warning,
+          reflect:(id,reason)=>{
+            if(!entry)return;
+            const reasons={...entry.reasons};
+            if(reason)reasons[id]=reason;
+            else delete reasons[id];
+            save({...log,history:log.history.map(e=>e===entry?{...e,reasons}:e)});
+          },
+        }}
         onKeep={() => {
           const title = prompt("Name this question set", session.title)
             ?.trim()
@@ -451,30 +500,8 @@ export default function ChapterTestBuilder({
                 <RotateCcw size={16} /> Retry {Math.min(30, retry.length)}
               </button>
             </div>
-            {weak.size > 0 && (
-              <details className="panel">
-                <summary>Chapters to revisit · {weak.size}</summary>
-                {Array.from(weak.entries())
-                  .sort((a, b) => b[1].length - a[1].length)
-                  .map(([chapter, ids]) => (
-                    <div key={chapter} className="row">
-                      <span>{chapter}</span>
-                      <button
-                        disabled={!!active || !ready}
-                        onClick={() =>
-                          start(
-                            ids.slice(0, 30),
-                            chapter,
-                            Math.min(60, ids.length * 2),
-                          )
-                        }
-                      >
-                        Retry {Math.min(ids.length, 30)}
-                      </button>
-                    </div>
-                  ))}
-              </details>
-            )}
+            <ChapterProgress chapters={analysis.chapters} corrected={analysis.corrected}
+              practice={practiseChapter} retry={retryMisses} locked={!!active||!ready}/>
             <div className="bar"><h2>Session history</h2>
             {!!local.length && <button onClick={()=>{
               const data=JSON.stringify({version:1,history:local,papers:log.papers||[]},null,2);
@@ -590,9 +617,14 @@ export default function ChapterTestBuilder({
                       const rows = eligible.filter((r) => r.chapter === name),
                         done = rows.filter((r) => seen.has(r.id)).length;
                       const selected = picked.includes(name);
+                      const recommended = selected && focusChapter && focusChapter.chapter===name &&
+                        focusChapter.exam===exam && focusChapter.subject===subject;
+                      const errors=rows.filter(r=>analysis.latest.get(r.id)?.wrong).length;
                       return (
                         <button
                           key={name}
+                          ref={recommended?target:undefined}
+                          data-priority={recommended||undefined}
                           aria-pressed={selected}
                           onClick={() =>
                             pick(
@@ -603,7 +635,9 @@ export default function ChapterTestBuilder({
                           }
                         >
                           <span>
+                            {recommended && <small className="wt-focus">Recommended practice</small>}
                             {name}
+                            {!!errors&&<span className="wt-count">{errors} to retry</span>}
                             {rows.some((r) => r.suggested) && (
                               <p>Includes suggested tags</p>
                             )}

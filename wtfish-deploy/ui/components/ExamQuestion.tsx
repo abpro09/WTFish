@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import Latex from "./Formula";
 import { Fragment, useMemo } from "react";
 import { parseMatching, type MatchTable } from "../lib/matching";
+import { choiceNote } from "../lib/review";
 import { practiceAnswer } from "../lib/practiceAnswer";
 import "./matching.css";
 
@@ -99,6 +100,7 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
   const options = getOptions(question);
   const group = `question-${question.question_number}`;
   const selected = value.split(",");
+  const answer = revealAnswer ? practiceAnswer(question) : undefined;
   function selectOption(key: string) {
     if (!question.multiple) {
       onChange(key);
@@ -116,9 +118,12 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
       {options.length ? (
         <fieldset className="mt-6 min-w-0 space-y-3">
           <legend className="sr-only">{question.multiple ? "Select all correct options" : "Choose one answer"}</legend>
-          {options.map(([key, option]) => (
+          {options.map(([key, option]) => {
+            const note = choiceNote(answer, key, selected.includes(key));
+            return (
             <label
               key={key}
+              data-choice={note ? (note.startsWith("Your") ? "wrong" : "right") : undefined}
               className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 ${selected.includes(key) ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white hover:bg-slate-50"}`}
             >
               <input
@@ -131,10 +136,11 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
               />
               <span className="mt-1 shrink-0 text-sm font-semibold text-slate-700">{key}.</span>
               <span className="min-w-0 flex-1">
+                {note && <strong className="choice-note">{note}</strong>}
                 <Content content={typeof option === "string" ? { text: option, img_url: null } : option} alt={`Option ${key} diagram`} />
               </span>
             </label>
-          ))}
+          );})}
         </fieldset>
       ) : (
         <NumericalBox id={`${group}-answer`} value={value} onChange={onChange} invalid={invalid} />

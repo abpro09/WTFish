@@ -5,7 +5,9 @@ import { Check, ChevronDown, ChevronLeft, Clock, LayoutGrid, UserRound } from "l
 import { useEffect, useRef, useState } from "react";
 
 import ExamQuestion from "@/components/ExamQuestion";
-import {practiceAnswer,formatAnswer} from "@/lib/practiceAnswer";
+import {MistakeReview,type ReviewTools} from "./MistakeReview";
+import {format} from "../lib/review";
+import {practiceAnswer} from "@/lib/practiceAnswer";
 import SaveQuestion from "@/components/SaveQuestion";
 import {
   getOptions, getStatus, getSubject, isCompleteNumber, isTextOnly, scorePaper, statusLabels, subjects,
@@ -45,8 +47,9 @@ function StatusTile({ status, children }: { status: QuestionStatus; children: Re
 }
 
 export default function MockExam({
-  title, questions: paper, minutes = 180, allowTextOnly = false, onBack, resume, onProgress, onRetry, storageWarning,onKeep,kept,
+  title, questions: paper, minutes = 180, allowTextOnly = false, onBack, resume, onProgress, onRetry, storageWarning,onKeep,kept,reviewTools,
 }: {
+  reviewTools?: ReviewTools;
   onKeep?:()=>void; kept?:boolean;resume?: Attempt; onProgress?: (a: Attempt)=>void; onRetry?: ()=>void; storageWarning?: string;
   title: string;
   questions: PaperQuestion[];
@@ -175,7 +178,7 @@ export default function MockExam({
   }
 
   if (attempt.submitted) {
-    return <Results title={title} questions={questions} attempt={attempt} onBack={onBack} onRestart={() => {
+    return <Results tools={reviewTools} title={title} questions={questions} attempt={attempt} onBack={onBack} onRestart={() => {
       if(onRetry)return onRetry();
       setRemaining(duration);
       setPaletteOpen(false);
@@ -233,7 +236,7 @@ export default function MockExam({
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200 px-4 py-3 sm:px-6">
             <h2 id="question-heading" className="text-lg font-bold">Question {question.question_number}</h2>
             <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
-              {getOptions(question).length ? "Single correct" : "Numerical"}
+              {format(question)}
             </span>
           </div>
           <article ref={questionPanel} className="min-w-0 flex-1 break-words px-4 py-5 sm:px-6 lg:overflow-y-auto">
@@ -344,7 +347,8 @@ export default function MockExam({
   );
 }
 
-function Results({ title, questions, attempt, onRestart, onBack }: {
+function Results({ title, questions, attempt, onRestart, onBack, tools }: {
+  tools?: ReviewTools;
   title: string;
   questions: PaperQuestion[];
   attempt: Attempt;
@@ -353,7 +357,7 @@ function Results({ title, questions, attempt, onRestart, onBack }: {
 }) {
   const { total, bySubject } = scorePaper(questions, attempt.responses);
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-10 text-slate-900">
+    <main className="wt-results min-h-screen bg-slate-100 px-4 py-10 text-slate-900">
       <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <p className="text-sm font-semibold text-blue-800">{title}</p>
         <h1 className="mt-2 text-3xl font-bold">Test results</h1>
@@ -391,17 +395,7 @@ function Results({ title, questions, attempt, onRestart, onBack }: {
           {onBack ? <button type="button" className={neutral} onClick={onBack}>Create another test</button> : <Link href="/paper-archive" className={neutral}>Back to papers</Link>}
           <button type="button" className={primary} onClick={onRestart}>Retake test</button>
         </div>
-        <h2 className="mt-8 mb-3 text-lg font-bold">Review answers</h2>
-        {questions.map((q,i)=>{
-          const answer=practiceAnswer(q)
-          const saved=attempt.responses[i]?.saved
-          return <details key={i} className="border-t py-3 break-words">
-            <summary className="cursor-pointer font-semibold">Q{i+1} · {q.subject} · {saved||'Skipped'} · Key {answer?formatAnswer(answer):'Unavailable'}</summary>
-            <p className="mb-3 text-xs text-slate-500">{q.source}</p>
-            <fieldset className="min-w-0" disabled><ExamQuestion revealAnswer question={q} value={saved||''} onChange={()=>{}}/></fieldset>
-            <SaveQuestion question={q}/>
-          </details>
-        })}
+        <MistakeReview questions={questions} attempt={attempt} tools={tools}/>
       </section>
     </main>
   );

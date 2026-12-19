@@ -29,6 +29,7 @@ export type Entry = {
   skipped: number; ungraded?: number;
   path?: string;
   mistakes?: string[];
+  reasons?: Record<string, import("./review").Reason>;
   result?: Attempt;
   seen?: string[];
 };

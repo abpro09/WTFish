@@ -1,0 +1,92 @@
+.wt-results,.wt-reminder{color-scheme:light;overflow-wrap:anywhere}
+.wt-review{margin-top:26px;border-top:1px solid #dbe3ed;padding-top:20px;color:#142948;font-size:14px;line-height:1.55}
+.wt-review :is(h2,h3),.wt-reminder h2{font-size:21px;font-weight:740;letter-spacing:-.035em;line-height:1.22}
+.wt-review h3{font-size:17px;margin:22px 0 4px}
+.wt-review .wt-muted,.wt-subject{color:#526079;font-size:13px;margin:5px 0}
+.wt-title,.wt-line,.wt-actions,.wt-tabs,.wt-pair,.wt-kicker,.wt-formats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wt-title{justify-content:space-between}
+.wt-title strong{color:#214aa0;font-variant-numeric:tabular-nums}
+.wt-formats{margin:16px 0;align-items:stretch}
+.wt-formats div{flex:1 1 158px;padding:12px;background:#f2f6fb;border-radius:10px}
+.wt-formats span{display:block;font-size:12px;color:#445570;margin-top:3px}
+.wt-actions{margin:12px 0 0}
+.wt-review .wt-actions button,.wt-reminder .wt-actions button,.wt-tabs button,.wt-more,.wt-close{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #c9d6e7;border-radius:9px;
+ background:#fff;color:#174192;font-size:13px;font-weight:650;line-height:1.35;min-height:40px;padding:9px 13px}
+.wt-review .wt-actions button:hover,.wt-reminder .wt-actions button:hover,.wt-tabs button:hover,.wt-more:hover{background:#edf4ff}
+:is(.wt-review,.wt-reminder) .wt-actions button.wt-main,.wt-tabs button[aria-pressed=true]{color:#fff;background:#1e40af;border-color:#1e40af}
+:is(.wt-review,.wt-reminder) .wt-actions button.wt-main:hover,.wt-tabs button[aria-pressed=true]:hover{background:#172e82}
+:is(.wt-reminder,.wt-review) :focus-visible{outline:3px solid #3f6bea;outline-offset:3px}
+.wt-breakdown{margin-top:12px;border:1px solid #dbe3ed;border-radius:14px}
+.wt-breakdown article{padding:13px 16px}
+.wt-breakdown article+article{border-top:1px solid #dbe3ed}
+.wt-subject{margin-top:0;font-weight:550;font-size:12px}
+.wt-bar{height:6px;background:#dbe3ed;border-radius:8px;display:flex;overflow:hidden;margin-top:9px}
+.wt-bar i{background:#138365}
+.wt-bar i+i{background:#d5464d}
+.wt-more{border:none;padding-left:2px;text-align:left}
+.wt-list{margin-top:30px;scroll-margin-top:16px}
+.wt-tabs{margin:12px 0 16px;gap:6px}
+.wt-tabs button{border-radius:22px;font-size:12px;padding:7px 11px;min-height:36px}
+.wt-tabs>b{flex-basis:100%}
+.wt-answer{margin-bottom:10px;--ink:#475569;--tint:#f4f6fa;border:1px solid #dbe3ed;border-left:4px solid var(--ink);border-radius:12px;min-width:0}
+.wt-answer[data-state=Incorrect]{--ink:#ad2336;--tint:#fff3f3;border-color:#f6c6c9;border-left-color:var(--ink)}
+.wt-answer[data-state=Correct]{--ink:#107455;--tint:#effbf6}
+.wt-answer[data-state=Skipped]{--ink:#945208;--tint:#fff8ea}
+.wt-answer summary{padding:14px 16px;list-style:none;background:var(--tint);border-radius:8px}
+.wt-answer summary::-webkit-details-marker{display:none}
+.wt-line{font-size:12px;font-weight:600}
+.wt-line>b{font-size:15px}
+.wt-line svg{margin-left:auto}
+.wt-answer[open] .wt-line svg{transform:rotate(180deg)}
+.wt-status{background:var(--ink);color:white;padding:2px 9px;border-radius:10px}
+.wt-topic{font-weight:650;margin-top:7px}
+.wt-pair{margin-top:5px;font-size:13px;color:#475569;column-gap:20px}
+.wt-pair b{color:var(--ink);margin-left:3px}
+.wt-pair span+span b{color:#086749}
+.wt-body{padding:12px 16px 16px}
+.wt-body fieldset{min-width:0;margin:12px 0;font-size:16px}
+.wt-body fieldset label{cursor:default}
+.wt-body fieldset input:disabled{opacity:1;color:var(--ink)}
+.wt-advice{color:var(--ink);font-weight:600}
+.wt-unsaved{color:#874410;font-weight:550}
+.wt-reflect{background:#f4f6fb;border-radius:10px;padding:12px;margin:14px 0}
+.wt-reflect .wt-tabs{margin:0}
+.wt-reflect p{margin-top:8px}
+label[data-choice=wrong],.wt-check[data-state=Incorrect]{border-color:#eb909a;background:#fff2f3;color:#a0172f}
+label[data-choice=right],.wt-check[data-state=Correct]{border-color:#64bd9c;background:#effbf5;color:#096344}
+label[data-choice] .choice-note{display:block;font-size:12px;color:#086749;margin-bottom:4px}
+label[data-choice=wrong] .choice-note{color:#a0172f}
+label[data-choice] input{accent-color:#097959}
+label[data-choice=wrong] input{accent-color:#ad2336}
+.wt-reminder{width:min(430px,calc(100% - 28px));max-height:90dvh;margin:auto;border:0;border-radius:20px;
+ padding:26px;background:white;color:#142948;box-shadow:0 30px 80px #14294840}
+.wt-reminder::backdrop{background:rgba(10,22,43,.52)}
+.wt-close{position:absolute;top:10px;right:10px;width:40px;border:none;padding:0;background:transparent;color:#475569}
+.wt-close:hover{background:#edf4ff}
+.wt-kicker{color:#1850ad;font-weight:700;font-size:13px;margin:0 26px 14px 0}
+.wt-reminder h2{font-size:24px}
+.wt-reminder p{line-height:1.5;font-size:14px;margin-top:10px;color:#43536b}
+.wt-reminder .wt-actions{margin-top:18px}
+.wt-reminder label,.studio .wt-history label{display:flex;gap:9px;align-items:center;font-size:13px;margin-top:16px;cursor:pointer}
+.wt-reminder input,.studio .wt-history input{width:16px;height:16px;flex-shrink:0}
+.studio .wt-pattern{border-left:3px solid #7fe9d1;padding:4px 12px;margin-top:15px;font-size:14px}
+.studio .wt-history article{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.studio .wt-history article:first-of-type{border-top:1px solid var(--line);margin-top:16px}
+.studio .wt-history h3{margin:4px 0}
+.studio .wt-history .wt-actions button{border-radius:9px;border:1px solid #514974;padding:10px 14px;min-height:40px;gap:7px}
+.studio .wt-history .wt-actions button:hover{background:#292343}
+.studio .wt-history>button{margin-top:14px}
+.studio .gridlist button[data-priority]{background:#11302f;border-color:#87efd1;box-shadow:0 0 0 3px #87efd12e}
+.studio .gridlist .wt-focus{display:block;letter-spacing:.04em;margin-bottom:5px}
+.studio .wt-count{display:inline-block;color:#ffb3b9;font-size:12px;margin-left:6px}
+@media(max-width:560px){
+ .wt-results{padding:12px 8px 40px}
+ .wt-results>section{padding:16px 12px}
+ .wt-reminder{padding:22px 18px}
+ .wt-answer summary,.wt-body,.wt-breakdown article{padding:12px 10px}
+ .wt-reminder .wt-actions button,.wt-review .wt-actions button{flex:1 1 135px}
+ .wt-body fieldset label[data-choice],.wt-body fieldset label.flex{padding:10px 8px;gap:6px}
+ .wt-results .wt-body fieldset label span{min-width:0}
+ .wt-formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+}

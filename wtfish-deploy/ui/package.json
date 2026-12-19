@@ -12,6 +12,6 @@
   "private": true,
   "scripts": {
     "build": "node bundle.cjs",
-    "test": "node --test mix.test.cjs matching.test.cjs"
+    "test": "node --test mix.test.cjs matching.test.cjs review.test.cjs"
   }
 }
