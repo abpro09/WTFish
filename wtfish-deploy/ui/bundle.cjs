@@ -2,8 +2,10 @@ const esbuild=require('esbuild'),fs=require('fs')
 esbuild.build({
   stdin:{loader:'tsx',resolveDir:__dirname,contents:`
   import {createRoot} from 'react-dom/client';
+  import {enterStudy} from './lib/milestones';
   import Studio from './components/ChapterTestBuilder';
   import Saved from './app/saved-questions/page';
+  if(document.readyState==='complete')enterStudy();else addEventListener('DOMContentLoaded',enterStudy,{once:true});
   const landing=new URLSearchParams(location.search).get('view');
   const views={'practice':'/practice','papers':'/paper-archive','questions':'/pyqs','progress':'/progress','saved':'/saved-questions'};
   if(!location.hash && Object.hasOwn(views,landing)) history.replaceState(null,'',location.pathname+'#'+views[landing]);

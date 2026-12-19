@@ -7,13 +7,14 @@ import type { TaggedQuestion } from "./ChapterTestBuilder";
 
 export function PaperDesk({
   items,
-  openPractice,
+  openPractice,completeOnly,showAll,
   update,
   start,
   locked,
   seen,
 }: {
   items: TaggedQuestion[];
+  completeOnly:boolean;showAll:()=>void;
   openPractice:import('./PracticePlan').OpenPractice;
   update: (rows: TaggedQuestion[]) => void;
   start: (ids: string[], title: string, minutes: number) => void;
@@ -54,6 +55,7 @@ export function PaperDesk({
   const years = Array.from(new Set(papers.map((p) => String(p.year))));
   const visible = papers.filter(
     (p) =>
+      (!completeOnly||(p.exam==='JEE Main'&&p.year>=2025&&p.rows.length===75&&p.rows.every(r=>r.question.practice_answer))) &&
       (year === "All years" || String(p.year) === year) &&
       (exam === "All exams" || p.exam === exam) &&
       p.title.toLowerCase().includes(filter.toLowerCase().trim()),
@@ -168,7 +170,7 @@ export function PaperDesk({
       </details>
       <div className="layout">
         <section>
-          <div className="pair filters">
+          {completeOnly?<div className="resume"><div><h2>Full JEE Main papers</h2><p>2025–26 · 75 scored questions · 180 minutes</p></div><button onClick={showAll}>Show all papers</button></div>:<div className="pair filters">
             <select
               aria-label="Exam"
               value={exam}
@@ -193,7 +195,7 @@ export function PaperDesk({
                 <option key={s}>{s}</option>
               ))}
             </select>
-          </div>
+          </div>}
           <label className="search">
             <input
               placeholder="Search year, date, shift or paper"
@@ -242,7 +244,7 @@ export function PaperDesk({
                   )
                 }
               >
-                Take set →
+                {completeOnly?"Take full paper →":"Take set →"}
               </button>
             </article>
           ))}

@@ -1,0 +1,52 @@
+import type {PracticeLog} from './solo';
+import type {PaperQuestion} from './mockExam';
+export type Flag='Guessed'|'Couldn’t start';
+export type Draft={value:string;checked?:boolean;missed?:boolean;stuck?:boolean};
+export type SessionPlan={title:string;ids:string[];index:number;drafts:Record<number,Draft>;chapter:boolean};
+const resumeKey='wtfish.resume.v1';
+export function readPlan():SessionPlan|undefined{
+  try{
+    const p=JSON.parse(localStorage.getItem(resumeKey)||'null');
+    if(!p||!Array.isArray(p.ids)||!p.ids.length||p.ids.length>150||!p.ids.every((id:unknown)=>typeof id==='string')||
+      typeof p.title!=='string'||!Number.isInteger(p.index)||p.index<0||p.index>=p.ids.length||
+      !p.drafts||Object.values(p.drafts).some((d:any)=>!d||typeof d.value!=='string'))return;
+    return p;
+  }catch{return}
+}
+export function savePlan(questions:PaperQuestion[],title:string,chapter:boolean,index:number,drafts:SessionPlan['drafts']){
+  const ids=questions.map(q=>q.bank?.id);
+  if(!ids.every(Boolean))return;
+  try{
+    const remaining=ids.map((_,i)=>i).filter(i=>!drafts[i]?.checked);
+    if(!remaining.length)localStorage.removeItem(resumeKey);
+    else {
+      const next=remaining.find(i=>i>=index)??remaining[0];
+      localStorage.setItem(resumeKey,JSON.stringify({ids,title,chapter,drafts,index:next}));
+    }
+  }catch{/* Existing practice storage warning covers unavailable storage. */}
+}
+export function mark(log:PracticeLog,id:string,flag?:Flag):PracticeLog{
+  const flags={...log.flags};
+  if(flag)flags[id]=flag;
+  else delete flags[id];
+  return {...log,flags};
+}
+export function queue(log:PracticeLog,allowed:Map<string,unknown>){
+  const missed:string[]=[],guessed:string[]=[],stuck:string[]=[];
+  const ids=new Set([...Object.keys(log.items),...Object.keys(log.flags||{})]);
+  for(const id of ids){
+    if(!allowed.has(id))continue;
+    const flag=log.flags?.[id];
+    if(flag==='Couldn’t start')stuck.push(id);
+    else if(log.items[id]&&!log.items[id].correct)missed.push(id);
+    else if(flag==='Guessed')guessed.push(id);
+  }
+  // Oldest first so a repeatedly missed item cannot block a large queue.
+  const all=[...missed,...guessed,...stuck].sort((a,b)=>(log.items[a]?.at||0)-(log.items[b]?.at||0)).slice(0,30);
+  const part=(ids:string[],label:string)=>{
+    const n=ids.filter(id=>all.includes(id)).length;
+    return n?n+' '+label:'';
+  };
+  return {ids:all,total:missed.length+guessed.length+stuck.length,
+    label:[part(missed,'missed'),part(guessed,'guessed'),part(stuck,'couldn’t start')].filter(Boolean).join(' + ')};
+}

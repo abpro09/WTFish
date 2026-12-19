@@ -103,3 +103,52 @@ dialog.solo{margin:0;width:100%;height:100dvh;max-height:none;max-width:none;pad
 }
 
 .solo header{position:sticky;top:0;z-index:3}.solo .worked,.solo-result{scroll-margin:76px 0 18px}
+.studio .compact-hero{padding:24px 0 20px;gap:12px}
+.studio .compact-hero h1{font-size:clamp(32px,4vw,46px)}
+.studio .wt-plan{margin-bottom:14px}
+.studio .wt-plan .revision-retry{border-color:#61968f;color:#a4f2df}
+.studio .wt-chapter-solve{padding:8px;background:#244238;color:#93f5d6;border-radius:8px}
+.studio .bank-guide{margin:0 0 10px}
+.studio .bank-card .bar{position:static;background:transparent;margin:0 0 6px;padding:0}
+.studio .bank-card .bar small{flex:1 1 180px}
+.source-row{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-size:13px;color:#51627b}
+.studio .bank-card .source-row{color:#c1c3d6}
+.source-row>span{font-weight:600}
+.studio .bank-card .source-row details,.studio .bank-card .source-row summary{margin:0;color:#c9bbff}
+.source-row details[open]{flex-basis:100%;overflow-wrap:anywhere}
+.source-row summary,.lesson-hint summary,.original-scan summary{cursor:pointer;font-weight:650;color:#244c98;width:fit-content}
+.studio .bank-card details>summary{margin:8px 0;font-size:13px;color:#c9bbff}
+.studio .bank-card details{margin-bottom:10px}
+.question-intro{background:white;border-radius:11px;padding:14px 16px;margin:12px 0 8px;color:#142640;font-size:16px;line-height:1.65;overflow:hidden;max-height:9.5em;overflow-wrap:anywhere;position:relative}
+.question-intro:has(>img){overflow:auto}
+.question-intro img{display:block;min-width:min(100%,420px);max-width:max(100%,540px);width:auto;height:auto}
+.question-intro:not(:has(>img))::after{content:"";position:absolute;inset:auto 0 0;height:10px;background:linear-gradient(transparent,white);pointer-events:none}
+.question-intro>span{display:inline-block;vertical-align:middle;overflow:auto;max-width:100%}
+.studio .wt-item-actions button.cta{padding-inline:25px}
+.studio .bank-card .original-scan summary{color:#244c98}
+.original-scan,.lesson-hint{margin-top:12px;font-size:14px}
+.original-scan[open],.lesson-hint{background:#f3f6fd;padding:10px 14px;border-radius:12px}
+.original-scan>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson-hint{margin-bottom:12px}
+.lesson-hint p{margin:7px 0;color:#304975}
+.solo-question .match-text,.solo-question .katex{font-size:1.06em}
+.common-mistake{margin:14px 0;padding:10px 14px;background:#fff5df;color:#784207;border-radius:10px;font-size:14px}
+.revision-flags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;font-size:13px}
+.revision-flags button{border:1px solid #c7d5ea;padding:8px 12px;min-height:39px;color:#224588;border-radius:20px;font-weight:620}
+.revision-flags button[aria-pressed=true]{border-color:#1e40af;background:#1e40af;color:white}
+.revision-flags span{color:#176954;flex-basis:100%}
+.solo .solo-bottom .solo-primary{justify-content:center}
+@media(max-width:560px){
+ .studio .compact-hero .stats{display:none}
+ .studio .wt-plan-choices button{font-size:13px;padding:10px 12px}
+ .studio .wt-plan-choices .cta{width:100%}
+ .studio .wt-plan-choices{gap:8px}
+ .studio .bank-card .bar small{flex:1 1 120px;font-size:11px}
+ .studio .bank-card .question-intro{padding:10px;font-size:15px}
+ .studio .bank-card .wt-item-actions{gap:9px}
+ .studio .bank-card .wt-item-actions button{font-size:13px}
+ .studio .bank-card .wt-item-actions button.cta{padding-inline:18px}
+ .solo .solo-bottom .solo-primary{flex-grow:1}
+ .revision-flags b{flex-basis:100%}
+ .studio .layout:has(.bank-card)>aside{grid-row:auto}
+}

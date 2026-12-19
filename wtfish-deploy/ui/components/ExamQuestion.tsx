@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import Latex from "./Formula";
 import { Fragment, useId, useMemo } from "react";
 import { parseMatching, type MatchTable } from "../lib/matching";
+import {guide} from '../lib/presentation';
 import { choiceNote } from "../lib/review";
 import { practiceAnswer } from "../lib/practiceAnswer";
 import "./matching.css";
@@ -94,10 +95,12 @@ function MatchExplanation({ question }: { question: PaperQuestion }) {
 }
 
 export default function ExamQuestion({ question, value, onChange, invalid, revealAnswer }: ExamQuestionProps) {
-  const content = question.question_value;
+  const lesson=guide(question);
+  const content=lesson.stem?{text:lesson.stem,img_url:null}:question.question_value;
   const match = useMemo(() => parseMatching(content.text), [content.text]);
   const alt = 'Diagram for question ' + question.question_number;
-  const options = getOptions(question);
+  const original=getOptions(question);
+  const options=original.map(([key,choice],i)=>[key,lesson.options?.[i]??choice] as const);
   const group = `question-${question.question_number}-${useId()}`;
   const selected = value.split(",");
   const answer = revealAnswer ? practiceAnswer(question) : undefined;
@@ -115,6 +118,11 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
       {match && "rows" in match
         ? <MatchingLists table={match} content={content} alt={alt} />
         : <Content content={content} alt={alt} />}
+      {lesson.stem&&<details className="original-scan">
+        <summary>Original scan</summary>
+        <Content content={question.question_value} alt="Original question scan"/>
+        {original.map(([k,o],i)=><div key={k}><b>{k}.</b><Content content={typeof o==='string'?{text:o,img_url:null}:o} alt={'Scanned option '+k+' · '+lesson.options?.[i]}/></div>)}
+      </details>}
       {options.length ? (
         <fieldset className="mt-6 min-w-0 space-y-3">
           <legend className="sr-only">{question.multiple ? "Select all correct options" : "Choose one answer"}</legend>

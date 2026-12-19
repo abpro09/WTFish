@@ -12,9 +12,13 @@ function publish(bank,write){
   const index=Object.create(null);
   const files=Array.from({length:parts},()=>Object.create(null));
   let n=0;
-  for(let i=0;i<5;i++){
-    const content=JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'worked',i+'.json.gz'))));
-    for(const [id,entry] of Object.entries(content)){
+  const lessons=require('./worked/quadratic.json');
+  for(let i=0;i<=5;i++){
+    const content=i===5?lessons:JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'worked',i+'.json.gz'))));
+    // Replace in place so older indexes can still locate existing entries.
+    for(const [id,source] of Object.entries(content)){
+      if(i===5 && Object.hasOwn(index,id))continue;
+      const entry=Object.hasOwn(lessons,id)?lessons[id]:source;
       const q=byId.get(id);
       const [key,text,original]=entry;
       if(!q || !key || !isDeepStrictEqual(key,q.practice_answer) || Object.hasOwn(index,id)

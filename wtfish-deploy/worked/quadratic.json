@@ -1,0 +1,370 @@
+{
+  "nta26:6911211": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Write each product as $(x+k)^2-1$ for $k=1,\\ldots,n$. The average of $(x+k)^2$ must be 5.\nUse the sums of $k$ and $k^2$ to complete the square. This gives $\\left(x+\\frac{n+1}{2}\\right)^2=5-\\frac{n^2-1}{12}$.\nFor this monic quadratic the root gap equals $\\sqrt{D}=2$. Each root is 1 from the centre, so the right side is 1. Hence $n^2-1=48$, giving $n=7$.\nThe smaller root is $\\alpha=-4-1=-5$. Therefore $n+\\alpha=2$ (C).",
+    1
+  ],
+  "nta26:691121151": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "By Viète’s formulas, $\\alpha+\\beta=3$ and $\\alpha+4\\beta=-6$. Subtract to get $\\beta=-3$ and $\\alpha=6$.\nTheir product is $r=-18$. The final pair of roots is $-27,21$.\nThus $-m=(-27)(21)=-567$, giving $m=567$.",
+    1
+  ],
+  "nta26:695278227": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Equality requires $x$ and $x^2-9$ to have the same sign or one to be zero.\nA sign chart for $x(x-3)(x+3)\\ge0$ gives $[-3,0]\\cup[3,\\infty)$.\nThe sum is $9+0+9=18$.",
+    1
+  ],
+  "nta26:695278380": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The discriminant is $-7\\lambda^2-32\\lambda$, so $-32/7\\le\\lambda\\le0$.\nThe sum and product are positive when $\\lambda/(\\lambda+2)>0$. On this interval that requires $\\lambda<-2$.\nThe integers are $-4$ and $-3$, giving two values.",
+    1
+  ],
+  "nta26:695278301": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Division gives $\\alpha+\\beta=3i$. Hence $4\\alpha\\beta=(3i)^2-11=-20$.\nFactor the difference of cubes to get $\\sqrt{11}[(3i)^2-\\alpha\\beta]=-4\\sqrt{11}$.\nSquaring gives $16\\times11=176$.",
+    1
+  ],
+  "nta26:695278306": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The sum of tangents is 2 and their product is $-5$. Thus $\\tan(A+B)=2/(1+5)=1/3$.\nBoth individual cosines are positive, so $\\cos(A+B)=6\\cos A\\cos B>0$. Hence $\\cos(A+B)=3/\\sqrt{10}$.\nThe half-angle identity gives $10(1-3/\\sqrt{10})=10-3\\sqrt{10}$.",
+    1
+  ],
+  "nta26:6911211202": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Put $t=(n-1)^2+1\\ge1$. The product of the roots is $t$ and their sum is $3/t$.\nAt $t=1$ these give $\\alpha=1$ and $\\beta=3$.\nThe sum is $(1-3^{-6})/(1-1/3)=364/243$.",
+    1
+  ],
+  "nta26:8606541128": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The equation becomes $(t-2)(t-3)=0$ for $t=|x-1|$.\nThus $x=1\\pm2$ or $1\\pm3$. The two pairs each sum to 2, giving 4 in total.",
+    1
+  ],
+  "nta26:860654829": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For a monic quadratic, 1 is strictly between its roots exactly when $f(1)<0$.\nHere $f(1)=1+2a+3a+10=5a+11$. Solving gives $a<-11/5$.",
+    1
+  ],
+  "nta26:860654828": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The kth product is $(x+2k-1)^2-1$. Average over $k=1,\\ldots,n$ and use the sums of integers and squares.\nThis yields $(x+n)^2+(n^2-1)/3=11/3$.\nThe root gap is 2, so $(x+n)^2=1$ at either root. Hence $n^2=9$, and $n=3$ gives roots $-4,-2$.",
+    1
+  ],
+  "nta26:444792153": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For $x<-4$, the equation is $x^2+7x-4=0$. Only $(-7-\\sqrt{65})/2$ is in this interval.\nFor $-4\\le x<-2$, it becomes $x^2+x+4=0$. For $x\\ge-2$, it is $x^2+7x+16=0$.\nBoth discriminants are negative. There is one solution in all.",
+    1
+  ],
+  "nta26:860654978": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The squared gap is $(400-144\\lambda)/144=25/9-\\lambda$.\nSo $1/4\\le25/9-\\lambda\\le9/4$, or $19/36\\le\\lambda\\le91/36$.\nThe integers 1 and 2 sum to 3.",
+    1
+  ],
+  "nta26:8606541352": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Let $t=|\\sqrt{x}-3|$. Then $(t-2)(t+\\sqrt3)=0$, so $t=2$.\nThis gives $\\sqrt{x}=1$ or $5$, hence $\\alpha=1,\\ \\beta=25$.\nThe expression equals $5+5=10$.",
+    1
+  ],
+  "nta26:8606541353": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "If A takes $t$ days, B takes $t+24$ days. Their daily rates give $1/t+1/(t+24)=2/45$.\nClearing denominators gives $t^2-21t-540=0$, or $(t-36)(t+15)=0$.\nOnly 36 days is positive.",
+    1
+  ],
+  "nta26:444792530": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For $x<-3$, solve $x^2+4x+1=0$. Only $-2-\\sqrt3$ qualifies.\nFor $-3\\le x<1$, solve $x^2+2x-1=0$. Both $-1\\pm\\sqrt2$ qualify.\nFor $x\\ge1$, $x^2+4x-3$ is positive. The total is 3.",
+    1
+  ],
+  "nta26:444792603": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The two roots of $t^2-at+9=0$ must be positive and distinct.\nFor positive $a$, their sum and product are positive. Distinct real roots require $a^2-36>0$.\nThus $a>6$. The smallest positive integer is 7.",
+    1
+  ],
+  "nta26:444792678": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The factorisation $(x-1)(\\lambda x-3)=0$ gives roots $1,3/\\lambda$. Their product must be positive because $(\\beta-\\alpha)/(\\alpha\\beta)>0$.\nFor these positive roots the difference of the ordered reciprocals is $|1-\\lambda/3|=1/3$.\nThus $\\lambda=2$ or $4$, giving a sum of 6.",
+    1
+  ],
+  "main:m6v43dca": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The closer point changes at $x=1/2$, halfway between $-2$ and 3.\nFor $x\\le-2$, the equation reduces to $(x+2)^2=0$. For $-2<x\\le1/2$, it reduces to $x(x+2)=0$. These give $-2,0$.\nFor $1/2<x<3$, the expression $x^2+4x-1$ is positive. For $x\\ge3$, $x^2+2x+5$ is positive. So exactly two solutions work.",
+    1
+  ],
+  "main:m9e5j26s": [
+    {
+      "kind": "number",
+      "value": 7
+    },
+    "A positive product $9/(1-a)$ requires $a<1$. Then the sum $2(3-a)/(1-a)$ is positive too.\nThe discriminant divided by 4 is $(a-3)^2-9(1-a)=a(a+3)$. It must be nonnegative.\nThis gives $(-\\infty,-3]\\cup[0,1)$, so the requested sum is $2(3)+0+1=7$.",
+    1
+  ],
+  "main:m9fnuqr0": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Read the second term in $Q_n$ as the power of the second root $\\delta$.\nMultiply the first quadratic identity by each root to power 23 and add. This gives $P_{25}+\\sqrt3 P_{24}=16P_{23}$.\nThe second equation similarly gives $Q_{25}-Q_{23}=-3Q_{24}$. The answer is $8-3=5$.",
+    1
+  ],
+  "main:m9dm5ork": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The first equation gives $|x-2|=1$, so $x=1,3$ contribute 10.\nFor $x\\ge3$ the second reduces to $(x-1)^2=0$, giving no valid root. For $x<3$ it becomes $x^2+2x-11=0$. Both roots $-1\\pm2\\sqrt3$ qualify.\nTheir squared sum is $(-2)^2-2(-11)=26$. Together the total is 36.",
+    1
+  ],
+  "main:lv9s20ns": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "For $x<-7$ we get $x^2+7x+16=0$ with negative discriminant.\nFor $-7\\le x<-5$, solve $x^2+3x-12=0$. Only $(-3-\\sqrt{57})/2$ qualifies.\nFor $x\\ge-5$, $(x+3)(x+4)=0$ adds two more roots, giving 3.",
+    1
+  ],
+  "main:lv7v4o4e": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "Put $t=|x+1|$. The equation is $|t^2-1|=5t+1$.\nFor $t<1$ this gives $t(t+5)=0$, hence $t=0$. For $t\\ge1$, $t^2-5t-2=0$ has one admissible positive root.\nThe zero value gives one x and the positive value gives two, so there are 3.",
+    1
+  ],
+  "main:lvb2952b": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Each root satisfies $x^2+\\sqrt2 x=8$. Multiply by $x^8$ and sum for both roots.\nThen $U_{10}+\\sqrt2 U_9=8U_8$, so division by $2U_8$ gives 4.",
+    1
+  ],
+  "main:lv3ve4b4": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "With $t=|x+2|$ the equation is $|t^2-1|-4t+5=0$.\nFor $0\\le t<1$, $6-t^2-4t>0$. For $t\\ge1$, $(t-2)^2=0$.\nSo $x+2=\\pm2$, giving two distinct roots.",
+    1
+  ],
+  "main:1ldo68yjn": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The upward-opening parabola is symmetric about $x=2$. Its value at 2 must be negative and its values at 1 and 3 positive.\nThus $k-8<0$ and $k-6>0$. Only $k=7$ works.",
+    1
+  ],
+  "main:1lh23bm1u": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The absolute value equals $2x-7$, so $x\\ge7/2$.\nUp to 5 the inner quadratic is nonpositive. Solving $x^2-6x+8=0$ gives the valid root 4.\nAbove 5, $x^2-10x+22=0$ gives $5+\\sqrt3$. The sum is $9+\\sqrt3$.",
+    1
+  ],
+  "main:1l5b8b8oc": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The derivative is $7(x^6-1)$. The polynomial increases up to $-1$, decreases until 1 and then increases.\nThe values at $-1$ and 1 are 4 and $-8$. With opposite infinite limits, there is exactly one crossing on each of these three intervals.",
+    1
+  ],
+  "main:1l6hxh4o8": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "By Viète’s relations the sum is $a-3$ and the product is $1-2a$.\nThe sum of squares is $(a-3)^2-2(1-2a)=(a-1)^2+6$. The minimum is 6 at $a=1$, where both roots are real.",
+    1
+  ],
+  "main:1l6gj9sdd": [
+    {
+      "kind": "number",
+      "value": 272
+    },
+    "The first equation is $(px-q)^2+(qx-r)^2=0$. A real common root therefore gives $q=px$ and $r=px^2$.\nThe other polynomial has roots 2 and $-4$. Using 2 would make the signs the same, so take $-4$.\nThen $(q^2+r^2)/p^2=x^2+x^4=16+256=272$.",
+    1
+  ],
+  "main:1l6kihzs6": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Write $t=\\log_3 5$, so $5=3^t$ and $\\log_5 3=1/t$. The exponential terms cancel in each pair.\nThe original roots sum to 5 with product $-3$. Since $1/\\beta=-\\alpha/3$, the new roots are $2\\alpha/3,2\\beta/3$.\nTheir sum is $10/3$ and product $-4/3$. The equation is $3x^2-10x-4=0$.",
+    1
+  ],
+  "main:1l57o4z2c": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The derivative $4(x^3-1)$ is negative for $x<1$ and positive for $x>1$.\nThe minimum is $f(1)=-2$. The function tends to positive infinity at both ends, so it crosses zero twice.",
+    1
+  ],
+  "main:1l5vz0zg9": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The factor $x^2+3x+5$ is always positive. Use the signs of $x+2$ and $-(x-1)(x-2)$ to get $S_1=(-\\infty,-2]\\cup(1,2)$.\nWith $t=3^x$, the second inequality is $(t-3)(t-9)\\le0$. Thus $S_2=[1,2]$, adding both endpoints to the union.",
+    1
+  ],
+  "main:1krw18wj6": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Put $t=e^x>0$. The nonzero coefficients of the polynomial in t have signs $+,-,-,-,+,+$.\nDescartes’ rule of signs allows at most two positive roots. At 0 the polynomial is 1, at 1 it is negative, and it tends to positive infinity.\nThere is one root in each of $(0,1)$ and $(1,\\infty)$. Each gives exactly one real x.",
+    1
+  ],
+  "main:1ktg0otbe": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Let $u=3x^2+4x+2=3(x+2/3)^2+2/3$. The equation factors into $(u+1-u)(u+1-ku)=0$.\nThus $k=1+1/u$. Since $u\\ge2/3$, the range is $(1,5/2]$.",
+    1
+  ],
+  "main:NjnfwqqKfFebUKmJODjgy2xukf44aor4": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "At 0 the value is 2, and at 1 it is $(\\lambda-1)(\\lambda-3)$. Opposite signs give one root inside for $1<\\lambda<3$.\nAt 3 the roots are 1 and $1/5$, so include 3. At 1 the double root is 1, which is excluded.\nThe other double-root case, $\\lambda=-1$, gives $-1$. The set is $(1,3]$.",
+    1
+  ],
+  "main:mSNXXAHDAMqkcYrI59bPZ": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Evaluate at the interval boundaries. The values are $c-4$, $c-24$ and $4c-49$.\nTwo sign changes require $49/4<c<24$. The reverse sign pattern is impossible.\nThe integers 13 through 23 give 11 possibilities.",
+    1
+  ],
+  "main:lSuu3w2TzzwpoG1q7SqED": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The quadratic $2x^2+3x+4$ has discriminant $9-32<0$, so its roots form a nonreal conjugate pair.\nA real-coefficient quadratic sharing one of them must share both. Its coefficients must therefore be proportional to $2,3,4$.",
+    1
+  ]
+}

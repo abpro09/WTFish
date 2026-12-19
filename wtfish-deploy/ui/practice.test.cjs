@@ -34,3 +34,66 @@ test('untimed checking uses the same multi-select and range keys as tests',()=>{
   assert.equal(check({kind:'range',min:1,max:3},'3'),true);
   assert.equal(check({kind:'range',min:1,max:3},'3.1'),false);
 });
+
+const flow={};
+const bundle=buildSync({
+  stdin:{contents:"export * from './lib/revision';export * from './lib/milestones'",resolveDir:__dirname},
+  bundle:true,platform:'node',format:'cjs',write:false
+});
+new Function('module','require',bundle.outputFiles[0].text)(flow,require);
+const {mark,queue,signals,savePlan,readPlan}=flow.exports;
+test('a correct guess, a miss and a skipped start each appear once, then clear on correction',()=>{
+  const id=prism.bank.id;
+  const allowed=new Map([[id,true],['guess',true],['stuck',true]]);
+  let log=mark(checked(empty,prism,'-45',1),id,'Guessed');
+  log=mark(checked(log,{...prism,bank:{id:'guess'}},'45',2),'guess','Guessed');
+  log=mark(mark(log,'stuck','Couldn’t start'),'removed','Guessed');
+  assert.deepEqual(queue(log,allowed),{ids:['stuck',id,'guess'],total:3,label:'1 missed + 1 guessed + 1 couldn’t start'});
+  for(const key of allowed.keys())log=checked(log,{...prism,bank:{id:key}},'45',3);
+  assert.equal(queue(log,allowed).total,0);
+});
+test('resume restores a draft and the first unfinished question and clears at completion',t=>{
+  let store;
+  global.localStorage={getItem:()=>store,setItem:(_,v)=>store=v,removeItem:()=>store=undefined};
+  t.after(()=>delete global.localStorage);
+  const questions=[prism,{bank:{id:'second'}}];
+  const drafts={0:{value:'45',checked:true},1:{value:'1'}};
+  savePlan(questions,'Optics',true,0,drafts);
+  assert.equal(readPlan().index,1);
+  assert.deepEqual(readPlan().drafts,drafts);
+  drafts[1].checked=true;
+  savePlan(questions,'Optics',true,1,drafts);
+  assert.equal(readPlan(),undefined);
+  store='invalid';
+  assert.equal(readPlan(),undefined);
+});
+test('only the first check and a later visit with a retry in seven days are counted',()=>{
+  const day=86400000, t=new Date(2026,5,1,12).getTime(),visit={joined:t-1};
+  assert.deepEqual(signals(visit,t-1,t,false),['First answer checked']);
+  assert.deepEqual(signals(visit,t+1,t+2,true),[]);
+  assert.deepEqual(signals(visit,t-1,t+day,true),[]);
+  assert.deepEqual(signals(visit,t+day,t+day,false),[]);
+  assert.deepEqual(signals({...visit},t+8*day,t+8*day,true),[]);
+  assert.deepEqual(signals(visit,t+day,t+day,true),['Retry within seven days']);
+  assert.deepEqual(signals(visit,t+2*day,t+2*day,true),[]);
+});
+test('all transcribed quadratics have steps, hints, mistakes and renderable maths',()=>{
+  const lessons=require('./lib/quadratic.json');
+  const worked=require('../worked/quadratic.json');
+  const katex=require('katex');
+  const q1=lessons['nta26:6911211'];
+  assert.deepEqual(q1.options,['0','1','2','3']);
+  assert.deepEqual(worked['nta26:6911211'][0].value,['C']);
+  const check=s=>{
+    assert.equal(s.split('$').length%2,1);
+    for(const [,tex] of s.matchAll(/\$([^$]+)\$/g))
+      assert.match(katex.renderToString(tex,{strict:false}),/<math/);
+  };
+  assert.equal(Object.values(lessons).filter(r=>r.stem).length,17);
+  for(const [id,lesson] of Object.entries(lessons)){
+    if(lesson.review){check(lesson.review);assert.ok(!worked[id]);continue}
+    assert.ok(lesson.stem&&lesson.mistake&&lesson.hint&&worked[id],id);
+    [lesson.stem,...(lesson.options||[])].forEach(check);
+  }
+  for(const [,steps] of Object.values(worked))check(steps);
+});

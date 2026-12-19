@@ -1,10 +1,11 @@
 import {useEffect,useState} from 'react';
+import {mark,type Flag} from './revision';
 import {practiceAnswer} from './practiceAnswer';
 import {outcome, type Reason} from './review';
 import type {PaperQuestion} from './mockExam';
 
 export type RecordItem={ at:number; correct:boolean; misses:number; value:string; reason?:Reason };
-export type PracticeLog={name:string;goal:number;items:Record<string,RecordItem>};
+export type PracticeLog={name:string;goal:number;flags?:Record<string,Flag>;items:Record<string,RecordItem>};
 const storage='wtfish.practice.v1';
 const changed='wtfish-practice';
 const empty:PracticeLog={name:'',goal:5,items:{}};
@@ -21,7 +22,7 @@ export function checked(log:PracticeLog,q:PaperQuestion,value:string,at:number):
   const correct=outcome(q,{saved:value})==='Correct';
   const prev=log.items[id];
   const current={at,value,correct,misses:(prev?.misses||0)+(correct?0:1),reason:correct?undefined:prev?.reason};
-  return {...log,items:{...log.items,[id]:current}};
+  return {...mark(log,id),items:{...log.items,[id]:current}};
 }
 export function useSolo(){
   const [log,set]=useState(empty);

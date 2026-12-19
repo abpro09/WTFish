@@ -162,3 +162,27 @@ test('worked steps are separate from questions, indexed once, and attached to th
   for(const id of ['main:m6rp5p6o','main:m6rp6k75','main:m9e5j3sx','nta26:6911211','advanced-2026-p2:1'])
     assert.ok(seen.has(id));
 });
+
+test('quadratic practice overlays preserve the original option positions and match the chapter',()=>{
+  const guides=require('./ui/lib/quadratic.json');
+  const overlay=require('./worked/quadratic.json');
+  const chapter=questions.get('nta26:6911211').bank.chapter;
+  const index=JSON.parse(fs.readFileSync(path.join(dir,'worked/index.json'),'utf8'));
+  const group=rows.filter(r=>r.exam==='JEE Main'&&r.chapter===chapter);
+  assert.equal(group.length,174);
+  for(const {id,question} of group){
+    if(id.startsWith('nta26:')){
+      assert.ok(guides[id]?.stem);
+      assert.deepEqual(Object.keys(question.options),['A','B','C','D']);
+      assert.equal(guides[id].options.length,4);
+      assert.ok(Object.values(question.options).every(o=>o.img_url));
+      assert.deepEqual(overlay[id][0],question.practice_answer);
+    }
+    assert.equal(Number.isInteger(index[id]),!guides[id]?.review,id);
+  }
+  for(const [id,entry] of Object.entries(overlay)){
+    assert.equal(questions.get(id).bank.chapter,chapter);
+    const output=JSON.parse(fs.readFileSync(path.join(dir,'worked',index[id]+'.json'),'utf8'));
+    assert.deepEqual(output[id],entry);
+  }
+});

@@ -1,0 +1,195 @@
+{
+  "nta26:6911211": {
+    "stem": "Let $\\alpha,\\ \\alpha+2,\\ \\alpha\\in\\mathbb{Z}$, be the roots of the quadratic equation $x(x+2)+(x+1)(x+3)+(x+2)(x+4)+\\cdots+(x+n-1)(x+n+1)=4n$ for some $n\\in\\mathbb{N}$. Then $n+\\alpha$ is equal to",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "hint": "What does a gap of 2 between the roots tell you about the discriminant?",
+    "mistake": "The smaller root is α. The centre of the two roots is α + 1."
+  },
+  "nta26:691121151": {
+    "stem": "Let $\\alpha,\\beta$ be the roots of the equation $x^2-3x+r=0$, and $\\frac{\\alpha}{2},2\\beta$ be the roots of the equation $x^2+3x+r=0$. If the roots of the equation $x^2+6x=m$ are $2\\alpha+\\beta+2r$ and $\\alpha-2\\beta-\\frac{r}{2}$, then $m$ is equal to",
+    "options": [
+      "−135",
+      "−567",
+      "135",
+      "567"
+    ],
+    "hint": "Use the sums of roots of the first two quadratics to obtain two linear equations.",
+    "mistake": "The constant term of the last equation is −m."
+  },
+  "nta26:695278227": {
+    "stem": "If the set of all solutions of $|x^2+x-9|=|x|+|x^2-9|$ is $[\\alpha,\\beta]\\cup[\\gamma,\\infty)$, then $(\\alpha^2+\\beta^2+\\gamma^2)$ is equal to",
+    "options": [
+      "9",
+      "18",
+      "36",
+      "72"
+    ],
+    "hint": "When does the absolute value of a sum equal the sum of absolute values?",
+    "mistake": "Keep all three boundary points. Equality also holds if one term is zero."
+  },
+  "nta26:695278380": {
+    "stem": "If the quadratic equation $(\\lambda+2)x^2-3\\lambda x+4\\lambda=0$, $\\lambda\\ne-2$, has two positive roots, then the number of possible integral values of $\\lambda$ is",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "hint": "Check the discriminant, the sum and the product of the roots together.",
+    "mistake": "Dividing by λ + 2 without considering its sign can eliminate both answers."
+  },
+  "nta26:695278301": {
+    "stem": "Let $a,b\\in\\mathbb{C}$. Let $\\alpha,\\beta$ be the roots of the equation $x^2+ax+b=0$. If $\\beta-\\alpha=\\sqrt{11}$ and $\\beta^2-\\alpha^2=3i\\sqrt{11}$, then $(\\beta^3-\\alpha^3)^2$ is equal to",
+    "options": [
+      "160",
+      "176",
+      "194",
+      "187"
+    ],
+    "hint": "Divide the difference of squares by the difference of the roots.",
+    "mistake": "The square of 3i is −9."
+  },
+  "nta26:695278306": {
+    "stem": "Let $\\tan A,\\tan B$, where $A,B\\in(-\\frac{\\pi}{2},\\frac{\\pi}{2})$, be the roots of the quadratic equation $x^2-2x-5=0$. Then $20\\sin^2\\left(\\frac{A+B}{2}\\right)$ is equal to",
+    "options": [
+      "$10+\\sqrt{10}$",
+      "$10-2\\sqrt{10}$",
+      "$10-3\\sqrt{10}$",
+      "$10-\\sqrt{10}$"
+    ],
+    "hint": "Use the sum and product of the roots in the tangent addition formula.",
+    "mistake": "Determine the sign of the cosine before taking the square root."
+  },
+  "nta26:6911211202": {
+    "stem": "Consider the quadratic equation $(n^2-2n+2)x^2-3x+(n^2-2n+2)^2=0$, $n\\in\\mathbb{R}$. Let $\\alpha$ be the minimum value of the product of its roots and $\\beta$ be the maximum value of the sum of its roots. Then the sum of the first six terms of the G.P., whose first term is $\\alpha$ and the common ratio is $\\frac{\\alpha}{\\beta}$, is",
+    "options": [
+      "$\\frac{61}{37}$",
+      "$\\frac{121}{81}$",
+      "$\\frac{364}{243}$",
+      "$\\frac{1093}{729}$"
+    ],
+    "hint": "Complete the square in the coefficient of x² first.",
+    "mistake": "The sixth term uses the fifth power of the common ratio."
+  },
+  "nta26:8606541128": {
+    "stem": "The sum of all the roots of the equation $(x-1)^2-5|x-1|+6=0$, is",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "1"
+    ],
+    "hint": "Use the nonnegative variable t = |x − 1|.",
+    "mistake": "Each positive value of t gives two values of x."
+  },
+  "nta26:860654829": {
+    "stem": "Let $\\alpha$ and $\\beta$ be the roots of the quadratic equation $x^2+2ax+(3a+10)=0$ such that $\\alpha<1<\\beta$. Then, the set of all possible values of $a$ is",
+    "options": [
+      "$(-\\infty,-\\frac{11}{5})\\cup(5,\\infty)$",
+      "$(-\\infty,-3)$",
+      "$(-\\infty,-2)\\cup(5,\\infty)$",
+      "$(-\\infty,-\\frac{11}{5})$"
+    ],
+    "hint": "Where does an upward-opening parabola lie between its two roots?",
+    "mistake": "The inequality is strict, so exclude a value that makes 1 a root."
+  },
+  "nta26:860654828": {
+    "stem": "The positive integer $n$, for which the solutions of the equation $x(x+2)+(x+2)(x+4)+\\cdots+(x+2n-2)(x+2n)=\\frac{8n}{3}$ are two consecutive even integers, is",
+    "options": [
+      "9",
+      "3",
+      "12",
+      "6"
+    ],
+    "hint": "Rewrite each term as a square minus one. The odd numbers from 1 to 2n − 1 have mean n.",
+    "mistake": "Two consecutive even integers have a gap of 2 and lie 1 on either side of their mean."
+  },
+  "nta26:444792153": {
+    "stem": "The number of distinct real solutions of the equation $x|x+4|+3|x+2|+10=0$ is",
+    "options": [
+      "2",
+      "0",
+      "3",
+      "1"
+    ],
+    "hint": "Break the number line at −4 and −2.",
+    "mistake": "Check every candidate against the interval from which it came."
+  },
+  "nta26:860654978": {
+    "stem": "Let $\\alpha,\\beta$ be the roots of the quadratic equation $12x^2-20x+3\\lambda=0$, $\\lambda\\in\\mathbb{Z}$. If $\\frac12\\le|\\beta-\\alpha|\\le\\frac32$, then the sum of all possible values of $\\lambda$ is",
+    "options": [
+      "1",
+      "6",
+      "4",
+      "3"
+    ],
+    "hint": "Express the squared root gap in terms of the discriminant.",
+    "mistake": "Divide the discriminant by the square of the leading coefficient."
+  },
+  "nta26:8606541352": {
+    "stem": "If $\\alpha$ and $\\beta$ $(\\alpha<\\beta)$ are the roots of the equation $(-2+\\sqrt{3})(|\\sqrt{x}-3|)+(x-6\\sqrt{x})+(9-2\\sqrt{3})=0$, $x\\ge0$, then $\\sqrt{\\frac{\\beta}{\\alpha}}+\\sqrt{\\alpha\\beta}$ is equal to",
+    "options": [
+      "8",
+      "11",
+      "9",
+      "10"
+    ],
+    "hint": "Combine x − 6√x + 9 into a perfect square.",
+    "mistake": "The substitution variable is nonnegative, and you must square the values of √x to recover x."
+  },
+  "nta26:8606541353": {
+    "stem": "A building construction work can be completed by two masons A and B together in 22.5 days. Mason A alone can complete the construction work in 24 days less than mason B alone. Then mason A alone will complete the construction work in",
+    "options": [
+      "42 days",
+      "24 days",
+      "36 days",
+      "30 days"
+    ],
+    "hint": "If A takes t days, how much of the work can each mason do in one day?",
+    "mistake": "Add their daily rates. The faster mason A takes fewer days."
+  },
+  "nta26:444792530": {
+    "stem": "The number of real solutions of the equation $x|x+3|+|x-1|-2=0$ is",
+    "options": [
+      "5",
+      "4",
+      "2",
+      "3"
+    ],
+    "hint": "Use the sign changes at −3 and 1 to split the equation into three quadratics.",
+    "mistake": "Keep the factor x outside the first absolute value."
+  },
+  "nta26:444792603": {
+    "stem": "The smallest positive integral value of $a$, for which all the roots of the equation $x^4-ax^2+9=0$ are real and distinct, is equal to",
+    "options": [
+      "3",
+      "6",
+      "7",
+      "4"
+    ],
+    "hint": "Put t = x² and ask for two distinct positive roots in t.",
+    "mistake": "A zero discriminant produces repeated roots."
+  },
+  "nta26:444792678": {
+    "stem": "If $\\alpha,\\beta$, where $\\alpha<\\beta$, are the roots of the equation $\\lambda x^2-(\\lambda+3)x+3=0$ such that $\\frac1\\alpha-\\frac1\\beta=\\frac13$, then the sum of all possible values of $\\lambda$ is",
+    "options": [
+      "8",
+      "6",
+      "4",
+      "2"
+    ],
+    "hint": "Try x = 1 and factor the quadratic.",
+    "mistake": "The order of the two roots can switch as λ changes."
+  },
+  "main:1l5vz59za": {
+    "review": "The printed condition needs clarification. The discriminant is $\\alpha(\\alpha-24)$. The unconstrained minimum at $\\alpha=9$ is inadmissible, but if equal real roots count, the constrained minimum occurs at $\\alpha=0$. The stored key may assume distinct roots."
+  },
+  "main:pX6k4PzHt3u5DKh2xhfDB": {
+    "review": "The printed interval includes 1. At $m=5$ the roots 1 and 4 both qualify. The stored option excludes 5, so check the original wording before relying on this key."
+  }
+}

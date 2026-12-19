@@ -4,14 +4,20 @@ import {ArrowRight,SlidersHorizontal} from 'lucide-react';
 import {practiceAnswer} from '../lib/practiceAnswer';
 import {assigned,topic,topicId,studyTip,reasons,type Topic} from '../lib/review';
 import {solutionIndex} from './WorkedSolution';
+import {queue,readPlan,type SessionPlan} from '../lib/revision';
 import {useSolo} from '../lib/solo';
 import type {TaggedQuestion} from './ChapterTestBuilder';
 
-export type OpenPractice=(items:TaggedQuestion[],title:string)=>void;
-export default function PracticePlan({all,retry,open,full,locked}:{
+export type OpenPractice=(items:TaggedQuestion[],title:string,chapter?:boolean,resume?:SessionPlan,review?:boolean)=>void;
+export default function PracticePlan({all,retry,open,full,locked,home,chapters,papers}:{
+  home:boolean;chapters:()=>void;papers:()=>void;
   all:Map<string,TaggedQuestion>;retry:string[];open:OpenPractice;full:boolean;locked:boolean;
 }){
   const {log,update,warning}=useSolo();
+  const pending=readPlan();
+  const resume=pending&&pending.ids.every(id=>all.has(id))?pending:undefined;
+  const revision=queue(log,all);
+  const revisit=(items:TaggedQuestion[],title:string)=>open(items,title,false,undefined,true);
   const [edit,configure]=useState(false);
   const [busy,wait]=useState(false);
   const live=useRef(true);
@@ -43,7 +49,7 @@ export default function PracticePlan({all,retry,open,full,locked}:{
     const candidates=preferred.length?preferred:fresh;
     const solved=candidates.filter(r=>Number.isInteger(available?.[r.id]));
     const pool=solved.length?solved:candidates;
-    const n=Math.min(5,Math.max(1,log.goal-done),pool.length);
+    const n=Math.min(5,pool.length);
     const selected:TaggedQuestion[]=[];
     // Pick across subjects when a student has no history yet.
     for(let i=0;i<n;i++){
@@ -52,7 +58,7 @@ export default function PracticePlan({all,retry,open,full,locked}:{
       const r=options[Math.floor(Math.random()*options.length)];
       selected.push(r);pool.splice(pool.indexOf(r),1);
     }
-    if(selected.length)open(selected,preferred.length?label:'Mixed PYQs');
+    if(selected.length)open(selected,preferred.length?label:'Mixed PYQs',!!preferred.length);
     else open(rows.slice(-5),'Revisit earlier questions');
   }
   const top=priority?.misses[0];
@@ -79,7 +85,7 @@ export default function PracticePlan({all,retry,open,full,locked}:{
       <div>
         <h2>{priority?'Revisit '+label:focus&&assigned(focus)?'Keep going with '+label:'Solve one question at a time'}</h2>
         <p>{priority?priority.t.exam+' · '+priority.t.subject+' · '+priority.misses.length+(focusCount?' of '+focusCount:'')+' missed in '+(misses.length?'untimed practice':'timed tests')+'.':
-          'Pick any PYQ and check your answer when you’re ready.'}</p>
+          'Check your answer, see the steps and retry anything you guessed.'}</p>
         {full&&focus&&assigned(focus)&&<p>{reason?reasons[reason]:studyTip(focus)}</p>}
       </div>
       <div className="wt-goal">
@@ -89,14 +95,18 @@ export default function PracticePlan({all,retry,open,full,locked}:{
       </div>
     </div>
     <div className="wt-plan-choices">
-      <button className="cta" disabled={locked||busy} onClick={next}>{busy?'Finding PYQs…':!rows.length&&!priority?'Start practice':priority?'Practise similar PYQs':'Continue practice'} <ArrowRight size={16}/></button>
-      {!!misses.length&&<button disabled={locked} onClick={()=>open(misses.slice(0,30),'Practice mistakes')}>Retry practice mistakes ({Math.min(misses.length,30)})</button>}
-      {!!testMisses.length&&<button disabled={locked} onClick={()=>open(testMisses.slice(0,30),'Test mistakes · Untimed')}>Practise test mistakes ({Math.min(testMisses.length,30)})</button>}
+      {resume&&<button className="cta" disabled={locked} onClick={()=>open(resume.ids.map(id=>all.get(id)!),resume.title,resume.chapter,resume)}>
+        Continue {resume.title} · Question {resume.index+1} of {resume.ids.length} <ArrowRight size={16}/>
+      </button>}
+      <button className={!resume?"cta":undefined} disabled={locked||busy} onClick={next}>{busy?'Finding PYQs…':priority?'Practise similar PYQs':'Practice 5 PYQs'} <ArrowRight size={16}/></button>
+      {home&&<><button onClick={chapters}>Choose a chapter</button><button onClick={papers}>Take a full paper</button></>}
+      {!!revision.ids.length&&<button className="revision-retry" disabled={locked} onClick={()=>revisit(revision.ids.map(id=>all.get(id)!),'Revision')}>Retry {revision.label}</button>}
+      {!!testMisses.length&&<button disabled={locked} onClick={()=>revisit(testMisses.slice(0,30),'Test mistakes · Untimed')}>Practise test mistakes ({Math.min(testMisses.length,30)})</button>}
       {!full&&<a href="#/practice">Browse PYQs →</a>}
     </div>
     {warning&&<p role="alert">{warning}</p>}
     {full&&!!rows.length&&<>
-      <p className="wt-plan-counts">{rows.length} practised · {misses.length} to revisit · {rows.filter(r=>log.items[r.id].correct&&log.items[r.id].misses).length} corrected</p>
+      <p className="wt-plan-counts">{rows.length} practised · {revision.total} to revisit · {rows.filter(r=>log.items[r.id].correct&&log.items[r.id].misses).length} corrected</p>
       {misses.length>0&&groups.size>0&&<details><summary>Practice by chapter</summary>
         {Array.from(groups.values()).sort((a,b)=>b.misses.length-a.misses.length).map(group=>{
           const bad=group.misses;
@@ -105,7 +115,7 @@ export default function PracticePlan({all,retry,open,full,locked}:{
             <div><b>{group.t.chapter}</b><p>{group.t.exam} · {group.t.subject}</p>
               <p>{bad.length} to revisit · {repeated} missed more than once</p>
               <p>{studyTip(group.t)}</p></div>
-            <button disabled={locked} onClick={()=>open(bad.slice(0,30),group.t.chapter)}>Retry {Math.min(30,bad.length)}</button>
+            <button disabled={locked} onClick={()=>revisit(bad.slice(0,30),group.t.chapter)}>Retry {Math.min(30,bad.length)}</button>
           </div>
         })}
       </details>}
@@ -114,7 +124,7 @@ export default function PracticePlan({all,retry,open,full,locked}:{
           <div><b>{r.chapter}</b><p>{r.paper} · Q{r.question.question_number}</p>
             <p>{log.items[r.id].correct?'Correct':'Incorrect'} · Your answer {log.items[r.id].value} {log.items[r.id].reason&&' · '+log.items[r.id].reason}</p>
           </div>
-          <button disabled={locked} onClick={()=>open([r],'Recent practice')}>Try again</button>
+          <button disabled={locked} onClick={()=>revisit([r],'Recent practice')}>Try again</button>
         </div>)}
       </details>
     </>}

@@ -2,6 +2,9 @@
 import { useEffect, useState, useMemo } from "react";
 import { Check, Plus, Search } from "lucide-react";
 import type { TaggedQuestion } from "./ChapterTestBuilder";
+import {QuestionIntro,Source} from './QuestionIntro';
+import {guide} from '../lib/presentation';
+import {practiceAnswer} from '../lib/practiceAnswer';
 import {solutionIndex} from './WorkedSolution';
 import ExamQuestion from "./ExamQuestion";
 import SaveQuestion from "./SaveQuestion";
@@ -55,7 +58,7 @@ export default function QuestionPicker({
     solutionIndex().then(load).catch(()=>fail(true));
   },[withSteps,steps]);
   const current = useMemo(()=>new Set(items.map((r) => r.id)),[items]);
-  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,r.question.question_value.text].join(' ').toLowerCase()),[items]);
+  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem||r.question.question_value.text].join(' ').toLowerCase()),[items]);
   const picked = ids.filter((id) => current.has(id));
   const chosen = new Set(picked);
   function update(next: string[]) {
@@ -82,6 +85,16 @@ export default function QuestionPicker({
             : (onlyPractice?!practiced[r.id]:!seen.has(r.id)))) &&
       terms.every(q=>searchable[pos].includes(q)),
   );
+  function solve(first:TaggedQuestion){
+    const same=items.filter(r=>r.id!==first.id&&r.exam===first.exam&&r.question.subject===first.question.subject&&
+      r.chapter===first.chapter&&practiceAnswer(r.question)&&(!withSteps||Number.isInteger(steps?.[r.id])));
+    // Search can identify just one question. Continue within the chapter even when that search was an ID.
+    const start=items.indexOf(first);
+    const after=new Set(items.slice(start+1).map(r=>r.id));
+    const score=(r:TaggedQuestion)=>(practiced[r.id]?8:0)+(r.question.bank?.year===first.question.bank?.year?0:4)+(after.has(r.id)?0:2)+(seen.has(r.id)?1:0);
+    same.sort((a,b)=>score(a)-score(b));
+    openPractice([first,...same.slice(0,9)],first.chapter,true);
+  }
   const last = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
   const index = Math.min(page, last);
   const rows = matches.slice(index * pageSize, index * pageSize + pageSize);
@@ -131,7 +144,7 @@ export default function QuestionPicker({
   return (
     <div className={onlyPractice?"wt-browse":"layout"}>
       <section>
-        {onlyPractice&&<h2>Pick a question</h2>}
+        <p className="bank-guide">Solve at your own pace. Check your answer for feedback and available steps.</p>
         <label className="search">
           <Search size={18} />
           <input
@@ -175,7 +188,7 @@ export default function QuestionPicker({
           </button>}
         </div>
         {rows.map((r) => (
-          <article key={r.id} className="panel item">
+          <article key={r.id} className="panel item bank-card">
             <div className="bar">
               <small>
                 {r.question.subject} · {r.chapter}
@@ -206,11 +219,12 @@ export default function QuestionPicker({
                 )}
               </button>}
             </div>
-            <p>
-              {r.question.source} {!r.question.practice_answer && typeof r.question.correct_answer!=="number" ? " · Ungraded" : ""} {seen.has(r.id) ? " · Test attempted" : ""} {practiced[r.id]?(practiced[r.id].correct?' · Practice correct':' · Practice mistake'):''}
-            </p>
+            <Source q={r.question}/>
+            <QuestionIntro q={r.question}/>
+            <p>{!practiceAnswer(r.question)?'Ungraded ':''}{seen.has(r.id)?'Test attempted ':''}
+              {practiced[r.id]?(practiced[r.id].correct?'Practice correct':'Practice mistake'):''}</p>
             <details>
-              <summary>Preview question</summary>
+              <summary>Full preview</summary>
               <div className="rounded-xl bg-white p-4 text-slate-900 [color-scheme:light]">
                 <fieldset disabled>
                   <ExamQuestion
@@ -223,17 +237,14 @@ export default function QuestionPicker({
               </div>
             </details>
             <div className="wt-item-actions">
-            <button className="cta" disabled={locked} onClick={()=>{
-              const start=matches.indexOf(r);
-              openPractice(matches.slice(start,start+pageSize),r.exam+' · Question bank');
-            }}>Practise now</button>
+            <button className="cta" disabled={locked} onClick={()=>solve(r)}>Solve</button>
             <button
               disabled={locked}
               onClick={() =>
                 start([r.id], r.paper + " · Q" + r.question.question_number, 3)
               }
             >
-              Timed test · 3 min
+              Mock test · 3 min
             </button>
             </div>
           </article>

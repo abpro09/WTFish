@@ -1,4 +1,5 @@
 "use client";
+import type {SessionPlan} from '../lib/revision';
 import SiteNav from './SiteNav';
 import PracticePaper from './PracticePaper';
 import PracticePlan,{type OpenPractice} from './PracticePlan';
@@ -68,10 +69,12 @@ export default function ChapterTestBuilder({
   const [ready, setReady] = useState(false),
     [warning, warn] = useState("");
   const version = useRef<string | null>(null);
-  const [practice,setPractice]=useState<{items:TaggedQuestion[];title:string}>();
+  const [practice,setPractice]=useState<{items:TaggedQuestion[];title:string;chapter?:boolean;resume?:SessionPlan;review?:boolean}>();
   const {log:solo}=useSolo();
-  const openPractice:OpenPractice=(items,title)=>{
-    if(items.length)setPractice({items,title});
+  const [completeOnly,fullPapers]=useState(false);
+  const chapterSearch=useRef<HTMLInputElement>(null);
+  const openPractice:OpenPractice=(items,title,chapter,resume,review)=>{
+    if(items.length)setPractice({items,title,chapter,resume,review});
   };
   const [session, play] = useState<Session>();
   const [subject, choose] = useState<Subject>("Physics");
@@ -285,7 +288,9 @@ export default function ChapterTestBuilder({
       : groups.filter(g => g.ids.length).map(g => shortName(g.s)).join(" + ");
     start(ids, exam + " · " + label, +time);
   }
-  function switchTab(i: number) {
+  function switchTab(i: number,complete=false) {
+    fullPapers(complete);
+    window.scrollTo(0,0);
     highlight(undefined);
     const path=["/","/pyqs","/progress","/paper-archive"][i];
     if(location.hash!=="#"+path) window.history.pushState(null,"","#"+path);
@@ -347,7 +352,7 @@ export default function ChapterTestBuilder({
     <main className="studio">
       <div className="frame">
         <SiteNav/>
-        <section className="hero">
+        <section className="hero compact-hero">
           <div>
             <small>WTFISH / JEE · PREVIOUS YEARS</small>
             <h1>
@@ -412,6 +417,13 @@ export default function ChapterTestBuilder({
             </button>
           </section>
         )}
+        {(tab===0||tab===4||tab===2)&&<PracticePlan all={all} retry={retry} full={tab!==0}
+          home={tab===0} locked={!ready||!!active} open={openPractice}
+          chapters={()=>{
+            chapterSearch.current?.focus({preventScroll:true});
+            chapterSearch.current?.closest('section')?.scrollIntoView({block:'start'});
+          }}
+          papers={()=>switchTab(3,true)}/>}
         <div className="tabs">
           {tabs.map((t, i) => (
             <button
@@ -423,8 +435,8 @@ export default function ChapterTestBuilder({
             </button>
           ))}
         </div>
-        {practice&&<PracticePaper questions={practice.items.map(r=>r.question)} title={practice.title} onBack={()=>setPractice(undefined)}/>}
-        {(tab===0||tab===4||tab===2)&&<PracticePlan all={all} retry={retry} full={tab!==0} locked={!ready||!!active} open={openPractice}/>}
+        {practice&&<PracticePaper questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={()=>setPractice(undefined)}/>}
+
         {tab === 3 && !!log.papers?.length && (
           <section className="panel">
             <h2>My papers</h2>
@@ -464,7 +476,7 @@ export default function ChapterTestBuilder({
           </section>
         )}
         {tab === 3 ? (
-          <PaperDesk openPractice={openPractice}
+          <PaperDesk completeOnly={completeOnly} showAll={()=>fullPapers(false)} openPractice={openPractice}
             items={items}
             update={update}
             start={start}
@@ -565,6 +577,10 @@ export default function ChapterTestBuilder({
               <section>
                 <div className="mix-heading">
                   <span>Pick chapters from one or more subjects.</span>
+                  {valid&&<button className="wt-chapter-solve" disabled={!!active} onClick={()=>openPractice(
+                    sampleSections(groups.map(g=>g.ids),counts).map(id=>all.get(id)!),
+                    selectedChapters.length===1?selectedChapters[0]:exam+' · Chapter mix',selectedChapters.length===1
+                  )}>Solve {count} untimed →</button>}
                   <button type="button" onClick={allSubjects} disabled={groups.some(g=>!g.chapters.length)}>
                     Select all 3 subjects
                   </button>
@@ -590,7 +606,7 @@ export default function ChapterTestBuilder({
                 <label className="search">
                   <Search size={18} />
                   <input
-                    aria-label="Search chapters"
+                    ref={chapterSearch} aria-label="Search chapters"
                     placeholder="Search chapters"
                     value={search}
                     onChange={(e) => find(e.target.value)}
@@ -670,7 +686,7 @@ export default function ChapterTestBuilder({
               <aside className="panel">
                 <small>TEST SETUP</small>
                 <div className="mix-heading">
-                  <h2>{format(availableCount)} available</h2>
+                  <h2>{availableCount?format(availableCount)+" available":"Choose a chapter to begin"}</h2>
                   {selectedChapters.length > 0 && <button onClick={resetMix}>Clear all</button>}
                 </div>
                 <p aria-live="polite">{selectedChapters.length} {selectedChapters.length === 1 ? "chapter" : "chapters"} · {numSubjects} {numSubjects === 1 ? "subject" : "subjects"}</p>
