@@ -7,12 +7,14 @@ import type { TaggedQuestion } from "./ChapterTestBuilder";
 
 export function PaperDesk({
   items,
+  openPractice,
   update,
   start,
   locked,
   seen,
 }: {
   items: TaggedQuestion[];
+  openPractice:import('./PracticePlan').OpenPractice;
   update: (rows: TaggedQuestion[]) => void;
   start: (ids: string[], title: string, minutes: number) => void;
   locked: boolean;
@@ -229,6 +231,7 @@ export function PaperDesk({
                   {rows.filter((r) => seen.has(r.id)).length} attempted
                 </p>
               </label>
+              <button disabled={locked} onClick={()=>openPractice(rows,title)}>Practise</button>
               <button
                 disabled={locked}
                 onClick={() =>

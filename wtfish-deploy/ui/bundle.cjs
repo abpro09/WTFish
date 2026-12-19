@@ -5,7 +5,7 @@ esbuild.build({
   import Studio from './components/ChapterTestBuilder';
   import Saved from './app/saved-questions/page';
   const landing=new URLSearchParams(location.search).get('view');
-  const views={'papers':'/paper-archive','questions':'/pyqs','progress':'/progress','saved':'/saved-questions'};
+  const views={'practice':'/practice','papers':'/paper-archive','questions':'/pyqs','progress':'/progress','saved':'/saved-questions'};
   if(!location.hash && Object.hasOwn(views,landing)) history.replaceState(null,'',location.pathname+'#'+views[landing]);
   for (const r of window.bank || []) {
     if(r.paper.includes('22th July')){
@@ -17,7 +17,7 @@ esbuild.build({
   let index=0;
   function route(){
     const page=location.hash.slice(1);
-    const tabs={'/paper-archive':3,'/pyqs':1,'/progress':2};
+    const tabs={'/practice':4,'/paper-archive':3,'/pyqs':1,'/progress':2};
     if(!Array.isArray(window.bank)||window.bank.length!==15100) return root.render(<p>Question data did not load. Please refresh to try again.</p>);
     root.render(page==='/saved-questions'?<Saved/>:<Studio key={++index} initialTab={tabs[page]||0} bank={window.bank}/>);
     scrollTo(0,0)

@@ -2,7 +2,7 @@
 
 import "katex/dist/katex.min.css";
 import Latex from "./Formula";
-import { Fragment, useMemo } from "react";
+import { Fragment, useId, useMemo } from "react";
 import { parseMatching, type MatchTable } from "../lib/matching";
 import { choiceNote } from "../lib/review";
 import { practiceAnswer } from "../lib/practiceAnswer";
@@ -98,7 +98,7 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
   const match = useMemo(() => parseMatching(content.text), [content.text]);
   const alt = 'Diagram for question ' + question.question_number;
   const options = getOptions(question);
-  const group = `question-${question.question_number}`;
+  const group = `question-${question.question_number}-${useId()}`;
   const selected = value.split(",");
   const answer = revealAnswer ? practiceAnswer(question) : undefined;
   function selectOption(key: string) {

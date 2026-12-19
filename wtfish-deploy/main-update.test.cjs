@@ -142,3 +142,23 @@ test('every Main 2026 ID has exactly one suggested primary chapter',()=>{
     assert.equal(r.chapter,r.question.bank.chapter);
   }
 });
+
+test('worked steps are separate from questions, indexed once, and attached to the right keys',()=>{
+  const loadSteps=name=>JSON.parse(fs.readFileSync(path.join(dir,'worked',name+'.json'),'utf8'));
+  const index=loadSteps('index');
+  const seen=new Set();
+  for(let n=0;n<64;n++){
+    for(const [id,[answer,text]] of Object.entries(loadSteps(n))){
+      assert.equal(index[id],n);
+      assert.equal(seen.has(id),false);
+      seen.add(id);
+      assert.deepEqual(answer,questions.get(id).practice_answer);
+      assert.ok(text.length>=40);
+      assert.doesNotMatch(text,/<script|<img|https?:/i);
+    }
+  }
+  assert.equal(seen.size,Object.keys(index).length);
+  assert.ok(seen.size>=9696);
+  for(const id of ['main:m6rp5p6o','main:m6rp6k75','main:m9e5j3sx','nta26:6911211','advanced-2026-p2:1'])
+    assert.ok(seen.has(id));
+});

@@ -1,5 +1,8 @@
 "use client";
-import Link from "next/link";
+import SiteNav from './SiteNav';
+import PracticePaper from './PracticePaper';
+import PracticePlan,{type OpenPractice} from './PracticePlan';
+import {useSolo} from '../lib/solo';
 import QuestionPicker from "./QuestionPicker";
 import { PaperDesk } from "./PaperDesk";
 import { privateBank, parseBank } from "../lib/pyqImport";
@@ -11,10 +14,10 @@ import {
   Sigma,
   Check,
   Search,
-  Bookmark,
+
   Clock,
   RotateCcw,
-  Fish,
+
 } from "lucide-react";
 import MockExam from "./MockExam";
 import { ChapterProgress } from "./MistakeReview";
@@ -65,6 +68,11 @@ export default function ChapterTestBuilder({
   const [ready, setReady] = useState(false),
     [warning, warn] = useState("");
   const version = useRef<string | null>(null);
+  const [practice,setPractice]=useState<{items:TaggedQuestion[];title:string}>();
+  const {log:solo}=useSolo();
+  const openPractice:OpenPractice=(items,title)=>{
+    if(items.length)setPractice({items,title});
+  };
   const [session, play] = useState<Session>();
   const [subject, choose] = useState<Subject>("Physics");
   const [exam, selectExam] = useState("JEE Main");
@@ -338,21 +346,13 @@ export default function ChapterTestBuilder({
   return (
     <main className="studio">
       <div className="frame">
-        <nav>
-          <Link href="/" className="brand">
-            <Fish /> WTFish
-          </Link>
-          <button onClick={() => switchTab(3)}>Papers</button>
-          <Link href="/saved-questions">
-            <Bookmark size={16} /> Saved
-          </Link>
-        </nav>
+        <SiteNav/>
         <section className="hero">
           <div>
             <small>WTFISH / JEE · PREVIOUS YEARS</small>
             <h1>
               {
-                ["Study room", "Question bank", "My progress", "Paper library"][
+                ["Study room", "Question bank", "My progress", "Paper library","Practice"][
                   tab
                 ]
               }
@@ -362,7 +362,7 @@ export default function ChapterTestBuilder({
               browser
             </p>
           </div>
-          <div className="stats">
+          {tab!==4&&<div className="stats">
             <div>
               <b>{local.length}</b>Tests
             </div>
@@ -372,7 +372,7 @@ export default function ChapterTestBuilder({
             <div>
               <b>{accuracy}</b>Accuracy
             </div>
-          </div>
+          </div>}
         </section>
         {status && <p role="alert">{status}</p>}
         {warning && <p role="alert">{warning}</p>}
@@ -423,6 +423,8 @@ export default function ChapterTestBuilder({
             </button>
           ))}
         </div>
+        {practice&&<PracticePaper questions={practice.items.map(r=>r.question)} title={practice.title} onBack={()=>setPractice(undefined)}/>}
+        {(tab===0||tab===4||tab===2)&&<PracticePlan all={all} retry={retry} full={tab!==0} locked={!ready||!!active} open={openPractice}/>}
         {tab === 3 && !!log.papers?.length && (
           <section className="panel">
             <h2>My papers</h2>
@@ -462,15 +464,15 @@ export default function ChapterTestBuilder({
           </section>
         )}
         {tab === 3 ? (
-          <PaperDesk
+          <PaperDesk openPractice={openPractice}
             items={items}
             update={update}
             start={start}
             locked={!ready || !!active}
             seen={seen}
           />
-        ) : tab === 1 ? (
-          <QuestionPicker
+        ) : tab === 1 || tab===4 ? (
+          <QuestionPicker key={tab} openPractice={openPractice} onlyPractice={tab===4} practiced={solo.items}
             items={items}
             locked={!ready || !!active}
             seen={seen}
@@ -769,6 +771,10 @@ export default function ChapterTestBuilder({
                   {manual ? "Choose at least one per subject, within each pool and 100 total." :
                     "Enter a total from "+numSubjects+" to 100 to include every selected subject."}
                 </p>}
+                {valid&&<button disabled={!!active} className="wt-untimed" onClick={()=>{
+                  const ids=sampleSections(groups.map(g=>g.ids),counts);
+                  openPractice(ids.map(id=>all.get(id)!),selectedChapters.length===1?selectedChapters[0]:exam+' · Chapter mix');
+                }}>Practise untimed →</button>}
                 <p>+4 correct · −1 wrong · 0 skipped</p>
                 <button
                   className="cta"
@@ -793,6 +799,7 @@ export default function ChapterTestBuilder({
         )}
         <details className="sources"><summary>Sources and scoring</summary>
         <p>JEE Main 2013–2025 comes from the HostServer001 v007 archive, with ExamGoal transcriptions and figures. Additional numerical keys come from the ruh-ai Grafite dataset. The April 2026 Main questions and final keys come from the National Testing Agency, Government of India. JEE Advanced 2017–2026 uses propar2750’s transcriptions of the organising IITs’ papers.</p>
+        <p>Selected worked solutions use the same v007 archive and original WTFish notes. Archived explanations have not all been independently verified. Untimed attempts and timed tests have separate records.</p>
         <p>Dates and shifts follow the source where available. Record IDs identify transcriptions. A practice question number may differ from its original position. Some sessions are incomplete. Scores use +4 and −1 for practice. Unkeyed questions are excluded. Check disputed answers against the official key.</p>
         </details>
       </div>

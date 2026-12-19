@@ -2,18 +2,22 @@
 import { useEffect, useState, useMemo } from "react";
 import { Check, Plus, Search } from "lucide-react";
 import type { TaggedQuestion } from "./ChapterTestBuilder";
+import {solutionIndex} from './WorkedSolution';
 import ExamQuestion from "./ExamQuestion";
 import SaveQuestion from "./SaveQuestion";
 import { subjects } from "../lib/mockExam";
 const draftKey = "wtfish.picker.v1";
 const pageSize = 12;
 export default function QuestionPicker({
-  items,
+  items, openPractice, onlyPractice, practiced,
   locked,
   seen,
   start,
 }: {
   items: TaggedQuestion[];
+  openPractice:import('./PracticePlan').OpenPractice;
+  onlyPractice:boolean;
+  practiced:Record<string,import('../lib/solo').RecordItem>;
   locked: boolean;
   seen: Set<string>;
   start: (ids: string[], title: string, minutes: number) => void;
@@ -42,8 +46,16 @@ export default function QuestionPicker({
       note("Your selection is temporary in this browser.");
     }
   }, []);
+  const [withSteps,enable]=useState(false);
+  const [steps,load]=useState<Record<string,number>>();
+  const [failed,fail]=useState(false);
+  useEffect(()=>{
+    if(!withSteps||steps)return;
+    fail(false);
+    solutionIndex().then(load).catch(()=>fail(true));
+  },[withSteps,steps]);
   const current = useMemo(()=>new Set(items.map((r) => r.id)),[items]);
-  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.question.source,r.question.question_value.text].join(' ').toLowerCase()),[items]);
+  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,r.question.question_value.text].join(' ').toLowerCase()),[items]);
   const picked = ids.filter((id) => current.has(id));
   const chosen = new Set(picked);
   function update(next: string[]) {
@@ -57,15 +69,17 @@ export default function QuestionPicker({
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = items.filter(
     (r,pos) =>
+      (!withSteps||Number.isInteger(steps?.[r.id])) &&
       (!subject || r.question.subject === subject) &&
       (!exam || r.exam === exam) &&
       (!year || String(r.question.bank?.year) === year) &&
       (!scope ||
         (scope === "Scored only" ? !!r.question.practice_answer || typeof r.question.correct_answer==="number" : scope === "Selected"
           ? chosen.has(r.id)
+          : scope === "Practice mistakes" ? practiced[r.id]&&!practiced[r.id].correct
           : scope === "Attempted"
-            ? seen.has(r.id)
-            : !seen.has(r.id))) &&
+            ? (onlyPractice?!!practiced[r.id]:seen.has(r.id))
+            : (onlyPractice?!practiced[r.id]:!seen.has(r.id)))) &&
       terms.every(q=>searchable[pos].includes(q)),
   );
   const last = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
@@ -110,13 +124,14 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen", "Attempted", "Selected"],
+      options: ["Scored only","Unseen", "Attempted", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
   return (
-    <div className="layout">
+    <div className={onlyPractice?"wt-browse":"layout"}>
       <section>
+        {onlyPractice&&<h2>Pick a question</h2>}
         <label className="search">
           <Search size={18} />
           <input
@@ -148,14 +163,16 @@ export default function QuestionPicker({
             </select>
           ))}
         </div>
+        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);go(0)}}/> With solutions</label>
+        {withSteps&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
         <div className="bar">
           <h2>{matches.length.toLocaleString("en-US")} matches</h2>
-          <button
+          {!onlyPractice&&<button
             disabled={!add.length}
             onClick={() => update([...picked, ...add])}
           >
             Add page ({add.length})
-          </button>
+          </button>}
         </div>
         {rows.map((r) => (
           <article key={r.id} className="panel item">
@@ -164,7 +181,7 @@ export default function QuestionPicker({
                 {r.question.subject} · {r.chapter}
                 {r.suggested ? " (suggested)" : ""}
               </small>
-              <button
+              {!onlyPractice&&<button
                 className="pick"
                 disabled={!chosen.has(r.id) && picked.length === 100}
                 aria-pressed={chosen.has(r.id)}
@@ -187,10 +204,10 @@ export default function QuestionPicker({
                     Add to test
                   </>
                 )}
-              </button>
+              </button>}
             </div>
             <p>
-              {r.question.source} {!r.question.practice_answer && typeof r.question.correct_answer!=="number" ? " · Ungraded" : ""} {seen.has(r.id) ? " · Attempted" : ""}
+              {r.question.source} {!r.question.practice_answer && typeof r.question.correct_answer!=="number" ? " · Ungraded" : ""} {seen.has(r.id) ? " · Test attempted" : ""} {practiced[r.id]?(practiced[r.id].correct?' · Practice correct':' · Practice mistake'):''}
             </p>
             <details>
               <summary>Preview question</summary>
@@ -205,17 +222,23 @@ export default function QuestionPicker({
                 <SaveQuestion question={r.question} />
               </div>
             </details>
+            <div className="wt-item-actions">
+            <button className="cta" disabled={locked} onClick={()=>{
+              const start=matches.indexOf(r);
+              openPractice(matches.slice(start,start+pageSize),r.exam+' · Question bank');
+            }}>Practise now</button>
             <button
               disabled={locked}
               onClick={() =>
                 start([r.id], r.paper + " · Q" + r.question.question_number, 3)
               }
             >
-              Try this question · 3 min →
+              Timed test · 3 min
             </button>
+            </div>
           </article>
         ))}
-        {!rows.length ? (
+        {withSteps&&!steps?null:!rows.length ? (
           <p className="panel">No matches. Change your search or filters.</p>
         ) : (
           <div className="bar">
@@ -243,7 +266,7 @@ export default function QuestionPicker({
           </div>
         )}
       </section>
-      <aside className="panel">
+      {!onlyPractice&&<aside className="panel">
         <small>YOUR PAPER</small>
         <h2>{picked.length} / 100 selected</h2>
         <p>
@@ -277,8 +300,8 @@ export default function QuestionPicker({
           Clear selection
         </button>
         {notice && <p role="alert">{notice}</p>}
-      </aside>
-      {valid && (
+      </aside>}
+      {!onlyPractice&&valid && (
         <button className="cta mobile-start" onClick={run}>
           Preview {picked.length} selected · {minutes} min
         </button>

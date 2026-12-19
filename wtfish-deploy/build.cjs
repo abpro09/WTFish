@@ -5,6 +5,7 @@ const {createHash} = require('node:crypto');
 const manifest = require('./files.json');
 const update = require('./main-update.cjs');
 const supplement=require('./supplement.cjs');
+const worked=require('./worked.cjs');
 const discovery = require('./discovery.cjs');
 const project = path.dirname(__dirname);
 const study = path.join(project,'public','study');
@@ -14,7 +15,7 @@ function verifyTarget(dir, prefix='') {
   for(const item of fs.readdirSync(dir,{withFileTypes:true})) {
     const relative = prefix + item.name;
     if(item.isDirectory()) verifyTarget(path.join(dir,item.name),relative+'/');
-    else check(item.isFile() && (Object.hasOwn(manifest,relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
+    else check(item.isFile() && (Object.hasOwn(manifest,relative) || worked.outputs.has(relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
   }
 }
 function build() {
@@ -74,9 +75,10 @@ function build() {
     else if(name==='app.js') app=bytes.toString('utf8');
     else if(name==='papers.csv') continue;
     else if(name==='sources26.json') write(name,update.sources(bytes));
-    else if(name==='CREDITS.txt') write(name,bytes+'\n\n'+fs.readFileSync(path.join(__dirname,'main-data/credits.txt'),'utf8'));
+    else if(name==='CREDITS.txt') write(name,bytes.toString().replace('No worked explanations are included.','Selected questions have separately loaded worked explanations from the same v007 archive or original WTFish notes. Archived explanations are study aids and have not all been independently verified.')+'\n\n'+fs.readFileSync(path.join(__dirname,'main-data/credits.txt'),'utf8'));
     else write(name,bytes);
   }
+  worked.publish(bank,write);
   check(images===8018 && known.size===images,'Image count mismatch.');
   // The verified static client pins the base edition size in its startup check.
   // Only change that constant. Bind both generated assets to the HTML with SRI.

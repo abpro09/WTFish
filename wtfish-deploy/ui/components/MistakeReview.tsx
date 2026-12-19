@@ -7,6 +7,7 @@ import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
 import {analyse,assigned,feedback,leadingCause,percent,reasons,studyTip,topicId,
   type Chapter,type Reason,type SourceRow,type Topic} from '../lib/review';
 import ExamQuestion from './ExamQuestion';
+import WorkedSolution from './WorkedSolution';
 import SaveQuestion from './SaveQuestion';
 import './review.css';
 
@@ -214,6 +215,7 @@ export function MistakeReview({questions,attempt,tools}:{
             </div>}
             <p className="wt-muted">{q.source}</p>
             <fieldset disabled><ExamQuestion revealAnswer question={q} value={saved||''} onChange={()=>{}}/></fieldset>
+            <WorkedSolution question={q}/>
             <SaveQuestion question={q}/>
           </div>}
         </details>

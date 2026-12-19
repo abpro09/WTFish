@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import SiteNav from "../../components/SiteNav";
 import { useState } from "react";
 
 import PracticePaper from "@/components/PracticePaper";
@@ -33,7 +33,7 @@ export default function SavedQuestionsPage() {
   return (
     <main className="min-h-screen bg-[#0d0b12] px-5 py-8 text-zinc-100">
       <div className="mx-auto max-w-3xl">
-        <Link href="/paper-archive" className="text-sm font-semibold text-violet-300">Back to papers</Link>
+        <SiteNav/>
         <h1 className="mt-5 text-3xl font-bold">Saved questions</h1>
         <p className="mt-2 text-sm text-zinc-300">Questions and tags are saved in this browser.</p>
         {saved === null ? <p role="status" className="mt-4">Loading saved questions…</p> : saved.length ? (
