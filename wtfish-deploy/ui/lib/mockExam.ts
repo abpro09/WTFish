@@ -68,7 +68,7 @@ export function specialStatus(q:PaperQuestion){
 }
 export function verifiedKey(q:PaperQuestion){
   const id=q.bank?.id;
-  return id&&Object.hasOwn(accepted,id)?(accepted as Record<string,{nta:string;answer:PracticeAnswer}>)[id]:undefined;
+  return id&&Object.hasOwn(accepted,id)?(accepted as Record<string,{nta:string;answer:PracticeAnswer;basis?:'shift'|'provisional'}>)[id]:undefined;
 }
 export function scoringKey(q:PaperQuestion):PracticeAnswer|undefined{
   if(specialStatus(q))return;

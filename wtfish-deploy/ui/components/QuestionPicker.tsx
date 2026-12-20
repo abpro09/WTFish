@@ -83,7 +83,8 @@ export default function QuestionPicker({
          scope === "Multiple accepted answers" ? practiceAnswer(r.question)?.kind==='any_of' :
          scope === "Ungraded" ? !practiceAnswer(r.question) :
          scope === "External references" ? hasReference(steps?.[r.id]) :
-         scope === "Answer key only" ? steps&&!!practiceAnswer(r.question)&&!Number.isInteger(steps[r.id]) :
+         scope === "Flagged for review" ? !!guide(r.question).review :
+         scope === "Answer key only" ? steps&&!guide(r.question).review&&!!practiceAnswer(r.question)&&!Number.isInteger(steps[r.id]) :
          scope === "Selected"
           ? chosen.has(r.id)
           : scope === "Practice mistakes" ? practiced[r.id]&&!practiced[r.id].correct
@@ -146,7 +147,7 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","External references","Answer key only","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
+      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","External references","Answer key only","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
@@ -175,7 +176,7 @@ export default function QuestionPicker({
               aria-label={f.label}
               onChange={(e) => {
                 f.change(e.target.value);
-                if(['Answer key only','External references'].includes(e.target.value))enable(false);
+                if(['Answer key only','External references','Flagged for review'].includes(e.target.value))enable(false);
                 go(0);
               }}
             >
@@ -186,8 +187,8 @@ export default function QuestionPicker({
             </select>
           ))}
         </div>
-        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['Answer key only','External references'].includes(scope))view('');go(0)}}/> With solutions</label>
-        {(withSteps||['Answer key only','External references'].includes(scope))&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
+        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['Answer key only','External references','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
+        {(withSteps||['Answer key only','External references','Flagged for review'].includes(scope))&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
         <div className="bar">
           <h2>{matches.length.toLocaleString("en-US")} {matches.length===1?'match':'matches'}</h2>
           {!onlyPractice&&<button

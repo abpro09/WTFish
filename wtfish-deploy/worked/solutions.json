@@ -1,0 +1,2570 @@
+{
+  "main:m6rkcgrp": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "At the equator the finite magnet gives $B\\propto M(d^2+l^2)^{-3/2}$. With $d=l$ and a 1% error in each length, the denominator contributes $3(d^2+l^2)/(d^2+l^2)=3$ percent maximum uncertainty. This gives C if the moment $M$ is known separately. If $M=2ml$ is also measured with 1% uncertainty and errors are added independently, the estimate becomes 4% (D). The key accepts both conventions.",
+    1
+  ],
+  "main:m6w9ofpv": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "Undo the final aldol condensation. The five-membered enone precursor comes from $\\mathrm{CH_3CO(CH_2)_4COCH_3}$ by attack of an internal enolate on the other carbonyl, then loss of water. Rejoining the carbonyl carbons gives 1,2-dimethylcyclohexene. Protonating A produces the adjacent tertiary carbocation, while D can lose water and undergo a hydride shift to reach it. Ring expansion, methyl migration and elimination give the required six-membered alkene. This explains A and D as alternative starting materials.",
+    1
+  ],
+  "main:m9gxgbx3": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 38
+        },
+        {
+          "kind": "number",
+          "value": -38
+        }
+      ]
+    },
+    "Expanding gives $\\det A=16\\lambda-49=-1$, so $\\lambda=3$. Since $\\det(A^2)=1$, $A\\operatorname{adj}(A^2)=A^{-1}$. Its adjugate is $-A$, giving $B=-A^{-1}$. Hence $\\det(I+3B)=\\det(A-3I)/\\det A=38/(-1)=-38$. Taking the absolute value instead gives 38. Both signs are accepted.",
+    1
+  ],
+  "main:m9fnutvx": [
+    {
+      "kind": "number",
+      "value": 0
+    },
+    "The magnetic force provides the centripetal force, so $T=2\\pi m/(|q|B)$. Convert $16\\,\\mu\\mathrm g$ to $1.6\\times10^{-8}$ kg. Then $T=6.28(1.6\\times10^{-8})/(6.28\\times1.6\\times10^{-6})=0.01$ s. The nearest integer in seconds is 0. The actual period is positive.",
+    1
+  ],
+  "main:jaoe38c1lsf21czh": [
+    {
+      "kind": "number",
+      "value": 0
+    },
+    "Both legs of the upper path are longer. The first minimum requires $2(\\sqrt{D^2+d^2}-D)=\\lambda/2$. Squaring gives $d^2=D\\lambda/2+\\lambda^2/16$. With $D=0.2$ m and $\\lambda=4\\times10^{-7}$ m, $d\\approx0.20$ mm. This rounds to 0 in whole millimetres.",
+    1
+  ],
+  "main:1lsg5luua": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "At the common point the steeper curve is the reversible adiabat, since its slope is $-\\gamma P/V$ compared with $-P/V$ for an isotherm. Thus A has $T$ and $PV$ constant. B satisfies $PV^\\gamma=\\mathrm{constant}$. Substituting $V=nRT/P$ gives $P^{\\gamma-1}/T^\\gamma=\\mathrm{constant}$. This gives option B. The archive also allows D, whose printed exponent appears as a prime.",
+    1
+  ],
+  "main:lvc57i6o": [
+    {
+      "kind": "number",
+      "value": 658
+    },
+    "In the first Bohr orbit, the electron kinetic energy is $K=R_H$. The de Broglie wavelength obeys $\\lambda=h/(mv)$. Using the orbital speed gives $\\nu=v/\\lambda=mv^2/h=2R_H/h$. Substitution gives $4.36\\times10^{-18}/(6.6\\times10^{-34})=660.606\\ldots\\times10^{13}$ Hz. The requested integer is 661.",
+    1
+  ],
+  "main:luz2uxam": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Start from closed shells. $\\mathrm{C_2^-}$ has one electron above the paired $\\mathrm{C_2}$ configuration. $\\mathrm{O_2^-}$ has three electrons in the two antibonding $\\pi$ orbitals, leaving one unpaired. $\\mathrm{H_2^+}$ and $\\mathrm{He_2^+}$ also have one each. $\\mathrm{O_2}$ has two, while $\\mathrm{N_2}$, $\\mathrm{O_2^{2-}}$ and $\\mathrm{CN^-}$ have none. The count is 4.",
+    1
+  ],
+  "main:luz2uwyl": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The exam classification counts phenylalanine, histidine, valine and arginine, giving 4. Arginine is conditionally essential, particularly during growth. Aspartic acid and proline can be synthesized, and cysteine can be formed using methionine. The classification convention matters for this count.",
+    1
+  ],
+  "main:1lgvqbyet": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The ellipse is $x^2/19+y^2/15=1$. A tangent $y=mx+c$ requires $c^2=19m^2+15$. Tangency to the circle requires $c^2=16(1+m^2)$. Equating gives $m^2=1/3$. The acute angle to the horizontal is $30^\\circ$, so the angle to the vertical minor axis is $60^\\circ=\\pi/3$, option B.",
+    1
+  ],
+  "main:1lgvpd2gn": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The first differences are $7,10,13,\\ldots$ with common difference 3. Summing them gives $a_n=4+(n-1)(3n+8)/2=n(3n+5)/2$. Only terms 10 through 29 remain. Their sum is $(3\\sum_{10}^{29} n^2+5\\sum_{10}^{29}n)/2=13380$. Dividing by 60 gives 223, option D.",
+    1
+  ],
+  "main:1lgszd8on": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "Reactants diffuse to active sites and adsorb there, so A reverses the roles and B is correct. A surface intermediate forms and reacts, which gives C. Combining adsorption with intermediate formation gives D. This elementary model does not fully explain promoter and poison action, so E overstates its scope. B, C and D give 3.",
+    1
+  ],
+  "main:1lgrkihse": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Nitrogen oxides form acids in air (IV). Methane traps outgoing infrared radiation (III). Dissolved carbon dioxide gives ordinary rain its mild acidity near pH 5.6 (II). Excess phosphates stimulate algal growth and eutrophication (I). Thus A–IV, B–III, C–II, D–I gives option D.",
+    1
+  ],
+  "main:1lgrkw6du": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Polymerizing chloroprene produces neoprene, a synthetic rubber (II). Nylon 2–nylon 6 is biodegradable (I). Acrylonitrile adds across its double bond to give polyacrylonitrile (IV). Dacron contains ester linkages (III). The sequence II, I, IV, III gives option C.",
+    1
+  ],
+  "main:1lgrjjauf": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Divide each angular frequency by $2\\pi$. The carrier is 500 Hz and the modulating frequency is 2 Hz. Multiplying their sinusoids produces the sum and difference frequencies 502 and 498 Hz. Ordinary AM retains the carrier, giving A, D and E, option D.",
+    1
+  ],
+  "main:1lgp3vvke": [
+    {
+      "kind": "number",
+      "value": 17
+    },
+    "The body diagonal joins a corner atom through the central atom to the opposite corner. It spans four radii. Thus $4r=\\sqrt3\\,a=4\\sqrt3$ Å and $r=1.732$ Å. In units of $0.1$ Å this is 17.32, which rounds to 17.",
+    1
+  ],
+  "main:1ldo31hy1": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "The list uses the textbook grouping of sedatives and tranquillisers. Chlordiazepoxide and Valium are benzodiazepines. Veronal is a barbiturate. Salvarsan is an antimicrobial agent. The first three belong to the exam category, giving 3.",
+    1
+  ],
+  "main:1ldo2iyah": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "At constant volume and temperature each reacting gas retains its partial pressure $n_iRT/V$, giving B. At constant total pressure the volume increases. Multiplying all reactive partial pressures by a factor $f<1$ multiplies $Q_p=P_{\\mathrm{PCl_3}}P_{\\mathrm{Cl_2}}/P_{\\mathrm{PCl_5}}$ by $f$. Then $Q_p<K_p$ and the reaction moves forward, giving A. Both are accepted because the constraint is unspecified.",
+    1
+  ],
+  "main:1ldo33klp": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Copper matte is mainly a mixture of copper(I) sulfide and iron(II) sulfide. Of the four listed compounds, only $\\mathrm{Cu_2S}$ is a constituent. Iron oxide reacts with silica to form slag, and neither copper carbonate nor copper oxide is a principal matte sulfide. The count is 1.",
+    1
+  ],
+  "main:1ldofb88n": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Use the conventional 88–108 MHz FM broadcast band for this question. The frequencies 89, 99 and 106 MHz lie inside that interval. The remaining frequency, 64 MHz, is below the lower limit, giving C.",
+    1
+  ],
+  "main:1ldu1g5zi": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Bulk molecules attract one another in all directions. At the interface, fewer neighbours on the vapour side produce a net inward attraction. This makes B true and A false. Molecules exchange between the bulk and surface, so C is false. Evaporation from the surface and condensation establish the vapour pressure in a closed system, supporting D. The count is 2.",
+    1
+  ],
+  "main:1ldu3n3f4": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Calcium chloride takes up water throughout the material, so classifying it as surface adsorption makes A incorrect. Adsorption reduces surface energy and restricts motion, supporting B and D. The highest-energy sites fill first, so later adsorption tends to be less exothermic. C reverses that trend. A and C give 2 incorrect statements.",
+    1
+  ],
+  "main:1ldscib2z": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "In the historical chemistry textbook classification, Equanil is a tranquilliser associated with the description “depression and hypertension”. That wording identifies B. The ulcer and hyperacidity choices refer to a different class of drugs. This is a recall question about the textbook classification.",
+    1
+  ],
+  "main:1ldsegiln": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "Rewrite $X\\Rightarrow Y$ as $\\neg X\\lor Y$. The original becomes $\\neg B\\lor\\neg A\\lor B$, always true. A reduces to $\\neg B\\lor A\\lor B$, C to $\\neg A\\lor A\\lor B$, and D to the original. Each is a tautology. The second option fails for true A and false B. The accepted alternatives are A, C and D.",
+    1
+  ],
+  "main:ldqxlquk": [
+    {
+      "kind": "number",
+      "value": 16
+    },
+    "Write $\\log(x/m)=\\log k+(1/n)\\log p$. The slope is $\\tan45^\\circ=1$, so $n=1$. Since $0.6020=2\\log 2$, $k=4$. Thus $x/m=4(0.4)=1.6=16\\times10^{-1}$. Enter 16.",
+    1
+  ],
+  "main:ldqv4ewv": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "With $a_j=j$, each term is $\\arctan(j+1)-\\arctan j$ by the tangent subtraction identity. The positive differences lie below $\\pi/2$, so there is no branch adjustment. Cancelling consecutive terms leaves $\\arctan2022-\\pi/4$. Using $\\arctan2022+\\operatorname{arccot}(2022)=\\pi/2$ gives the equivalent option A as well as D.",
+    1
+  ],
+  "main:1ldr4kfao": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Lithium hydride supplies hydride ions to aluminium chloride. Balancing hydrogen and chlorine gives $8\\mathrm{LiH}+\\mathrm{Al_2Cl_6}\\to2\\mathrm{LiAlH_4}+6\\mathrm{LiCl}$. The reactant pair is option C.",
+    1
+  ],
+  "main:ldo9ucsk": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Potassium, rubidium and caesium form stable superoxides because their large cations stabilize the large superoxide anion. Their first ionization enthalpies are approximately 419, 403 and 376 kJ/mol. The threshold excludes Cs, while Li fails the superoxide condition. K and Rb give 2.",
+    1
+  ],
+  "main:ldoawens": [
+    {
+      "kind": "number",
+      "value": 6952
+    },
+    "Pair terms $2j-1$ and $2j$ for $j=1,\\ldots,7$. Each pair contributes $(2j-1)(4j-3)^2-2j(4j-1)^2=-48j^2+40j-9$. Using $\\sum j=28$ and $\\sum j^2=140$ gives $-5663$. The final term is $15(29)^2=12615$. The sum is 6952.",
+    1
+  ],
+  "main:1ldpp0eww": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The solvent is nonpolar. Hydrocarbon tails can interact with it, whereas the polar heads cluster inward, away from the solvent. This reverse micelle is sketch (a), which is answer B.",
+    1
+  ],
+  "main:1lh32wp98": [
+    {
+      "kind": "number",
+      "value": 5
+    },
+    "Classify the continuous phase. Paint is a solid dispersed in liquid. Milk and hair cream are emulsions. Froth and soap lather contain gas dispersed in liquid. Smoke and insecticide sprays have a gaseous medium. Cheese and coloured gems have a solid medium. The five liquid-medium systems give 5.",
+    1
+  ],
+  "main:1lh303j46": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Newton’s law of cooling gives a constant ratio of temperature excesses over equal time intervals. The first excess falls from $60-10=50$ to $40-10=30$, a factor of $3/5$. After seven more minutes the excess is $30(3/5)=18$. Add the ambient temperature to get $28^\\circ\\mathrm C$, option B.",
+    1
+  ],
+  "main:1lh200ul0": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Successive differences are $6,8,10,\\ldots$. Thus $a_n=5+\\sum_{j=1}^{n-1}(2j+4)=n^2+3n+1$. Summing from 1 to 20 gives $2870+3(210)+20=3520$, option D.",
+    1
+  ],
+  "main:1lgyr6n5v": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "For a series resonant circuit, $Q=\\omega_0L/R=\\sqrt{L/C}/R$. Convert the capacitance to $6.25\\times10^{-6}$ F. Then $\\sqrt{L/C}=400\\,\\Omega$ and $Q=400/100=4$.",
+    1
+  ],
+  "main:1l6e11eri": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The promoted iron catalyst belongs to ammonia synthesis (III). Nickel hydrogenates CO to methane (IV). The listed copper catalyst corresponds to formaldehyde (I), and the mixed copper and oxide catalyst to methanol synthesis (II). The matches A–III, B–IV, C–I, D–II give option C.",
+    1
+  ],
+  "main:1l5amdyv1": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Rock salt has four NaCl units per cubic cell. Using the printed density, $a^3=4(58.5)/(43.1\\times6.02\\times10^{23})$ in cubic centimetres. This gives $a\\approx2.08\\times10^{-10}$ m. Adjacent unlike ions lie half an edge apart, so the coefficient is $1.04$, rounded to 1. The given density is unusually high for ordinary NaCl.",
+    1
+  ],
+  "main:1l6i6plrg": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Ofloxacin is the broad-spectrum antibiotic in this list. Penicillin G is classed as narrow-spectrum. Terpineol is used as an antiseptic and Salvarsan is a historical antimicrobial for specific infections. Only one entry meets the requested classification.",
+    1
+  ],
+  "main:1l6i5gutf": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "A benzenoid structure must contain a benzene ring. A has unsaturation around the outside but the central saturated junction interrupts conjugation in each six-membered ring. B is an eight-membered cyclooctatetraene ring. C and D contain benzene rings. The two accepted alternatives are A and B.",
+    1
+  ],
+  "main:1l6kusclo": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Identify the iron compounds. Siderite is $\\mathrm{FeCO_3}$, haematite is $\\mathrm{Fe_2O_3}$, magnetite is $\\mathrm{Fe_3O_4}$ and limonite contains hydrated iron oxides. The others are associated with aluminium, copper or zinc. The count is 4.",
+    1
+  ],
+  "main:1l57s0yr4": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Phosphorus disproportionates in hot concentrated alkali. One P atom goes from 0 to $-3$ and three go from 0 to $+1$. The balanced reaction is $\\mathrm{P_4+3NaOH+3H_2O\\to PH_3+3NaH_2PO_2}$. This gives option D.",
+    1
+  ],
+  "main:1l6nweoow": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "Subtract the positive charge from each atomic number. The electron counts are A, 60 and 65. B, 68 and 68. C, 61 and 61. D, 63 and 65. A and D have unequal electron counts and each is an accepted answer.",
+    1
+  ],
+  "main:1l6npi0xr": [
+    {
+      "kind": "number",
+      "value": 57
+    },
+    "Sampling is without replacement. Use the finite population factor $(10-3)/(10-1)$ in the variance. Thus $\\sigma^2=3(4/10)(6/10)(7/9)=0.56$. Multiplying by 100 gives 56.",
+    1
+  ],
+  "main:1l6mdzba2": [
+    {
+      "kind": "number",
+      "value": 22
+    },
+    "The sample occupies $180/6=30$ cubic centimetres. Each cell has edge $300$ pm $=3\\times10^{-8}$ cm and contains two atoms. The number of atoms is $2(30)/(3\\times10^{-8})^3=2.222\\ldots\\times10^{24}$. In the requested units the answer rounds to 22.",
+    1
+  ],
+  "main:1l6mb111e": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For sinusoidal modulation the envelope factor is $1+\\mu\\cos\\omega_mt$. Its smallest value is $1-\\mu$. Avoiding reversal of the envelope requires $1-\\mu\\ge0$, or $\\mu\\le1$. This is A.",
+    1
+  ],
+  "main:1l54aw3dn": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In the open interval the only stationary point follows from $n_1/(x-3)+n_2/(x-5)=0$. It is $x=(5n_1+3n_2)/(n_1+n_2)$. The endpoint values are zero. Between them the function is positive for even $n_2$ and negative for odd $n_2$. When $n_2=5$ the stationary point is a minimum. The claim of a maximum in C is false.",
+    1
+  ],
+  "main:1l5463m0o": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Define $f(\\theta)=2\\theta-\\cos^2\\theta+\\sqrt2$. Its derivative $2+\\sin2\\theta$ is at least 1, so it is strictly increasing. The cosine term is bounded while the linear term tends to opposite infinities. Continuity gives one crossing, and monotonicity rules out any other.",
+    1
+  ],
+  "main:dVbe1ckEgS640O96lN1kmiv0k0d": [
+    {
+      "kind": "number",
+      "value": 15
+    },
+    "The number of Ga atoms is $(0.581/70)(6.023\\times10^{23})\\approx5.00\\times10^{21}$. A close-packed array with $N$ atoms has $N$ octahedral and $2N$ tetrahedral holes. The total is $3N=15.0\\times10^{21}$. Enter 15.",
+    1
+  ],
+  "main:1ktn0tthd": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "In A the fused naphthalene portion has a conjugated aromatic network of ten $\\pi$ electrons. In D the anion contributes a lone pair to two double bonds, making six $\\pi$ electrons in the cyclopentadienyl ring. Both meet the $4n+2$ rule. B and C each have only four cyclic $\\pi$ electrons. The accepted choices are A or D.",
+    1
+  ],
+  "main:1ktmwsh7o": [
+    {
+      "kind": "number",
+      "value": 200
+    },
+    "The modulated envelope ranges from $250-150=100$ V to $250+150=400$ V. The ratio is $1:4$. Equating $50/x=1/4$ gives $x=200$.",
+    1
+  ],
+  "main:1krrso0hb": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Take the original hypotenuse to be 1 and the legs to be $s=\\sin\\theta$ and $c=\\cos\\theta$, with $s<c$. The longest reciprocal is $1/s$, so $1/s^2=1/c^2+1$. With $c^2=1-s^2$ this gives $s^4-3s^2+1=0$. The root below 1 has $s^2=(3-\\sqrt5)/2$. Thus $s=(\\sqrt5-1)/2$, option B.",
+    1
+  ],
+  "main:pAnDI9KRrAlMr5Y8VB1klrv4tay": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Both rhombic and monoclinic sulfur contain closed-shell $\\mathrm{S_8}$ rings. Diatomic $\\mathrm{S_2}$ has two electrons occupying separate degenerate antibonding orbitals, like $\\mathrm{O_2}$. Only that form is paramagnetic. The count is 1.",
+    1
+  ],
+  "main:ki2P1eTZ4qVHrz8OSC1klrvq55u": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "Gabriel synthesis requires substitution at an alkyl carbon by the phthalimide anion. Isobutyl, ethyl and benzyl halides all have an accessible primary carbon, so a, b and c work. In d the amino group is directly attached to an aromatic carbon. An ordinary aryl halide cannot undergo the required backside substitution. The answer is 3.",
+    1
+  ],
+  "main:uakaYk4qa6deBC0hCU1klrmo3je": [
+    {
+      "kind": "number",
+      "value": 1225
+    },
+    "The radius from $(2,3)$ to $(5,7)$ has slope $4/3$. Thus the normal meets the x-axis at $5-7(3/4)=-1/4$ and the tangent at $5+7(4/3)=43/3$. The base is $175/12$ and the altitude is 7. Hence $24A=24(175/12)(7/2)=1225$.",
+    1
+  ],
+  "main:GTMP3L6qKSkLalXPVK1klrgga4d": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Amphoteric substances react with acids and bases. The small beryllium ion gives BeO and $\\mathrm{Be(OH)_2}$ this behaviour, including formation of soluble hydroxo complexes in excess base. BaO and $\\mathrm{Sr(OH)_2}$ are basic. The count is 2.",
+    1
+  ],
+  "main:uAHDleueNymU4wTb3y1klrgo1np": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Successive formation reactions add, so their constants multiply. The overall formation constant is $10^4(1.58\\times10^3)(5\\times10^2)10^2=7.9\\times10^{11}$. Dissociation reverses the reaction. Its constant is $1.266\\times10^{-12}$, so the requested coefficient rounds to 1.",
+    1
+  ],
+  "main:rvBAr0Vg54rfbOxUni1klrhw2ua": [
+    {
+      "kind": "number",
+      "value": 17
+    },
+    "From $Q=kP^{-1}$, $q_{23}/k$ equals the cofactor at row 3, column 2 divided by $\\det P$. This gives $(-3\\alpha-4)/(12\\alpha+20)=-1/8$, hence $\\alpha=-1$ and $\\det P=8$. Taking determinants gives $k^3/8=k^2/2$. Because $k\\ne0$, $k=4$. Finally $\\alpha^2+k^2=17$.",
+    1
+  ],
+  "main:7P1TduXRH2wlYGxgqA1klsbh33h": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Remove the $4s$ electrons first. Chromium loses its single $4s$ electron and manganese loses both, leaving $[\\mathrm{Ar}]3d^5$ in each case. The other listed pairs do not have matching occupancies. The pair is $\\mathrm{Cr^+}$ and $\\mathrm{Mn^{2+}}$, option A.",
+    1
+  ],
+  "main:rSpvxqnXjBtwo9bfkI1klsd0e3n": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Boron and silicon halides in this list undergo hydrolysis, and phosphorus pentachloride reacts with water through oxychloride intermediates. In $\\mathrm{SF_6}$, six fluorine atoms shield sulfur and the S–F bonds are strong. Only this halide is kinetically inert to ordinary hydrolysis. The count is 1.",
+    1
+  ],
+  "main:JcriDx6teXm9XL4cDa1klrz1rhm": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Flux uses the component normal to the surface. The yz plane selects the x component, giving $(3/5)E_0(0.2)$. The xz plane selects the y component, giving $(4/5)E_0(0.3)$. The magnitudes are in the ratio $0.6:1.2=1:2$, so $a=1$.",
+    1
+  ],
+  "main:1krxc8puf": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "Write $0.00340=3.40\\times10^{-3}$. The initial zeros position the decimal point. The final zero records the precision of the measurement. The significant digits are 3, 4 and 0, giving 3.",
+    1
+  ],
+  "main:1kruuxjv8": [
+    {
+      "kind": "number",
+      "value": 26
+    },
+    "Convert $4.00\\times10^3$ cubic metres to $4.00\\times10^6$ litres. Then $n=PV/(RT)=4.00\\times10^6/(0.083\\times300)$ mol. Each mole of methane weighs 16 g, giving $2.57\\times10^6$ g or $25.7\\times10^5$ g. The requested integer is 26.",
+    1
+  ],
+  "main:1krvrqs6v": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The centre bisects the angle between the tangents. A radius to a point of tangency makes a right triangle, giving the distance to the centre as $16/\\sin30^\\circ=32$ m. The top is one radius above the centre, so its height is $32\\sin75^\\circ+16=8(\\sqrt6+\\sqrt2+2)$ m. This gives B.",
+    1
+  ],
+  "main:1ktd24qoa": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Relative to the midpoint, the eraser has coordinates $(1,2)$. Its initial direction is $\\arctan 2$. After rotation the required angle to the pencil satisfies $\\sin\\beta=1/\\sqrt5$, so $\\beta=\\arctan(1/2)$. The acute rotation is their difference. Its tangent is $(2-1/2)/(1+2(1/2))=3/4$. Choose A.",
+    1
+  ],
+  "main:1ktb3yln3": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Novolac is a linear phenol–formaldehyde resin. Further heating with formaldehyde adds methylene bridges between the chains. The resulting three-dimensional thermosetting network is Bakelite, option A.",
+    1
+  ],
+  "main:jLG6W2PJ5UxFcxWfm91klut0uwr": [
+    {
+      "kind": "number",
+      "value": 147
+    },
+    "Using the silver(I) half-cell shown in the diagram, $\\mathrm{Zn+2Ag^+\\to Zn^{2+}+2Ag}$ transfers two electrons. The standard emf is $0.80-(-0.76)=1.56$ V. Since $Q=0.1/(0.01)^2=1000$, the Nernst equation gives $E=1.56-(0.059/2)\\log_{10}1000=1.4715$ V. Thus $x=147.15$, which rounds to 147.",
+    1
+  ],
+  "main:hYqevOCAiii2rg8Scm1klue7yct": [
+    {
+      "kind": "number",
+      "value": 8
+    },
+    "The coefficient 50000.020 has five digits before the decimal and three after it. Zeros between nonzero digits count, as does the final zero following the decimal. Multiplication by a power of ten preserves the precision, giving 8 significant figures.",
+    1
+  ],
+  "main:SqC8mex5Z0YEMvwrZ81kltjmg8c": [
+    {
+      "kind": "number",
+      "value": 283
+    },
+    "For series resonance $Q=\\sqrt{L/C}/R$. Doubling $L$ multiplies $Q$ by $\\sqrt2$. Halving $R$ introduces another factor of 2. Therefore $Q'=200\\sqrt2\\approx282.84$, which rounds to 283.",
+    1
+  ],
+  "main:1ktfrst3j": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Short-wavelength ultraviolet radiation splits oxygen molecules into oxygen atoms. Each atom can then combine with $\\mathrm{O_2}$ in the presence of a third body that removes excess energy, forming ozone. This first photochemical step identifies ultraviolet radiation, option C.",
+    1
+  ],
+  "main:1krz31m2x": [
+    {
+      "kind": "number",
+      "value": 1400
+    },
+    "Let $y$ mol of $\\mathrm{PCl_5}$ remain. The 1 L vessel then contains $3-y$ mol of each product. Thus $(3-y)^2/y=1.844$, or $y^2-7.844y+9=0$. The larger root exceeds the initial amount and is impossible. The other root is $1.395721\\ldots$ mol. Multiply by 1000 before rounding to obtain 1396.",
+    1
+  ],
+  "main:1ktjym0pa": [
+    {
+      "kind": "number",
+      "value": 6
+    },
+    "The question asks for the main impurities in the textbook description of copper refining. During dissolution of the impure anode, the listed constituents of the sludge are antimony, selenium, tellurium, silver, gold and platinum. These are Sb, Se, Te, Ag, Au and Pt. The count is 6.",
+    1
+  ],
+  "main:1t1lV3VVbYNVWnJEu8jgy2xukf49l5v7": [
+    {
+      "kind": "number",
+      "value": 5
+    },
+    "The direction vectors $(1,1,0)$ and $(0,1,-1)$ have a common normal $\\mathbf n=(1,-1,-1)$. The plane through $(1,0,0)$ is $x-y-z=1$. Since $\\mathbf n\\cdot M=0$, the projection is $Q=M+\\mathbf n/3=(4/3,-1/3,2/3)$. Three times the coordinate sum is 5.",
+    1
+  ],
+  "main:4zEo0ZATAyymB5firmjgy2xukf2c0vub": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "Hydrolysis gives an acid and a primary alcohol that oxidizes to that same acid. Both fragments therefore have the same carbon skeleton and five carbons each. B has only eight total carbons. D has a secondary alcohol fragment, which oxidizes to a ketone. Thus B and D are each impossible. A and C have the required matching fragments.",
+    1
+  ],
+  "main:jo1LfOJz8I06ykYcybjgy2xukf2bn9id": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "Henry’s law gives $p=K_Hx$. At 55.5 mol per kg of water, there are about 55.5 mol each of gas and water, so $x\\approx1/2$. For $\\delta$ this gives $0.25$ kbar or 250 bar, proving B. For $\\gamma$ it gives 0.01 bar. A uses the usual decrease of gas solubility with temperature and is also accepted. The table alone only gives data at 298 K.",
+    1
+  ],
+  "main:QRHQxJBw8bwRj2HRehjgy2xukf2b9eyf": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Sulfur dioxide and nitrogen oxides from combustion can oxidize in air and form sulfuric and nitric acids in water droplets. Deposition of these acids lowers the pH of rain. This connects thermal power plants to acid rain, option D.",
+    1
+  ],
+  "main:Pjr5pekL8RKGDnAyAxjgy2xukfp2m159": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "With chlorine in excess, successive replacement of the three N–H hydrogens gives nitrogen trichloride. The overall equation is $\\mathrm{NH_3+3Cl_2\\to NCl_3+3HCl}$. The products match C. Excess ammonia would lead to a different product mixture.",
+    1
+  ],
+  "main:QkTgo0X5HYLS0AjoYajgy2xukfou2rt1": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In zone refining a narrow molten region moves along a solid rod. Many impurities prefer the melt and travel with it, concentrating at one end. Repeated passes and removal of that end give very pure semiconductor material. This is option C.",
+    1
+  ],
+  "main:LuC3xfssMR6de8ycfBjgy2xukfou6ral": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The diagram labels the molecule brompheniramine. Its two aromatic groups and basic amine are characteristic of this class of histamine H1 receptor blockers. Among the listed groups it is an antihistamine, D.",
+    1
+  ],
+  "main:82B2YVVzXIqaGg6TZgjgy2xukfouh81z": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "In B the external carbon is $\\mathrm{CH_2}$ and carries identical hydrogens. In A the two paths through the unsubstituted ring are equivalent. C can have its two ring methyl groups on the same or opposite faces. In D the methyl substituent makes the two paths from the double bond different, permitting E/Z isomers. C and D are accepted separately.",
+    1
+  ],
+  "main:DA3hWpnc9Oe508G6Uljgy2xukg4ma8fm": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The separation relies on a large difference in volatility. Zinc can be vaporized while less volatile impurities stay behind. Condensing the zinc vapour recovers purified metal. This is distillation, option C.",
+    1
+  ],
+  "main:YOHWYHPs42eHgxmoAW7k9k2k5hhd3jm": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "A reversible engine has $W/Q_H=0.1$. Running it backwards with 10 J of work therefore delivers $Q_H=10/0.1=100$ J to the hot reservoir. Energy conservation gives the heat removed from the cold reservoir as $Q_C=100-10=90$ J, option A.",
+    1
+  ],
+  "main:tjqAYFo7KrpsPZDV5X3rsa0w2w9jx0vspi0": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Each carbon has three neighbours, so $\\mathrm{C}_{60}$ has $60(3)/2=90$ edges. Euler’s relation gives 32 faces. If $p$ are pentagons, $5p+6(32-p)=180$, giving $p=12$. White phosphorus is tetrahedral with four triangular faces. The pair is 12 and 4, option D.",
+    1
+  ],
+  "main:XGWuG9V4dktxwFEkSEcmf": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "P is true because 5 is prime. Q is false since $192=7(27)+3$. R is true because 5 and 7 are coprime. Substituting these truth values makes $P\\lor(\\neg Q\\land R)$ true. Each of the other expressions evaluates to false. The answer is B.",
+    1
+  ],
+  "main:ObIp8z72OiwR9tsWjXi30": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In the Hall–Héroult process alumina dissolved in molten cryolite supplies aluminium ions. They gain electrons at the cathode, while oxide ions react at the carbon anode. Combining the electrode changes gives $2\\mathrm{Al_2O_3}+3\\mathrm C\\to4\\mathrm{Al}+3\\mathrm{CO_2}$, option C.",
+    1
+  ],
+  "main:r4vgBzotsUELxbYlYCbsq": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        }
+      ]
+    },
+    "B has nitrile and ester groups that react with a Grignard reagent and a carbon–carbon double bond that consumes bromine. In C the phenolic proton reacts with ethylmagnesium bromide, and the alkene and activated aromatic ring can consume bromine. These tests therefore allow B or C.",
+    1
+  ],
+  "main:BfpVOfAr1z4BJ7Kp4vA0h": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A solid sol has a solid dispersed phase in a solid medium. In the standard gemstone example, dispersed colouring material occurs within a solid crystal. Paint has a liquid medium, and butter and hair cream involve emulsions. Choose C.",
+    1
+  ],
+  "main:CkxJwS2oCs8jm63Zy5fPu": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Carbon dioxide absorbs outgoing infrared radiation. Increasing its atmospheric abundance reduces outgoing energy at a given surface temperature, causing warming until energy balance is restored. The corresponding effect is global warming, C.",
+    1
+  ],
+  "main:wJuktyJ7ppW8x7QwGSrdn": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In the school hybridization model, $\\mathrm{PF_5}$ has five bonding regions arranged in a trigonal bipyramid. This corresponds to $sp^3d$. Both $\\mathrm{SF_6}$ and $\\mathrm{BrF_5}$ have six electron domains, counting the lone pair on bromine. The listed six-coordinate chromium complex uses the octahedral model. The five-coordinate exception is D.",
+    1
+  ],
+  "main:UerCkxqwxx08Smvfk0RMh": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Divide numerator and denominator by $n^{a+1}$. The numerator tends to $\\int_0^1t^a\\,dt=1/(a+1)$. The bracket downstairs is $an^2+n(n+1)/2$, so the scaled denominator tends to $a+1/2$. Thus $(a+1)(a+1/2)=60$, or $(a-7)(2a+17)=0$. Positivity leaves $a=7$, option A.",
+    1
+  ],
+  "main:UhPPnhFnvgkUJB08YfxUy": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For a fixed short radiating element the power scales as the square of the ratio of its length to the wavelength. Thus the wavelength dependence sought is $P_{\\rm eff}\\propto1/\\lambda^2$. Only option A pairs this dependence with a length comparable to the wavelength. The exact resonant length depends on antenna design.",
+    1
+  ],
+  "main:PFM8bWZXLyl55GVp": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "From $\\alpha=I_C/I_E$, $\\beta=I_C/I_B$ and $I_E=I_B+I_C$, one gets $\\alpha=\\beta/(1+\\beta)$. Taking reciprocals gives $1/\\alpha=1+1/\\beta$. Hence A and C are identities. Neither B nor D is generally valid, so each is accepted as an incorrect relationship.",
+    1
+  ],
+  "main:75ehPmtUXS2jAEDnNm3jF": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "Set $s=R/\\sqrt2$. Vertex A is $(s,s)$. Use $L_z=m(xv_y-yv_x)$. Along AB, BC, CD and DA the values divided by $mv$ are respectively $-s,s+a,s+a,-s$. The DA sign is wrong in B, and the CD offset is wrong in D. The two false statements are B and D.",
+    1
+  ],
+  "main:JKiVgY5u6sdsLyeSDGYdB": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "A logarithm needs a dimensionless argument, so $[B]=1/[D]$. The equation also gives $[C]=[A][D]$. Hence $[BC]=[A]$ and $[A/B]=[C]$, allowing the subtractions in A and C. In B the numerator subtracts unlike dimensions. In D the terms have dimensions $[C]$ and $[D]$. Both B and D are invalid.",
+    1
+  ],
+  "main:dpTC7VlO8TZX66eCroaTp": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "The orbital distance from Earth’s centre is $R+h$. Newton’s law gives $F_G=GMm/(R+h)^2$, which is D. Since $h>0$, this is positive and smaller than the surface value $GMm/R^2$, which also establishes B. Apparent weightlessness occurs during free fall.",
+    1
+  ],
+  "main:KeX2EQGcbfNhLoHjpLFId": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Compare relative sweetness on the sucrose scale. Aspartame and saccharin are a few hundred times as sweet, sucralose is about 600 times as sweet, and alitame is about 2000 times as sweet. The largest of these is alitame, D.",
+    1
+  ],
+  "main:iW7XTRothg6P9RbLOTWOs": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "BOD measures the dissolved oxygen that microorganisms use to break down biodegradable matter under specified conditions. The standard expansion is biochemical oxygen demand. This identifies option C.",
+    1
+  ],
+  "main:Lh0FdaHGDIWBQYlf": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "Inside the sphere $V/V_0=(3-r^2/R^2)/2$. The first two potentials give $R_1=0$ and $R_2=R/\\sqrt2$. Outside, $V/V_0=R/r$, giving $R_3=4R/3$ and $R_4=4R$. Hence $R_4-R_3=8R/3>R_2$, and $R_4>2R$. Both A and B follow.",
+    1
+  ],
+  "main:vCJ0ZXKZ9SArXNQF": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The Bhopal disaster involved the escape of methyl isocyanate, abbreviated MIC. Its structure is $\\mathrm{CH_3NCO}$. The name and formula distinguish it from methylamine and phosgene. Choose D.",
+    1
+  ],
+  "main:IVnAUloaajyf6Ciz": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "Diamagnetism requires every occupied molecular orbital to have paired electrons. In $\\mathrm{N_2}$ and $\\mathrm{C_2}$ the occupied valence orbitals are fully paired. In both $\\mathrm{O_2}$ and $\\mathrm{S_2}$ two electrons occupy separate antibonding $\\pi$ orbitals. The diamagnetic alternatives are A and D.",
+    1
+  ],
+  "main:lv7v3qu3": [
+    {
+      "kind": "number",
+      "value": 198
+    },
+    "Equating the two curves gives $2x(x-6)=0$. Between 0 and 6 the upper curve is $7x-x^2$. Integrate the vertical gap to find $\\int_0^6(12x-2x^2)\\,dx=[6x^2-2x^3/3]_0^6=216-144=72$ square units.",
+    1
+  ],
+  "main:1lgq5dsyf": [
+    {
+      "kind": "number",
+      "value": 400
+    },
+    "A formation enthalpy is quoted per mole of AB. The equation forms two moles, so its enthalpy change is $2(-200)=-400$ kJ. Write the three bond energies as $x,0.5x,x$. Energy for bonds broken less energy for bonds formed gives $x+0.5x-2x=-400$. Hence $x=800$ kJ/mol. Using $-200$ for the entire reaction would lose a factor of two.",
+    1
+  ],
+  "main:1lgrgicm5": [
+    {
+      "kind": "number",
+      "value": 1260
+    },
+    "Count arrangements of three copies each of a, b and c, taking the AP to be abc or cba. There are $9!/(3!)^3=1680$ strings in all. Count the complements by building strings one digit at a time. Start with one empty prefix. Append each digit whose count is below three, except c after ab and a after cb. Add the counts of prefixes with the same three used counts and last two digits. At length nine, 736 strings avoid both patterns. Therefore $1680-736=944$. Marking a single block instead would count strings with overlapping or repeated blocks multiple times.",
+    1
+  ],
+  "main:1lh31mrk8": [
+    {
+      "kind": "number",
+      "value": 101
+    },
+    "The speed is largest at the bottom. In the small-angle approximation $v_{\\max}^2=gA^2/L$. Radial force balance gives $T=mg+mv_{\\max}^2/L=0.25g(1+0.10^2)=0.2525g$. Hence $x=40T=10.1g$. Taking $g=10$ gives the stored 101. Taking $g=9.8$ gives 98.98, rounding to 99. The displayed question does not specify which approximation to use.",
+    1
+  ],
+  "main:1ldu3leo3": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Integrating the first-order rate law gives the fraction converted, $1-e^{-kt}$, so D holds. Complete conversion is asymptotic. The half-life is $\\ln2/k\\approx151$ s. Reaching 10% conversion takes less time than reaching 90%. Finally, rate has units of concentration per time whereas $k$ has units of inverse time. Only D is correct, giving 1.",
+    1
+  ],
+  "main:1lgvqhawp": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The intercept lengths along the tangent give $PA/PB=-y/(xy')=1/k$. Integrating $y'/y=-k/x$ on the first curve gives $y=x^{-k}$, and $y(0.1)=100$ fixes $k=2$. The second curve has $y'=\\ln(2x+1)$ with $y(0)=2$. Integrating gives $y(1)=2+(3\\ln3-2)/2$. Thus $4y(1)-6\\ln3=4$.",
+    1
+  ],
+  "main:jaoe38c1lsda6dnv": [
+    {
+      "kind": "number",
+      "value": 8
+    },
+    "In acid, balance $\\mathrm{MnO_4^-\\to Mn^{2+}}$ by adding four waters on the right and eight protons on the left. Charge balance requires five electrons on the left. The oxidation half-reaction $\\mathrm{C_2O_4^{2-}\\to 2CO_2+2e^-}$ contains no protons. Each mole of permanganate therefore consumes 8 mol of protons.",
+    1
+  ],
+  "main:1ktee7inf": [
+    {
+      "kind": "number",
+      "value": 18
+    },
+    "Neptunium has configuration $[\\mathrm{Rn}]5f^46d^17s^2$. The radon core includes a filled $4f^{14}$ subshell. The total number of f electrons is $14+4=18$. Counting only the outer $5f$ subshell would give 4.",
+    1
+  ],
+  "main:1ldr4stxs": [
+    {
+      "kind": "number",
+      "value": 148
+    },
+    "In one litre of dilute solution the solute mass is $(2.6\\times10^{-3})(85)=0.221$ g. Approximate the solution density by that of the solvent, giving a total mass of 1490 g per litre. The mass fraction times a million is $0.221(10^6)/1490=148.32$ ppm, or about 148. The value 221 is the concentration in mg/L.",
+    1
+  ],
+  "main:1lh245n1s": [
+    {
+      "kind": "number",
+      "value": 3483638676
+    },
+    "Each orange can be given to any of three children, initially giving $3^{20}$ assignments. Subtract the $3(2^{20})$ cases that leave out a specified child, then add back the three assignments in which only one child receives oranges. Inclusion–exclusion gives $3^{20}-3(2^{20})+3=3483638676$.",
+    1
+  ],
+  "main:1lgyhqmhf": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Independent parallel first-order pathways consume the same molecule, so their rate constants add. Thus $k=\\ln2(1/12+1/3)$. The time for half the molecules to be consumed is $\\ln2/k=12/5=2.4$ min. The requested nearest integer is 2.",
+    1
+  ],
+  "main:Kn3U9kN0BT5OutLGa41klsbvxw9": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The retardation factor is the distance travelled by the sample divided by that travelled by the solvent front. The distances are 2 and 5 cm, so $R_f=2/5=0.4$. Written as $x\\times10^{-1}$ this is $4\\times10^{-1}$. Enter 4.",
+    1
+  ],
+  "main:m6rp6kav": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Sunlight initiates homolytic cleavage of bromine. A bromine radical then abstracts hydrogen. Both the substituted ring carbon and the side-chain branch are tertiary. The radical on the side-chain carbon has six adjacent C–H bonds available for hyperconjugation, compared with five at the ring site. The preferred radical reacts with another bromine molecule, putting Br on the side-chain branch shown in D.",
+    1
+  ],
+  "nta26:6911217": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For ordinary binomial coefficients $0\\le r\\le35$. Dividing by $\\binom{35}{r}$ gives $36/(r+1)=6/(k^2-3)$, so $r+1=6(k^2-3)$. Now $1\\le r+1\\le36$ forces $4\\le k^2\\le9$ for integral $k$. Thus $k=\\pm2$ gives $r=5$ and $k=\\pm3$ gives $r=35$. Both signs count separately, giving four ordered pairs (B).",
+    1
+  ],
+  "nta26:69112110": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The major axis is vertical, so $e^2=1-a^2/b^2=5/9$. Thus $a^2=4b^2/9$. Substitution of $(4,3)$ gives $36/b^2+9/b^2=1$, hence $b^2=45$ and $a^2=20$. The full latus rectum is $2a^2/b=40/(3\\sqrt5)=8\\sqrt5/3$ (D).",
+    1
+  ],
+  "nta26:69112111": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Write $x=10^\\circ$. The last two factors multiply to $\\sin(60^\\circ-x)\\sin(60^\\circ+x)=3/4-\\sin^2x$. By the triple-angle formula $4K=3\\sin x-4\\sin^3x=\\sin30^\\circ=1/2$. Thus $K=1/8$ and the required sine is $\\sin(5\\pi/12)=\\sin(45^\\circ+30^\\circ)=(\\sqrt3+1)/(2\\sqrt2)$ (A).",
+    1
+  ],
+  "nta26:69112113": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Let the two common ratios be $t,u$. Equating the x coordinates gives $u=3t-3$. At $z=0$ the two lines give $b=7t-1$ and $a=-7u/2$. Equating y coordinates gives $a+b=5t-4u=12-7t$. From the z conditions $a+b=(19-7t)/2$. Equate these expressions to get $7t=5$, so $a+b=7$ (C). Both lines then pass through $(8/7,4/7,0)$.",
+    1
+  ],
+  "nta26:69112116": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Put $h=x-2$. The denominator behaves as $(h/2)h=h^2/2$. The sine argument becomes $(2a+b-12)+(a-8)h+h^2+h^3$. A finite limit requires $2a+b-12=n\\pi$ and $a=8$ since the sine has a simple zero at each multiple of $\\pi$. Then $b=n\\pi-4$ and $m=2(-1)^n$. Thus $a+b+m=4+n\\pi+2(-1)^n$. Only $n=0$ yields a listed value, 6 (B). Without the options or a restriction on $b$, the expression has no unique value.",
+    1
+  ],
+  "nta26:69112122": [
+    {
+      "kind": "number",
+      "value": 91
+    },
+    "Subtract consecutive partial sums to recover $a_k=6[k^3-(k-1)^3]=18k^2-18k+6$. Hence $a_{k+1}-a_k=36k$. After division by 36 and squaring, the sum becomes $1^2+2^2+\\cdots+6^2=6\\cdot7\\cdot13/6=91$.",
+    1
+  ],
+  "nta26:69112153": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In $\\mathrm{O_2^+,O_2,O_2^-,O_2^{2-}}$ the two degenerate antibonding $\\pi^*$ orbitals contain 1, 2, 3 and 4 electrons respectively. Bond orders therefore decrease from 2.5 to 2 to 1.5 to 1, so the lengths increase as in statement I. By Hund's rule the unpaired counts are 1, 2, 1 and 0. The cation and superoxide tie, so the strict inequality in II is false. Choose C.",
+    1
+  ],
+  "advanced-2024-p2:14": [
+    {
+      "kind": "range",
+      "min": 598,
+      "max": 602
+    },
+    "The eighth bright fringe is at $y=8\\lambda D/d$. With $\\lambda=600$ nm and $D=1$ m, this gives $y=6000/(1+0.05\\sin\\omega t)$ in micrometres. The extreme positions occur at the smallest and largest slit spacings. Their difference is $6000(1/0.95-1/1.05)=601.50$ micrometres, within 598 to 602. The first-order approximation gives 600.",
+    1
+  ],
+  "advanced-2024-p2:15": [
+    {
+      "kind": "range",
+      "min": 23.5,
+      "max": 24.5
+    },
+    "In micrometres, $y=8\\lambda D/d=6000/(1+0.05\\sin\\omega t)$. Differentiating with $\\omega=0.08$ gives speed $24|\\cos\\omega t|/(1+0.05\\sin\\omega t)^2$. Put $s=\\sin\\omega t$. Maximising $(1-s^2)/(1+0.05s)^4$ gives $s+0.1-0.05s^2=0$. The only root in $[-1,1]$ is $10-\\sqrt{102}$, and the endpoints give zero speed. The maximum is about $24.12$ micrometres per second, within the accepted 23.5 to 24.5.",
+    1
+  ],
+  "advanced-2024-p2:16": [
+    {
+      "kind": "range",
+      "min": 0.74,
+      "max": 0.76
+    },
+    "Differentiate the displacements at $t=0$. Particles 1 and 2 have velocities $a\\omega$ and $-a\\omega$. In the instantaneous, head-on elastic collision, the equal masses 2 and 3 exchange velocities. Particle 2 now has velocity $a\\omega/2$, and particle 1 is unaffected. The centre of mass of 1 and 2 therefore travels at $(a\\omega+a\\omega/2)/2=3a\\omega/4$. The ratio is 0.75, within 0.74 to 0.76.",
+    1
+  ],
+  "advanced-2024-p2:17": [
+    {
+      "kind": "range",
+      "min": 4.2,
+      "max": 4.3
+    },
+    "At $\\omega t_0=\\pi/2$, the particles are at turning points with zero velocity. The collision exchanges the velocities of 2 and 3, giving 2 the speed $a\\omega/2$. The pair's centre of mass now moves at $a\\omega/4$. Each oscillator thus starts with displacement magnitude $a$ and speed $a\\omega/4$ in that frame. The SHM amplitude satisfies $b^2=a^2+(a\\omega/4)^2/\\omega^2=17a^2/16$. Hence $4b^2/a^2=4.25$, within 4.2 to 4.3.",
+    1
+  ],
+  "advanced-2024-p2:30": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 6
+        },
+        {
+          "kind": "number",
+          "value": 12
+        }
+      ]
+    },
+    "The three nonadjacent phenolic groups identify phloroglucinol. Its cyclohexane-1,3,5-trione tautomer explains the trioxime. Exhaustive carbon methylation replaces both hydrogens at each of the three methylene sites, giving six methyl groups. Normal addition at all three carbonyls introduces three isobutyl groups, each with two methyls, so the total is $6+3(2)=12$. Alternatively, the crowded carbonyls can undergo reduction by beta-hydrogen transfer from the Grignard reagent. With reduction at all three sites no isobutyl groups attach, leaving 6. The key accepts 6 or 12 separately.",
+    1
+  ],
+  "advanced-2024-p2:31": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 2
+        },
+        {
+          "kind": "number",
+          "value": 4
+        }
+      ]
+    },
+    "Oxidative cleavage can give two hydroxy acids. One possible pair is 3-hydroxybutanoic and 3-hydroxypentanoic acids. Only the first has the methyl carbinol group. PCC converts both into beta-keto acids. Heating removes carbon dioxide, leaving acetone and butan-2-one. Each has one oxygen and gives the iodoform test, for a total of 2. Another possible pair is lactic acid and 3-hydroxyhexanoic acid. Oxidation gives pyruvic acid and a beta-keto acid. Counting pyruvic acid intact and decarboxylating the beta-keto acid to pentan-2-one gives $3+1=4$ oxygens. The two accepted totals are 2 and 4.",
+    1
+  ],
+  "advanced-2024-p2:32": [
+    {
+      "kind": "number",
+      "value": 93018
+    },
+    "The double bond splits into two carboxyl ends under oxidative ozonolysis. The original two alcohol groups remain. The two saturated hydroxy acids together have formula $\\mathrm{C_9H_{18}O_6}$, so one mole of each weighs $9(12)+18+6(16)=222$ g. Making one open chain from 1000 molecules requires 999 ester links, each releasing one water molecule. The molecular weight is $500(222)-999(18)=93018$. Removing 1000 waters would close the chain.",
+    1
+  ],
+  "advanced-2024-p2:33": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Ferricyanide gains one electron per iron centre to give ferrocyanide. The iodide oxidation is $2\\mathrm{I^-}\\to\\mathrm{I_2}+2e^-$. The matching reduction is $2\\mathrm{[Fe(CN)_6]^{3-}}+2e^-\\to2\\mathrm{[Fe(CN)_6]^{4-}}$. Thus each mole of product needs one mole of KI. Two moles require 2 mol KI.",
+    1
+  ],
+  "advanced-2024-p2:34": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 2
+        },
+        {
+          "kind": "number",
+          "value": 3
+        }
+      ]
+    },
+    "Reduction of ferricyanide gives the ferrocyanide ion $\\mathrm{[Fe(CN)_6]^{4-}}$. Charge balance with zinc alone gives $\\mathrm{Zn_2[Fe(CN)_6]}$, containing 2 zinc ions. The solution also contains potassium. In the mixed salt $\\mathrm{K_2Zn_3[Fe(CN)_6]_2}$ the two anions carry charge $-8$ and the cations give $2+3(2)=8$, so there are 3 zinc ions. Both formula conventions are accepted, giving 2 or 3.",
+    1
+  ],
+  "advanced-2024-p2:48": [
+    {
+      "kind": "range",
+      "min": 19.99,
+      "max": 20.01
+    },
+    "There are $6^2=36$ ordered pairs. Exclude the six equal pairs and the ten pairs differing by one (five neighbours in each direction). This leaves $36-6-10=20$ eligible pairs. A relation is a set, so selecting any six of these gives $\\binom{20}{6}$ relations. Therefore $m=20$.",
+    1
+  ],
+  "advanced-2024-p2:49": [
+    {
+      "kind": "range",
+      "min": 35.99,
+      "max": 36.01
+    },
+    "A single output can be paired with at most four inputs since equal and adjacent values are forbidden. It cannot yield six pairs, so $n(Y)=0$. For a function each input needs exactly one output. Inputs 1 and 6 each have four choices, and the other four inputs each have three. This gives $n(Z)=4^2\\cdot3^4=1296$. Thus $|k|=\\sqrt{1296}=36$.",
+    1
+  ],
+  "advanced-2024-p2:50": [
+    {
+      "kind": "range",
+      "min": 0,
+      "max": 0
+    },
+    "Write $I=\\int_0^{\\pi/2}\\sin^2x\\,g(x)\\,dx$. The substitution $x\\mapsto\\pi/2-x$ preserves $g$ and changes $\\sin^2 x$ to $\\cos^2 x$. Adding the two forms and using $\\sin^2x+\\cos^2x=1$ gives $2I=\\int_0^{\\pi/2}g(x)\\,dx$. The requested difference is exactly 0.",
+    1
+  ],
+  "advanced-2024-p2:51": [
+    {
+      "kind": "range",
+      "min": 0.24,
+      "max": 0.26
+    },
+    "Reflection around $\\pi/4$ leaves $g$ unchanged and swaps $\\sin^2 x$ with $\\cos^2 x$. The integral of $fg$ is therefore half that of $g$. Completing the square gives $g(x)=\\sqrt{(\\pi/4)^2-(x-\\pi/4)^2}$. Its area is a semicircle of radius $\\pi/4$, namely $\\pi^3/32$. Hence $(16/\\pi^3)(\\pi^3/64)=1/4=0.25$.",
+    1
+  ],
+  "advanced-2024-p1:28": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "Count metal valence electrons, adding two for each neutral CO ligand and one for every negative charge. Nickel tetracarbonyl has $10+4(2)=18$. In the given order the totals are $5+12=17$, $6+10=16$, $11+6=17$, $7+10=17$, $8+10=18$, $9+6+3=18$, $6+8+4=18$ and $9+6=15$. Only the iron, cobalt and anionic chromium complexes match, so the count is 3.",
+    1
+  ],
+  "advanced-2024-p1:46": [
+    {
+      "kind": "number",
+      "value": 5
+    },
+    "Subtract the third vector from each of the first two rows in the scalar triple product. The first two rows become $(-1/\\alpha,0,1/2)$ and $(0,-1/\\beta,1/2)$. Their cross product dotted with $(1,1,1/2)$ is $(\\alpha+\\beta+1)/(2\\alpha\\beta)$. Since the denominator is nonzero, $\\alpha+\\beta=-1$. Substitute in $3(\\alpha+\\beta)-2+l=0$ to get $l=5$.",
+    1
+  ],
+  "advanced-2023-p2:14": [
+    {
+      "kind": "range",
+      "min": 648,
+      "max": 648
+    },
+    "At Q the source moves vertically upwards. The line from P to Q makes an angle of $45^\\circ$ with this velocity. The component away from P is $4\\sqrt2\\cos45^\\circ=4$ m/s. For a receding source and stationary detector the Doppler frequency is $656(324)/(324+4)=648$ Hz.",
+    1
+  ],
+  "advanced-2023-p2:15": [
+    {
+      "kind": "range",
+      "min": 8,
+      "max": 8.4
+    },
+    "At R the tangent is perpendicular to RP, so the moving source has zero radial speed and is heard at 656 Hz. The other source approaches at 4 m/s. Its frequency is $656(324)/(324-4)=664.2$ Hz. The beat frequency is the absolute difference $664.2-656=8.2$ Hz.",
+    1
+  ],
+  "advanced-2023-p2:31": [
+    {
+      "kind": "range",
+      "min": 0.3,
+      "max": 0.32
+    },
+    "At 600 K the curves show entropy increments 6 and 5 for beta and alpha. Their zero-temperature entropies are equal, so $\\Delta S(600)=1$. At fixed pressure $d(\\Delta S)=\\Delta C_p\\,dT/T$. Integrate from 600 to 300 K to obtain $\\Delta S(300)=1+\\ln(300/600)=1-0.69=0.31$ J per mole per kelvin.",
+    1
+  ],
+  "advanced-2023-p2:32": [
+    {
+      "kind": "range",
+      "min": 300,
+      "max": 300
+    },
+    "The graph gives a transition entropy of $6-5=1$ J per mole per kelvin. At the 600 K transition $\\Delta G=0$, hence $\\Delta H(600)=600\\Delta S(600)=600$ J/mol. At constant pressure $d(\\Delta H)/dT=\\Delta C_p=1$. Cooling to 300 K gives $\\Delta H(300)=600+(300-600)=300$ J/mol.",
+    1
+  ],
+  "advanced-2023-p2:33": [
+    {
+      "kind": "range",
+      "min": 9,
+      "max": 9
+    },
+    "Reduction replaces each of the three nitro groups by an amino group. Diazotisation and hydrolysis replace all three by OH, leaving three oxygen atoms in Q. Bromination replaces H by Br, adding $80-1=79$ mass units per substitution. The given mass gain requires $474/79=6$ bromines, two ortho to each OH. Thus R has $3+6=9$ heteroatoms.",
+    1
+  ],
+  "advanced-2023-p2:34": [
+    {
+      "kind": "range",
+      "min": 51,
+      "max": 51
+    },
+    "The central benzene and three outer phenyl rings contribute $4(6)=24$ carbons. All three diazonium groups couple with phenol. Each replaces a chloride counterion by a hydroxyphenyl group and retains two azo nitrogens. The mass gain is $3(93-35.5)=172.5$, as required. S contains $24+3(6)=42$ carbons, six nitrogens and three oxygens. Their sum is 51.",
+    1
+  ],
+  "advanced-2023-p2:48": [
+    {
+      "kind": "range",
+      "min": 1007.99,
+      "max": 1008.01
+    },
+    "Write the smallest angle as $x$. The other two are $\\pi/2-2x$ and $\\pi/2+x$. By the sine rule with circumradius 1, the sides are $2\\sin x,2\\cos2x,2\\cos x$. Arithmetic progression gives $2\\cos2x=\\sin x+\\cos x$. Factoring and cancelling the positive sum gives $\\cos x-\\sin x=1/2$, so $\\sin x\\cos x=3/8$ and $\\cos2x=\\sqrt7/4$. Area equals the product of sides divided by four times the circumradius, hence $a=3\\sqrt7/16$. Thus $(64a)^2=144(7)=1008$.",
+    1
+  ],
+  "advanced-2023-p2:49": [
+    {
+      "kind": "range",
+      "min": 0.24,
+      "max": 0.26
+    },
+    "Let the smallest angle be $x$, so the other angles are $\\pi/2-2x$ and $\\pi/2+x$. The sine rule gives sides $2\\sin x,2\\cos2x,2\\cos x$. The AP condition $2\\cos2x=\\sin x+\\cos x$ yields $\\cos x-\\sin x=1/2$ by factorisation. Squaring gives $\\sin x\\cos x=3/8$. The semiperimeter is $3\\cos2x$ and area is $2\\sin x\\cos x\\cos2x$ since the circumradius is 1. Dividing gives the inradius $2(3/8)/3=0.25$.",
+    1
+  ],
+  "advanced-2023-p2:50": [
+    {
+      "kind": "range",
+      "min": 23.99,
+      "max": 24.01
+    },
+    "A six-by-six grid of squares has seven rows and seven columns of points. There are four corners with two neighbours, $4(5)=20$ other boundary points with three, and 25 interior points with four. Their mean is $E(X)=(4\\cdot2+20\\cdot3+25\\cdot4)/49=168/49$. Thus $7E(X)=24$.",
+    1
+  ],
+  "advanced-2023-p2:51": [
+    {
+      "kind": "range",
+      "min": 0.49,
+      "max": 0.51
+    },
+    "There are $7(6)=42$ horizontal neighbouring pairs and another 42 vertical ones. Each is counted once. The number of unordered pairs of distinct points is $\\binom{49}{2}=1176$. Hence $p=84/1176=1/14$, giving $7p=1/2=0.50$.",
+    1
+  ],
+  "advanced-2022-p1:14": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "In the pairwise Coulomb model used by the key, the nucleus contains $\\binom Z2=Z(Z-1)/2$ repelling proton pairs. For uniform density the mean inverse separation scales as $1/R$ with $R\\propto A^{1/3}$. Thus the total Coulomb correction to binding is negative and proportional to $Z(Z-1)A^{-1/3}$. This is the interpretation behind A and B. Repulsion reduces binding, ruling out C. Positron emission lowers Z by one at fixed A, weakening repulsion and increasing proton binding in this model, hence D. The key uses A, B and D. The pair count describes the whole nucleus. Counting just the interactions of one specified proton would give $Z-1$ partners.",
+    1
+  ],
+  "advanced-2022-p1:34": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In Q, acidifying barium peroxide with dilute sulfuric acid precipitates barium sulfate and releases hydrogen peroxide. In R, magnesium ions combine with two hydroxide ions to precipitate magnesium hydroxide. S provides chloride ions to form barium chloride from barium peroxide. In P, lime converts bicarbonate to carbonate, which precipitates with calcium ions. Thus I matches Q, II matches R, III matches S and IV matches P. This is D. T also produces calcium carbonate but does not produce hydrogen peroxide.",
+    1
+  ],
+  "advanced-2022-p1:35": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Both chromium ions are Cr(II), hence $d^4$. Cyanide gives low spin in I (R, T), while water gives four unpaired electrons in III (Q, T). The spin-only moment for four unpaired electrons is $\\sqrt{4(4+2)}=4.90$ BM. In II the metal is Ru(IV), a $4d^4$ ion with $t_{2g}^4$ (P, S). In IV high-spin Fe(II) is $d^6$ with $t_{2g}^4e_g^2$ and four unpaired electrons (P, Q). The listed combination satisfying all four is A.",
+    1
+  ],
+  "advanced-2022-p1:54": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The auxiliary circle has radius 2, so $\\alpha=2\\cos\\phi$ and $FH=2\\sin\\phi$. At E the ellipse tangent has x-intercept $4/\\alpha$, giving $GH=2(\\sec\\phi-\\cos\\phi)$. Thus the triangle area is $2\\sin^2\\phi\\tan\\phi$. At 45, 60 and 30 degrees this gives $1,3\\sqrt3/2,1/(2\\sqrt3)$ respectively. At 15 degrees use $\\tan15^\\circ=2-\\sqrt3$ and $2\\sin^2 15^\\circ=(2-\\sqrt3)/2$ to get $(\\sqrt3-1)^4/8$. Hence I, II, III, IV match Q, T, S, P, giving C.",
+    1
+  ],
+  "advanced-2018-p2:10": [
+    {
+      "kind": "range",
+      "min": 5.5,
+      "max": 5.6
+    },
+    "At full scale the magnetic torque balances the restoring torque, so $I_g=k\\theta/(NAB)=(10^{-4})(0.2)/(50\\cdot2\\cdot10^{-4}\\cdot0.02)=0.1$ A. The coil voltage is $0.1(50)=5$ V. At a total current of 1 A, the parallel shunt carries 0.9 A at the same voltage. Thus $R_s=5/0.9=5.56$ ohms.",
+    1
+  ],
+  "advanced-2018-p1:8": [
+    {
+      "kind": "number",
+      "value": 5
+    },
+    "Each horizontal separation is 5 m and each slant distance is $\\sqrt{12^2+5^2}=13$ m. The rear man approaches the listener at a radial speed $10/13$ m/s and the front man recedes at $5/13$ m/s. The frequency difference is $1430(330)[1/(330-10/13)-1/(330+5/13)]\\approx5.006$ Hz. The integer beat frequency is 5 Hz.",
+    1
+  ],
+  "advanced-2018-p1:10": [
+    {
+      "kind": "range",
+      "min": 2,
+      "max": 2.2
+    },
+    "Applying momentum conservation and unit restitution gives the incident block speed after impact as $(1-2)2/(1+2)=-2/3$ m/s, with the negative sign indicating rebound. The attached block oscillates at $\\omega=\\sqrt{k/m}=1$ rad/s. It first returns to the unstretched position after $\\pi/\\omega=\\pi$ seconds. The other block has travelled $2\\pi/3=2.09$ m away, which is their separation.",
+    1
+  ],
+  "advanced-2018-p1:33": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Gattermann–Koch formylation gives benzaldehyde. Perkin condensation with acetic anhydride and sodium acetate then gives cinnamic acid, $\\mathrm{PhCH{=}CHCOOH}$. Bromination at the double bond followed by decarboxylative elimination gives a bromostyrene intermediate. Strongly heated base eliminates HBr from the vinyl bromide to form $\\mathrm{PhC{\\equiv}CH}$. This is phenylacetylene, the terminal alkyne in C.",
+    1
+  ],
+  "advanced-2018-p1:34": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "CO and HCl with the Lewis acid catalyst give benzaldehyde, which undergoes Perkin condensation to cinnamic acid. Hydrogenation saturates the side-chain double bond to give $\\mathrm{PhCH_2CH_2COOH}$. Phosphoric acid promotes intramolecular acylation at the ortho position. The two methylene groups and carbonyl close a five-membered ring with two adjacent aromatic carbons. The product is 1-indanone, shown in A.",
+    1
+  ],
+  "advanced-2020-p2:11": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "The unchanged angle fixes the separation. The electric force becomes $F/21$ in the liquid, so B is true. Since the tangent of the half-angle is electric force divided by effective weight, the effective weight must also be divided by 21. Buoyancy gives $(\\rho-800)/\\rho=1/21$, hence $\\rho=840$ kg per cubic metre. The tension, the resultant of these scaled forces, also decreases. Select B and C.",
+    1
+  ],
+  "advanced-2020-p2:16": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": 0.23,
+          "max": 0.25
+        },
+        {
+          "kind": "range",
+          "min": -0.25,
+          "max": -0.23
+        }
+      ]
+    },
+    "The pressure increase is $\\rho gh=10^3(10)(5000)=5\\times10^7$ Pa. For a cube, $\\Delta V/V\\simeq3\\Delta L/L$. The bulk modulus therefore gives $\\Delta L=-L\\Delta P/(3K)=-(1000)(5\\times10^7)/(3\\cdot70\\cdot10^9)=-0.238$ mm. The signed change lies between $-0.25$ and $-0.23$ mm. Reporting the contraction magnitude gives 0.238 mm, within the other accepted interval 0.23 to 0.25.",
+    1
+  ],
+  "advanced-2020-p2:33": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": -2640,
+          "max": -2620
+        },
+        {
+          "kind": "range",
+          "min": -5280,
+          "max": -5240
+        }
+      ]
+    },
+    "At the large separation marked on the graph, the reference is two independent hydrogen atoms. Each has ground-state total energy $-13.6$ eV. For an inverse-distance potential the virial theorem gives mean potential energy twice the total, or $-27.2$ eV per atom. Using $1$ eV per particle $\\simeq96.5$ kJ/mol gives $2(-27.2)(96.5)\\simeq-5250$ kJ/mol. If the curve is interpreted as the molecular energy including electron kinetic energy, $2(-13.6)(96.5)\\simeq-2625$ kJ/mol. These conventions explain the two separate intervals in the key.",
+    1
+  ],
+  "advanced-2020-p1:3": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The roller radius is 10 cm. Rolling through 50 cm gives an angular displacement of $50/10=5$ radians. The top of the axle moves forward by an additional $5(5)=25$ cm relative to the centre. With no slipping, the scale moves 75 cm relative to the floor while the roller moves 50 cm. The contact point is now 25 cm from the right end of the metre scale, at the 75 cm graduation. This is B.",
+    1
+  ],
+  "advanced-2020-p1:16": [
+    {
+      "kind": "range",
+      "min": 1.77,
+      "max": 1.79
+    },
+    "Write T for the initial temperature. The isothermal work is $RT\\ln4=2RT\\ln2$. For helium $\\gamma=5/3$, so the final adiabatic temperature is $T(4/32)^{2/3}=T/4$. The adiabatic work is the loss in internal energy, $(3R/2)(T-T/4)=9RT/8$. Hence the ratio is $(16/9)\\ln2$, giving $f=1.78$ to two decimals.",
+    1
+  ],
+  "advanced-2020-p1:17": [
+    {
+      "kind": "range",
+      "min": 0.62,
+      "max": 0.64
+    },
+    "On the same resonance mode, pipe length varies inversely with incident frequency. For a source moving along the pipe axis the received frequency is $f'=fv/(v\\mp u)$. Thus $L'/L=f/f'=(v\\mp u)/v$. Either direction gives the same fractional change in magnitude, $u/v=2/320$. Multiplication by 100 gives 0.625 percent.",
+    1
+  ],
+  "advanced-2020-p1:19": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The plotted curve is symmetric about its single peak, so its mean and mode coincide. It has nonzero spread, and $v_{\\rm rms}^2=\\bar v^2+\\operatorname{Var}(v)$ implies the RMS speed is strictly greater than the mean. Only B has the first two values equal and the third larger. The sketch alone does not fix the numerical factor 1.224. The choice follows by elimination.",
+    1
+  ],
+  "advanced-2020-p1:33": [
+    {
+      "kind": "range",
+      "min": 13,
+      "max": 13.6
+    },
+    "The standard cell voltage is $1.23-0=1.23$ V. Each hydrogen molecule supplies two electrons. Useful work is $0.70(10^{-3})(2)(96500)(1.23)=166.173$ J. Thermal insulation gives zero heat transfer, so compression raises the gas internal energy by this amount. For one mole of monatomic gas, $\\Delta T=166.173/(3R/2)=13.32$ K.",
+    1
+  ],
+  "advanced-2021-p1:7": [
+    {
+      "kind": "range",
+      "min": 1.3,
+      "max": 1.4
+    },
+    "At steady state the capacitor branch carries no current. The 2 V and 1 V terminals drive $(2-1)/(2+1)=1/3$ A through the two resistors towards P. The top of the capacitor is therefore at $1+(1/3)(1)=4/3$ V relative to its lower plate. Since $q=CV$ and $C=1$ microfarad, $q_1=4/3\\approx1.33$ microcoulombs.",
+    1
+  ],
+  "advanced-2021-p1:8": [
+    {
+      "kind": "range",
+      "min": 0.6,
+      "max": 0.72
+    },
+    "At Q the 1 V cell is disconnected and the left resistor goes to the bottom wire. The capacitor behaves as an open circuit after a long time. The 2 V cell now drives $2/(2+1)=2/3$ A. The capacitor is across the one-ohm resistor, so its voltage is $2/3$ V. Multiplying by one microfarad gives $q_2=0.667$ microcoulombs.",
+    1
+  ],
+  "advanced-2021-p1:9": [
+    {
+      "kind": "range",
+      "min": 1.7,
+      "max": 1.8
+    },
+    "Write $r_1,r_2$ for distances from the negative and positive charges. Zero potential requires $1/r_1=1/(\\sqrt3\\,r_2)$, so $x^2+y^2=3[(x-2)^2+y^2]$. Completing the square gives $(x-3)^2+y^2=3$. The radius is $\\sqrt3=1.732$ m.",
+    1
+  ],
+  "advanced-2021-p2:10": [
+    {
+      "kind": "range",
+      "min": 0.14,
+      "max": 0.18
+    },
+    "Just before the string becomes taut, the perpendicular distance from the pivot to the momentum line is H. The angular momentum is $PH=0.18$ in SI units. The impulsive tension acts through the pivot, so angular momentum is unchanged even though radial motion is lost. Thus $mvL=0.18$, giving $v=1.8$ m/s. The kinetic energy is $0.1(1.8)^2/2=0.162$ J.",
+    1
+  ],
+  "advanced-2021-p2:13": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "At $r\\gg a$ the external field is nearly uniform over the loop. The flux is therefore $\\Phi\\simeq\\pi a^2\\mu_0m/(2\\pi r^3)$. Zero total flux requires $LI=-\\Phi$ for fixed self-inductance L. Hence the current magnitude varies as $m/r^3$, giving A.",
+    1
+  ],
+  "advanced-2021-p2:14": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The persistent current cancels the flux, so at separation x it scales as $m/x^3$. The loop moment equals current times its fixed area, with the same dependence. The given repulsion thus scales as $m(m/x^3)/x^4=m^2/x^7$. Work against it is proportional to $\\int_r^\\infty m^2x^{-7}\\,dx=m^2/(6r^6)$. Select C.",
+    1
+  ],
+  "advanced-2021-p2:15": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The right gas receives no heat and is compressed slowly, so $TV^{\\gamma-1}$ remains constant. Here $C_P=C_V+R=3R$, giving $\\gamma=3/2$. The volume halves, hence $T_R/T_0=2^{1/2}=\\sqrt2$. Select A.",
+    1
+  ],
+  "advanced-2021-p2:16": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Adiabatic compression on the right gives $T_R/T_0=2^{R/C_V}=\\sqrt2$. The final volumes on the left and right are $3V_0/2$ and $V_0/2$. Equal pressures and mole numbers require $T_L=3T_R$. The outer boundary is rigid, so the internal partition work cancels for the two gases together. Thus $Q=2R(T_L+T_R-2T_0)$ and $Q/(RT_0)=4(2\\sqrt2-1)$, option B.",
+    1
+  ],
+  "advanced-2021-p1:25": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": 3.2,
+          "max": 3.2
+        },
+        {
+          "kind": "range",
+          "min": 3.9,
+          "max": 3.91
+        }
+      ]
+    },
+    "Hydrolysis of magnesium sesquicarbide gives propyne. Its 4.0 g corresponds to $4/40=0.10$ mol. Hydration gives the same amount of acetone. Aldol condensation uses two acetone molecules per mesityl oxide, and the two 80 percent yields leave $(0.10/2)(0.8)^2=0.032$ mol after hypochlorite cleavage of the methyl ketone. The unsaturated sodium carboxylate $\\mathrm{C_5H_7NaO_2}$ weighs $0.032(122)=3.904$ g. The free acid $\\mathrm{C_5H_8O_2}$ after acidification weighs $0.032(100)=3.2$ g. The key accepts 3.2 or the interval 3.90 to 3.91.",
+    1
+  ],
+  "advanced-2021-p1:26": [
+    {
+      "kind": "range",
+      "min": 166.2,
+      "max": 166.3
+    },
+    "Read the graph at horizontal coordinates 10 and 12. The slope of $\\ln K$ against $10^4/T$ is $(-7+3)/(12-10)=-2$. Against $1/T$ the slope is $-2\\times10^4$. Equating this with $-\\Delta H^\\circ/R$ gives $\\Delta H^\\circ=20000(8.314)=166280$ J/mol, or 166.28 kJ/mol.",
+    1
+  ],
+  "advanced-2021-p1:27": [
+    {
+      "kind": "range",
+      "min": 141,
+      "max": 142
+    },
+    "The plotted slope is $(-7+3)/(12-10)=-2$. With $u=10^4/T$, the line through $(10,-3)$ is $\\ln K=17-2u$. Compare with $\\ln K=\\Delta S^\\circ/R-\\Delta H^\\circ/(RT)$. The intercept gives $\\Delta S^\\circ=17(8.314)=141.338$ J per kelvin per mole, including at 1000 K.",
+    1
+  ],
+  "advanced-2021-p1:28": [
+    {
+      "kind": "range",
+      "min": 100.1,
+      "max": 100.1
+    },
+    "Silver nitrate dissociates completely into one silver ion and one nitrate ion per formula unit, so $i=2$. The boiling point elevation is $iK_bm=2(0.5)(0.1)=0.10$ K. Add this to the boiling point of pure water to obtain $x=100.10$ degrees Celsius.",
+    1
+  ],
+  "advanced-2021-p1:29": [
+    {
+      "kind": "range",
+      "min": 2.5,
+      "max": 2.5
+    },
+    "Before mixing, the two ions from silver nitrate give an elevation $2(0.1)(0.5)=0.100$ K. On the equal-volume dilute-solution approximation, take 0.1 mol of each salt in a combined 2 kg of water. Precipitating 0.1 mol AgCl leaves 0.1 mol each of barium, chloride and nitrate ions. The new elevation is $0.5(0.3/2)=0.075$ K. The absolute difference is $0.025=2.5\\times10^{-2}$ K, giving $|y|=2.5$.",
+    1
+  ],
+  "advanced-2021-p2:26": [
+    {
+      "kind": "range",
+      "min": 0.2,
+      "max": 0.22
+    },
+    "For a weak acid $\\alpha=\\Lambda_m/\\Lambda_m^\\circ$. Tripling the conductivity per mole triples the dissociation fraction. The acid constant is independent of dilution, so $c\\alpha^2/(1-\\alpha)=(c/20)(3\\alpha)^2/(1-3\\alpha)$. Cancel $c\\alpha^2$ to obtain $20(1-3\\alpha)=9(1-\\alpha)$. Thus $\\alpha=11/51=0.2157$.",
+    1
+  ],
+  "advanced-2021-p2:32": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Cleaving Q produces a resonance-stabilised benzyl radical, so Q has the smallest bond energy, 88. P gives a secondary alkyl radical and corresponds to 95. The vinylic bond in R has more s character and needs 110. The terminal alkyne S has 50 percent s character and the strongest bond at 132 kcal/mol. The order is P–iii, Q–iv, R–ii, S–i, which is A.",
+    1
+  ],
+  "advanced-2021-p2:33": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Initiation breaks the chlorine bond and absorbs 58 kcal/mol. Hydrogen abstraction breaks C–H and forms H–Cl, costing $105-103=2$ kcal/mol. The second propagation step breaks Cl–Cl and forms C–Cl, giving $58-85=-27$ kcal/mol. Summing the two propagation steps cancels the radical intermediates and gives $2-27=-25$ kcal/mol for the net reaction. Choose D.",
+    1
+  ],
+  "advanced-2021-p2:34": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "With no oxygen, both iron centres remain in the +2 state. Ferrocyanide has charge $-4$. One ferrous ion supplies $+2$ and two potassium ions supply the remaining $+2$. The neutral white precipitate among the choices is $\\mathrm{K_2Fe[Fe(CN)_6]}$, option C. Air can subsequently oxidise iron and produce the blue mixed-valence material.",
+    1
+  ],
+  "advanced-2021-p2:35": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Acidic nitrate oxidises three ferrous ions to ferric ions while being reduced to NO, according to $\\mathrm{NO_3^-+4H^++3e^-\\to NO+2H_2O}$. Nitric oxide replaces one water ligand of a remaining hydrated ferrous ion. This yields the brown pentaaquanitrosyl complex $\\mathrm{[Fe(H_2O)_5(NO)]^{2+}}$ at the interface, option D.",
+    1
+  ],
+  "advanced-2021-p2:43": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "Denote the position vectors by $a,b,c$. Directly $a\\cdot b=0$ and $|a|=|b|=3$. Thus $|b\\times c|=9\\lambda/2$ gives $\\lambda=1$. The scalar projection $c\\cdot a/3=-3/2$. Triangle OAB has area $9/2$. Since $c=(b-a)/2$, $|(b-a)\\times(c-a)|=9$, giving the same area for ABC. The diagonal vectors $a+c$ and $a-c$ have cosine $1/\\sqrt5$, not $1/2$. Select A, B and C.",
+    1
+  ],
+  "advanced-2021-p2:51": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The farthest distance on $C_n$ is $S_n=2-2^{1-n}$. Since $r=2-1/513$, containment requires $2^{n-1}\\le513$, giving $k=10$. Consecutive circles intersect because their centre distance is the larger radius and the smaller radius is half of it. Circles two indices apart are disjoint since $1.5a_n>1.25a_n$, and later ones are even farther away and smaller. Pairing consecutive circles gives an upper bound of five, attained by the odd indices. Hence $l=5$ and $3k+2l=40$, option D.",
+    1
+  ],
+  "advanced-2021-p2:52": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Since $S_{n-1}=2-2a_n$, the largest distance from the origin on $D_n$ is $\\sqrt2 S_{n-1}+a_n=2\\sqrt2-(2\\sqrt2-1)2^{1-n}$. For containment this must be at most $2\\sqrt2-\\sqrt2/2^{198}$. Rearranging gives $2^{n-199}\\le2-1/\\sqrt2$. The right side is between 1 and 2, so $n=199$ works and 200 fails. All 199 earlier or equal indices qualify, giving B.",
+    1
+  ],
+  "advanced-2021-p2:53": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Differentiate to get $\\psi_2'(t)=2(t+e^{-t}-1)=2(\\psi_1(t)-1)$. Since $\\psi_2(0)=0$, the mean value theorem on $[0,x]$ gives $\\psi_2(x)=2x(\\psi_1(\\beta)-1)$ for some $0<\\beta<x$. Thus C holds. For A, substituting $t=u^2$ in g gives $f+g=1-e^{-x^2}=2/3$ at the indicated point. B fails because $\\psi_1(x)<1+x$, and D fails since $f'(x)=2(x-x^2)e^{-x^2}<0$ for $x>1$.",
+    1
+  ],
+  "advanced-2021-p2:54": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Taylor's theorem with a negative cubic remainder gives $e^{-t}\\le1-t+t^2/2$ for $t\\ge0$. Multiply by $\\sqrt t$ and integrate from 0 to $x^2$. This yields $g(x)\\le2x^3/3-2x^5/5+x^7/7$, proving D. Also $\\psi_1'(x)>0$ and $\\psi_2'(x)=2(\\psi_1(x)-1)>0$ for positive x, excluding A and B. Finally $e^{-t}>1-t$ for positive t gives $g>2x^3/3-2x^5/5$. Using $f+g=1-e^{-x^2}$ by substitution in g reverses the claimed inequality in C.",
+    1
+  ],
+  "main:1lgyfr0p4": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 30
+        },
+        {
+          "kind": "number",
+          "value": 60
+        }
+      ]
+    },
+    "The first polariser halves the unpolarised intensity to 16. The next two relative angles are $\\theta$ and $90^\\circ-\\theta$. Malus's law gives $3=16\\cos^2\\theta\\sin^2\\theta=4\\sin^2(2\\theta)$. For an acute angle between the axes, $2\\theta=60^\\circ$ or $120^\\circ$. Thus enter either 30 or 60 degrees. Intermediate angles are not solutions.",
+    1
+  ],
+  "main:1l6p5woub": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 15
+        },
+        {
+          "kind": "number",
+          "value": 75
+        }
+      ]
+    },
+    "For equal launch and landing heights, $R=u^2\\sin(2\\theta)/g$. The maximum occurs at 45 degrees and equals $u^2/g$. For half that range at the same speed, $\\sin(2\\theta)=1/2$, hence $2\\theta=30^\\circ$ or $150^\\circ$. The two projection angles are 15 and 75 degrees.",
+    1
+  ],
+  "main:1l56yxdpa": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 51
+        },
+        {
+          "kind": "number",
+          "value": 103
+        }
+      ]
+    },
+    "For $\\mathrm{H_2+2Ag^+\\to 2H^++2Ag}$ the standard reaction energy is $\\Delta G^\\circ=-2FE^\\circ=-2(96485)(0.5332)/1000=-102.90$ kJ. The standard formation energies of the elements and the reference proton are zero, so $-2\\Delta_fG^\\circ(\\mathrm{Ag^+})=-102.90$. Per mole of silver ions the formation energy is $+51.45$ kJ/mol, rounding to 51. The archive also accepts 103, the magnitude for two moles. Use 51 for the molar formation energy.",
+    1
+  ],
+  "main:1ldspis14": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In a forward-biased LED the junction injects electrons and holes. Their radiative recombination emits photons with energy close to the semiconductor band gap. Reverse bias does not give the normal operating emission. The incorrect statement is therefore statement C alone. On this screen that statement is listed under answer choice D.",
+    1
+  ],
+  "main:d2ySfBgbnFTePmpauK1klroo58e": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The photon frequency is the energy drop divided by Planck's constant. For adjacent Bohr levels the drop is proportional to $1/n_f^2-1/n_i^2$. For the four choices in order these differences are $3/4,5/36,7/144,9/400$. The largest is $3/4$ for the transition from 2 to 1. This is option A.",
+    1
+  ],
+  "main:DTg56QR7gdFJEwDrmI1klrnrxks": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "At the pole the mass is $49/9.8=5$ kg. At the equator the balance reading decreases by the centripetal force needed for Earth's rotation. With $\\omega=2\\pi/86400$ per second the reading is $49-5(6.4\\times10^6)\\omega^2=48.83$ N, option C.",
+    1
+  ],
+  "main:jaoe38c1lse7p62x": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In adsorption chromatography the stationary solid binds different components to different extents. A component that binds more strongly travels more slowly with the mobile phase. This separates the mixture, so A is correct. Sublimation and distillation depend on changes of phase.",
+    1
+  ],
+  "main:1lsg7jd5s": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The mole fraction of a component is its amount divided by the total amount of all components in the final mixture. The denominator must include the dissolved A as well as B and C. Therefore $x_C=n_C/(n_A+n_B+n_C)$, option C.",
+    1
+  ],
+  "main:jaoe38c1lscqbsh5": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The Wacker process oxidises ethene to ethanal with palladium(II) chloride and a copper(II) co-catalyst. Replacing palladium by platinum makes D the incorrect pair. Iron in ammonia synthesis, a titanium–organoaluminium catalyst in polymerisation and light-sensitive silver bromide in photography are standard associations.",
+    1
+  ],
+  "main:4r0je9s1CICt1J5Q3fcK0": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Albumin is the water-loving protein in the transparent egg white. Separating the white, dispersing it in water and mixing gently yields a sol. The yolk contains substantial fat, and boiling denatures and coagulates the protein. Choose A.",
+    1
+  ],
+  "main:jaoe38c1lse7lhct": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The examples intended here are manganese dioxide in dry cells and the nickel and cadmium electrodes of rechargeable Ni–Cd cells. These give B, C and E, grouped in option D. The wording is broader than those textbook examples. Iron can also be used in batteries such as nickel–iron cells, so this list should not be taken as exhaustive.",
+    1
+  ],
+  "main:lv0vytmr": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Neutral oxygen has two unpaired electrons in its degenerate antibonding orbitals. Adding one electron leaves one unpaired in superoxide, and adding two leaves none in peroxide. NO has one unpaired electron, while cyanide is isoelectronic with closed-shell nitrogen. Only superoxide and NO qualify, so the count is 2.",
+    1
+  ],
+  "main:RtO4OuZHYlDq6bcDD6jgy2xukg0l0umr": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Nitrogen has oxidation state +2 in NO and +4 in dinitrogen tetroxide. At low temperature these combine to give the +3 oxide. Balancing nitrogen and oxygen gives $2\\mathrm{NO}+\\mathrm{N_2O_4}\\to2\\mathrm{N_2O_3}$. This is A.",
+    1
+  ],
+  "main:1l6nv79r4": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Concentrated nitric acid oxidises iodine from 0 to +5 in iodic acid. Nitrate nitrogen falls from +5 to +4 in nitrogen dioxide. Ten nitrates accept the ten electrons lost by one iodine molecule. Balancing gives $\\mathrm{I_2+10HNO_3\\to2HIO_3+10NO_2+4H_2O}$, option C.",
+    1
+  ],
+  "main:m6ulv930": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "An oxidising agent accepts an electron. Terbium(IV) has a strong tendency to be reduced to the usual trivalent state. Lutetium(III) already has a filled f subshell and europium(II) has a half-filled one. Cerium(III) is the reduced member of the common Ce(IV)/Ce(III) couple. Choose Tb(IV), option C.",
+    1
+  ],
+  "main:xn9nIBoi2hl0RxspRb7k9k2k5h6f056": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In water most glucose is in cyclic hemiacetal forms. The small free-aldehyde fraction does not give the usual Schiff test, so A is false. Ring opening can nevertheless supply aldehyde for oxime formation. Acetylating the anomeric OH locks the ring and prevents this reaction in the pentaacetate.",
+    1
+  ],
+  "main:lv0vyqlr": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The spectrochemical series places the pi-acceptor CO at the strong-field end. Among the other listed ligands, water gives greater splitting than fluoride, and sulfide is weaker still. Thus the decreasing order is $\\mathrm{CO>H_2O>F^->S^{2-}}$, option B.",
+    1
+  ],
+  "main:1ktn136xd": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In alkaline solution peroxide can act as the reducing agent. Iodine gains two electrons to form two iodide ions while peroxide is oxidised to oxygen. The balanced equation is $\\mathrm{I_2+H_2O_2+2OH^-\\to2I^-+2H_2O+O_2}$. The iodine product is iodide, option C.",
+    1
+  ],
+  "main:m6qmywrj": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Adiabatic means $Q=0$. With work by the gas taken positive, the first law gives $W=-\\Delta U$. For a fixed amount of ideal gas with constant molar heat capacity this is $-nC_V\\Delta T$. Hence the temperature change determines the work, option B.",
+    1
+  ],
+  "main:UvgCshfDcKHOwhQU5T3rsa0w2w9jx82y8m9": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Photochemical smog begins when sunlight splits nitrogen dioxide. The resulting oxygen atoms react with molecular oxygen to form ozone. Reactions involving hydrocarbons generate further secondary pollutants. Nitrogen oxides are emitted directly and initiate this process, so D is the primary pollutant here.",
+    1
+  ],
+  "main:KY82dAZgEvXWviOs": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Caesium loses its sole valence electron to form $\\mathrm{Cs^+}$. An iodide ion can bind an iodine molecule to give the polyhalide $\\mathrm{I^-+I_2\\to I_3^-}$. The charges balance one to one in caesium triiodide. Select D.",
+    1
+  ],
+  "main:1ktjw0c0o": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The empirical stability trend for the halogen oxides in this question combines bond strength and ease of decomposition. Iodine oxides benefit from greater polar character, and chlorine forms stronger bonds to oxygen than bromine. The expected order is $\\mathrm{I>Cl>Br}$, option D.",
+    1
+  ],
+  "main:zhdEqLEqSaZ3Mq4lqjot1": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For an ideal gas the internal energy depends on temperature alone. Thus $C_V$ can vary with temperature as additional molecular modes become accessible, but at a fixed temperature it is independent of volume. Since $C_P=C_V+R$ per mole, $C_P$ is also independent of pressure at fixed temperature. The rising straight line in D is incorrect.",
+    1
+  ],
+  "main:1krsvn5pi": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For small oscillations $T=2\\pi\\sqrt{L/g}$. The place is unchanged, so gravity cancels in the ratio. With $L'=L/16$, $T'/T_0=\\sqrt{1/16}=1/4$. The new period is $T_0/4$, option B.",
+    1
+  ],
+  "main:jaoe38c1lse68uaj": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For a gas at equilibrium the mean translational kinetic energy per molecule is $\\langle mv^2/2\\rangle=3k_BT/2$. Mass and typical speed differ between gases, but this average depends only on temperature. Hence A refers to average translational kinetic energy.",
+    1
+  ],
+  "main:1ktfnfm48": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "At a bright fringe the two wave amplitudes add in phase. Each amplitude is proportional to $\\sqrt{I_0}$, so the peak intensity is $(\\sqrt{I_0}+\\sqrt{I_0})^2=4I_0$. At a dark fringe the same amplitudes cancel. Choose D.",
+    1
+  ],
+  "main:1l5w379rv": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The amplitude envelope varies between carrier amplitude plus and minus signal amplitude. Here $A_c=44$ V and $A_m=11$ V. The smaller value is $44-11=33$ V, option A. The angular frequencies determine how fast the signal oscillates.",
+    1
+  ],
+  "main:lv0vyr68": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The question uses the maximum group valency convention. First-row N, O and F cannot expand their valence octets to form five, six and seven ordinary covalent bonds respectively. B and C can reach three and four, and the heavier listed elements can attain the corresponding group valencies. The three exceptions give B.",
+    1
+  ],
+  "main:lvc58emw": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A sulphonic acid has sulfur bonded directly to the organic group, with two double-bonded oxygens and one hydroxyl group. This is $\\mathrm{R{-}S(=O)_2{-}OH}$, usually abbreviated $\\mathrm{R{-}SO_3H}$. Hence the functional group is the one in C.",
+    1
+  ],
+  "main:1l5algfye": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The induced voltage is $L\\,dI/dt$, so the power supplied to the magnetic field is $LI\\,dI/dt$. Integrate over the current change to obtain $\\Delta U=L(I_f^2-I_i^2)/2=2(2^2-0)/2=4$ J. The time dependence of the current is unnecessary.",
+    1
+  ],
+  "main:1ldr4n6j4": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "On descending group 2 the hydration of the larger cations becomes much less favourable, whereas the sulfate lattice energy changes less because sulfate is large. Solubility falls. Beryllium and magnesium sulfates dissolve readily, calcium sulfate only sparingly, and the heavier two poorly. Select A and B in the list, option A.",
+    1
+  ],
+  "main:wpRnpNfDL5pMDeE5Av3rsa0w2w9jx0xrtwu": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Conformers interconvert by rotation about a single bond. This changes torsional strain, crowding and interactions between polar groups. The usual comparison keeps the bond angles near their preferred values, so angle strain is the excluded factor, option A.",
+    1
+  ],
+  "main:m9fnuurw": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Compact boron holds its outer electron most tightly. The first ionisation enthalpy falls to aluminium, rises slightly for gallium because of weak d-electron shielding, and falls again at indium. Thallium rises above indium owing to poor shielding and relativistic effects. The extremes are B and In, option C.",
+    1
+  ],
+  "main:Ai04AzSxUr31JHozPm7k9k2k5dz6ppd": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Pig iron contains substantial carbon, and cast iron also retains appreciable carbon. Refining removes most carbon and other impurities from wrought iron. Among the traditional commercial forms listed, wrought iron has the highest iron purity, option B.",
+    1
+  ],
+  "main:3FCFNUd2nnRYlSLD9uXAl": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The battery makes the left node positive. The upper diode conducts, adding 50 ohms in series with the 150-ohm resistor. The lower diode is reverse biased, so the 75-ohm branch carries no current. The return path includes 100 ohms. Hence $I=6/(50+150+100)=0.020$ A, option D.",
+    1
+  ],
+  "main:lv0vyr14": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Methane and phosphorus pentafluoride are symmetric, so their bond moments cancel. Both nitrogen compounds are pyramidal. In ammonia the bond moments reinforce the lone-pair contribution, while in nitrogen trifluoride they oppose it. Ammonia therefore has the greater net moment, option C.",
+    1
+  ],
+  "main:ccIa2Uu7f8juJqgTd5Eiy": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write $a_i=a_1q^{i-1}$. Each entry $\\ln(a_i^ra_{i+1}^k)=(r+k)\\ln a_1+[(i-1)r+ik]\\ln q$ is linear in i. Every row contains three consecutive terms of an arithmetic progression. Thus $C_1-2C_2+C_3=0$ for the columns and the determinant vanishes for every positive integer pair. There are infinitely many, giving D.",
+    1
+  ],
+  "main:1l6gq5e4l": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Lithium aluminium hydride supplies hydride ions to beryllium. Balancing the transfer gives $\\mathrm{2BeCl_2+LiAlH_4\\to2BeH_2+LiCl+AlCl_3}$. The products are A, B and D in the list, grouped in option B.",
+    1
+  ],
+  "main:1krrira42": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Initial phenol–formaldehyde condensation gives the linear resin novolac. Further reaction with formaldehyde introduces methylene bridges between chains, forming the rigid cross-linked network called Bakelite. The precursor asked for is novolac, option C.",
+    1
+  ],
+  "main:m6rjz7zs": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "For a fixed hydrogen-like atom the Bohr radius scales as $r_n\\propto n^2$ and orbital speed as $v_n\\propto1/n$. The number of revolutions per second is $v_n/(2\\pi r_n)$, so it varies as $1/n^3$. Choose C.",
+    1
+  ],
+  "main:1krstzh54": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In the purely capacitive circuit $V_C=E_0\\sin\\omega t$. Differentiating the charge gives $I_C=C\\,dV_C/dt=\\omega CE_0\\cos\\omega t$. The cosine peaks a quarter cycle before the sine. Thus current leads capacitor voltage by 90 degrees, as in C.",
+    1
+  ],
+  "main:1ktecswl2": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A Tyndall cone is visible when particles scatter light as it passes through a dispersion. True solutions have particles too small to scatter appreciably. Strong solvation in lyophilic sols reduces optical contrast. Lyophobic sols typically have a larger refractive-index contrast with the medium, giving the characteristic strong effect in C.",
+    1
+  ],
+  "main:1l56aq6vq": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The azide ion decomposes to very stable molecular nitrogen on heating. Barium azide has six nitrogen atoms per formula unit. Its decomposition is $\\mathrm{Ba(N_3)_2\\to Ba+3N_2}$. This identifies option B.",
+    1
+  ],
+  "main:1ldpo9hzf": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Neutral neodymium has the ground-state configuration $[\\mathrm{Xe}]4f^46s^2$. To form the divalent ion remove the two outer 6s electrons first. This leaves $[\\mathrm{Xe}]4f^4$, option C.",
+    1
+  ],
+  "main:1kteph95b": [
+    {
+      "kind": "number",
+      "value": 13
+    },
+    "The mean of the first n positive integers is $(n+1)/2$, and their mean square is $(n+1)(2n+1)/6$. Subtracting the square of the mean gives variance $(n^2-1)/12$. Set this equal to 14 to get $n^2=169$. The positive odd solution is 13.",
+    1
+  ],
+  "main:jaoe38c1lsfpnil4": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "The brown ring contains $\\mathrm{[Fe(H_2O)_5(NO)]^{2+}}$. In the formal nitrosonium convention used in this question the five water ligands are neutral and NO is assigned $+1$. Charge balance gives $x+1=2$, so the formal oxidation number of iron is +1.",
+    1
+  ],
+  "main:1l56bamt0": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Sodium fusion converts sulfur into sulfide. Sulfide combines with nitroprusside according to $\\mathrm{[Fe(CN)_5(NO)]^{2-}+S^{2-}\\to[Fe(CN)_5(NOS)]^{4-}}$. Four sodium ions balance the violet complex, giving the formula in D.",
+    1
+  ],
+  "main:jaoe38c1lscpfh6i": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The first two voltmeters lie in series in the upper branch. Their individual readings depend on their resistances, but the sum of their potential drops equals the voltage across A and B. The third meter spans those same two nodes. Kirchhoff's voltage law gives $V_1+V_2=V_3$, option C.",
+    1
+  ],
+  "main:jaoe38c1lsfjw2ps": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "On heating potassium permanganate, some manganese drops from +7 to +6 and some to +4. Balance the atoms to obtain $\\mathrm{2KMnO_4\\to K_2MnO_4+MnO_2+O_2}$. The solid products are potassium manganate and manganese dioxide, option C.",
+    1
+  ],
+  "main:1l6knxnze": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The plot runs from $-1$ to $+1$ V, so the signal amplitude is 1 V. The peak-to-peak swing of 2 V would double the answer. The carrier amplitude is 5 V. Hence the modulation index is $A_m/A_c=1/5=0.2$, option A.",
+    1
+  ],
+  "main:m6srn9bv": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In q the two double bonds and anionic lone pair provide six delocalised pi electrons, giving an aromatic cyclopentadienyl anion. The eight-membered ring r adopts a nonplanar shape and is nonaromatic. The three-membered anion p has four pi electrons in its planar conjugated ring and is antiaromatic. Thus $q>r>p$, option A.",
+    1
+  ],
+  "main:1l58idx58": [
+    {
+      "kind": "number",
+      "value": 12
+    },
+    "Choose the incoming direction as positive. Reversal without loss of speed gives $v_i=15$ and $v_f=-15$ m/s. The impulse is $\\Delta p=0.4(-15-15)=-12$ N s. Its magnitude is 12 N s, directed back towards the bowler.",
+    1
+  ],
+  "main:ldqxknea": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A radial node occurs at a finite positive radius where the wave function vanishes. The constant prefactor is nonzero and the exponential is positive for every finite radius. Thus $2-r_0/a_0=0$, giving $r_0=2a_0$, option C.",
+    1
+  ],
+  "main:s8JGgbIMivCxhixyIwIjv": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Hydride adds to electron-deficient boron in diborane, giving $\\mathrm{2LiH+B_2H_6\\to2LiBH_4}$. All hydrogen is retained in borohydride, so no hydrogen gas is released in D. Zinc in alkali, water electrolysis and slow formation of sodium amide in ammonia can release hydrogen.",
+    1
+  ],
+  "main:m9fnurn9": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In the first two rows A is 0 and Y stays 0. In the last two rows A is 1 and Y stays 1. Thus $Y=A$ regardless of B. In circuit A the OR output is ANDed with A itself. The absorption law gives $A(A+B)=A$. The circuit to select is A.",
+    1
+  ],
+  "main:jaoe38c1lsfmotns": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Ionisation generally requires more energy across a period and less down a group. Nitrogen has a compact, half-filled $2p^3$ subshell, so removing one electron breaks that particularly stable arrangement. Carbon is to its left, and aluminium and silicon lose more distant 3p electrons. Nitrogen has the highest value, option D.",
+    1
+  ],
+  "main:1l58dwg33": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "White phosphorus with alkali gives hypophosphite, whose parent acid has two P–H bonds. Phosphorus(III) oxide and phosphorous acid lead to phosphite with one P–H bond. The intended red phosphorus product is hypophosphoric acid, $\\mathrm{(HO)_2P(O){-}P(O)(OH)_2}$, with a P–P bond and all four hydrogens bonded to oxygen. Choose B.",
+    1
+  ],
+  "main:1l56apdvs": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "On heating, hydrogen removes the oxygen of copper(II) oxide. The balanced equation is $\\mathrm{CuO+H_2\\to Cu+H_2O}$. Copper falls from oxidation state +2 to 0, so the solid product is copper metal, option B.",
+    1
+  ],
+  "main:1ldyh2v2q": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "D has full octets and places the positive charge on nitrogen, which can supply its lone pair. Between the carbon-deficient structures, B puts the negative charge next to the electron-withdrawing carbonyl and the positive charge next to the donating amino group. A reverses that favourable arrangement. C places a positive charge on electron-deficient oxygen and is least favourable. The increasing order is C, A, B, D, which is option C.",
+    1
+  ],
+  "main:fQDmutxXysYJKfIab5qRt": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Read the input resistance from $\\Delta V_{BE}/\\Delta I_B$ at fixed collector voltage, and the output resistance from $\\Delta V_{CE}/\\Delta I_C$ at fixed base current. The requested quantity divides the second slope by the first. The textbook measurement range assumed in the key is 1 to 10, option B. This is an empirical estimate. The actual ratio depends on the device and operating point, so the definitions alone do not give a universal number.",
+    1
+  ]
+}

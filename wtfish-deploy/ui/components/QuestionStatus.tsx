@@ -12,13 +12,13 @@ export function QuestionStatus({q,coverage,reveal=false}:{q:PaperQuestion;covera
   const status=specialStatus(q);
   const kind=!a?status||'No answer key':a.kind==='range'&&a.min===a.max?'Exact value':
     hasRange(a)?'Range accepted':a.kind==='any_of'?'Alternative keys':undefined;
-  if(!kind&&!issue&&!coverage)return null;
+  if(!kind&&!issue&&!coverage&&!(reveal&&source))return null;
   return <div className="key-chips">
     {kind&&<span data-tone={!a?'warning':'range'}>{kind}{!a?' · Excluded from scoring':''}</span>}
     {issue&&<span data-tone="warning">Flagged for review</span>}
     {a&&coverage&&id&&!issue&&(hasSteps(coverage[id])?
       <span data-tone="steps">Worked solution</span>:hasReference(coverage[id])?<span data-tone="plain">External reference</span>:<span data-tone="plain">Answer key only</span>)}
-    {reveal&&source&&<span data-tone="plain">NTA final key · ID {source.nta}</span>}
+    {reveal&&source&&<span data-tone="plain">{source.basis==='shift'?'NTA key matched by shift and result':source.basis==='provisional'?'NTA provisional final key':'NTA final key'} · ID {source.nta}</span>}
   </div>;
 }
 

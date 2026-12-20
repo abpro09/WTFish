@@ -111,5 +111,56 @@
       "min": 99.9,
       "max": 100.1
     }
+  },
+  "main:lvc57i6o": {
+    "nta": "68019114144",
+    "replaces": 658,
+    "answer": {
+      "kind": "number",
+      "value": 661
+    }
+  },
+  "main:1l6npi0xr": {
+    "nta": "154771545289",
+    "replaces": 57,
+    "answer": {
+      "kind": "number",
+      "value": 56
+    },
+    "basis": "provisional"
+  },
+  "main:1krz31m2x": {
+    "nta": "86435118874",
+    "replaces": 1400,
+    "answer": {
+      "kind": "number",
+      "value": 1396
+    },
+    "basis": "shift"
+  },
+  "main:lv7v3qu3": {
+    "nta": "87827055634",
+    "replaces": 198,
+    "answer": {
+      "kind": "number",
+      "value": 72
+    }
+  },
+  "main:1lgq5dsyf": {
+    "nta": "3666947265",
+    "replaces": 400,
+    "answer": {
+      "kind": "number",
+      "value": 800
+    }
+  },
+  "main:1lgrgicm5": {
+    "nta": "7155054334",
+    "replaces": 1260,
+    "answer": {
+      "kind": "number",
+      "value": 944
+    },
+    "basis": "shift"
   }
 }

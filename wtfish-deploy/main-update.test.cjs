@@ -221,7 +221,11 @@ test('all keys resolve to a possible response and ranges include both endpoints'
     testKey(q,key);
     const raw=q.practice_answer;
     if(raw.kind==='range')for(const n of [raw.min,raw.max])assert.ok(isCorrectResponse(q,String(n)));
-    if(raw.kind==='number')assert.ok(isCorrectResponse(q,String(raw.value)));
+    if(raw.kind==='number'){
+      const old=require('./ui/lib/accepted.json')[q.bank.id]?.replaces;
+      if(old!==undefined)assert.equal(raw.value,old);
+      assert.equal(isCorrectResponse(q,String(raw.value)),old===undefined,q.bank.id);
+    }
   }
   console.log('Effective grading coverage',counts);
   assert.equal(counts.ungraded,1);
@@ -279,4 +283,60 @@ test('every reference is isolated from the worked-only filter and bound to the s
   assert.equal(seen.size,Object.keys(all).length);
   for(const id of ['main:1l5vz59za','main:pX6k4PzHt3u5DKh2xhfDB','main:1ks1k9mag'])assert.ok(!seen.has(id));
   for(const id of Object.keys(require('./worked/additions.json')))assert.ok(Number.isInteger(worked[id]));
+});
+
+test('six superseded numeric answers match independent calculations in practice and CBT',()=>{
+  function count(prefix='',left=[3,3,3]){
+    if(prefix.length===9)return /012|210/.test(prefix)?1:0;
+    let total=0;
+    for(let i=0;i<3;i++)if(left[i]){
+      left[i]--;
+      total+=count(prefix+i,left);
+      left[i]++;
+    }
+    return total;
+  }
+  const expected={
+    'main:lvc57i6o':Math.round(4.36e-18/6.6e-34/1e13),
+    'main:1l6npi0xr':Math.round(100*3*0.4*0.6*7/9),
+    'main:1krz31m2x':Math.round(1000*(7.844-Math.sqrt(7.844**2-36))/2),
+    'main:lv7v3qu3':6*6**2-2*6**3/3,
+    'main:1lgq5dsyf':(-200*2)/(1+0.5-2),
+    'main:1lgrgicm5':count()
+  };
+  const accepted=require('./ui/lib/accepted.json');
+  assert.deepEqual(Object.keys(accepted).filter(id=>accepted[id].replaces!==undefined).sort(),Object.keys(expected).sort());
+  for(const [id,value] of Object.entries(expected)){
+    const q=questions.get(id);
+    assert.equal(accepted[id].replaces,q.practice_answer.value);
+    assert.deepEqual(api.exports.scoringKey(q),{kind:'number',value},id);
+    assert.ok(require('./worked/solutions.json')[id][1].includes(String(value)),id);
+    for(const [v,good] of [[value,true],[q.practice_answer.value,false]]){
+      assert.equal(isCorrectResponse(q,String(v)),good,id);
+      assert.equal(scorePaper([q],{0:{saved:String(v)}}).total.correct,Number(good),id);
+    }
+  }
+});
+
+test('disputed questions have renderable notes separate from worked solutions',()=>{
+  const katex=require('./ui/node_modules/katex');
+  const coverage=JSON.parse(fs.readFileSync(path.join(dir,'worked/coverage.json')));
+  for(const [id,note] of Object.entries(require('./ui/lib/concerns.json'))){
+    assert.ok(questions.has(id)&&!Object.hasOwn(coverage,id)&&note.length>40,id);
+    for(const [,expr] of note.matchAll(/\$([^$]+)\$/g))katex.renderToString(expr,{trust:false,strict:false});
+  }
+});
+
+test('corrected option explanations follow the displayed order',()=>{
+  for(const [id,choice,phrase] of [
+    ['main:m9fnurn9','A','select is A'],
+    ['main:1ldspis14','D','answer choice D'],
+    ['main:d2ySfBgbnFTePmpauK1klroo58e','A','option A'],
+    ['main:DTg56QR7gdFJEwDrmI1klrnrxks','C','option C']
+  ]){
+    const q=questions.get(id);
+    assert.deepEqual(api.exports.scoringKey(q),{kind:'option',value:[choice]},id);
+    assert.ok(require('./worked/solutions.json')[id][1].includes(phrase),id);
+    for(const letter of Object.keys(q.options))assert.equal(isCorrectResponse(q,letter),letter===choice,id);
+  }
 });

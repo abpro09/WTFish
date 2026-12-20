@@ -46,3 +46,20 @@ After building, run `NODE_ENV=production node bank-audit.cjs` from this director
 The build appends `worked/additions.json` and the three compressed `worked/more*.json.gz` files. The new fields following the answer, text and origin are an ordered list of archive image URLs, a reference path and the matching method. The worked index contains text entries only. The coverage index adds buckets 64–127 for external references. A reference never qualifies for the worked-only filter. Diagrams and external references open on request with the referrer suppressed. No third-party scripts or remote images are embedded.
 
 The diagram links and text use the same HostServer001 v007 archive as the existing steps. ExamSIDE links come from PYQ Studio revision a31c59a14643d8285ed60d34bf591b11fc13f3ed, credited in main-data/credits.txt. Aligned entries match the stored key. Ordinal matches also use the question number within a subject. Reordered entries compare answer content. Stem-only matches use a distinctive question from the same January shift and subject, and may have different answer letters. The January 28 morning PDF uses the original paper question number and page. External sources do not provide scoring keys. A matching answer or a successful formula render does not establish mathematical correctness.
+
+### New worked solutions and grading corrections
+
+The build applies `worked/solutions.json` by record ID after the archive and reference imports. Each entry stores the frozen bank key, the authored explanation and an origin marker of 1. The build checks the frozen key and keeps previously assigned worked buckets stable. A new derivation can replace a reference. The separate notes in `lib/concerns.json` explain disputed or incomplete questions after submission. They are excluded from worked-only practice and have their own question bank filter.
+
+Six entries in `lib/accepted.json` have a `replaces` field. This documents a superseded numeric answer. The published key applies to new grading in practice, mock tests and review. Earlier attempts retain their saved history. The test suite recomputes each of the six answers and checks both responses in practice and CBT.
+
+| Bank record | Previous | Effective | NTA published key | Calculation |
+|---|---:|---:|---|---|
+| main:1krz31m2x | 1400 | 1396 | [86435118874](https://www.nta.ac.in/Download/Notice/Notice_20210806221131.pdf) | Physical equilibrium root |
+| main:1l6npi0xr | 57 | 56 | [154771545289](https://www.nta.ac.in/Download/Notice/Notice_20220807072316.pdf) | Variance without replacement |
+| main:1lgrgicm5 | 1260 | 944 | [7155054334](https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2023/04/2023042948.pdf) | Enumeration with ascending and descending triples |
+| main:1lgq5dsyf | 400 | 800 | [3666947265](https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2023/04/2023042948.pdf) | Two moles of product |
+| main:lv7v3qu3 | 198 | 72 | [87827055634](https://www.nta.ac.in/Download/Notice/Notice_20240422121837.pdf) | Integral between parabolas |
+| main:lvc57i6o | 658 | 661 | [68019114144](https://www.nta.ac.in/Download/Notice/Notice_20240422121837.pdf) | Frequency with the stated constants |
+
+The July 2022 document is labelled provisional final. The 2021 equilibrium and 2023 permutation mappings use the unique numerical result in the subject and shift, supported by independent calculations. The bank lacks native NTA IDs for those records. Retain this distinction when comparing further releases. Automated checks cover key binding, calculations listed above, formula rendering and interactions. They do not certify the academic content of other archived explanations.

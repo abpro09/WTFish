@@ -61,6 +61,25 @@ function publish(bank,write){
       }
     }
   }
+  // Reuse existing worked buckets so older indexes can still resolve them.
+  for(const [id,entry] of Object.entries(require('./worked/solutions.json'))){
+    const [key,text,original]=entry;
+    const q=byId.get(id);
+    if(!q||!key||!isDeepStrictEqual(q.practice_answer,key)||entry.length!==3||original!==1||
+       typeof text!=='string'||text.length<40||text.length>7000||/https?:|<img|<script|\[FIG_/i.test(text))
+      throw Error('Review authored solution '+id);
+    const previous=coverage[id];
+    if(previous>=parts){
+      delete refs[previous-parts][id];
+      refCount--;
+    }
+    const bucket=Object.hasOwn(index,id)?index[id]:n++%parts;
+    coverage[id]=index[id]=bucket;
+    files[bucket][id]=entry;
+  }
+  for(const id of Object.keys(require('./ui/lib/concerns.json'))){
+    if(!byId.has(id)||Object.hasOwn(coverage,id))throw Error('Review disputed item '+id);
+  }
   write('worked/coverage.json',JSON.stringify(coverage));
   refs.forEach((content,i)=>write('worked/'+(parts+i)+'.json',JSON.stringify(content)));
   console.log(refCount+' external references kept separate.');
