@@ -1,5 +1,5 @@
 import {
-  getAnswerKey, isCorrectResponse,
+  scoringKey, isCorrectResponse,
   scorePaper,
   type PaperQuestion,
   type ResponseState,
@@ -103,7 +103,7 @@ export function checkpoint(
     const value = attempt.responses[i]?.saved;
     if (value !== undefined) {
       seen.push(s.ids[i]);
-      if ((q.practice_answer || getAnswerKey(q)!==undefined) && !isCorrectResponse(q, value)) mistakes.push(s.ids[i]);
+      if (scoringKey(q) && !isCorrectResponse(q, value)) mistakes.push(s.ids[i]);
     }
   });
   return {

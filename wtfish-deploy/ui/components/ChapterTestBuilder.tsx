@@ -116,7 +116,7 @@ export default function ChapterTestBuilder({
       if (topic && requested && (!filter || filter === "2026")) {
         const target = bank.find(r => r.exam === "JEE Main" &&
           r.question.subject === requested && r.chapter === topic &&
-          (!filter || String(r.question.bank?.year) === filter) && r.question.practice_answer);
+          (!filter || String(r.question.bank?.year) === filter) && practiceAnswer(r.question));
         if (target) {
           const s = target.question.subject;
           choose(s);
@@ -196,7 +196,7 @@ export default function ChapterTestBuilder({
       r.exam === exam &&
       (year === "All years" || String(r.question.bank?.year) === year) &&
       (!confirmed || (!r.suggested && !r.chapter.startsWith("Mixed ·"))) &&
-      (!scored || !!r.question.practice_answer || typeof r.question.correct_answer === "number") &&
+      (!scored || !!practiceAnswer(r.question)) &&
       (!fresh || !seen.has(r.id)),
   );
   const groups = subjects.map(s => {

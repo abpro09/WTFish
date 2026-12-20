@@ -236,3 +236,26 @@ dialog.solo{overflow-x:hidden;scroll-padding:70px 0}
  .solo .chapter-controls button:first-child span{display:none}
  .solo .chapter-controls button.solo-primary{min-width:108px}
 }
+
+/* Shared key and solution labels. Detailed values unlock only in review. */
+.key-chips,.steps-toggle,.steps-toggle label{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.key-chips{margin:9px 0 13px;line-height:1.5}
+.key-chips span{padding:4px 10px;border-radius:10px;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.key-chips [data-tone="range"]{background:#e7efff;color:#1b489e}
+.key-chips [data-tone="warning"]{background:#fff2cf;color:#834200}
+.key-chips [data-tone="plain"]{background:#ecf0f7;color:#425574}
+.key-chips [data-tone="steps"]{background:#dcf8ef;color:#075943}
+.studio .bank-card>.key-chips [data-tone="steps"]{background:#183c38;color:#92eed5}
+.studio .bank-card>.key-chips [data-tone="range"]{background:#27395b;color:#bed8ff}
+.studio .bank-card>.key-chips [data-tone="plain"]{background:#2b293c;color:#d1cde4}
+.studio .bank-card>.key-chips [data-tone="warning"]{background:#443522;color:#ffd997}
+.studio .key-exceptions{flex:1 0 100%;order:5;color:#f7cd87;font-size:13px;overflow-wrap:anywhere}
+.studio .key-exceptions p{margin:5px 0}
+.studio .key-exceptions b{color:#edddba}
+.studio .steps-toggle{justify-content:space-between;margin:-6px 0 21px;font-size:14px}
+.steps-toggle label{min-height:36px;font-weight:600;cursor:pointer}
+.steps-toggle input{width:17px;height:17px;accent-color:#87efd1}
+.steps-toggle span{color:#8de9d2;font-size:13px}
+.wt-answer .wt-pair span{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.wt-answer .wt-pair{flex-wrap:wrap;gap:8px}
+.solo .solo-result b{line-height:1.65}

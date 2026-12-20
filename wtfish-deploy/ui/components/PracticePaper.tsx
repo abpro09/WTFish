@@ -12,7 +12,7 @@ import {answerChecked} from '../lib/milestones';
 import RevisionFlags from './RevisionFlags';
 import WorkedSolution from './WorkedSolution';
 import {getOptions,isCompleteNumber,type PaperQuestion} from '../lib/mockExam';
-import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
+import {keyLabel,answerText,practiceAnswer} from '../lib/practiceAnswer';
 import {feedback,outcome,reasons,type Reason} from '../lib/review';
 import {checked,useSolo} from '../lib/solo';
 
@@ -64,8 +64,8 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
     if(submitted)result.current?.scrollIntoView({block:'nearest'});
   },[submitted]);
   useEffect(()=>{
-    if(!review)warn(savePlan(questions,title,chapter,index,responses)===false);
-  },[index,responses,title,chapter,questions,review]);
+    if(!review)warn(savePlan(questions,title,chapter,index,responses,resume?.stepsOnly)===false);
+  },[index,responses,title,chapter,questions,review,resume?.stepsOnly]);
   function stuck(){
     if(!id||!answer)return;
     set(prev=>({...prev,[index]:{value:'',checked:true,stuck:true}}));
@@ -151,19 +151,19 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
         <div className="solo-meta">{q.subject}{!chapter&&' · '+q.bank?.chapter}<Source key={id} q={q}/></div>
         {chapter&&<p className="swipe-tip">Swipe left for next · Right for previous</p>}
         {!submitted&&record&&!record.correct&&<p className="solo-note">You missed this before. Try it again from scratch.</p>}
-        <fieldset disabled={submitted} className="solo-question">
+        <fieldset disabled={submitted||!answer} className="solo-question">
           <ExamQuestion key={index} question={q} value={value} invalid={invalid&&incomplete} revealAnswer={submitted} onChange={edit}/>
         </fieldset>
         {!submitted&&lesson.hint&&<details key={index} className="lesson-hint"><summary>Hint</summary><p>{lesson.hint}</p></details>}
         {invalid&&!incomplete&&invalidInteger&&<p role="alert">{q.answer_format==='single_digit_integer'?'Enter a digit from 0 to 9.':'Enter an integer.'}</p>}
-        {!answer?<p className="solo-note">No answer key is available. This question is excluded from practice scores.</p>:
+        {!answer?null:
           !submitted?<div className="solo-controls">
             {!chapter&&checkButton}
             {id&&!value.trim()&&<button onClick={stuck}>Couldn’t start</button>}
           </div>:<>
             <div className="solo-result wt-check" data-state={draft.stuck?undefined:status} role="status" tabIndex={-1} ref={result}>
-              {draft.stuck?<b>Unanswered · Key {formatAnswer(answer)}</b>:<>
-              <b>{status} · Your answer {value} · Key {formatAnswer(answer)}</b>
+              {draft.stuck?<b>Unanswered · {keyLabel(q)} {answerText(q)}</b>:<>
+              <b>{status} · Your answer {value} · {keyLabel(q)} {answerText(q)}</b>
               <p>{feedback(q,{saved:value})}</p>
               {!wrong&&!!record?.misses&&<p>You corrected an earlier practice mistake.</p>}</>}
             </div>

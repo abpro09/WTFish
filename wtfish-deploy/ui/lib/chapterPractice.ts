@@ -16,9 +16,9 @@ export function chapterRows(rows:TaggedQuestion[],exam:string,subject:string){
 }
 
 // Stable within each group. A new round starts with questions the student hasn't tried.
-export function chapterRun(rows:TaggedQuestion[],log:PracticeLog,seen:Set<string>){
+export function chapterRun(rows:TaggedQuestion[],log:PracticeLog,seen:Set<string>,stepsOnly=false){
   const byId=new Map(rows.map(r=>[r.id,r]));
-  const plan=readPlan(rows[0].question);
+  const plan=readPlan(rows[0].question,stepsOnly);
   if(plan&&plan.ids.length===rows.length&&plan.ids.every(id=>byId.has(id))){
     return {items:plan.ids.map(id=>byId.get(id)!),resume:plan};
   }

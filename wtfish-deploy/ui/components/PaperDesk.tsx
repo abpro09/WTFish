@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {practiceAnswer} from '../lib/practiceAnswer';
+import {PaperExceptions} from './QuestionStatus';
 import { subjects } from "../lib/mockExam";
 import { parseBank, privateBank } from "../lib/pyqImport";
 import type { TaggedQuestion } from "./ChapterTestBuilder";
@@ -55,7 +57,7 @@ export function PaperDesk({
   const years = Array.from(new Set(papers.map((p) => String(p.year))));
   const visible = papers.filter(
     (p) =>
-      (!completeOnly||(p.exam==='JEE Main'&&p.year>=2025&&p.rows.length===75&&p.rows.every(r=>r.question.practice_answer))) &&
+      (!completeOnly||(p.exam==='JEE Main'&&p.year>=2025&&p.rows.length===75&&p.rows.every(r=>practiceAnswer(r.question)))) &&
       (year === "All years" || String(p.year) === year) &&
       (exam === "All exams" || p.exam === exam) &&
       p.title.toLowerCase().includes(filter.toLowerCase().trim()),
@@ -63,7 +65,7 @@ export function PaperDesk({
   const pool = visible
     .filter((p) => !chosen.length || chosen.includes(p.title))
     .flatMap((p) => p.rows)
-    .filter((r) => !unseen || !seen.has(r.id)).filter(r=>!scored||!!r.question.practice_answer||typeof r.question.correct_answer==="number");
+    .filter((r) => !unseen || !seen.has(r.id)).filter(r=>!scored||!!practiceAnswer(r.question));
   const groups = subjects.map((s) =>
     pool.filter((r) => r.question.subject === s),
   );
@@ -229,10 +231,11 @@ export function PaperDesk({
                 />
                 {title}
                 <p>
-                  {rows.length} questions {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>r.question.practice_answer||typeof r.question.correct_answer==="number").length} keyed ·{" "}
+                  {rows.length} questions {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>practiceAnswer(r.question)).length} keyed ·{" "}
                   {rows.filter((r) => seen.has(r.id)).length} attempted
                 </p>
               </label>
+              <PaperExceptions title={title} rows={rows}/>
               <button disabled={locked} onClick={()=>openPractice(rows,title)}>Practise</button>
               <button
                 disabled={locked}

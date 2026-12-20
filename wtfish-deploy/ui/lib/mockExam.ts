@@ -1,3 +1,4 @@
+import accepted from './accepted.json';
 export type QuestionContent = {
   text: string | null;
   img_url: string | null;
@@ -9,7 +10,8 @@ export type PracticeAnswer =
   | { kind: "option"; value: string[] }
   | { kind: "range"; min: number; max: number }
   | { kind: "any_of"; value: PracticeAnswer[] }
-  | { kind: "bonus"; note?: string };
+  | { kind: "bonus"; note?: string }
+  | { kind: "dropped"; note?: string };
 export type PaperQuestion = {
   qid: string;
   question_number: number;
@@ -59,23 +61,37 @@ export function getAnswerKey(question: PaperQuestion) {
   return answer;
 }
 
+// A status may exclude a question even when an older record has a fallback answer.
+export function specialStatus(q:PaperQuestion){
+  if(q.practice_answer?.kind==='dropped'||q.bank?.id==='main:RKOYBPFhHRD07iuEMO1kmipsnfx')return 'Dropped';
+  if(q.practice_answer?.kind==='bonus')return 'Bonus';
+}
+export function verifiedKey(q:PaperQuestion){
+  const id=q.bank?.id;
+  return id&&Object.hasOwn(accepted,id)?(accepted as Record<string,{nta:string;answer:PracticeAnswer}>)[id]:undefined;
+}
+export function scoringKey(q:PaperQuestion):PracticeAnswer|undefined{
+  if(specialStatus(q))return;
+  const published=verifiedKey(q);
+  if(published)return published.answer;
+  if(q.practice_answer)return q.practice_answer;
+  const answer=getAnswerKey(q);
+  if(typeof answer==='string')return {kind:'option',value:[answer]};
+  if(typeof answer==='number')return {kind:'number',value:answer};
+}
 export function matchesAnswer(answer: PracticeAnswer, response: string): boolean {
   switch (answer.kind) {
     case "option": return response.split(",").sort().join(",") === [...answer.value].sort().join(",");
     case "number": return isCompleteNumber(response) && Number(response) === answer.value;
     case "range": return isCompleteNumber(response) && Number(response) >= answer.min && Number(response) <= answer.max;
     case "any_of": return answer.value.some((entry) => matchesAnswer(entry, response));
-    case "bonus": return false;
+    case "dropped": case "bonus": return false;
   }
 }
 
 export function isCorrectResponse(question: PaperQuestion, response: string) {
-  if(question.practice_answer)return matchesAnswer(question.practice_answer,response);
-  const answer = getAnswerKey(question);
-  if (typeof answer === "number") {
-    return isCompleteNumber(response) && Number(response) === answer;
-  }
-  return answer === response;
+  const key=scoringKey(question);
+  return !!key&&matchesAnswer(key,response);
 }
 
 export type ResponseState = {
@@ -120,7 +136,7 @@ export function scorePaper(questions: PaperQuestion[], responses: Partial<Record
   questions.forEach((question, index) => {
     const response = responses[index]?.saved;
     const subject = bySubject[getSubject(question)];
-    if (!question.practice_answer && getAnswerKey(question) === undefined) {
+    if (!scoringKey(question)) {
       subject.ungraded++;
     } else if (response === undefined) {
       subject.skipped++;

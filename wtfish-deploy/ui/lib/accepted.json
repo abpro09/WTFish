@@ -1,0 +1,115 @@
+{
+  "main:2xwG3K1hjILSUNpOO17k9k2k5e04gmb": {
+    "nta": "40503648",
+    "answer": {
+      "kind": "range",
+      "min": -2.71,
+      "max": -2.7
+    }
+  },
+  "main:yzpBP1pwH97hc22ATX7k9k2k5eqoeeu": {
+    "nta": "4050361289",
+    "answer": {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": -192.5
+        },
+        {
+          "kind": "number",
+          "value": -85
+        }
+      ]
+    }
+  },
+  "main:ByosCJ0G9WfcDGKoJB7k9k2k5h7fjqu": {
+    "nta": "4050361514",
+    "answer": {
+      "kind": "range",
+      "min": 4.95,
+      "max": 4.99
+    }
+  },
+  "main:BcmaMdKKD0IqRFuqf37k9k2k5h6tnhh": {
+    "nta": "4050361517",
+    "answer": {
+      "kind": "range",
+      "min": 26.6,
+      "max": 27
+    }
+  },
+  "main:ugAf4Kk4E3mVZ6bJGt7k9k2k5hi2w69": {
+    "nta": "4050361714",
+    "answer": {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 8
+        },
+        {
+          "kind": "number",
+          "value": 2888
+        }
+      ]
+    }
+  },
+  "main:aOVkl6GdbBZ74td1d57k9k2k5idupa6": {
+    "nta": "4050361965",
+    "answer": {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": 1.74,
+          "max": 1.76
+        },
+        {
+          "kind": "number",
+          "value": 0.03
+        }
+      ]
+    }
+  },
+  "main:wJDE8sSU01TMh8SGDyjgy2xukf6jdpsi": {
+    "nta": "4050368646",
+    "answer": {
+      "kind": "range",
+      "min": 266,
+      "max": 267
+    }
+  },
+  "main:Dah43PgzkZABWneNm1jgy2xukf6jbc66": {
+    "nta": "4050368648",
+    "answer": {
+      "kind": "range",
+      "min": 10553,
+      "max": 10554
+    }
+  },
+  "main:7X0pxzOenCqz3yDKKljgy2xukfchqtep": {
+    "nta": "4050368746",
+    "answer": {
+      "kind": "range",
+      "min": 84290,
+      "max": 84300
+    }
+  },
+  "main:AX1UQfubUh1KCUlfk7jgy2xukfi5o53x": {
+    "nta": "40503611630",
+    "answer": {
+      "kind": "range",
+      "min": 50,
+      "max": 51
+    }
+  },
+  "main:WwY6fIA8HXnjgAQAtgjgy2xukg4o13gz": {
+    "nta": "4050369046",
+    "answer": {
+      "kind": "range",
+      "min": 99.9,
+      "max": 100.1
+    }
+  }
+}

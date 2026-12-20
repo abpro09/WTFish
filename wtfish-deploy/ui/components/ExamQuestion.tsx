@@ -6,6 +6,7 @@ import { Fragment, useId, useMemo } from "react";
 import { parseMatching, type MatchTable } from "../lib/matching";
 import {guide} from '../lib/presentation';
 import { choiceNote } from "../lib/review";
+import { QuestionStatus } from "./QuestionStatus";
 import { practiceAnswer } from "../lib/practiceAnswer";
 import "./matching.css";
 
@@ -115,6 +116,7 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
 
   return (
     <div className="text-slate-900">
+      <QuestionStatus q={question} reveal={revealAnswer}/>
       {match && "rows" in match
         ? <MatchingLists table={match} content={content} alt={alt} />
         : <Content content={content} alt={alt} />}

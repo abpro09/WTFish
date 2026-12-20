@@ -1,0 +1,355 @@
+{
+  "main:jnHf1y8tK5XeR4tPda1kluz1e2i": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Let the polynomial be $p(x)$. Its derivative is $10[(x^2+x)^2+2(x+\\tfrac12)^2+\\tfrac12]$, which is positive everywhere. There is only one real root.\nSince $p(-2)=-34$ and $p(-1)=3$, that root lies between $-2$ and $-1$. Thus $a=-2$, and the requested absolute value is $2$.",
+    1
+  ],
+  "main:Bwy8AeaR8Hb3yF6fku1kmm1u8hp": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Partial hydrolysis replaces four fluorines of $\\mathrm{XeF_6}$ with two oxygens to form $\\mathrm{XeO_2F_2}$. The central xenon has eight valence electrons. Six are used for the six single bonds, leaving one lone pair.\nThe key counts the lone pair on xenon. Counting the three pairs on each fluorine too gives 19 for the whole molecule. The wording does not specify which count it wants.",
+    1
+  ],
+  "main:ErkMDtDt9VNWviRbL81kluefvo5": [
+    {
+      "kind": "number",
+      "value": 24
+    },
+    "There are $0.100(0.1)=0.010$ mol of NaOH and about $0.00916$ mol of $\\mathrm{SO_2}$ at 298 K. With nearly equal amounts, bisulphite forms, with some sulphite from the excess base.\nThe usual rounded key takes about 0.010 mol of sodium bisulphite as two ions per formula unit. With $36/18=2$ mol of water, $\\Delta P\\simeq24(0.020/2)=0.24$ mm Hg. Thus the key uses $x=24$.\nThis approximation is sensitive to the gas volume used. Keeping 298 K and both anions gives about 0.0192 mol of ions and $x\\approx23$. The question merits review.",
+    1
+  ],
+  "main:1ktctgwvp": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "At STP the sample contains $0.448/22.4=0.020$ mol, so its molar mass is $1.53/0.020=76.5$ g/mol. Removing one Cl leaves $41$ g/mol, consistent with $\\mathrm{C_3H_5}$.\nThe compound $\\mathrm{CH_2{=}CHCH_2Cl}$ gives two aldehydes on reductive ozonolysis. Its carbon count is 3.",
+    1
+  ],
+  "main:jaoe38c1lscp2nwn": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Take moments about the end touching the ground. For a uniform bar, the weight acts halfway along it. Assuming vertical support at the shoulder, $F L\\cos60^\\circ=12g(L/2)\\cos60^\\circ$.\nCancel the common factors. The shoulder carries $6g$ newtons, equivalent to a 6 kg load. The angle changes both lever arms equally.",
+    1
+  ],
+  "main:1krrj1xj7": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        }
+      ]
+    },
+    "Iodide reduces copper(II) to copper(I) and is itself oxidised to iodine. Balance charge and atoms to obtain $2\\mathrm{Cu}^{2+}+4\\mathrm I^-\\to 2\\mathrm{CuI}+\\mathrm I_2$.\nCopper(I) iodide is represented by CuI, sometimes written as the doubled formula $\\mathrm{Cu_2I_2}$. The practice key accepts either representation.",
+    1
+  ],
+  "main:nfBK2z0vo8pk8hKlIF1klueivgm": [
+    {
+      "kind": "number",
+      "value": 73
+    },
+    "If $x$ moles dissociate, the total becomes $1+2x$. Hence $1+2x=1.9(25)/(0.08206\\times300)$ and $x\\simeq0.465$.\nSet $c=RT/V$. The three partial pressures are $(1-x)c,xc,2xc$. Thus $K_p=4x^3c^2/(1-x)\\simeq0.7274$. Multiplying by 100 and rounding gives 73.",
+    1
+  ],
+  "main:2xwG3K1hjILSUNpOO17k9k2k5e04gmb": [
+    {
+      "kind": "number",
+      "value": -2.7
+    },
+    "Two moles of gas form from a liquid, so $\\Delta n_g=2$. In calories, $\\Delta H=\\Delta U+2RT\\approx2100+2(1.987)(300)=3292$.\nSubtract $T\\Delta S=300(20)=6000$ cal. That gives approximately $-2.708$ kcal. Using $R=2$ gives $-2.70$ kcal.",
+    1
+  ],
+  "main:yzpBP1pwH97hc22ATX7k9k2k5eqoeeu": [
+    {
+      "kind": "number",
+      "value": -192.5
+    },
+    "Hess’s law gives $\\Delta H_f(\\mathrm{C_2H_6})=2\\Delta H_c(C)+3\\Delta H_c(\\mathrm{H_2})-\\Delta H_c(\\mathrm{C_2H_6})$.\nThe order printed in the question gives $2(-286)+3(-393.5)+1560=-192.5$. Using the conventional assignments for graphite and hydrogen gives $2(-393.5)+3(-286)+1560=-85$. Both values are accepted.",
+    1
+  ],
+  "main:ugAf4Kk4E3mVZ6bJGt7k9k2k5hi2w69": [
+    {
+      "kind": "number",
+      "value": 8
+    },
+    "Let the total fall time be $t$. The ball falls 81 m before the last half second. Divide the distance equations to obtain $(t-0.5)^2/t^2=81/100$.\nSince $t>0.5$, take the positive root. Then $t=5$ s and $g=200/t^2=8$ m/s². The other key value comes from the negative root, which gives a fall time shorter than half a second and is not physically consistent.",
+    1
+  ],
+  "main:wJDE8sSU01TMh8SGDyjgy2xukf6jdpsi": [
+    {
+      "kind": "number",
+      "value": 266
+    },
+    "The gases have the same molar heat capacity. Assuming an insulated rigid vessel, equate heat gained and lost. Use $0.1(T-200)=0.05(400-T)$.\nThus $0.15T=40$, giving $T=266.67$ K. The final temperature is closer to 200 K because there is twice as much cooler gas.",
+    1
+  ],
+  "main:Dah43PgzkZABWneNm1jgy2xukf6jbc66": [
+    {
+      "kind": "number",
+      "value": 10553
+    },
+    "In the Lyman series the wavelength spread is $4/(3R)-1/R=304$ Å, so $1/R=912$ Å.\nIn the Paschen series the longest line is from 4 to 3 and the limit is from infinity to 3. The spread is $(144/7-9)/R=10553.14$ Å.",
+    1
+  ],
+  "main:AX1UQfubUh1KCUlfk7jgy2xukfi5o53x": [
+    {
+      "kind": "number",
+      "value": 50.47
+    },
+    "First-order Bragg diffraction gives $\\lambda=2d\\sin60^\\circ=\\sqrt3\\times10^{-10}$ m. The electron momentum is $p=h/\\lambda$.\nUse $E=p^2/(2m)$ and divide by $1.6\\times10^{-19}$ to convert joules to eV. The result is about $50.47$ eV.",
+    1
+  ],
+  "main:WwY6fIA8HXnjgAQAtgjgy2xukg4o13gz": [
+    {
+      "kind": "number",
+      "value": 100
+    },
+    "Use absolute temperatures of 313 K and 303 K. The Arrhenius ratio gives $\\ln(3.555)=(E_a/R)(1/303-1/313)$.\nHence $E_a=1.268(8.314)(303)(313)/10=99980.7$ J/mol, or $99.98$ kJ/mol.",
+    1
+  ],
+  "main:ty3980b18OTQObHTXBjgy2xukewg8gvc": [
+    {
+      "kind": "range",
+      "min": 189000,
+      "max": 190000
+    },
+    "The amount of water is $90/18=5$ mol. Taking water vapour to be ideal and neglecting the liquid volume gives $\\Delta H=\\Delta U+nRT$.\nThus $\\Delta U=5(41000-8.314\\times373)=189494.39$ J. Subtract the expansion work and use joules throughout.",
+    1
+  ],
+  "main:7X0pxzOenCqz3yDKKljgy2xukfchqtep": [
+    {
+      "kind": "range",
+      "min": 84297.47,
+      "max": 84297.48
+    },
+    "The fraction above threshold scales as $e^{-E_a/(RT)}$. The ratio at 315 K and 300 K is 5, so $\\ln5=(E_a/R)(1/300-1/315)$.\nRearranging gives $E_a=1.6094(8.314)(300)(315)/15=84297.475$ J/mol.",
+    1
+  ],
+  "main:ahEeSTegl4gNlxzDZwjgy2xukfq9ya0x": [
+    {
+      "kind": "range",
+      "min": -13540,
+      "max": -13537
+    },
+    "Dimerisation reduces the moles of gas by one. In joules, $\\Delta H=\\Delta U+\\Delta n_gRT=-20000-8.314(298)$.\nUse $\\Delta G=\\Delta H-T\\Delta S=-20000-8.314(298)+30(298)\\approx-13538$ J. A negative entropy change contributes a positive term here.",
+    1
+  ],
+  "main:ibtOK02U1yIoljgqUKjgy2xukfosjz4m": [
+    {
+      "kind": "range",
+      "min": 40,
+      "max": 41
+    },
+    "The rms speed is $\\sqrt{3RT/M}$. Equality of speeds requires equality of $T/M$ for the two gases.\nNitrogen is at 573 K. Hence $T_{\\mathrm{H_2}}=573(2/28)=40.93$ K. The ratio must use kelvin.",
+    1
+  ],
+  "main:ItzARgxtJ9CJXBBJ4djgy2xukg0ke51h": [
+    {
+      "kind": "range",
+      "min": 19,
+      "max": 19.1
+    },
+    "Measure energy in units of $P_0V_0$. The clockwise rectangle has area $2$, the net work. Heat enters on AB at constant volume and BC at constant pressure.\nFor a monatomic gas those heat inputs are $(3/2)(3-1)=3$ and $(5/2)(6-3)=7.5$. Thus the efficiency is $100(2/10.5)=19.05\\%$.",
+    1
+  ],
+  "main:pvJ5PVXRI7ekr4N9IZ7k9k2k5eqx7zx": [
+    {
+      "kind": "range",
+      "min": 5.22,
+      "max": 5.24
+    },
+    "The 20 mL portion contains 1 mmol HCl and 2 mmol acetic acid. Added base supplies 2.5 mmol hydroxide. Neutralising HCl leaves 1.5 mmol hydroxide to convert acetic acid to acetate.\nThe acetate to acid ratio is $1.5/0.5=3$. Hence $\\mathrm{pH}=4.75+\\log_{10}3=5.2271$.",
+    1
+  ],
+  "main:2EHuNs9KnQr584kue87k9k2k5er1buo": [
+    {
+      "kind": "range",
+      "min": 0.36,
+      "max": 0.38
+    },
+    "The negatively charged sol is coagulated by hydrogen ions. In the usual complete-dissociation model, one mole of sulphuric acid supplies two moles of these ions.\nThe required acid amount is $30(0.250)/2=3.75$ mmol. Its mass is $0.00375(98)=0.3675$ g.",
+    1
+  ],
+  "main:qiWuYwIJkDoLpQ41Rg7k9k2k5e05qib": [
+    {
+      "kind": "range",
+      "min": 23,
+      "max": 23.03
+    },
+    "A 90% reduction leaves one tenth of the original sample. The decay constant is $\\lambda=\\ln2/6.93\\approx0.1000$ per year.\nSolve $e^{-\\lambda t}=0.1$ to obtain $t=\\ln10/\\lambda\\approx23.02$ years. The starting mass cancels.",
+    1
+  ],
+  "main:Q5p4VRyvV5jm4HGfqo7k9k2k5e068e6": [
+    {
+      "kind": "range",
+      "min": 1.66,
+      "max": 1.67
+    },
+    "Hot concentrated alkali disproportionates chlorine to chloride and chlorate. Chloride gives the white silver chloride precipitate, so Y contains $\\mathrm{ClO_3^-}$.\nThe usual resonance structures have two double bonds and one single bond to oxygen. Their average bond order is $(2+2+1)/3=1.667$.",
+    1
+  ],
+  "main:obgKfnmABUkd5QKyxG7k9k2k5hm806t": [
+    {
+      "kind": "range",
+      "min": 2120,
+      "max": 2140
+    },
+    "The stated reaction is balanced with all coefficients equal to one. One mole of sodium chlorate therefore supplies one mole of oxygen.\nThe oxygen required is $PV/(RT)=492/(0.082\\times300)=20$ mol. Multiply by the chlorate molar mass $106.5$ g/mol to get 2130 g.",
+    1
+  ],
+  "main:7rxUdnAfy0uIrZrtPb7k9k2k5hm4ozw": [
+    {
+      "kind": "range",
+      "min": 2.13,
+      "max": 2.17
+    },
+    "The cell potential under standard conditions is $-0.13-(-0.14)=0.01$ V. Two electrons are transferred.\nAt equilibrium $0=0.01-(0.06/2)\\log_{10}Q$. Thus $Q=10^{1/3}=2.1544$, where $Q$ is the required tin to lead ion concentration ratio.",
+    1
+  ],
+  "main:BcmaMdKKD0IqRFuqf37k9k2k5h6tnhh": [
+    {
+      "kind": "range",
+      "min": 26.8,
+      "max": 27
+    },
+    "Each formula unit releases three chloride ions outside the coordination sphere. Each chloride consumes one silver ion.\nRequired volume is $3(0.3/267.46)/0.125$ litres. Multiplying by 1000 gives approximately 26.92 mL.",
+    1
+  ],
+  "main:ByosCJ0G9WfcDGKoJB7k9k2k5h7fjqu": [
+    {
+      "kind": "range",
+      "min": 4.95,
+      "max": 4.97
+    },
+    "Ten ppm by mass means 10 mg of iron per kilogram. For 100 kg, that is 1 g of iron.\nOne mole of the heptahydrate has mass $55.85+32+64+7(18)=277.85$ g and contains 55.85 g iron. Required mass is $277.85/55.85=4.975$ g.",
+    1
+  ],
+  "main:mvRWFFO3zxDINChkNj7k9k2k5h74b00": [
+    {
+      "kind": "range",
+      "min": -0.94,
+      "max": -0.93
+    },
+    "For oxygen reduction at unit pressure, $E_{\\rm red}=1.23-(2.303RT/F)\\,\\mathrm{pH}$. This is $1.23-0.0591(5)\\approx0.9345$ V.\nThe question writes the oxidation direction, so reverse the sign to obtain about $-0.935$ V.",
+    1
+  ],
+  "main:2OC8XMC5C3btCjmC8W7k9k2k5gycdqa": [
+    {
+      "kind": "range",
+      "min": 106,
+      "max": 107.2
+    },
+    "Under the stated comparison take the bulk modulus to be the same. Doubling density changes the speed to $300/\\sqrt2$ m/s.\nFor an open pipe the difference between successive harmonics is $v/(2L)$. At $L=1$ m this gives $106.07$ Hz.",
+    1
+  ],
+  "main:K81XXVbNMQ1cTbNxu97k9k2k5llzz2d": [
+    {
+      "kind": "range",
+      "min": 66.65,
+      "max": 66.7
+    },
+    "The alkene follows dehydration of the tertiary alcohol 2-methylbutan-2-ol. Reverse the methyl Grignard addition to obtain butan-2-one, $\\mathrm{C_4H_8O}$.\nIts formula mass is $48+8+16=72$. Carbon contributes 48, so the percentage is $100(48/72)=66.67\\%$.",
+    1
+  ],
+  "main:kCiU4YyoqPIX04EJvG7k9k2k5llrc1a": [
+    {
+      "kind": "range",
+      "min": 2.17,
+      "max": 2.23
+    },
+    "Ethylene glycol does not dissociate. The freezing point depression is $K_fm=2(0.5)=1$ K, so the bath is at about 272 K.\nAt equilibrium the piston balances atmospheric pressure. Thus $V=nRT/P=0.1(0.08)(272)=2.176$ L.",
+    1
+  ],
+  "main:JFRS6Oi3mT4XfdvGVi7k9k2k5ldlbd5": [
+    {
+      "kind": "range",
+      "min": 1816,
+      "max": 1820
+    },
+    "Use $TV^{\\gamma-1}=$ constant in the adiabatic step. The compressed gas has temperature $300(16)^{0.4}$ K.\nAt constant pressure, doubling volume doubles temperature. The result is $600(16)^{0.4}=1818.86$ K, nearest integer 1819 K.",
+    1
+  ],
+  "main:aOVkl6GdbBZ74td1d57k9k2k5idupa6": [
+    {
+      "kind": "range",
+      "min": 1.74,
+      "max": 1.76
+    },
+    "For fully dissociated NaCl, $\\Delta T_f=2K_fm$. Thus $m=0.2/(2\\times2)=0.05$ mol/kg.\nIn 0.6 kg of water this is $0.03$ mol, or $0.03(58.5)=1.755$ g. The key allows the quantity in moles as well as the mass in grams.",
+    1
+  ],
+  "main:19aprmiysO3gtOfcsO7k9k2k5idtar7": [
+    {
+      "kind": "range",
+      "min": 37.8,
+      "max": 38.2
+    },
+    "Histamine has molecular formula $\\mathrm{C_5H_9N_3}$. Its molar mass is $5(12)+9+3(14)=111$ g/mol.\nNitrogen contributes $3(14)=42$ g per mole. Its mass percentage is $100(42/111)=37.84\\%$.",
+    1
+  ],
+  "main:M1cCgSXdzD4c3SuurH7k9k2k5idsa5s": [
+    {
+      "kind": "range",
+      "min": 5.66,
+      "max": 5.68
+    },
+    "Depositing one mole of silver uses one mole of electrons. Oxidising water to one mole of oxygen releases four moles of electrons, so the oxygen amount is $1/4$ mol.\nAt 273 K and 1 bar the volume is $(1/4)(0.08314)(273)=5.674$ L. The pressure here is one bar.",
+    1
+  ],
+  "main:eIOYvmNDljtJn4Xrf17k9k2k5llve3e": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": -4,
+          "max": -3.98
+        },
+        {
+          "kind": "range",
+          "min": 3.98,
+          "max": 4
+        }
+      ]
+    },
+    "The rate is inversely proportional to the doubling time, so $k_{400}/k_{300}=60/40=1.5$. The Arrhenius relation gives $E_a=R\\ln(1.5)/(1/300-1/400)$.\nUsing the supplied logarithm gives $8.3(0.4)(1200)=3984$ J/mol, or $3.984$ kJ/mol. The positive sign agrees with faster growth at higher temperature. The key also accepts a negative interval.",
+    1
+  ],
+  "advanced-2026-p2:47": [
+    {
+      "kind": "range",
+      "min": 99,
+      "max": 101
+    },
+    "There are $\\binom{11}{6}=462$ selections. If $k$ mathematics books are chosen, the difference is $|2k-6|$ and the count is $\\binom6k\\binom5{6-k}$.\nFor $k=1,2,3,4,5,6$ the counts are $6,75,200,150,30,1$. Their weighted sum of differences is $24+150+0+300+120+6=600$. Hence $77\\alpha=77(600/462)=100$.",
+    1
+  ],
+  "advanced-2026-p1:44": [
+    {
+      "kind": "range",
+      "min": 3.9,
+      "max": 4.1
+    },
+    "Put $t=\\pi/11$. The identity $1-2\\cos x=-\\cos(3x/2)/\\cos(x/2)$ makes all intermediate factors cancel in the product.\nThus $\\alpha=-\\cos(243t/2)/\\cos(t/2)$. Since $243=11(22)+1$, the cosine in the numerator is $-\\cos(t/2)$. Therefore $\\alpha=1$ and $5-\\alpha^2=4$.",
+    1
+  ]
+}

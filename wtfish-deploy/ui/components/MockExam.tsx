@@ -157,7 +157,7 @@ export default function MockExam({
             {onProgress && <li>{storageWarning || "This browser saves your test. The timer keeps running if you leave."}</li>}
             <li>Use Save &amp; Next or Mark for Review &amp; Next to save your response.</li>
             <li>Saved responses count even when marked for review. The test submits when time expires.</li>
-            {ungraded>0 && <li className="font-semibold text-amber-800">{ungraded} without answer keys. These questions are excluded from scores and mistakes.</li>}<li>Practice scoring uses exact answers, including all selected options. No partial credit. Correct +4, incorrect −1, unanswered 0.</li>
+            {ungraded>0 && <li className="font-semibold text-amber-800">{ungraded} ungraded. Dropped, bonus and unkeyed questions do not affect your score or mistakes.</li>}<li>Practice scoring uses exact answers, including all selected options. No partial credit. Correct +4, incorrect −1, unanswered 0.</li>
           </ul>
           {allowTextOnly && cleanQuestions.length > 0 && cleanQuestions.length < paper.length && (
             <label className="mb-5 flex cursor-pointer items-start gap-2 rounded-md border border-slate-200 p-3 text-sm text-slate-800">
@@ -243,10 +243,11 @@ export default function MockExam({
           <article ref={questionPanel} className="min-w-0 flex-1 break-words px-4 py-5 sm:px-6 lg:overflow-y-auto">
             {(question.source || question.bank) && (
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                {!practiceAnswer(question)&&<strong className="text-amber-800">Ungraded · No answer key</strong>}{question.source && <p className="text-xs font-medium text-slate-600">{question.source}</p>}
+                {question.source && <p className="text-xs font-medium text-slate-600">{question.source}</p>}
                 <SaveQuestion key={question.bank?.id ?? attempt.index} question={question} />
               </div>
             )}
+            <fieldset disabled={!practiceAnswer(question)} className="min-w-0">
             <ExamQuestion
               key={attempt.index}
               question={question}
@@ -258,6 +259,7 @@ export default function MockExam({
                 responses: { ...current.responses, [current.index]: { ...current.responses[current.index], draft: value } },
               }))}
             />
+            </fieldset>
           </article>
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 p-3 sm:px-4">
             <button type="button" className={`${neutral} inline-flex items-center gap-1`} disabled={previous === undefined} onClick={() => navigate(previous)}>

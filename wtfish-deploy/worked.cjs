@@ -12,7 +12,7 @@ function publish(bank,write){
   const index=Object.create(null);
   const files=Array.from({length:parts},()=>Object.create(null));
   let n=0;
-  const lessons=require('./worked/quadratic.json');
+  const lessons={...require('./worked/quadratic.json'),...require('./worked/reviewed.json')};
   for(let i=0;i<=5;i++){
     const content=i===5?lessons:JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'worked',i+'.json.gz'))));
     // Replace in place so older indexes can still locate existing entries.

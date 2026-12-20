@@ -4,7 +4,8 @@ import { Check, Plus, Search } from "lucide-react";
 import type { TaggedQuestion } from "./ChapterTestBuilder";
 import {QuestionIntro,Source} from './QuestionIntro';
 import {guide} from '../lib/presentation';
-import {practiceAnswer} from '../lib/practiceAnswer';
+import {QuestionStatus} from './QuestionStatus';
+import {hasRange,practiceAnswer} from '../lib/practiceAnswer';
 import {solutionIndex} from './WorkedSolution';
 import ExamQuestion from "./ExamQuestion";
 import SaveQuestion from "./SaveQuestion";
@@ -53,7 +54,7 @@ export default function QuestionPicker({
   const [steps,load]=useState<Record<string,number>>();
   const [failed,fail]=useState(false);
   useEffect(()=>{
-    if(!withSteps||steps)return;
+    if(steps)return;
     fail(false);
     solutionIndex().then(load).catch(()=>fail(true));
   },[withSteps,steps]);
@@ -77,7 +78,12 @@ export default function QuestionPicker({
       (!exam || r.exam === exam) &&
       (!year || String(r.question.bank?.year) === year) &&
       (!scope ||
-        (scope === "Scored only" ? !!r.question.practice_answer || typeof r.question.correct_answer==="number" : scope === "Selected"
+        (scope === "Scored only" ? !!practiceAnswer(r.question) :
+         scope === "Ranges" ? hasRange(practiceAnswer(r.question)) :
+         scope === "Multiple accepted answers" ? practiceAnswer(r.question)?.kind==='any_of' :
+         scope === "Ungraded" ? !practiceAnswer(r.question) :
+         scope === "Answer key only" ? steps&&!!practiceAnswer(r.question)&&!Number.isInteger(steps[r.id]) :
+         scope === "Selected"
           ? chosen.has(r.id)
           : scope === "Practice mistakes" ? practiced[r.id]&&!practiced[r.id].correct
           : scope === "Attempted"
@@ -93,7 +99,9 @@ export default function QuestionPicker({
     const after=new Set(items.slice(start+1).map(r=>r.id));
     const score=(r:TaggedQuestion)=>(practiced[r.id]?8:0)+(r.question.bank?.year===first.question.bank?.year?0:4)+(after.has(r.id)?0:2)+(seen.has(r.id)?1:0);
     same.sort((a,b)=>score(a)-score(b));
-    openPractice([first,...same],first.chapter,true);
+    const run=[first,...same];
+    const title=first.chapter+(withSteps?' · With steps':'');
+    openPractice(run,title,true,withSteps?{ids:run.map(r=>r.id),index:0,title,chapter:true,stepsOnly:true,drafts:{}}:undefined);
   }
   const last = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
   const index = Math.min(page, last);
@@ -137,7 +145,7 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen", "Attempted", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
+      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","Answer key only","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
@@ -166,6 +174,7 @@ export default function QuestionPicker({
               aria-label={f.label}
               onChange={(e) => {
                 f.change(e.target.value);
+                if(e.target.value==='Answer key only')enable(false);
                 go(0);
               }}
             >
@@ -176,10 +185,10 @@ export default function QuestionPicker({
             </select>
           ))}
         </div>
-        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);go(0)}}/> With solutions</label>
-        {withSteps&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
+        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(scope==='Answer key only')view('');go(0)}}/> With solutions</label>
+        {(withSteps||scope==='Answer key only')&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
         <div className="bar">
-          <h2>{matches.length.toLocaleString("en-US")} matches</h2>
+          <h2>{matches.length.toLocaleString("en-US")} {matches.length===1?'match':'matches'}</h2>
           {!onlyPractice&&<button
             disabled={!add.length}
             onClick={() => update([...picked, ...add])}
@@ -221,7 +230,8 @@ export default function QuestionPicker({
             </div>
             <Source q={r.question}/>
             <QuestionIntro q={r.question}/>
-            <p>{!practiceAnswer(r.question)?'Ungraded ':''}{seen.has(r.id)?'Test attempted ':''}
+            <QuestionStatus q={r.question} coverage={steps}/>
+            <p>{seen.has(r.id)?'Test attempted ':''}
               {practiced[r.id]?(practiced[r.id].correct?'Practice correct':'Practice mistake'):''}</p>
             <details>
               <summary>Full preview</summary>

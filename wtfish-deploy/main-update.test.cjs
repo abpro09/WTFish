@@ -186,3 +186,75 @@ test('quadratic practice overlays preserve the original option positions and mat
     assert.deepEqual(output[id],entry);
   }
 });
+
+test('all keys resolve to a possible response and ranges include both endpoints',()=>{
+  const {scoringKey,matchesAnswer}=api.exports;
+  const counts={};
+  const testKey=(q,a)=>{
+    if(a.kind==='any_of'){
+      assert.ok(a.value.length>1);
+      for(const option of a.value)testKey(q,option);
+      return;
+    }
+    if(a.kind==='option'){
+      assert.ok(a.value.length>0);
+      for(const letter of a.value)assert.ok(Object.hasOwn(q.options,letter),q.qid);
+      if(a.value.length>1)assert.equal(q.multiple,true,q.qid);
+      assert.ok(isCorrectResponse(q,a.value.join(',')),q.qid);
+      return;
+    }
+    assert.equal(Object.keys(q.options??{}).length,0,q.qid);
+    if(a.kind==='number'){
+      assert.ok(isCorrectResponse(q,String(a.value)),q.qid);
+      return;
+    }
+    assert.equal(a.kind,'range');
+    assert.ok(Number.isFinite(a.min)&&Number.isFinite(a.max)&&a.min<=a.max);
+    for(const v of [a.min,a.max,(a.min+a.max)/2])assert.ok(isCorrectResponse(q,String(v)),q.qid);
+    for(const v of [a.min-0.0001,a.max+0.0001])assert.equal(matchesAnswer(a,String(v)),false);
+  };
+  for(const q of questions.values()){
+    const key=scoringKey(q);
+    const category=key?.kind||'ungraded';
+    counts[category]=(counts[category]||0)+1;
+    if(!key)continue;
+    testKey(q,key);
+    const raw=q.practice_answer;
+    if(raw.kind==='range')for(const n of [raw.min,raw.max])assert.ok(isCorrectResponse(q,String(n)));
+    if(raw.kind==='number')assert.ok(isCorrectResponse(q,String(raw.value)));
+  }
+  console.log('Effective grading coverage',counts);
+  assert.equal(counts.ungraded,1);
+  assert.ok(isCorrectResponse(questions.get('main:7X0pxzOenCqz3yDKKljgy2xukfchqtep'),'84290'));
+  assert.equal(isCorrectResponse(questions.get('advanced-2025-p1:12'),'88'),false);
+});
+test('bonus and dropped statuses always override fallback answers and never produce mistakes',()=>{
+  const qs=['bonus','dropped'].map(kind=>({practice_answer:{kind},correct_answer:4,subject:'Physics'}));
+  const response={saved:'7'};
+  const result=checkpoint({history:[]},{id:'s',title:'exclusions',minutes:5,ids:['a','b']},qs,
+    {submitted:'manual',responses:{0:response,1:response},index:0,deadline:60},80);
+  assert.deepEqual(result.history[0].mistakes,[]);
+  assert.equal(result.history[0].ungraded,2);
+  assert.equal(scorePaper(qs,{0:response,1:response}).total.maxScore,0);
+  const notices=require('./ui/lib/omissions.json');
+  assert.equal(Object.values(notices).flat().length,37);
+  for(const paper of Object.keys(notices))assert.ok(rows.some(r=>r.paper===paper),paper);
+});
+test('worked explanations use renderable formula markup',()=>{
+  const katex=require('./ui/node_modules/katex');
+  require('./ui/node_modules/katex/dist/contrib/mhchem.js');
+  let formulas=0;
+  const bad=[];
+  for(let i=0;i<64;i++){
+    const entries=JSON.parse(fs.readFileSync(path.join(dir,'worked',i+'.json'),'utf8'));
+    for(const [id,[,text]] of Object.entries(entries)){
+      for(const [s] of text.matchAll(/\$\$[\s\S]*?\$\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$[^$]+?\$/g)){
+        const n=s[0]==='$'&&s[1]!=='$'?1:2;
+        try{katex.renderToString(s.slice(n,-n),{trust:false,strict:false,maxExpand:500,maxSize:20});formulas++}
+        catch{bad.push(id)}
+      }
+    }
+  }
+  console.log(formulas+' worked formula checks, '+bad.length+' failed');
+  assert.deepEqual([...new Set(bad)],[]);
+});

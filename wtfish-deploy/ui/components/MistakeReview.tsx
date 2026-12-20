@@ -3,7 +3,7 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowRight, ChevronDown, Crosshair, RotateCcw, X} from 'lucide-react';
 import type {PaperQuestion} from '../lib/mockExam';
 import type {Attempt,Entry} from '../lib/studyLog';
-import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
+import {keyLabel,answerText,practiceAnswer} from '../lib/practiceAnswer';
 import {analyse,assigned,feedback,leadingCause,percent,reasons,studyTip,topicId,
   type Chapter,type Reason,type SourceRow,type Topic} from '../lib/review';
 import ExamQuestion from './ExamQuestion';
@@ -202,7 +202,7 @@ export function MistakeReview({questions,attempt,tools}:{
               {wrong&&tools?.previousMisses.has(id)&&<span>Repeat miss</span>}
               {response?.review&&<span>Marked for review</span>}<ChevronDown size={17}/></div>
             <div className="wt-topic">{t.subject} · {titleOf(t)}{suggested?' (suggested)':''}</div>
-            <div className="wt-pair"><span>Yours <b>{saved??'—'}</b></span><span>Key <b>{key?formatAnswer(key):'Unavailable'}</b></span></div>
+            <div className="wt-pair"><span>Yours <b>{saved??'—'}</b></span><span>{keyLabel(q)} <b>{answerText(q)}</b></span></div>
           </summary>
           {opened.has(i)&&<div className="wt-body">
             <p className="wt-advice">{feedback(q,response)}</p>

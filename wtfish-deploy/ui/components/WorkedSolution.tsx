@@ -17,7 +17,9 @@ export function solutionIndex():Promise<Record<string,number>>{
   return index??=file('index').catch(error=>{index=undefined;throw error});
 }
 export default function WorkedSolution({question,expanded=false}:{question:PaperQuestion;expanded?:boolean}){
-  const key=practiceAnswer(question);
+  // The archived steps are bound to the frozen key. Grading may also accept
+  // documented alternatives from the final answer key.
+  const key=question.practice_answer??practiceAnswer(question);
   const id=question.bank?.id;
   const box=useRef<HTMLDivElement>(null);
   const [entry,set]=useState<Entry>();
@@ -45,12 +47,12 @@ export default function WorkedSolution({question,expanded=false}:{question:Paper
   useEffect(()=>{
     if(!expanded&&open&&entry)box.current?.scrollIntoView({block:'nearest'});
   },[open,entry]);
-  if(!key||!id||key.kind==='bonus')return null;
+  if(!id||!practiceAnswer(question))return null;
   if(lesson.review)return <div className="worked"><div className="worked-content" role="note"><h4>Flagged for review</h4><Formula>{lesson.review}</Formula></div></div>;
   if(status==='missing')return <div className="worked">
     <div className="worked-content">
-      <h4>Worked steps aren’t available for this question yet.</h4>
-      <div><b>Study tip · </b>{studyTip(topic(question))}</div>
+      <h4>Answer key only</h4>
+      <p>Worked steps aren’t available for this question yet.</p><div><b>Study tip · </b>{studyTip(topic(question))}</div>
     </div>
   </div>;
   return <div className="worked" ref={box}>

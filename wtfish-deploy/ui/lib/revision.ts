@@ -2,32 +2,32 @@ import type {PracticeLog} from './solo';
 import type {PaperQuestion} from './mockExam';
 export type Flag='Guessed'|'Couldn’t start';
 export type Draft={value:string;checked?:boolean;missed?:boolean;stuck?:boolean};
-export type SessionPlan={title:string;ids:string[];index:number;drafts:Record<number,Draft>;chapter:boolean};
+export type SessionPlan={title:string;ids:string[];index:number;drafts:Record<number,Draft>;chapter:boolean;stepsOnly?:boolean};
 const resumeKey='wtfish.resume.v1';
-function chapterKey(q:PaperQuestion){
-  return resumeKey+'.'+JSON.stringify([q.bank?.exam,q.subject,q.bank?.chapter]);
+function chapterKey(q:PaperQuestion,stepsOnly=false){
+  return resumeKey+(stepsOnly?'.steps.':'.')+JSON.stringify([q.bank?.exam,q.subject,q.bank?.chapter]);
 }
-export function readPlan(question?:PaperQuestion):SessionPlan|undefined{
+export function readPlan(question?:PaperQuestion,stepsOnly=false):SessionPlan|undefined{
   try{
-    const p=JSON.parse(localStorage.getItem(question?chapterKey(question):resumeKey)||'null');
+    const p=JSON.parse(localStorage.getItem(question?chapterKey(question,stepsOnly):resumeKey)||'null');
     if(!p||!Array.isArray(p.ids)||!p.ids.length||new Set(p.ids).size!==p.ids.length||!p.ids.every((id:unknown)=>typeof id==='string')||
       typeof p.title!=='string'||!Number.isInteger(p.index)||p.index<0||p.index>=p.ids.length||
       !p.drafts||Object.values(p.drafts).some((d:any)=>!d||typeof d.value!=='string'))return;
     return p;
   }catch{return}
 }
-export function savePlan(questions:PaperQuestion[],title:string,chapter:boolean,index:number,drafts:SessionPlan['drafts']){
+export function savePlan(questions:PaperQuestion[],title:string,chapter:boolean,index:number,drafts:SessionPlan['drafts'],stepsOnly=false){
   const ids=questions.map(q=>q.bank?.id);
   if(!ids.every(Boolean))return;
   try{
     const remaining=ids.map((_,i)=>i).filter(i=>!drafts[i]?.checked);
-    const key=chapter?chapterKey(questions[0]):undefined;
+    const key=chapter?chapterKey(questions[0],stepsOnly):undefined;
     if(!remaining.length){
       localStorage.removeItem(resumeKey);
       if(key)localStorage.removeItem(key);
     }else{
       const next=remaining.find(i=>i>=index)??remaining[0];
-      const data=JSON.stringify({ids,title,chapter,drafts,index:next});
+      const data=JSON.stringify({ids,title,chapter,drafts,index:next,stepsOnly});
       localStorage.setItem(resumeKey,data);
       if(key)localStorage.setItem(key,data);
     }
