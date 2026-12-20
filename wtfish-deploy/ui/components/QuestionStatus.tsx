@@ -1,6 +1,7 @@
 import {specialStatus,verifiedKey,type PaperQuestion} from '../lib/mockExam';
 import {hasRange,practiceAnswer} from '../lib/practiceAnswer';
 import omitted from '../lib/omissions.json';
+import {hasSteps,hasReference} from './WorkedSolution';
 import {guide} from '../lib/presentation';
 
 type Notice=[string,string];
@@ -15,8 +16,8 @@ export function QuestionStatus({q,coverage,reveal=false}:{q:PaperQuestion;covera
   return <div className="key-chips">
     {kind&&<span data-tone={!a?'warning':'range'}>{kind}{!a?' · Excluded from scoring':''}</span>}
     {issue&&<span data-tone="warning">Flagged for review</span>}
-    {a&&coverage&&id&&!issue&&(Number.isInteger(coverage[id])?
-      <span data-tone="steps">Worked solution</span>:<span data-tone="plain">Answer key only</span>)}
+    {a&&coverage&&id&&!issue&&(hasSteps(coverage[id])?
+      <span data-tone="steps">Worked solution</span>:hasReference(coverage[id])?<span data-tone="plain">External reference</span>:<span data-tone="plain">Answer key only</span>)}
     {reveal&&source&&<span data-tone="plain">NTA final key · ID {source.nta}</span>}
   </div>;
 }

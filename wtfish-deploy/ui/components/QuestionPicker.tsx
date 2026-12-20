@@ -6,7 +6,7 @@ import {QuestionIntro,Source} from './QuestionIntro';
 import {guide} from '../lib/presentation';
 import {QuestionStatus} from './QuestionStatus';
 import {hasRange,practiceAnswer} from '../lib/practiceAnswer';
-import {solutionIndex} from './WorkedSolution';
+import {solutionIndex,hasSteps,hasReference} from './WorkedSolution';
 import ExamQuestion from "./ExamQuestion";
 import SaveQuestion from "./SaveQuestion";
 import { subjects } from "../lib/mockExam";
@@ -73,7 +73,7 @@ export default function QuestionPicker({
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = items.filter(
     (r,pos) =>
-      (!withSteps||Number.isInteger(steps?.[r.id])) &&
+      (!withSteps||hasSteps(steps?.[r.id])) &&
       (!subject || r.question.subject === subject) &&
       (!exam || r.exam === exam) &&
       (!year || String(r.question.bank?.year) === year) &&
@@ -82,6 +82,7 @@ export default function QuestionPicker({
          scope === "Ranges" ? hasRange(practiceAnswer(r.question)) :
          scope === "Multiple accepted answers" ? practiceAnswer(r.question)?.kind==='any_of' :
          scope === "Ungraded" ? !practiceAnswer(r.question) :
+         scope === "External references" ? hasReference(steps?.[r.id]) :
          scope === "Answer key only" ? steps&&!!practiceAnswer(r.question)&&!Number.isInteger(steps[r.id]) :
          scope === "Selected"
           ? chosen.has(r.id)
@@ -93,7 +94,7 @@ export default function QuestionPicker({
   );
   function solve(first:TaggedQuestion){
     const same=items.filter(r=>r.id!==first.id&&r.exam===first.exam&&r.question.subject===first.question.subject&&
-      r.chapter===first.chapter&&practiceAnswer(r.question)&&(!withSteps||Number.isInteger(steps?.[r.id])));
+      r.chapter===first.chapter&&practiceAnswer(r.question)&&(!withSteps||hasSteps(steps?.[r.id])));
     // Search can identify just one question. Continue within the chapter even when that search was an ID.
     const start=items.indexOf(first);
     const after=new Set(items.slice(start+1).map(r=>r.id));
@@ -145,7 +146,7 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","Answer key only","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
+      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","External references","Answer key only","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
@@ -174,7 +175,7 @@ export default function QuestionPicker({
               aria-label={f.label}
               onChange={(e) => {
                 f.change(e.target.value);
-                if(e.target.value==='Answer key only')enable(false);
+                if(['Answer key only','External references'].includes(e.target.value))enable(false);
                 go(0);
               }}
             >
@@ -185,8 +186,8 @@ export default function QuestionPicker({
             </select>
           ))}
         </div>
-        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(scope==='Answer key only')view('');go(0)}}/> With solutions</label>
-        {(withSteps||scope==='Answer key only')&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
+        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['Answer key only','External references'].includes(scope))view('');go(0)}}/> With solutions</label>
+        {(withSteps||['Answer key only','External references'].includes(scope))&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
         <div className="bar">
           <h2>{matches.length.toLocaleString("en-US")} {matches.length===1?'match':'matches'}</h2>
           {!onlyPractice&&<button

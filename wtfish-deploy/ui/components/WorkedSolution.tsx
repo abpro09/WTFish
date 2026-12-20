@@ -6,7 +6,33 @@ import {studyTip,topic} from '../lib/review';
 import {guide} from '../lib/presentation';
 import Formula from './Formula';
 
-type Entry=[PracticeAnswer,string,number];
+type Entry=[PracticeAnswer,string,number,string[]?,string?,string?];
+export const hasSteps=(bucket?:number)=>typeof bucket==='number'&&Number.isInteger(bucket)&&bucket>=0&&bucket<64;
+export const hasReference=(bucket?:number)=>typeof bucket==='number'&&Number.isInteger(bucket)&&bucket>=64&&bucket<128;
+function Scan({url,number,steps}:{url:string;number:number;steps:boolean}){
+  return <a className="worked-source" href={url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">
+    {steps?'Diagram':'Solution scan'} {number} ↗
+  </a>;
+}
+export function Explanation({entry}:{entry:Entry}){
+  const [,text,original,images=[],route,match]=entry;
+  const paper=match==='paper';
+  const pdf='https://image-static.collegedunia.com/public/questions/jee-main/2026/1793083504_jee-main-2026-paper-1-b-e-b-tech-jan-28-shift-1-question-paper-with-solutions-pdf-solutions.pdf';
+  const shuffled=match==='reordered'||match==='stem';
+  return <>
+    <h4>{text?'Worked solution':route?'External reference':'Archived scan'}</h4>
+    {text?<div className="worked-steps">{text.split(/(\[FIG_\d+\])/g).map((part,i)=>
+      i%2===0?<Formula key={i}>{part}</Formula>:<Scan key={i} steps number={(i+1)/2} url={images[(i-1)/2]}/>)}</div>:
+      images.map((url,i)=><Scan key={i} url={url} number={i+1} steps={false}/>)}
+    {route&&<div className="worked-reference">
+      {!text&&<p>{shuffled?'The options can appear in a different order. Compare the answer text before checking the letter.':'Check the wording and option order against this paper.'}</p>}
+      <a className="worked-source" href={paper?pdf+'#page='+route.split('/')[1]:'https://questions.examside.com/past-years/year-wise/jee/'+route}
+        rel="noopener noreferrer" referrerPolicy="no-referrer" target="_blank">{paper?'Open paper solutions · PDF, p. '+route.split('/')[1]:'Open question on ExamSIDE'} ↗</a>
+    </div>}
+    <small>{paper?'Collegedunia · Shift solutions, not independently verified':original?'WTFish · Worked example':text||images.length?'ExamGoal via HostServer001 v007 · Archived explanation, not independently verified':'ExamSIDE via PYQ Studio · External material, not independently verified'}</small>
+    {images.length>0&&<small>Images open on ExamGoal in a new tab.</small>}
+  </>;
+}
 let index:Promise<Record<string,number>>|undefined;
 async function file(name:string){
   const response=await fetch('./worked/'+name+'.json');
@@ -14,14 +40,18 @@ async function file(name:string){
   return response.json();
 }
 export function solutionIndex():Promise<Record<string,number>>{
-  return index??=file('index').catch(error=>{index=undefined;throw error});
+  return index??=file('coverage').catch(error=>{index=undefined;throw error});
 }
 export default function WorkedSolution({question,expanded=false}:{question:PaperQuestion;expanded?:boolean}){
+  return <SolutionPanel key={question.bank?.id||question.qid} question={question} expanded={expanded}/>;
+}
+function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expanded?:boolean}){
   // The archived steps are bound to the frozen key. Grading may also accept
   // documented alternatives from the final answer key.
   const key=question.practice_answer??practiceAnswer(question);
   const id=question.bank?.id;
   const box=useRef<HTMLDivElement>(null);
+  const [external,markExternal]=useState(false);
   const [entry,set]=useState<Entry>();
   const [status,change]=useState<'ready'|'busy'|'missing'|'failed'>('ready');
   const [open,toggle]=useState(expanded);
@@ -34,7 +64,9 @@ export default function WorkedSolution({question,expanded=false}:{question:Paper
     (async()=>{
       const bucket=(await solutionIndex())[id];
       if(!Number.isInteger(bucket)){if(active)change('missing');return}
-      if(!active||!open)return;
+      if(!active)return;
+      markExternal(hasReference(bucket));
+      if(!open)return;
       const found:Entry=(await file(String(bucket)))[id];
       if(!active)return;
       if(!found||!key||found[0].kind!==key.kind||formatAnswer(found[0])!==formatAnswer(key)){
@@ -56,12 +88,11 @@ export default function WorkedSolution({question,expanded=false}:{question:Paper
     </div>
   </div>;
   return <div className="worked" ref={box}>
-    {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?'Hide solution':'View solution'} <span aria-hidden="true">{open?'−':'+'}</span></button>}
+    {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?(external?'Hide reference':'Hide solution'):(external?'View reference':'View solution')} <span aria-hidden="true">{open?'−':'+'}</span></button>}
     {open&&<div className="worked-content" aria-live="polite">
-      {entry?<><h4>Worked solution</h4>
-        <div className="worked-steps"><Formula>{entry[1]}</Formula></div>
+      {entry?<><Explanation entry={entry}/>
         {lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}
-        <small>{entry[2]?'WTFish · Worked example':'ExamGoal via HostServer001 v007 · Archived explanation, not independently verified'}</small>
+
       </>:status==='failed'?<><div>Couldn’t load the solution.</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div>Loading steps…</div>}
     </div>}
   </div>;

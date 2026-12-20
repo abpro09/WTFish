@@ -258,3 +258,25 @@ test('worked explanations use renderable formula markup',()=>{
   console.log(formulas+' worked formula checks, '+bad.length+' failed');
   assert.deepEqual([...new Set(bad)],[]);
 });
+
+test('every reference is isolated from the worked-only filter and bound to the same record and key',()=>{
+  const load=name=>JSON.parse(fs.readFileSync(path.join(dir,'worked',name+'.json'),'utf8'));
+  const worked=load('index'),all=load('coverage');
+  const seen=new Set();
+  for(let i=0;i<128;i++){
+    for(const [id,[answer,text,source,images=[],route,match]] of Object.entries(load(i))){
+      assert.ok(!seen.has(id),id);seen.add(id);
+      assert.equal(all[id],i,id);
+      assert.deepEqual(answer,questions.get(id).practice_answer,id);
+      assert.equal(Boolean(text),i<64,id);
+      assert.equal(worked[id],i<64?i:undefined,id);
+      if(text)assert.equal((text.match(/\[FIG_\d+\]/g)||[]).length,images.length,id);
+      else assert.ok(images.length||route,id);
+      if(route&&id.startsWith('main:'))assert.ok(route.endsWith('/'+id.slice(5)),id);
+      if(match==='stem')assert.ok(!text&&id.startsWith('nta26:'),id);
+    }
+  }
+  assert.equal(seen.size,Object.keys(all).length);
+  for(const id of ['main:1l5vz59za','main:pX6k4PzHt3u5DKh2xhfDB','main:1ks1k9mag'])assert.ok(!seen.has(id));
+  for(const id of Object.keys(require('./worked/additions.json')))assert.ok(Number.isInteger(worked[id]));
+});

@@ -1,0 +1,76 @@
+{
+  "advanced-2026-p2:13": [
+    {
+      "kind": "range",
+      "min": 690,
+      "max": 710
+    },
+    "With the switch open, the galvanometer carries $10/(R_1+6)$ A.\nClosing the switch puts $4\\,\\Omega$ in parallel with $6\\,\\Omega$, so the pair has resistance $2.4\\,\\Omega$. The galvanometer now carries $4/(4+6)$ of the total current.\nHalf deflection requires $0.4\\times 10/(R_1+2.4)=5/(R_1+6)$. Solving gives $R_1=12\\,\\Omega$.\nThe question asks for the current before the branches split. It is $10/14.4=0.6944$ A, or about $694.4$ mA.",
+    1
+  ],
+  "advanced-2026-p2:29": [
+    {
+      "kind": "range",
+      "min": 1.45,
+      "max": 1.52
+    },
+    "The slope is $1/n=1$, so $x/m=kC$.\nAt pH 3, $[\\mathrm H^+]=10^{-3}$ M. The acetate concentration is also about $10^{-3}$ M. The undissociated acid concentration is $10^{-6}/10^{-5}=0.100$ M.\nIncluding acetate gives $C=0.101$ M. The acid remaining in 50 mL weighs $0.101\\times0.050\\times60=0.303$ g.\nThe charcoal therefore adsorbs $0.45-0.303=0.147$ g. With 1 g of charcoal, $k=0.147/0.101\\approx1.46$ L/mol. The weak-acid approximation $C\\approx0.100$ M gives 1.50 L/mol.",
+    1
+  ],
+  "advanced-2026-p2:30": [
+    {
+      "kind": "range",
+      "min": 31.6,
+      "max": 33.33
+    },
+    "Take 100 g of solution. The initial mole ratio of solute to solvent is $r=(0.25/99.75)/10=1/3990$.\nEach dissociated molecule produces four particles, so the van ’t Hoff factor is $i=1+3\\alpha$.\nFor a dilute solution, $\\Delta T_b\\approx (RT_b^2/\\Delta H_{\\rm vap})ir$. The given values yield $8=(400^2/10)i/3990$, or $i=1.995$.\nThus $100\\alpha=100(1.995-1)/3\\approx33.17\\%$. Count the net gain of three particles per molecule.",
+    1
+  ],
+  "advanced-2026-p1:11": [
+    {
+      "kind": "range",
+      "min": 0.63,
+      "max": 0.7
+    },
+    "Let $\\Delta=T_1-T_2$. Heat flows from side 1 to side 2 at the signed rate $P=KA\\Delta/x$.\nSide 1 has fixed volume, so $dT_1/dt=-P/(3R/2)$. The piston keeps side 2 at constant pressure, so $dT_2/dt=P/(5R/2)$.\nSubtracting gives $d\\Delta/dt=-(16KA/15Rx)\\Delta$. The temperature difference decays exponentially.\nAt half the initial difference, $t=(15/16)\\ln(2)\\,xR/(KA)$. Hence $n\\approx(15/16)(0.7)=0.65625$.",
+    1
+  ],
+  "advanced-2025-p1:12": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": 75,
+          "max": 79
+        },
+        {
+          "kind": "range",
+          "min": 94,
+          "max": 95
+        }
+      ]
+    },
+    "Rearrange the supplied equation to $b=m\\lambda D/d$. The nominal width is $3(600\\times10^{-9})(1)/0.005=360\\,\\mu\\mathrm m$.\nFirst-order maximum fractional error is $\\Delta D/D+\\Delta d/d=0.01/1+1/5=0.21$. This gives $\\Delta b=75.6\\,\\mu\\mathrm m$.\nThe second interval comes from using the bounds directly. The largest width occurs at $D=1.01$ m and $d=4$ mm, giving $454.5\\,\\mu\\mathrm m$. The increase is $94.5\\,\\mu\\mathrm m$. The opposite extremes give $297\\,\\mu\\mathrm m$, a smaller change of $63\\,\\mu\\mathrm m$.",
+    1
+  ],
+  "advanced-2025-p1:27": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": -29.95,
+          "max": -29.8
+        },
+        {
+          "kind": "range",
+          "min": 29.8,
+          "max": 29.95
+        }
+      ]
+    },
+    "The sample has $144/18=8$ mol of liquid water. From $2\\mathrm{H_2O}(l)\\to2\\mathrm{H_2}(g)+\\mathrm{O_2}(g)$, electrolysis gives 8 mol of hydrogen and 4 mol of oxygen.\nNeglecting the initial liquid volume, $P\\Delta V=12RT=12\\times8.3\\times300=29880$ J.\nWork done by the expanding gases is $+29.88$ kJ. In the chemistry convention, work on the system is $-P\\Delta V=-29.88$ kJ. These signs account for the two accepted intervals.",
+    1
+  ]
+}

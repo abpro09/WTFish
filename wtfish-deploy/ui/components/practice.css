@@ -259,3 +259,15 @@ dialog.solo{overflow-x:hidden;scroll-padding:70px 0}
 .wt-answer .wt-pair span{min-width:0;overflow-wrap:anywhere;white-space:normal}
 .wt-answer .wt-pair{flex-wrap:wrap;gap:8px}
 .solo .solo-result b{line-height:1.65}
+
+.worked-content .worked-source {
+ display:inline-flex;align-items:center;min-height:44px;max-width:100%;padding:6px 12px;
+ margin:4px 6px 4px 0;white-space:normal;overflow-wrap:anywhere;
+ background:#e3f5ef;border:1px solid #a2d6c4;color:#07584d;
+ font-size:14px;font-weight:650;line-height:1.4;border-radius:10px;
+ text-decoration:underline;text-underline-offset:3px
+}
+.worked-content .worked-source:hover{background:#d2f1e6}
+.worked-content .worked-source:focus-visible{outline:3px solid #186a9a;outline-offset:2px}
+.worked-reference p{margin:6px 0;line-height:1.5}
+.worked-content small{display:block;margin-top:6px;line-height:1.5}

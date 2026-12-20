@@ -6,13 +6,14 @@ const {isDeepStrictEqual}=require('node:util');
 // Keep the large, independent solution archive off the critical path.
 // For each entry store [practice_answer, plain text with TeX, original WTFish notes (1/0)].
 const parts=64;
-const outputs=new Set(['worked/index.json',...Array.from({length:parts},(_,i)=>'worked/'+i+'.json')]);
+const outputs=new Set(['worked/index.json','worked/coverage.json',...Array.from({length:parts},(_,i)=>'worked/'+(parts+i)+'.json'),...Array.from({length:parts},(_,i)=>'worked/'+i+'.json')]);
 function publish(bank,write){
+  const papers=new Map(bank.map(r=>[r.id,r.paper]));
   const byId=new Map(bank.map(r=>[r.id,r.question]));
   const index=Object.create(null);
   const files=Array.from({length:parts},()=>Object.create(null));
   let n=0;
-  const lessons={...require('./worked/quadratic.json'),...require('./worked/reviewed.json')};
+  const lessons={...require('./worked/quadratic.json'),...require('./worked/reviewed.json'),...require('./worked/additions.json')};
   for(let i=0;i<=5;i++){
     const content=i===5?lessons:JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'worked',i+'.json.gz'))));
     // Replace in place so older indexes can still locate existing entries.
@@ -29,6 +30,40 @@ function publish(bank,write){
       files[bucket][id]=entry;
     }
   }
+  // Preserve existing buckets. References are separate from worked text, so
+  // a link alone never satisfies the worked-only practice filter.
+  const refs=Array.from({length:parts},()=>Object.create(null));
+  const coverage={...index};
+  let refCount=0;
+  for(let i=0;i<3;i++){
+    const extra=JSON.parse(gunzipSync(fs.readFileSync(path.join(__dirname,'worked','more'+i+'.json.gz'))));
+    for(const [id,entry] of Object.entries(extra)){
+      const [key,text,marker,images,route,match]=entry;
+      const q=byId.get(id);
+      if(!q||!key||!isDeepStrictEqual(q.practice_answer,key)||Object.hasOwn(coverage,id)||marker!==0||
+         typeof text!=='string'||(text&&text.length<40)||text.length>7000||/https?:|<img|<script/i.test(text)||
+         !Array.isArray(images)||images.some(u=>!/^https:\/\/(?:app-content|imagex|gateclass(?:\.static)?)\.cdn\.examgoal\.net\/[a-zA-Z0-9_.?=/&%-]+$/.test(u))||
+         (text&&!isDeepStrictEqual(text.match(/\[FIG_\d+\]/g)||[],images.map((_,j)=>'[FIG_'+(j+1)+']')))||
+         (match==='paper'?(!/^jan28\/(?:[2-9]|[1-7]\d|8[01])$/.test(route)||
+           papers.get(id)!=='JEE Main 2026 · 28 January · Shift 1'||text||images.length):
+         (route&&(!/^jee-(main|advanced)\/jee-\1-\d{4}-[a-z0-9-]+\/[a-zA-Z0-9_-]+$/.test(route)||
+           !route.includes('-'+q.bank.year+'-')||!route.startsWith(q.bank.exam.toLowerCase().replace(' ','-')+'/')||
+           !['aligned','ordinal','reordered','stem'].includes(match))))||
+         (!text&&!images.length&&!route))throw Error('Review additional solution '+id);
+      if(text){
+        const bucket=n++%parts;
+        coverage[id]=index[id]=bucket;
+        files[bucket][id]=entry;
+      }else{
+        const bucket=refCount++%parts;
+        coverage[id]=parts+bucket;
+        refs[bucket][id]=entry;
+      }
+    }
+  }
+  write('worked/coverage.json',JSON.stringify(coverage));
+  refs.forEach((content,i)=>write('worked/'+(parts+i)+'.json',JSON.stringify(content)));
+  console.log(refCount+' external references kept separate.');
   write('worked/index.json',JSON.stringify(index));
   files.forEach((content,i)=>write('worked/'+i+'.json',JSON.stringify(content)));
   console.log(n+' worked solutions matched by record and key.');

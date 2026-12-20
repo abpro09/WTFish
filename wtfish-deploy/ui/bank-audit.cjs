@@ -1,0 +1,95 @@
+'use strict';
+// Run after building a release. Exercise the same renderer and grading as the browser.
+const fs=require('node:fs'), path=require('node:path'),assert=require('node:assert/strict');
+const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+const dir=path.resolve(__dirname,'../../out/wtfish');
+const bank=JSON.parse(fs.readFileSync(path.join(dir,'bank.js'),'utf8').slice(12,-1));
+const compiled=require('esbuild').buildSync({
+  stdin:{resolveDir:__dirname,contents:`
+    export {default as ExamQuestion} from './components/ExamQuestion';
+    export {Explanation} from './components/WorkedSolution';
+    export * from './lib/mockExam';
+    export * from './lib/practiceAnswer';
+  `},jsx:'automatic',platform:'node',bundle:true,format:'cjs',write:false,
+  external:['react','react/*','katex','katex/*'],loader:{'.css':'empty'}
+}).outputFiles[0].text;
+const api={};
+new Function('module','require',compiled)(api,n=>n.endsWith('.css')?{}:require(n));
+const {ExamQuestion,scoringKey,isCorrectResponse,scorePaper,specialStatus,answerText}=api.exports;
+const problems=[],assets=new Set(),papers=new Map(),seen=new Set();
+let checks=0,views=0,rangeChecks=0;
+function responses(a){
+  if(a.kind==='option')return [a.value.join(','),[...a.value].reverse().join(',')];
+  if(a.kind==='number')return [String(a.value)];
+  if(a.kind==='range'){
+    assert.ok(a.min<=a.max);
+    rangeChecks++;
+    return [a.min,a.min+(a.max-a.min)/2,a.max].map(String);
+  }
+  assert.equal(a.kind,'any_of');
+  return a.value.flatMap(responses);
+}
+for(const row of bank){
+  const {question:q,id,paper}=row;
+  try{
+    assert.ok(id && id===q.bank.id && !seen.has(id));seen.add(id);
+    const key=scoringKey(q);
+    const examples=key?responses(key):[];
+    if(!key)assert.ok(specialStatus(q));
+    for(const value of examples){assert.ok(isCorrectResponse(q,value),value);checks++}
+    for(const value of ['',' ','NaN','Infinity','1.2.3','invalid']){
+      assert.equal(isCorrectResponse(q,value),false,value);checks++;
+    }
+    if(Object.keys(q.options||{}).length){
+      const letters=Object.keys(q.options);
+      for(let mask=1;mask<2**letters.length;mask++){
+        const s=letters.filter((v,n)=>mask&(1<<n)).join(',');
+        assert.equal(isCorrectResponse(q,s),examples.some(r=>r.split(',').sort().join(',')===s.split(',').sort().join(',')),s);checks++;
+      }
+    }
+    if(key?.kind==='range')for(const v of [key.min-0.001,key.max+0.001]){
+      assert.equal(isCorrectResponse(q,String(v)),false);checks++;
+    }
+    assert.ok(answerText(q).length);
+    const value=examples[0]||'';
+    if(!papers.has(paper))papers.set(paper,[]);
+    papers.get(paper).push({q,value});
+    for(const [draft,revealAnswer] of [['',false],[value,false],[value,true]]){
+      const html=renderToStaticMarkup(React.createElement(ExamQuestion,{question:q,value:draft,revealAnswer,onChange(){}}));
+      views++;
+      assert.ok(!/\[Figure unavailable\]|Image unavailable in this saved version|<code\b|katex-error|\[P?FIG_\w+\]/.test(html),'unrendered formula or figure');
+      assert.equal((html.match(/type="(?:radio|checkbox)"/g)||[]).length,Object.keys(q.options||{}).length);
+      if(!revealAnswer)assert.ok(!html.includes('data-choice='));
+      for(const [,url]of html.matchAll(/<img [^>]*?src="([^"]+)"/g)){
+        assert.match(url,/^\/[\w./-]+$/);assert.ok(!url.includes('..'));
+        if(!assets.has(url))assert.ok(fs.statSync(path.join(dir,url)).size>0);
+        assets.add(url);
+      }
+    }
+  }catch(e){problems.push([id,e.message.slice(0,95)])}
+}
+for(const group of papers.values()){
+  const qs=group.map(r=>r.q),graded=qs.filter(scoringKey).length;
+  const full=scorePaper(qs,group.map(r=>({saved:r.value}))).total;
+  assert.equal(full.score,graded*4);assert.equal(full.correct,graded);
+  assert.equal(full.ungraded,qs.length-graded);
+  assert.equal(scorePaper(qs,{}).total.skipped,graded);
+}
+console.log({records:seen.size,papers:papers.size,assets:assets.size,views,checks,rangeChecks,failures:problems.length});
+console.log(problems.slice(0,12));
+assert.equal(problems.length,0);assert.equal(views,3*bank.length);
+
+let explanations=0,references=0;
+for(let n=0;n<128;n++){
+  const entries=JSON.parse(fs.readFileSync(path.join(dir,'worked',n+'.json'),'utf8'));
+  for(const [id,entry] of Object.entries(entries)){
+    const html=renderToStaticMarkup(React.createElement(api.exports.Explanation,{entry}));
+    assert.doesNotMatch(html,/katex-error|<code\b|\[FIG_\d+\]|<img\b/,id);
+    const links=(entry[3]?.length||0)+Number(!!entry[4]);
+    assert.equal((html.match(/<a /g)||[]).length,links,id);
+    assert.equal((html.match(/rel="noopener noreferrer"/g)||[]).length,links,id);
+    assert.equal((html.match(/referrerPolicy="no-referrer"/gi)||[]).length,links,id);
+    if(entry[1])explanations++;else references++;
+  }
+}
+console.log({explanations,references});

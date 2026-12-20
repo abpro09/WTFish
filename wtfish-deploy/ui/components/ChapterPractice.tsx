@@ -1,5 +1,5 @@
 "use client";
-import {solutionIndex} from './WorkedSolution';
+import {solutionIndex,hasSteps} from './WorkedSolution';
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowRight,Atom,FlaskConical,Search,Sigma} from 'lucide-react';
 import {subjects,type Subject} from '../lib/mockExam';
@@ -28,7 +28,7 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
   const withSteps=useMemo(()=>{
     const result=new Map<string,TaggedQuestion[]>();
     if(index)for(const [chapter,rows] of chapters){
-      const available=rows.filter(r=>Number.isInteger(index[r.id]));
+      const available=rows.filter(r=>hasSteps(index[r.id]));
       if(available.length)result.set(chapter,available);
     }
     return result;
@@ -73,7 +73,7 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
           open(run.items,title,true,run.resume??(only?{ids:run.items.map(r=>r.id),index:0,title,chapter:true,stepsOnly:true,drafts:{}}:undefined));
         }}>
           <span><strong>{chapter}</strong>
-            <span>{rows.length} PYQs{index&&!only&&(steps?' · '+steps+' with steps':' · Answer keys only')}{resume?' · Continue at Q'+(paused!.index+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
+            <span>{rows.length} PYQs{index&&!only&&(steps?' · '+steps+' with steps':rows.some(r=>Number.isInteger(index[r.id]))?' · External references':' · Answer keys only')}{resume?' · Continue at Q'+(paused!.index+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
           </span>
           <ArrowRight size={19}/>
         </button>
