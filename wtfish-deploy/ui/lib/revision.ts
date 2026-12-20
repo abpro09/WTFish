@@ -4,10 +4,13 @@ export type Flag='Guessed'|'Couldn’t start';
 export type Draft={value:string;checked?:boolean;missed?:boolean;stuck?:boolean};
 export type SessionPlan={title:string;ids:string[];index:number;drafts:Record<number,Draft>;chapter:boolean};
 const resumeKey='wtfish.resume.v1';
-export function readPlan():SessionPlan|undefined{
+function chapterKey(q:PaperQuestion){
+  return resumeKey+'.'+JSON.stringify([q.bank?.exam,q.subject,q.bank?.chapter]);
+}
+export function readPlan(question?:PaperQuestion):SessionPlan|undefined{
   try{
-    const p=JSON.parse(localStorage.getItem(resumeKey)||'null');
-    if(!p||!Array.isArray(p.ids)||!p.ids.length||p.ids.length>150||!p.ids.every((id:unknown)=>typeof id==='string')||
+    const p=JSON.parse(localStorage.getItem(question?chapterKey(question):resumeKey)||'null');
+    if(!p||!Array.isArray(p.ids)||!p.ids.length||new Set(p.ids).size!==p.ids.length||!p.ids.every((id:unknown)=>typeof id==='string')||
       typeof p.title!=='string'||!Number.isInteger(p.index)||p.index<0||p.index>=p.ids.length||
       !p.drafts||Object.values(p.drafts).some((d:any)=>!d||typeof d.value!=='string'))return;
     return p;
@@ -18,12 +21,18 @@ export function savePlan(questions:PaperQuestion[],title:string,chapter:boolean,
   if(!ids.every(Boolean))return;
   try{
     const remaining=ids.map((_,i)=>i).filter(i=>!drafts[i]?.checked);
-    if(!remaining.length)localStorage.removeItem(resumeKey);
-    else {
+    const key=chapter?chapterKey(questions[0]):undefined;
+    if(!remaining.length){
+      localStorage.removeItem(resumeKey);
+      if(key)localStorage.removeItem(key);
+    }else{
       const next=remaining.find(i=>i>=index)??remaining[0];
-      localStorage.setItem(resumeKey,JSON.stringify({ids,title,chapter,drafts,index:next}));
+      const data=JSON.stringify({ids,title,chapter,drafts,index:next});
+      localStorage.setItem(resumeKey,data);
+      if(key)localStorage.setItem(key,data);
     }
-  }catch{/* Existing practice storage warning covers unavailable storage. */}
+    return true;
+  }catch{return false}
 }
 export function mark(log:PracticeLog,id:string,flag?:Flag):PracticeLog{
   const flags={...log.flags};

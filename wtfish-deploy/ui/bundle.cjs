@@ -19,12 +19,16 @@ esbuild.build({
   let index=0;
   function route(){
     const page=location.hash.slice(1);
-    const tabs={'/practice':4,'/paper-archive':3,'/pyqs':1,'/progress':2};
+    const tabs={'/build-test':0,'/practice':4,'/paper-archive':3,'/pyqs':1,'/progress':2};
     if(!Array.isArray(window.bank)||window.bank.length!==15100) return root.render(<p>Question data did not load. Please refresh to try again.</p>);
-    root.render(page==='/saved-questions'?<Saved/>:<Studio key={++index} initialTab={tabs[page]||0} bank={window.bank}/>);
+    root.render(page==='/saved-questions'?<Saved/>:<Studio key={++index} initialTab={tabs[page]??(!page&&new URLSearchParams(location.search).has('chapter')?0:5)} bank={window.bank}/>);
     scrollTo(0,0)
   }
-  addEventListener('hashchange',route);
+  addEventListener('hashchange',()=>{
+    if(history.state===null)history.replaceState({wtFrom:true},'');
+    route();
+  });
+  if(history.state===null)history.replaceState({wtFrom:false},'');
   addEventListener('wtfishnav',route);
   route();
   `},

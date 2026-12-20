@@ -1,5 +1,6 @@
 "use client";
 import type {SessionPlan} from '../lib/revision';
+import ChapterPractice from './ChapterPractice';
 import SiteNav from './SiteNav';
 import PracticePaper from './PracticePaper';
 import PracticePlan,{type OpenPractice} from './PracticePlan';
@@ -17,6 +18,7 @@ import {
   Search,
 
   Clock,
+  Layers, ChartNoAxesColumn, Library,
   RotateCcw,
 
 } from "lucide-react";
@@ -72,7 +74,7 @@ export default function ChapterTestBuilder({
   const [practice,setPractice]=useState<{items:TaggedQuestion[];title:string;chapter?:boolean;resume?:SessionPlan;review?:boolean}>();
   const {log:solo}=useSolo();
   const [completeOnly,fullPapers]=useState(false);
-  const chapterSearch=useRef<HTMLInputElement>(null);
+
   const openPractice:OpenPractice=(items,title,chapter,resume,review)=>{
     if(items.length)setPractice({items,title,chapter,resume,review});
   };
@@ -292,8 +294,8 @@ export default function ChapterTestBuilder({
     fullPapers(complete);
     window.scrollTo(0,0);
     highlight(undefined);
-    const path=["/","/pyqs","/progress","/paper-archive"][i];
-    if(location.hash!=="#"+path) window.history.pushState(null,"","#"+path);
+    const path=["/build-test","/pyqs","/progress","/paper-archive","/practice","/"][i];
+    if(location.hash!=="#"+path) window.history.pushState({wtFrom:true},"","#"+path);
     show(i);
     find("");
   }
@@ -351,20 +353,20 @@ export default function ChapterTestBuilder({
   return (
     <main className="studio">
       <div className="frame">
-        <SiteNav/>
+        <SiteNav home={tab===5}/>
         <section className="hero compact-hero">
           <div>
             <small>WTFISH / JEE · PREVIOUS YEARS</small>
             <h1>
               {
-                ["Study room", "Question bank", "My progress", "Paper library","Practice"][
+                ["Build a test", "Question bank", "My progress", "Paper library","Practice by chapter","Study room"][
                   tab
                 ]
               }
             </h1>
             <p>
-              {format(all.size)} questions · {new Set(items.map(r=>r.paper)).size} paper sets · Progress saved in this
-              browser
+              {tab===4?'Tap a chapter to start. Swipe left for the next PYQ or right to go back. No timer.':
+                format(all.size)+' questions · '+new Set(items.map(r=>r.paper)).size+' paper sets · Progress saved in this browser'}
             </p>
           </div>
           {tab!==4&&<div className="stats">
@@ -417,24 +419,21 @@ export default function ChapterTestBuilder({
             </button>
           </section>
         )}
-        {(tab===0||tab===4||tab===2)&&<PracticePlan all={all} retry={retry} full={tab!==0}
-          home={tab===0} locked={!ready||!!active} open={openPractice}
-          chapters={()=>{
-            chapterSearch.current?.focus({preventScroll:true});
-            chapterSearch.current?.closest('section')?.scrollIntoView({block:'start'});
-          }}
-          papers={()=>switchTab(3,true)}/>}
-        <div className="tabs">
+        {(tab===5||tab===2)&&<PracticePlan all={all} retry={retry} full={tab===2}
+          home={tab===5} locked={!ready||!!active} open={openPractice}
+          chapters={()=>switchTab(4)} papers={()=>switchTab(3,true)}/>}
+        {tab!==4&&<div className={tab===5?'study-links':'tabs'}>
           {tabs.map((t, i) => (
             <button
               key={t}
               aria-pressed={i === tab}
               onClick={() => switchTab(i)}
             >
+              {tab===5&&[<Clock size={19}/>,<Library size={19}/>,<ChartNoAxesColumn size={19}/>,<Layers size={19}/>][i]}
               {t}
             </button>
           ))}
-        </div>
+        </div>}
         {practice&&<PracticePaper questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={()=>setPractice(undefined)}/>}
 
         {tab === 3 && !!log.papers?.length && (
@@ -483,8 +482,12 @@ export default function ChapterTestBuilder({
             locked={!ready || !!active}
             seen={seen}
           />
-        ) : tab === 1 || tab===4 ? (
-          <QuestionPicker key={tab} openPractice={openPractice} onlyPractice={tab===4} practiced={solo.items}
+        ) : tab===4 ? (
+          <ChapterPractice items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
+        ) : tab===5 ? (
+          <div className="study-note">Your practice and test scores are kept separately. Open <a href="#/saved-questions">Saved questions</a> to revisit your bookmarks.</div>
+        ) : tab === 1 ? (
+          <QuestionPicker key={tab} openPractice={openPractice} onlyPractice={false} practiced={solo.items}
             items={items}
             locked={!ready || !!active}
             seen={seen}
@@ -579,7 +582,7 @@ export default function ChapterTestBuilder({
                   <span>Pick chapters from one or more subjects.</span>
                   {valid&&<button className="wt-chapter-solve" disabled={!!active} onClick={()=>openPractice(
                     sampleSections(groups.map(g=>g.ids),counts).map(id=>all.get(id)!),
-                    selectedChapters.length===1?selectedChapters[0]:exam+' · Chapter mix',selectedChapters.length===1
+                    selectedChapters.length===1?selectedChapters[0]:exam+' · Chapter mix',false
                   )}>Solve {count} untimed →</button>}
                   <button type="button" onClick={allSubjects} disabled={groups.some(g=>!g.chapters.length)}>
                     Select all 3 subjects
@@ -606,7 +609,7 @@ export default function ChapterTestBuilder({
                 <label className="search">
                   <Search size={18} />
                   <input
-                    ref={chapterSearch} aria-label="Search chapters"
+                    aria-label="Search chapters"
                     placeholder="Search chapters"
                     value={search}
                     onChange={(e) => find(e.target.value)}

@@ -76,7 +76,7 @@ ${current.slug?'':'<p>Practise previous-year questions by chapter, take a timed 
 const guideCSS=`
 :root{color-scheme:dark;background:#0e0e16;color:#eeedf6;font:17px/1.6 system-ui,sans-serif}
 body{margin:0}main,header,.wt-guides{max-width:830px;margin:auto;padding:24px 5%}
-header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #373547;color:#c7bfd9;font-size:.88rem}
+header{display:flex;align-items:center;position:sticky;top:0;z-index:4;background:#0e0e16;flex-wrap:wrap;padding:12px 5%;gap:12px;border-bottom:1px solid #373547;color:#c7bfd9;font-size:.88rem}
 header a{display:flex;align-items:center;gap:9px;text-decoration:none;font-size:1.18rem;font-weight:750;color:white}
 h1,h2,h3{line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
 h1{font-size:clamp(1.85rem,5vw,2.7rem);margin:18px 0}
@@ -103,7 +103,7 @@ function guide(page,content) {
 <link rel="icon" href="/fish.svg" type="image/svg+xml">
 ${head(page)}
 <style>${footerCSS}${guideCSS}</style></head>
-<body><header><a href="/"><img src="/fish.svg" alt="" width="34" height="34">WTFish</a> / ${page.label}</header>
+<body><header><a href="/" style="font-size:.9rem;color:#87efd1">← Back</a><a href="/"><img src="/fish.svg" alt="" width="34" height="34">WTFish</a> / ${page.label}</header>
 <main>${content}</main>${footer(page)}</body></html>\n`;
 }
 
@@ -237,7 +237,7 @@ function chapterGuide(rows) {
   });
   return `<h1>Chapter-wise JEE PYQs</h1>
 <p>Choose a subject below to see how many JEE Main questions have answer keys for each chapter. Select a chapter to open <strong>Build a test</strong> with that topic selected. For recent questions only, use the <a href="/jee-main-2026-question-papers#topics">2026 chapter list</a>.</p>
-<a href="/" class="start">Build a chapter test</a>
+<a href="/#/build-test" class="start">Build a chapter test</a>
 <h2>JEE Main chapter directory</h2>
 <p>Counts include all years and the suggested 2026 tags. Similar names appear separately when different papers use different labels. Select both labels to practise both groups.</p>
 ${subjects.join('\n')}
@@ -252,7 +252,7 @@ const mocks=`<h1>Free JEE mock tests and CBT practice</h1>
 <p>Try a timed computer-based test (CBT) in your browser. Choose a short chapter drill, a full previous paper or a mix of questions from different years.</p>
 <a class="start" href="/#/paper-archive">Open Papers &amp; mix</a>
 <h2>Choose a test that fits your time</h2>
-<ul><li><strong>20 minutes</strong> — In <a href="/">Build a test</a>, choose a chapter and set ten questions. Use this after revising a single concept.</li>
+<ul><li><strong>20 minutes</strong> — In <a href="/#/build-test">Build a test</a>, choose a chapter and set ten questions. Use this after revising a single concept.</li>
 <li><strong>60 minutes</strong> — In Papers &amp; mix, select paper sets and mix ten questions each from Physics, Chemistry and Mathematics. Try changing subjects when you get stuck.</li>
 <li><strong>180 minutes</strong> — Choose <strong>Take set</strong> for a <a href="/jee-main-pyqs">Main shift</a> or one <a href="/jee-advanced-pyqs">Advanced paper</a>. Set aside uninterrupted time. The timer keeps running if you leave.</li></ul>
 <h2>Which responses count?</h2>

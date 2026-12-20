@@ -23,7 +23,7 @@ The five gzip-compressed JSON files in `../worked/` contain entries keyed by the
 
 ### Chapter practice and revision
 
-The question bank opens a practice session of up to ten questions starting at the chosen PYQ. One in-progress session is stored in `wtfish.resume.v1`. Opening revision leaves it intact. Guessed and unanswered flags stay in the practice log until cleared or checked again. A wrong guess counts once as missed. The revision shortcut opens up to 30 items. Timed scores stay in their own history.
+Open `/#/practice` and tap a chapter. This starts all gradable PYQs in that exam, subject and chapter, with unseen questions first. Swipe left and right, use the arrow keys or tap the navigation buttons. Moving on keeps an unchecked response as a draft. The last question offers a return to earlier unanswered questions. Back leaves the session. `wtfish.resume.v1` stores the most recent unfinished session. Chapter-specific keys preserve each chapter's order, place and drafts independently in this browser. Revision leaves the paused sessions intact. The bank still opens a selected question first. Use `/#/build-test` for timed setup. Guessed and unanswered flags stay in the practice log until cleared or checked again. A wrong guess counts once as missed. The revision shortcut opens up to 30 items. Timed scores stay in their own history.
 
 For the quadratic chapter, `lib/quadratic.json` supplies transcriptions, hints and review notes. The original scans remain accessible. Check each option against the scan in A–D order. `../worked/quadratic.json` adds or replaces solutions by ID while preserving the existing solution groups. Run both test suites after edits.
 

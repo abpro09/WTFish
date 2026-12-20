@@ -152,3 +152,87 @@ dialog.solo{margin:0;width:100%;height:100dvh;max-height:none;max-width:none;pad
  .revision-flags b{flex-basis:100%}
  .studio .layout:has(.bank-card)>aside{grid-row:auto}
 }
+
+/* Keep navigation available while reading long questions and chapter lists. */
+nav.wt-nav,.studio nav.wt-nav{position:sticky;top:0;z-index:15;background:#11111df7;box-shadow:0 0 0 1px #11111d}
+.wt-nav .wt-back,.studio .wt-nav .wt-back{display:inline-flex;gap:5px;align-items:center;min-height:42px;font-size:14px;color:#ddd5ff;cursor:pointer}
+.wt-return,.wt-timer-bar{position:sticky;top:0;z-index:8}
+.wt-return{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:6px 0;border-bottom:1px solid #e3e9ef;margin-bottom:12px}
+.wt-return p{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wt-return button{flex-shrink:0}
+.studio .study-links,.chapter-tiles{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.studio .study-links button,.studio .chapter-tiles button{border:1px solid #39364c;border-radius:15px;background:#1b192a;min-height:70px;color:#f4f3fc;padding:15px}
+.studio .study-links button svg,.chapter-tiles svg{color:#8cedd1}
+.studio .study-note{font-size:13px;color:#b4b1c7;line-height:1.8;margin:24px 0}
+.studio .study-note a{display:inline;color:#c7b8ff;font-weight:650}
+.studio .chapter-tools,.studio .chapter-tools div,.chapter-find,.chapter-count{display:flex;align-items:center;gap:10px}
+.studio .chapter-tools{justify-content:space-between;flex-wrap:wrap}
+.studio .chapter-tools div{background:#100f1c;border:1px solid #38364c;padding:4px;border-radius:15px;gap:3px}
+.studio .chapter-tools button{color:#c5c1d5;padding:9px 17px;min-height:42px;gap:6px;border-radius:11px}
+.studio .chapter-tools button[aria-pressed=true]{background:#383151;color:white}
+.studio .chapter-tools div:last-child button[aria-pressed=true]{background:#87efd1;color:#132835}
+.chapter-find{background:#151421;border-radius:14px;border:1px solid #39364c;margin:15px 0 22px;padding:0 16px;color:#bfb8d6}
+.chapter-find:focus-within{border-color:#87efd1}
+.chapter-find input{width:100%;min-width:0;min-height:48px;font-size:16px;color:white;background:transparent;outline:none}
+.chapter-count{justify-content:space-between;margin:0 0 12px}
+.chapter-count span,.chapter-tiles span span{font-size:13px;font-weight:450;color:#bab8cd}
+.chapter-tiles{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
+.studio .chapter-tiles button{justify-content:space-between;text-align:left;min-height:82px;line-height:1.45;overflow-wrap:anywhere}
+.chapter-tiles strong{font-size:15px;font-weight:630}
+.chapter-tiles span span{display:block;margin-top:4px}
+.studio :is(.study-links,.chapter-tiles) button:is(:hover,:focus-visible){border-color:#87efd1;background:#1a2b34}
+.solo .swipe-tip{font-size:12px;color:#54627a;margin-bottom:14px}
+.solo .chapter-end{background:#edf9f5;border-radius:12px;color:#11634d;padding:14px;margin-top:16px}
+.solo .chapter-end button{font-weight:650;padding:10px 0}
+.solo aside{top:80px}
+.solo header button{min-height:38px}
+.solo .solo-bottom{position:sticky;bottom:0;z-index:2;background:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.solo-result,.solo .worked{scroll-margin-bottom:100px}
+dialog.solo{overflow-x:hidden;scroll-padding:70px 0}
+.studio .layout>aside{top:86px}
+.studio .layout .bar{scroll-margin-top:86px}
+.studio .chapter-hub{scroll-margin-top:90px}
+@media(max-width:900px){
+ .chapter-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio .study-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio .chapter-tools div{width:100%}
+ .studio .chapter-tools button{flex:1;padding:8px 4px;font-size:13px}
+}
+@media(max-width:580px){
+ .studio .study-links button{font-size:13px;min-height:60px;padding:10px 4px;gap:7px}
+ .studio .study-links,.chapter-tiles{gap:9px}
+ .chapter-tiles{grid-template-columns:minmax(0,1fr)}
+ .studio .chapter-tiles button{min-height:68px;padding:12px 15px}
+ .studio .chapter-count h2{font-size:18px}
+ .chapter-count span{font-size:12px}
+ .studio .bar{top:64px}
+ .solo header>div{padding:6px 14px}
+ .solo .solo-bottom{gap:4px}
+ .solo .solo-bottom button{padding:9px 7px}
+ .solo-bottom .solo-primary{flex-basis:0;min-width:100px}
+ .wt-nav:has(.wt-back) .wt-quick{display:none}
+ .wt-nav .wt-back,.studio .wt-nav .wt-back{font-size:13px}
+ .studio .wt-plan-choices button{flex:1 1 100%}
+ .studio .wt-plan{margin-bottom:16px}
+}
+@media(max-width:355px){
+ .studio .chapter-tools button svg,.studio .study-links button svg{display:none}
+ .studio .study-links button{font-size:12px}
+}
+.solo .chapter-controls{justify-content:space-between}
+.solo .chapter-controls button{min-height:44px;justify-content:center}
+.solo .chapter-controls button:last-child{margin-left:0}
+.solo .chapter-controls button span{margin:0;color:inherit;font-size:inherit}
+.solo-heading h1:focus{outline:none}
+@media(max-width:800px){
+ .solo .chapter-session aside{display:none}
+ .solo .chapter-session main{min-height:calc(100dvh - 94px);display:flex;flex-direction:column}
+ .solo .chapter-controls{margin-top:auto}
+ .solo .chapter-session fieldset{min-width:0}
+}
+@media(max-width:580px){
+ .solo .chapter-controls button{gap:4px;padding-inline:8px}
+ .solo .chapter-controls button:first-child{width:44px}
+ .solo .chapter-controls button:first-child span{display:none}
+ .solo .chapter-controls button.solo-primary{min-width:108px}
+}

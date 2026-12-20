@@ -93,7 +93,7 @@ export default function QuestionPicker({
     const after=new Set(items.slice(start+1).map(r=>r.id));
     const score=(r:TaggedQuestion)=>(practiced[r.id]?8:0)+(r.question.bank?.year===first.question.bank?.year?0:4)+(after.has(r.id)?0:2)+(seen.has(r.id)?1:0);
     same.sort((a,b)=>score(a)-score(b));
-    openPractice([first,...same.slice(0,9)],first.chapter,true);
+    openPractice([first,...same],first.chapter,true);
   }
   const last = Math.max(0, Math.ceil(matches.length / pageSize) - 1);
   const index = Math.min(page, last);

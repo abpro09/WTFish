@@ -37,7 +37,7 @@ test('untimed checking uses the same multi-select and range keys as tests',()=>{
 
 const flow={};
 const bundle=buildSync({
-  stdin:{contents:"export * from './lib/revision';export * from './lib/milestones'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/revision';export * from './lib/milestones';export * from './lib/chapterPractice'",resolveDir:__dirname},
   bundle:true,platform:'node',format:'cjs',write:false
 });
 new Function('module','require',bundle.outputFiles[0].text)(flow,require);
@@ -96,4 +96,49 @@ test('all transcribed quadratics have steps, hints, mistakes and renderable math
     [lesson.stem,...(lesson.options||[])].forEach(check);
   }
   for(const [,steps] of Object.values(worked))check(steps);
+});
+
+test('swipes ignore taps, vertical reading and diagonal drags',()=>{
+  const {swipeStep}=flow.exports;
+  for(const width of [320,360,390,1366]){
+    assert.equal(swipeStep(-120,10,width),1);
+    assert.equal(swipeStep(120,-12,width),-1);
+    assert.equal(swipeStep(-120,115,width),0);
+    assert.equal(swipeStep(14,3,width),0);
+    assert.equal(swipeStep(3,-211,width),0);
+  }
+});
+test('a full chapter keeps unique questions, prioritises unseen PYQs and preserves per-chapter drafts beyond 150',t=>{
+  const {chapterRows,chapterRun}=flow.exports;
+  const db=new Map();
+  global.localStorage={getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)};
+  t.after(()=>delete global.localStorage);
+  function make(chapter,i){
+    const bank={id:chapter+i,chapter,exam:'JEE Main'};
+    return {...bank,question:{...prism,subject:'Physics',bank}};
+  }
+  const current=Array.from({length:344},(_,i)=>make('Current Electricity',i));
+  const optics=make('Optics',1);
+  const drop=make('Optics',2);
+  drop.question.practice_answer={kind:'bonus'};
+  const rows=chapterRows([...current,optics,drop,{...optics,exam:'JEE Advanced'}],'JEE Main','Physics');
+  assert.deepEqual(rows.get('Optics'),[optics]);
+  const chapter=rows.get('Current Electricity');
+  const log=checked(empty,current[0].question,'45',1);
+  const seen=new Set([current[1].id]);
+  const start=chapterRun(chapter,log,seen);
+  assert.equal(start.items.length,344);
+  assert.equal(start.items[0].id,current[2].id);
+  assert.equal(new Set(start.items.map(r=>r.id)).size,344);
+  const questions=start.items.map(r=>r.question);
+  savePlan(questions,'Current Electricity',true,241,{241:{value:'12'}});
+  savePlan([optics.question],'Optics',true,0,{});
+  assert.equal(readPlan().title,'Optics');
+  const next=chapterRun(chapter,log,seen);
+  assert.deepEqual(next.items,start.items);
+  assert.equal(next.resume.index,241);
+  assert.equal(next.resume.drafts[241].value,'12');
+  savePlan([optics.question],'Optics',true,0,{0:{value:'45',checked:true}});
+  assert.equal(readPlan(optics.question),undefined);
+  assert.equal(readPlan(questions[0]).index,241);
 });
