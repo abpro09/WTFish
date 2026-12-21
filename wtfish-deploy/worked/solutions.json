@@ -7067,5 +7067,707 @@
     },
     "Washing soda is $Na_2CO_3\\cdot10H_2O$. It loses nine water molecules to form the monohydrate. Further heating removes the last water molecule, leaving white anhydrous sodium carbonate, also called soda ash (B).",
     1
+  ],
+  "nta26:444792677": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Substitution gives $(2f(x)-x+6)(6f(x)+3x-14)=0$. The branch $f(x)=x/2-3$ fits $f(0)=-3$. Taking this same linear rule throughout gives $g(2)=13$ and $f(13)=7/2$ (D). The question does not explicitly require one rule. If branch switching is allowed, the other value $-25/6$ is also possible at 13.",
+    1
+  ],
+  "nta26:444792686": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The first circle is tangent to the y-axis at the origin, so its centre is $(5,0)$. Substituting $y=x$ gives endpoints $(0,0)$ and $(5,5)$. The new centre is $(5/2,5/2)$. The farthest line through $(2,3)$ is perpendicular to the segment from this centre to that point. It is $x-y+1=0$, so $a-b=-2$ (A).",
+    1
+  ],
+  "nta26:444792676": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "A divisible monic cubic must be $(x^2+2)(x+a)=x^3+ax^2+2x+2a$. Thus $b=2$ and $c=2a\\le20$. Each positive integer $a$ from 1 to 10 works, giving 10 polynomials (B).",
+    1
+  ],
+  "nta26:444792683": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The total sum is 90 and the sum of squares is $10(34.2+81)=1152$. The missing pair therefore has sum 10 and squared sum 58, giving product 21 and values 3, 7. The middle entries are 7 and 10. About their midpoint 8.5, the total absolute deviation is the upper five sum minus the lower five sum, $70-20=50$. Divide by 10 to get 5 (C).",
+    1
+  ],
+  "nta26:444792694": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Set $u=\\tan y$ and divide by $\\cos^2y$. Then $xu'-2u=x^3(2-x^3)$, so $(u/x^2)'=2-x^3$. Integrate from 2 to 1 using $u(2)=0$. This gives $u(1)=[2x-x^4/4]_2^1=7/4$ (C).",
+    1
+  ],
+  "nta26:444792682": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The key assumes the eleven possible red counts are equally likely initially. With $b$ black balls the likelihood of three black draws is $\\binom b3/\\binom{10}3$. Bayes' rule gives $\\binom93/\\sum_{b=3}^{10}\\binom b3=84/\\binom{11}4=14/55$ (C). A different prior on the bag composition could change the answer.",
+    1
+  ],
+  "nta26:444792681": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The second progression has difference $(-385+277)/(43-31)=-9$. The first therefore has difference $-9+13=4$. Since $a_{78}=a_1+77(4)=327$, the first term is 19 (B).",
+    1
+  ],
+  "nta26:444792690": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Split $k(k+1)=k(k-1)+2k$. Cancelling factorials and shifting the first series by two indices gives $-e^{-1}$, while shifting the second by one gives $2e^{-1}$. Their sum is $1/e$ (A).",
+    1
+  ],
+  "nta26:444792688": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write the target point as $(1+t,2t,1+t)$. Equating x and y along the two given directions gives line parameters 1 and $-1$, hence $t=3,-1$ respectively. The z-coordinates give $b=4-a$ and $c=a$. Equal squared lengths require $25+(4-a)^2=17+a^2$, so $a=3,b=1,c=3$. Their sum is 7 (D).",
+    1
+  ],
+  "nta26:444792689": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The squared differences sum to $3(1+1+1)-|\\vec a+\\vec b+\\vec c|^2$. Equality to 9 gives $\\vec b+\\vec c=-\\vec a$. The second condition becomes $|2-k|=3$, whose positive solution is 5 (D).",
+    1
+  ],
+  "nta26:444792693": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The logarithm splits into ten terms. Near zero, $\\log\\sec t=t^2/2+O(t^4)$, so the numerator is $(x^2/2)\\sum_{j=1}^{10} e^{2j}+O(x^4)$. The denominator is $e^2(1-e^{-x^2+O(x^4)})\\sim e^2x^2$. Summing the geometric progression gives $(e^{20}-1)/(2(e^2-1))$, choice D.",
+    1
+  ],
+  "nta26:444792679": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The centres $(6,0)$ and $(-2,6)$ are 10 units apart, exactly two radii. The only common point is their midpoint, so $z=2+3i$. Then $z^2=-5+12i$ and $z^3=-46+9i$. Substitution gives $-46-15-30+141=50$ with imaginary part $9+36-45=0$, choice C.",
+    1
+  ],
+  "nta26:444792687": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Put $a=\\tan A$ and $b=\\tan B$. The first term is $(a-b)/(a(1+ab))$. Rearranging gives $\\sin^2 C=\\frac{a^2}{1+a^2}\\frac{b(1+a^2)}{a(1+ab)}=\\frac{ab}{1+ab}$. Thus $\\tan^2 C=ab$. The positive tangents form a geometric progression in the order A, C, B, choice B.",
+    1
+  ],
+  "nta26:444792692": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For fixed $x$ the upper boundary is the smaller of $x^2$ and $8/x$. These meet at $x=2$, and $y=1$ gives the endpoints 1 and 8. Hence the area is $\\int_1^2(x^2-1)\\,dx+\\int_2^8(8/x-1)\\,dx=4/3+8\\log 4-6=16\\log 2-14/3$, choice D.",
+    1
+  ],
+  "nta26:444792684": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Choose the doubled digit and the omitted digit, then arrange the multiset. This gives $x=9\\cdot8\\cdot9!/2!$. For two doubled digits, choose the pair and then two omitted digits among the other seven. Thus $y=\\binom92\\binom72 9!/(2!)^2$. Dividing gives $y/x=21/4$, so $21x=4y$, choice A.",
+    1
+  ],
+  "nta26:444792680": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Since $C=2I-(I+A)$ and B is the two-sided inverse of $I+A$, both BC and CB equal $2B-I$. The given matrix therefore gives $x_1-5x_2=12$ and $-x_1+2x_2=-6$. Adding yields $x_2=-2$, then $x_1=2$. The sum is 0, choice B.",
+    1
+  ],
+  "nta26:444792685": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The origin is also the centroid. Its projection onto BC is the midpoint $M=\\frac49(1,2\\sqrt2)$, since the squared length of the normal is 9. The centroid divides AM in the ratio 2 to 1, so $A=-2M$. Thus $|\\alpha+\\sqrt2\\beta|=40/9$ and its floor is 4, choice B.",
+    1
+  ],
+  "nta26:444792695": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Differentiate $g(x)=1/(\\sin^4 x\\cos x)$. Combining its two derivative terms gives $(\\sin^2 x-4\\cos^2 x)/(\\sin^5 x\\cos^2 x)$, exactly the integrand. Thus the difference is $32/\\sqrt3-4\\sqrt2=4(8-\\sqrt6)/\\sqrt3$, choice C.",
+    1
+  ],
+  "nta26:444792691": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Set $t=x^2+1$. Then $f(t)=(t-1)^2+5(t-1)+2=t^2+3t-2$ for $t\\ge1$. Since both sides are polynomials, agreement on this interval gives the identity everywhere. Integrating from 0 to 3 gives $[t^3/3+3t^2/2-2t]_0^3=9+27/2-6=33/2$, choice C.",
+    1
+  ],
+  "nta26:444792696": [
+    {
+      "kind": "number",
+      "value": 90
+    },
+    "The product is the cube of the middle term, so write the terms as $3/r,3,3r$ with real $r\\ne0$. The sum is $3(1+r+1/r)$. The equation $r+1/r=t$ has real roots exactly when $t^2\\ge4$. Hence the sums are at most $-3$ or at least 9. The excluded interval is $(-3,9)$, giving $a^2+b^2=9+81=90$.",
+    1
+  ],
+  "nta26:444792697": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Put $u=\\frac12\\sin^{-1}(2/3)$. The other angle is $\\pi/2-u$, so $k=\\cot u+\\tan u=2/\\sin(2u)=3$. Taking sines of both sides of the equation gives $3x-1=2x^2-1$. The candidate $3/2$ lies outside the domain. At $x=0$ both original sides equal $-\\pi/2$, so there is exactly one solution.",
+    1
+  ],
+  "nta26:444792700": [
+    {
+      "kind": "number",
+      "value": 8
+    },
+    "Write $s=\\cos^2\\theta$. The hyperbola has $a^2=8,b^2=8s$, and the ellipse has major and minor squared semiaxes $6,6s$. Thus $e_1^2=1+s$ and $e_2^2=1-s$. The condition gives $1+s=(1-s)(1+s)/s$, so $s=1/2$ and $\\tan^2\\theta=1$. Using $l=2b^2/a$ gives $l_1=\\sqrt8,l_2=\\sqrt6$. Dividing their product by $e_1e_2=\\sqrt3/2$ gives 8.",
+    1
+  ],
+  "nta26:444792699": [
+    {
+      "kind": "number",
+      "value": 210
+    },
+    "For integer r, $|\\sin\\pi x|$ is symmetric about $r/2$ on $[0,r]$. Pairing x and $r-x$ replaces the factor x by $r/2$ in the integral. Each unit interval contributes $2/\\pi$ to the integral of the absolute sine. Hence the weighted integral is $r^2/\\pi$, each square root is r, and the sum is $20\\cdot21/2=210$.",
+    1
+  ],
+  "nta26:444792713": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Average the square of the current over the stated interval. This gives $I_{\\rm rms}^2=T^{-1}\\int_0^T i_0^2t^2/T^2\\,dt=i_0^2/3$. Taking the positive root gives $i_0/\\sqrt3$, choice D.",
+    1
+  ],
+  "nta26:444792718": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Let F and B be the positive magnitudes of the front and back radii. The lens maker formula gives power magnitudes $0.5(1/F+1/B)$ and $0.7/B$ because the plane face contributes zero. Equating gives $0.5/F=0.2/B$, hence $F:B=5:2$, choice A.",
+    1
+  ],
+  "nta26:444792719": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Only the absorbed protons and neutrons change the mass number, from 8 to $8+10+9=27$. Nuclear radius scales as $A^{1/3}$, so the surface area ratio is $(27/8)^{2/3}=9/4$. The final area is 225% of the initial area, which is what choice D reports. Strictly the percentage increase is 125%, absent from the options. The wording and the key use different conventions.",
+    1
+  ],
+  "nta26:444792717": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A uniform plane wave refracted at plane prism faces emerges with its direction changed but its wavefront still plane in geometrical optics. A sufficiently small hole can act like a point source. I is true. A wider slit reduces diffraction spread, whose scale is $\\lambda/a$ for width a. It does not imply increased curvature. II is false, so choose D.",
+    1
+  ],
+  "nta26:444792701": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "With closed jaws the vernier zero lies to the right, so the zero error is positive, $4(0.1)=0.4$ mm. The observed reading is $15+5(0.1)=15.5$ mm. Subtract the zero error to get $15.1$ mm, choice D.",
+    1
+  ],
+  "nta26:444792702": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "With load R the balance length is proportional to the terminal voltage $ER/(R+r)$. Thus $120/180=[4/(4+r)]/[12/(12+r)]$. Cross multiplication gives $2(4+r)=12+r$, so the internal resistance is $4\\,\\Omega$, choice B.",
+    1
+  ],
+  "nta26:444792705": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The first drop takes $\\sqrt{2h/g}=1$ s to reach the floor. There are five release intervals before drop six starts, each $0.2$ s. Drop four has fallen for two intervals, or $0.4$ s, so it has covered $5(0.4)^2=0.8$ m. Its height is $5-0.8=4.2$ m, choice C.",
+    1
+  ],
+  "nta26:444792716": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Read the angular frequency and wave number from the phase $\\omega t-kx$. The phase speed is $\\omega/k=2.0\\times10^{15}/10^7=2.0\\times10^8$ m/s. Therefore $n=c/v=3/2=1.5$, choice B.",
+    1
+  ],
+  "nta26:444792714": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "P repels Q because their currents are opposite. R attracts Q because their currents agree. Both forces point towards R. Adding magnitudes gives $F=\\frac{\\mu_0 I_Q L}{2\\pi}(I_P/d_{PQ}+I_R/d_{QR})=2\\times10^{-7}(0.15)(3/0.03+2/0.02)=6\\times10^{-6}$ N towards R, choice D.",
+    1
+  ],
+  "nta26:444792707": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "From $Y=FL/(A\\Delta L)$ the common load and extension cancel in the ratio. Thus $Y_A/Y_B=(6.0/5.4)(4.5/3.0)=5/3$. Comparing with $x:3$ gives $x=5$, choice A.",
+    1
+  ],
+  "nta26:444792706": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Work in grams and centimetres. Each disc rotates about an axis parallel to a diameter, so together they contribute $600[2(10^2/4)+10^2+20^2]=330000$ in $\\mathrm{g\\,cm^2}$. The rod centre is 5 cm off the axis, giving $600(30^2/12+5^2)=60000$ more. Thus $\\alpha=\\tau/I=43\\times10^5/390000\\approx11.03$ rad/s², nearest to 11, choice D.",
+    1
+  ],
+  "nta26:444792712": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The series combination gives current $2E/(6+2r)$ and the parallel combination gives $E/(6+r/2)$. Set these equal and cancel E to get $12+r=6+2r$. Hence $r=6\\,\\Omega$, choice C.",
+    1
+  ],
+  "nta26:444792710": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "At normal atmospheric pressure, ice warms to 0°C, melts at constant temperature, then water warms to 100°C and boils at constant temperature. Steam then warms to 120°C. Only graph C shows the two required plateaus at 0°C and 100°C without an extra transition.",
+    1
+  ],
+  "nta26:444792720": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The positive upper node forward biases $D_1$ and $D_3$ while $D_2$ is reverse biased. The resistor carries $(12-0.7)/300=0.03767$ A. The two identical conducting branches share this equally, so $I_1=18.83$ mA, choice D.",
+    1
+  ],
+  "nta26:444792703": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Take downward as positive. Newton's law gives $m\\,dv/dt=mg-kv$. With $v(0)=0$ this yields $v=(mg/k)(1-e^{-kt/m})$. The speed starts at zero with slope g and flattens towards the terminal speed $mg/k$, as in A.",
+    1
+  ],
+  "nta26:444792709": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Along A to B to C, expansion does work $\\int_1^3(V-2)^2/(4a)\\,dV=1/(6a)$. The return occurs at pressure $1/(4a)$ and gives work $(1-3)/(4a)=-1/(2a)$. The net work by the gas is $-1/(3a)$, choice A.",
+    1
+  ],
+  "nta26:444792711": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For a circular loop the axial field relative to its central value is $B(x)/B(0)=[1+(x/R)^2]^{-3/2}$. At $x=\\sqrt3R$ the factor is $4^{-3/2}=1/8$, so the field is $16/8=2\\,\\mu\\mathrm T$, choice D.",
+    1
+  ],
+  "nta26:444792704": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Assume the applied force is along the plane. As the block moves down, friction acts up with magnitude $\\mu mg\\cos30^\\circ=37.5$ N. Gravity supplies $mg\\sin30^\\circ=25$ N down the slope. Constant speed therefore requires another $37.5-25=12.5$ N down the slope, choice D.",
+    1
+  ],
+  "nta26:444792708": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Let T be the final temperature in °C. The warm water can supply enough heat to melt all the ice. Equate heat lost and gained, including warming the meltwater. Dividing by 4200 gives $100(25-T)=10(5+80+T)$. Thus $T=15$°C and the requested fall is $25-15=10$°C, choice B.",
+    1
+  ],
+  "nta26:444792715": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Both charges are 0.03 m from the third corner. Their potentials add to $V=9\\times10^9(1+2)\\times10^{-9}/0.03=900$ V. The external work is $qV=3\\times10^{-9}(900)=2.7\\,\\mu\\mathrm J$, choice D.",
+    1
+  ],
+  "nta26:444792721": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "The curvature factor stays fixed, so power scales with $n_{\\rm lens}/n_{\\rm medium}-1$. This is $1/2$ in air and $1/8$ in water. The power falls to one quarter, making the focal length $4f=72$ cm. The difference is $4f-f=3f$, so $\\alpha=3$.",
+    1
+  ],
+  "nta26:444792724": [
+    {
+      "kind": "number",
+      "value": 265
+    },
+    "By the parallel-axis theorem, $I=2MR^2/5+Md^2$. The radius of gyration k satisfies $Mk^2=I$, so $k^2=2(10)^2/5+15^2=265$ in square centimetres. Hence $n=265$.",
+    1
+  ],
+  "nta26:444792725": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "The potential energy is proportional to $x^2=A^2\\sin^2(\\omega t)$. It first reaches its maximum at $\\omega t=\\pi/2$, so $t=T/4$. Reading the given time as $T/(2\\beta)$ and taking the first maximum gives $2\\beta=4$, hence $\\beta=2$.",
+    1
+  ],
+  "nta26:444792722": [
+    {
+      "kind": "number",
+      "value": 21
+    },
+    "Set A at V and B at zero, with upper and lower junction potentials u and v. Kirchhoff's current law gives $5u-2v=V$ and $5v-2u=2V$, so $u=3V/7$ and $v=4V/7$. The source current is $(V-u)/6+(V-v)/3=5V/21$. Thus $R=21/5\\,\\Omega$ and $x=21$.",
+    1
+  ],
+  "nta26:444792723": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "For a nonrelativistic particle $\\lambda=h/\\sqrt{2mK}$. With nucleon mass m, the deuteron mass is $2m$ and the alpha mass is $4m$. Hence $\\lambda_d/\\lambda_\\alpha=\\sqrt{(4m)(2E)/((2m)E)}=2$, giving $n=2$.",
+    1
+  ],
+  "nta26:444792745": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Acidifying nitrite produces nitrous acid, which converts the amino group of sulphanilic acid into a diazonium group. Coupling this salt with $\\alpha$-naphthylamine produces a coloured azo dye, the signal in the Griess–Ilosvay test. Both the reagents and the mechanism are correct, choice B.",
+    1
+  ],
+  "nta26:444792738": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The negative charge resides in an sp orbital for the acetylide ion, an sp² orbital for the vinyl ion and an sp³ orbital for the ethyl ion. Greater s character holds the electron pair closer to the nucleus. Thus stability decreases as acetylide, vinyl, ethyl, choice A.",
+    1
+  ],
+  "nta26:444792736": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Sc³⁺ and Ti⁴⁺ have empty d shells and Zn²⁺ has a full d shell. Each rules out its respective pair. Only Mn²⁺ (pale pink) and Cr²⁺ (blue) are both coloured, so I is false. Eu²⁺ can reduce other species by oxidation to Eu³⁺, whereas Th⁴⁺ is already in its usual highest oxidation state. II is also false, choice C.",
+    1
+  ],
+  "nta26:444792740": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Double elimination followed by protonation gives propyne. Mercury-catalysed hydration gives an enol that tautomerises to propanone. This methyl ketone gives yellow iodoform with NaOI (sodium hypoiodite). In the intended cyclotrimerisation product, 1,3,5-trimethylbenzene, there are three equivalent aromatic H and nine equivalent methyl H, ratio $1:3$. Both statements hold for this product, choice A.",
+    1
+  ],
+  "nta26:444792728": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Tetrahedral $\\mathrm{BF_4^-}$ and $\\mathrm{SiF_4}$ and square planar $\\mathrm{XeF_4}$ each have equivalent bonds. Only seesaw $\\mathrm{SF_4}$ has distinct axial and equatorial bonds. I is false. The respective bond orders are 1.5, 1, 1 and 2.5, since removing an antibonding electron from oxygen raises its bond order. $\\mathrm{O_2^+}$ is highest, so II is false too, choice C.",
+    1
+  ],
+  "nta26:444792729": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "For an ideal gas at fixed temperature both $\\Delta U$ and $\\Delta H$ vanish. Here $P_1V_1=0.5\\times10^6(0.020)=10000$ J. The reversible work on the gas is $w=-P_1V_1\\ln(P_1/P_2)=-10\\ln(2.5)$ kJ, about $-9.16$ kJ. Thus $q=-w$ is positive. C is the closest listed set.",
+    1
+  ],
+  "nta26:444792731": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The target pOH is 5. Neutralisation produces salt proportional to x and leaves base proportional to $y-x$ because the molarities agree. Hence $5=5.699+\\log[x/(y-x)]$. The ratio is $1/5$, so $y=6x$. Using $x+y=100$ gives $x=14.3$ and $y=85.7$ mL, choice D.",
+    1
+  ],
+  "nta26:444792734": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Down group 15, E–H bonds weaken, so thermal stability falls and reducing character increases. The lone pair also becomes less available for protonation, lowering basicity. Thus A, B and C hold. Hydrogen bonding raises the boiling point of ammonia above that of phosphine, breaking the proposed monotonic trend in D. Select option B.",
+    1
+  ],
+  "nta26:444792737": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Bromination with ferric bromide gives bromobenzene. Although deactivating, bromine directs nitration mainly to the ortho and para positions through resonance donation. These two nitrobromobenzenes have close boiling points. Repeated vaporisation and condensation in a fractionating column improves separation, so the listed method is fractional distillation, C.",
+    1
+  ],
+  "nta26:444792733": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For the usual classroom comparison of atomic radii across a period, increasing effective nuclear charge pulls valence electrons closer. Period 4 begins with potassium and ends its non-noble-gas sequence with bromine. Excluding the differently defined noble-gas van der Waals radius, the intended pair is K and Br, choice B.",
+    1
+  ],
+  "nta26:444792730": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Write a and b for the pure vapour pressures in mm Hg. Raoult's law gives $2a+3b=5(320)=1600$ and $3a+4b=7(328.6)\\approx2300$. Subtract to get $a+b\\approx700$. Substitution gives $b\\approx200$ and $a\\approx500$. These reproduce $2300/7=328.57$ mm Hg, choice B.",
+    1
+  ],
+  "nta26:444792739": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Benzoyl peroxide can give phenyl radicals by decarboxylation. A phenyl radical abstracts H from HBr to produce benzene and a bromine radical. Bromine adds at the terminal carbon to leave a resonance-stabilised benzylic radical, which takes H from HBr. Thus 1-bromo-2-phenylethane is the major product. Without peroxide, addition proceeds through a benzylic carbocation. A, C and E are true, choice C.",
+    1
+  ],
+  "nta26:444792727": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Balmer transitions terminate at $n=2$, so $\\tilde\\nu=R(1/4-1/n^2)$ for integer $n\\ge3$. Substituting 3, 4 and 5 gives $5R/36$, $3R/16$ and $21R/100$, respectively. This is set D.",
+    1
+  ],
+  "nta26:444792732": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "For a first-order process the time to reach a fraction $1/m$ of the initial concentration is $(2.303/k)\\log m$. Thus the required value is $10\\log 8/\\log 10=30\\log 2$. Using the supplied approximation gives 9, choice C.",
+    1
+  ],
+  "nta26:444792743": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In D, bromine and aqueous KOH convert propanamide to ethylamine by the Hofmann bromamide rearrangement. The carbonyl carbon is lost as carbonate, leaving a primary amine with one fewer carbon. In A an aryl halide cannot undergo ordinary Gabriel substitution. In B reduction of an isocyanide would retain its carbon as an N-methyl group. In C the ring bonded directly to nitrogen is favoured for nitration. Thus D is correct.",
+    1
+  ],
+  "nta26:444792741": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The molar mass is $2(47)=94$, with about 72 g carbon, 6 g hydrogen and 16 g oxygen per mole. This gives $\\mathrm{C_6H_6O}$. Kolbe–Schmitt carboxylation identifies x as phenol and y as salicylic acid, which retains a phenolic OH. Both react with NaOH and the carboxylic acid also releases carbon dioxide from bicarbonate. The carboxyl group makes y more acidic than x. The incorrect claim is C.",
+    1
+  ],
+  "nta26:444792726": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A 2s orbital has one radial node where the wave function vanishes and changes sign. The density $|\\psi|^2$ also vanishes there. In the lower plot that finite-radius crossing is point B, listed as the third option, C. Point C is a negative minimum of the wave function with nonzero density.",
+    1
+  ],
+  "nta26:444792742": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Q is an aldehyde and R and S are ketones. All three give 2,4-DNP derivatives, and Q alone gives the Tollens silver test. The aromatic rings account for the sooty flame. Only R has a methyl ketone, so D is false. The key selects A, C and E (option D), treating Baeyer's test as an alkene test. In practice Q can also decolourise dilute permanganate by aldehyde oxidation, making statement B ambiguous.",
+    1
+  ],
+  "nta26:444792735": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In $\\mathrm{Ni(CO)_4}$ nickel is in oxidation state zero with a filled d shell, so it is diamagnetic. The other two complexes contain d⁸ nickel(II). Strong-field cyanide gives a square planar complex with all electrons paired. Weak-field chloride gives a tetrahedral complex with two unpaired electrons. Only the chloride complex is paramagnetic, choice D.",
+    1
+  ],
+  "nta26:444792744": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Read from the free amino end to the free carboxyl end. The side chains are $\\mathrm{CH(OH)CH_3}$, $\\mathrm{CH_2OH}$, $\\mathrm{CH_2COOH}$, H and $\\mathrm{CH_3}$. These give Thr–Ser–Asp–Gly–Ala. Threonine is the essential amino acid in this sequence, choice A.",
+    1
+  ],
+  "nta26:444792748": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "There are $0.500(1.2)=0.60$ mol iodide and $0.500(0.2)=0.10$ mol permanganate. Taking reduction to manganese dioxide in mildly basic medium, each permanganate accepts three electrons. Thus 0.30 mol iodide forms 0.15 mol iodine. Each iodine molecule consumes two thiosulfate ions, requiring 0.30 mol. At 0.10 M the volume is $0.30/0.10=3$ L.",
+    1
+  ],
+  "nta26:444792750": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "Convert 10 mM to $10^{-2}$ M and use $K_a=10^{-4}$. For small dissociation, $K_a\\approx[\\mathrm H^+]^2/C$, so $[\\mathrm H^+]\\approx\\sqrt{10^{-4}\\cdot10^{-2}}=10^{-3}$ M. Taking the negative base-ten logarithm gives pH 3.",
+    1
+  ],
+  "nta26:444792746": [
+    {
+      "kind": "number",
+      "value": 6
+    },
+    "Square planar Pt(II) with four distinct ligands has three choices for the ligand trans to ammonia, so $X=3$. In the chromium complex only the trans form is achiral. The cis form gives an enantiomeric pair, hence $Y=1$. The octahedral cobalt complex has facial and meridional arrangements for three identical ligands of each type, giving $Z=2$. The sum is 6.",
+    1
+  ],
+  "nta26:444792747": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The bromine mass fraction is $(0.75/0.53)(80/188)\\approx0.6022$ from silver bromide. The combustion data give carbon fraction $1.32(12/44)=0.36$. Only hydrogen remains, so its percentage is $100(1-0.6022-0.36)\\approx3.78$%, which rounds to 4%.",
+    1
+  ],
+  "nta26:444792749": [
+    {
+      "kind": "number",
+      "value": 24
+    },
+    "Boron stays at +3. Each of the four hydride H atoms changes from $-1$ to $+1$, so a borohydride ion loses eight electrons. Chlorine changes from $+5$ in chlorate to $-1$ in chloride, gaining six electrons. Matching the transfers requires three borohydrides and four chlorates. The smallest common electron count is $3(8)=4(6)=24$, so $n=24$.",
+    1
   ]
 }
