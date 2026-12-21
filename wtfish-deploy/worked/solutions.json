@@ -2566,5 +2566,4506 @@
     },
     "Read the input resistance from $\\Delta V_{BE}/\\Delta I_B$ at fixed collector voltage, and the output resistance from $\\Delta V_{CE}/\\Delta I_C$ at fixed base current. The requested quantity divides the second slope by the first. The textbook measurement range assumed in the key is 1 to 10, option B. This is an empirical estimate. The actual ratio depends on the device and operating point, so the definitions alone do not give a universal number.",
     1
+  ],
+  "advanced-2019-p1:1": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Only the mass inside the orbit attracts the particle. Equating $GmM(r)/r^2$ with $mv^2/r=2K/r$ gives $M(r)=2Kr/(Gm)$. Differentiate and use $M'(r)=4\\pi r^2mn(r)$ to obtain $n(r)=K/(2\\pi Gm^2r^2)$, option A.",
+    1
+  ],
+  "advanced-2019-p1:3": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Invert the temperature law to get $t=(T-T_0)^4/(\\beta T_0)^4$. All power goes into heating, so $C=dQ/dT=P\\,dt/dT=4P(T-T_0)^3/(\\beta T_0)^4$. Select A.",
+    1
+  ],
+  "advanced-2019-p1:4": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Both decay channels remove potassium, so $\\lambda=5\\times10^{-10}$ per year. With N survivors, $(N_0-N)/N=99$ gives $N_0/N=100$. Hence $0.5t=\\ln100=4.6$ and $t=9.2$, option B.",
+    1
+  ],
+  "advanced-2019-p1:5": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "The equilibrium height is $2\\gamma\\cos\\theta/(\\rho gr)=7.5\\cos\\theta$ cm. In II the 60-degree section stops the rise at 3.75 cm before the 5 cm joint. In I the zero-degree section gives 7.5 cm below the 8 cm joint. The meniscus volumes differ with contact angle. At a 5 cm joint in I, the upper material cannot support any extra rise beyond the joint. Select A, B and C.",
+    1
+  ],
+  "advanced-2019-p1:6": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "Since $\\vec v\\times\\vec B$ points down, only the vertical projection contributes. The magnitude is $V_0B_0\\int_0^L[1+(y/L)^\\beta]dy=V_0B_0L[1+1/(\\beta+1)]$. The factors for powers 0 and 2 are 2 and $4/3$. Any path with the same terminal heights gives this result, proportional to L. Select B, C and D.",
+    1
+  ],
+  "advanced-2019-p1:7": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "Initially the outer capacitors act as shorts, giving $5/(70+30+100)=0.025$ A. In series their equivalent capacitance is $1/(1/10+2/80)=8$ microfarads. Each stores 40 microcoulombs, so $V_{PQ}=V_{C_1}=4$ V. When the second switch closes, capacitor voltages cannot jump. The middle current is $(10-4)/(30+70\\cdot130/200)=0.0795$ A. Select A and B.",
+    1
+  ],
+  "advanced-2019-p1:8": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "Flux is enclosed charge divided by $\\epsilon_0$. A encloses the whole shell. In B even the rim lies inside the shell since $r^2+(h/2)^2<R^2$. For a tall cylinder the two enclosed spherical caps have combined area fraction $1-\\sqrt{1-(r/R)^2}$. This is $1/5$ at $3R/5$ and $2/5$ at $4R/5$. Select A, B and C.",
+    1
+  ],
+  "advanced-2019-p1:9": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C"
+      ]
+    },
+    "The sloping segments have constant $V/T$, hence constant pressure. The horizontal segments are isochoric. Work is $R(T_0-T_0/2)=RT_0/2$. Heat on the four successive legs in units of $RT_0$ is $5/2,-3/2,-5/4,3/4$ using $C_P=5R/2$ and $C_V=3R/2$. The stated ratios are therefore $5/3$ and 2. Select A and C.",
+    1
+  ],
+  "advanced-2019-p1:10": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "The plane interface has zero power. Adding the curved surface powers gives $1/f'=[2(n-1)+\\Delta n]/R$. To first order $\\Delta f/f=-\\Delta n/[2(n-1)]$. Since $2(n-1)<n$, the fractional change is larger in magnitude and opposite in sign. The supplied values give 0.02 cm in magnitude. Reversing both curvatures reverses both powers without changing the fractional relation. Select B, C and D.",
+    1
+  ],
+  "advanced-2019-p1:11": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "Angular momentum has units $ML^2/T$. Setting it and mass dimensionless gives $[T]=L^2$. Hence velocity and momentum have dimension $L^{-1}$, energy $L^{-2}$, force $L^{-3}$ and power (energy divided by time) $L^{-4}$. Select A, B and C.",
+    1
+  ],
+  "advanced-2019-p1:12": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "The voltmeter resistance is $0.1/(2\\times10^{-6})=50000$ ohms. The ammeter drops 20 microvolts at 1 mA, so its resistance is 0.02 ohm. The ammeter measures total current through the parallel pair, giving $V/I=1000(50000)/51000=980.39$ ohms. Cell resistance changes the readings together and cancels from this ratio. Select B and C.",
+    1
+  ],
+  "advanced-2019-p1:15": [
+    {
+      "kind": "range",
+      "min": 7,
+      "max": 10
+    },
+    "The sight line has length 1000 m. Along it the approaching source and observer components are $30(800/1000)=24$ and $10(600/1000)=6$ m/s. The moving train gives $120(330+6)/(330-24)=131.76$ Hz. The stationary train gives $120(340/330)=123.64$ Hz. The difference is about 8.13 beats per second, within 7 to 10.",
+    1
+  ],
+  "advanced-2019-p1:20": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Calamine is zinc carbonate. Malachite is basic copper carbonate, containing both carbonate and hydroxide. Magnetite combines Fe(II) and Fe(III) in $\\mathrm{Fe_3O_4}$. Cryolite contains three sodium ions per $\\mathrm{[AlF_6]^{3-}}$. Only C matches all four.",
+    1
+  ],
+  "advanced-2019-p1:23": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "Reduction of Cu(II) to Cu(I) requires a reductant. Thus Q is tin(II) chloride, oxidised to tin(IV) chloride Z with no lone pair on tin. Adding chloride to Q gives pyramidal $\\mathrm{[SnCl_3]^-}$ with three bonds and one lone pair, an $sp^3$ arrangement. Trimethylamine donates a lone pair to tin in Y. Hence A and B.",
+    1
+  ],
+  "advanced-2019-p1:24": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "Fusion gives green manganate(VI), oxidised to purple permanganate(VII). In acid $3\\mathrm{MnO_4^{2-}}+4\\mathrm{H^+}\\to2\\mathrm{MnO_4^-}+\\mathrm{MnO_2}+2\\mathrm{H_2O}$. Both are tetrahedral and have oxygen–metal pi interactions. Manganate is $d^1$ and paramagnetic, while permanganate is $d^0$ and diamagnetic. Select A, B and D.",
+    1
+  ],
+  "advanced-2019-p1:26": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    "Equipartition gives mean translational energy $3k_BT/2$ and $u_{\\rm rms}=\\sqrt{3k_BT/m}$. Quadrupling absolute temperature doubles speed and quadruples energy. At fixed temperature energy is independent of mass and speed varies as $m^{-1/2}$. Select A, C and D.",
+    1
+  ],
+  "advanced-2019-p1:27": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "D"
+      ]
+    },
+    "Linear carbon dioxide rules out A by symmetry. Planar boron trifluoride and octahedral sulfur hexafluoride rule out C. B contains bent nitrogen dioxide, pyramidal ammonia and two unsymmetrical tetrahedra. D contains two bent molecules, chlorobenzene and square-pyramidal bromine pentafluoride. Their bond moments do not cancel. Choose B and D.",
+    1
+  ],
+  "advanced-2019-p1:28": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "The first step loses four mass units and two protons, so the emitted alpha particle is positive. The next step increases atomic number by one without changing mass number, indicating beta-minus emission. The final alpha emission requires Z to have atomic number 92 and mass 234. Reaching uranium from protactinium therefore takes another beta-minus emission. Select A, B and D.",
+    1
+  ],
+  "advanced-2019-p1:33": [
+    {
+      "kind": "range",
+      "min": 8.7,
+      "max": 9.1
+    },
+    "Mixing halves both concentrations to 0.03 M and 0.10 M. Precipitation leaves roughly $0.10-0.03=0.07$ M sulfide. The solid has unit activity, so the ion product is $1/K_c$. Thus $[\\mathrm{Fe^{2+}}]\\simeq1/(0.07\\cdot1.6\\times10^{17})=8.93\\times10^{-17}$ M. Enter 8.93.",
+    1
+  ],
+  "advanced-2019-p1:34": [
+    {
+      "kind": "range",
+      "min": 0.97,
+      "max": 1.06
+    },
+    "Benzene contributes $39/78=0.5$ mol. By Raoult's law $640/650=0.5/(0.5+n)$, so the solute amount is $n=0.5(10/640)$ mol. Divide by 0.039 kg of solvent and multiply by 5.12 to get a freezing point depression of 1.026 K.",
+    1
+  ],
+  "advanced-2019-p1:37": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Maximising the reciprocal means finding the nearest allowed point to 1. This point lies on the ray from $2-i$ through 1 at distance $\\sqrt5$ from the centre. Put $s=\\sqrt{5/2}$, giving $z_0=2-i+s(-1+i)$. The quotient is $2s/(2is)=-i$, with principal argument $-\\pi/2$. Choose A.",
+    1
+  ],
+  "advanced-2019-p1:40": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The listed answer A uses the bounded component. For positive x the upper boundary changes from $x^2$ to $8/x$ at $x=2$, and the lower boundary is 1. Its area is $\\int_1^2(x^2-1)dx+\\int_2^8(8/x-1)dx=16\\ln2-14/3$. As written the inequalities also admit an unbounded component at $x\\le-1$, so the entire set has infinite area. A requires restricting to the bounded region.",
+    1
+  ],
+  "advanced-2019-p1:41": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "Both roots satisfy $r^2=r+1$, so $a_1=a_2=1$ and $a_n=a_{n+1}-a_{n-1}$. Summation gives $a_{n+2}-1$. The recurrence yields $\\sum_{n\\ge1}a_nx^n=x/(1-x-x^2)$. Substitution of the roots gives $b_n=\\alpha^n+\\beta^n$ with first terms 1, 3, hence generating function $(x+2x^2)/(1-x-x^2)$. At $x=0.1$ the sums are $10/89$ and $12/89$. Select A, B and C.",
+    1
+  ],
+  "advanced-2019-p1:42": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "Comparing cofactors gives $2-3b=-1$ and $3-2a=-1$, so $b=1,a=2$. Expansion gives $\\det M=-2$. Each term in B equals $M/\\det M$, and $\\det(\\operatorname{adj}(M^2))=(-2)^4=16$. Multiplying the right side by $\\operatorname{adj}M/(-2)$ gives $(1,-1,1)$, so the required combination is 3. Select A, B and D.",
+    1
+  ],
+  "advanced-2019-p1:43": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "Bag 3 has green probability $3/8$. The weighted total is $0.3(1/2)+0.3(5/8)+0.4(3/8)=39/80$. The joint probability for bag 3 and green is $0.4(3/8)=12/80$, so the conditional probability of bag 3 given green is $12/39=4/13$. Choose A and B.",
+    1
+  ],
+  "advanced-2019-p1:44": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    "By the sine rule and exclusion of a right triangle, the angles at P, Q and R are 120, 30 and 30 degrees. Set $R=(0,0),Q=(\\sqrt3,0),P=(\\sqrt3/2,1/2)$. Then $S=(3\\sqrt3/4,1/4)$, giving $RS=\\sqrt7/2$. The median crosses $x=\\sqrt3/2$ at height $1/6$. Hence $OE=1/6$ and the area of SOE is $\\sqrt3/48$. Divide the full area $\\sqrt3/4$ by semiperimeter $(2+\\sqrt3)/2$ to get $\\sqrt3(2-\\sqrt3)/2$. Select A, C and D.",
+    1
+  ],
+  "advanced-2019-p1:45": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "Maximising $4xy$ subject to $x^2/a^2+y^2/b^2=1$ requires both terms to be $1/2$. The next ellipse fills these half-widths. Thus both axes scale by $1/\\sqrt2$, preserving eccentricity. Rectangle areas start at 12 and halve, so each finite sum is below 24. At step 9 the scale is $1/16$, giving latus rectum $(8/3)/16=1/6$ and focal distance $\\sqrt5/16$. Select B and C.",
+    1
+  ],
+  "advanced-2019-p1:46": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "For negative x the derivative is $5(x+1)^4-2$, negative at $-1$. At 1 the two adjoining derivative formulas $2x-1$ and $2x^2-8x+7$ meet at 1 with slopes 2 and $-4$. This is a corner and local maximum of the derivative. The function is continuous at the joins with values $1,1,1/3$ and tends to opposite infinities at the two ends. Thus it is onto. Select B, C and D.",
+    1
+  ],
+  "advanced-2019-p1:47": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "The tangent segment has horizontal projection x and vertical change $xy'$. Hence $x^2(1+y'^2)=1$. Since the curve lies above the axis for $x<1$ and ends at $(1,0)$, take $y'=-\\sqrt{1-x^2}/x$. Integrating from 1 to x using $x=\\sin t$ gives $y=\\ln[(1+\\sqrt{1-x^2})/x]-\\sqrt{1-x^2}$. Select A and B.",
+    1
+  ],
+  "advanced-2019-p2:1": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    "With $I=ML^2/3$, energy conservation gives $I\\omega^2/2=MgL/4$. Thus $\\omega^2=3g/(2L)$ and the centre's radial acceleration is $3g/4$. Torque gives $\\alpha=3g\\sin60^\\circ/(2L)$. The downward acceleration is $(L/2)(\\omega^2\\cos60^\\circ+\\alpha\\sin60^\\circ)=15g/16$, leaving normal force $Mg/16$. Select A, C and D.",
+    1
+  ],
+  "advanced-2019-p2:3": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "D"
+      ]
+    },
+    "The particle makes a round trip between piston hits, so their rate is approximately $v/(2L)$. Reversing relative velocity at a moving piston adds $2V$ to the speed. During an inward displacement of magnitude $d$, the speed gain is $2V(v/2L)d/V=vd/L$. Hence $vL$ stays constant in slow compression. Halving L doubles speed and quadruples energy. Choose B and D.",
+    1
+  ],
+  "advanced-2019-p2:4": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C"
+      ]
+    },
+    "On the circle the potential is $(\\vec p/(4\\pi\\epsilon_0 R^3)-\\vec E_0)\\cdot\\vec r$ up to a constant. The coefficient must vanish, giving A. At A the axial dipole field adds to the uniform field for a total magnitude $3E_0$. At B the equatorial dipole field cancels the uniform field. The magnitudes differ, so select A and C.",
+    1
+  ],
+  "advanced-2019-p2:6": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C"
+      ]
+    },
+    "Use $1/v-n/u=(1-n)/R$ with $u=-30$ cm and light travelling upwards. The flat surface gives depth 20 cm. For the convex and concave surfaces take $R=-300,+300$ cm respectively. The depths are $600/29=20.69$ and $600/31=19.35$ cm. The convex top adds only 0.69 cm. Select A and C.",
+    1
+  ],
+  "advanced-2019-p2:7": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Fringe width $\\lambda D/d=2$ mm places P at 5.5 fringe spacings from O. The stated angle is 0.002 rad, so the added path difference $d\\sin\\alpha\\simeq600$ nm is exactly one wavelength to small-angle accuracy. This shifts the pattern by one fringe, preserving the dark fringe at P and bright fringe at O. Select C.",
+    1
+  ],
+  "advanced-2019-p2:8": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "D"
+      ]
+    },
+    "Absorption needs $13.6(1-1/16)=12.75$ eV. Emission releases one fifth of this, 2.55 eV. Equating to $13.6(1/m^2-1/16)$ gives $m=2$. The emitted wavelength is $1242/2.55=487$ nm and photon momentum scales as inverse wavelength, giving momentum ratio 5. Electron kinetic energy scales as $1/n^2$, giving $1/4$. Choose A and D.",
+    1
+  ],
+  "advanced-2019-p2:14": [
+    {
+      "kind": "range",
+      "min": 1.35,
+      "max": 1.45
+    },
+    "The two distances are 30 and 60 cm, hence $f=uv/(u+v)=20$ cm. Each scale reading has least count 0.25 cm, so use a maximum uncertainty of 0.50 cm for each measured difference. Propagating through the reciprocal lens equation gives $100\\Delta f/f=100(20)(0.50)(1/30^2+1/60^2)=1.39$ percent.",
+    1
+  ],
+  "advanced-2019-p2:16": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For harmonic h, $f=h\\sqrt{T/\\mu_i}/(2L)$. At the reference frequency $T/T_0=(\\mu_i/\\mu)(L/L_0)^2/h^2$. Substitution gives $1,2(3/2)^2/9,3(5/4)^2/25,4(7/4)^2/196$. These simplify to $1,1/2,3/16,1/16$, matching P, Q, T and U in B.",
+    1
+  ],
+  "advanced-2019-p2:17": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "From the PV graph the temperatures in units of $T_0$ are $1/3,2/3,1$. Only the first leg does work, $P_0V_0=RT_0/3$. The full internal energy increase is $3R(2T_0/3)/2=RT_0$. Adding the work gives $4RT_0/3$ heat. On the isobaric first leg the heat is $5RT_0/6$. Match Q, R, S, U in B.",
+    1
+  ],
+  "advanced-2019-p2:18": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The first leg doubles volume isothermally at $T_0/3$, so its work and heat both equal $RT_0\\ln2/3$. The second leg has fixed volume and raises temperature by $2T_0/3$, increasing internal energy by $RT_0$. Total heat is $RT_0(3+\\ln2)/3$. The order is P, R, T, P, option C.",
+    1
+  ],
+  "advanced-2019-p2:20": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "D"
+      ]
+    },
+    "Three volumes of concentrated hydrochloric acid and one of concentrated nitric acid produce nitrosyl chloride and chlorine, accounting for the colour. Gold dissolves as $\\mathrm{[AuCl_4]^-}$, so its oxidation state is +3. The conventional net reaction $\\mathrm{Au+HNO_3+4HCl\\to HAuCl_4+NO+2H_2O}$ gives NO, which air can oxidise further. Select A, B and D.",
+    1
+  ],
+  "advanced-2019-p2:21": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    "Zinc reduces hot concentrated sulfuric acid to bent sulfur dioxide while forming zinc sulfate. Sulfide in alkaline solution precipitates whitish zinc sulfide from this salt. With concentrated alkali zinc forms zincate containing Zn(II) and releases hydrogen. Two bonding electrons in hydrogen give bond order 1. Select A, C and D.",
+    1
+  ],
+  "advanced-2019-p2:22": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "A hydrogen-like ion has $E=-13.6Z^2/n^2$ eV. With $Z=2$ and $E=-3.4$ eV, $n=4$. Since $l=2$ this is 4d, with two angular nodes and $4-2-1=1$ radial node. A single electron has no shielding by other electrons. Select A and B.",
+    1
+  ],
+  "advanced-2019-p2:24": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "In A two eliminations yield propyne, which cyclotrimerises to an aromatic trimethylbenzene. In B deprotonation of cyclopentadiene produces a conjugated six-pi-electron anion. The four-membered ring in C cannot yield a stable aromatic diene by elimination. Under UV irradiation chlorine adds to benzene in D, disrupting the aromatic system. Select A and B.",
+    1
+  ],
+  "advanced-2019-p2:26": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "Nylon-6 contains the repeating amide group $\\mathrm{-CO-NH-}$. Tetrafluoroethene undergoes radical polymerisation with persulfate to give PTFE. Natural rubber is cis-1,4-polyisoprene and cellulose contains beta-1,4-linked glucose units. Thus B and C hold.",
+    1
+  ],
+  "advanced-2019-p2:30": [
+    {
+      "kind": "range",
+      "min": 2.8,
+      "max": 3.05
+    },
+    "Water contributes $900/18=50$ mol. If the amount of urea is x, then $x/(50+x)=0.05$, giving $x=50/19$ mol. The volume is $(900+60x)/1200$ litres using density in g/L. Hence molarity $1200x/(900+60x)=2.985$ mol/L.",
+    1
+  ],
+  "advanced-2019-p2:33": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Bohr quantisation gives $mvr=n\\hbar$ and Coulomb attraction gives $mv^2r$ constant. Dividing yields $v\\propto1/n$, so $r\\propto n^2$. Angular momentum scales as n and both energies as $n^{-2}$. Thus I–T is the offered correct match, B.",
+    1
+  ],
+  "advanced-2019-p2:34": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The orbit condition $mvr=n\\hbar$ and force balance $mv^2r=\\mathrm{constant}$ imply $v\\propto n^{-1}$. Kinetic energy $mv^2/2$ therefore varies as $n^{-2}$, and potential energy equals minus twice the kinetic energy. The offered pair III–P is A.",
+    1
+  ],
+  "advanced-2019-p2:35": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In reaction II reductive ozonolysis cleaves the terminal alkene to leave the side chain $\\mathrm{-CH_2CHO}$ beside the carboxyl group, structure P. Borohydride reduces the aldehyde to a primary alcohol, S. Acid promotes intramolecular esterification to the six-membered lactone U. Thus II gives P, S and U, option C.",
+    1
+  ],
+  "advanced-2019-p2:36": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In IV lithium aluminium hydride reduces each methyl ester to a primary alcohol. The two neighbouring substituents become $\\mathrm{-CH_2OH}$ and $\\mathrm{-CH_2CH_2OH}$, giving Q. Intramolecular dehydration closes a six-membered ether ring, R. No ester carbonyl remains. Choose IV–Q–R, option D.",
+    1
+  ],
+  "advanced-2019-p2:37": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "Conjugation by a permutation matrix permutes rows and columns together. In the six terms each diagonal slot receives each original diagonal entry twice, giving 6. Each off-diagonal slot receives all six original off-diagonal entries once, giving 12. Thus X is symmetric, its trace is 18 and its row sum is 30. The all-ones vector is in the kernel of $X-30I$. Select A, B and C.",
+    1
+  ],
+  "advanced-2019-p2:38": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "Similarity preserves determinant, giving $\\det R=4(12-x^2)$. Reducing the last diagonal entry of Q by 1 reduces this by 8. At $x=1$ the determinant is 44 so no unit null vector exists. At zero the eigenvector for 6 is the third column of P, $(1,2,3)$. Commutation would require $3x=x$ from entry (3,1), but at zero entry (1,2) differs. Choose B and C.",
+    1
+  ],
+  "advanced-2019-p2:39": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C",
+        "D"
+      ]
+    },
+    "Put $t=\\pi/(n+2)$ and $s_j=\\sin jt$. Multiply $s_{j-1}+s_{j+1}=2s_j\\cos t$ by $s_j$ and sum from 1 to $n+1$. Both boundary sines vanish and the two neighbour sums coincide. Thus $f(n)=\\cos t$. This gives $f(4)=\\sqrt3/2$, limit 1, $\\alpha=\\tan(\\pi/8)=\\sqrt2-1$, and $\\sin(7\\pi/7)=0$. Select A, C and D.",
+    1
+  ],
+  "advanced-2019-p2:40": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "Dividing the increments of the first two functions by $\\sqrt{|h|}$ gives $|h|^{1/2}$ and $|h|^{1/6}$, both tending to zero. Dividing $h|h|$ by $h^2$ gives opposite signs on the two sides. Finally $\\sin h/h^2$ behaves as $1/h$. Select A and B.",
+    1
+  ],
+  "advanced-2019-p2:41": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "A stationary point solves $\\tan(\\pi x)=\\pi x/2$. On $(j,j+1/2)$ for integer $j\\ge1$ the left side rises from zero to infinity faster than the line. Write the unique root as $j+t_j$. Since $\\tan(\\pi t_j)-\\pi t_j/2=\\pi j/2$, the offsets increase with j. There is no root in $(0,1)$. Odd intervals contain minima and even ones maxima. Hence $y_n=2n-1+t_{2n-1}$ and $x_n=2n+t_{2n}$, proving B, C and D.",
+    1
+  ],
+  "advanced-2019-p2:42": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "D"
+      ]
+    },
+    "Divide both parts by $n^{4/3}$. The numerator becomes a Riemann sum for $\\int_0^1t^{1/3}dt=3/4$. The denominator tends to $\\int_0^1(a+t)^{-2}dt=1/[a(a+1)]$. Thus $3a(a+1)/4=54$, so $(a+9)(a-8)=0$. Both roots qualify. Select A and D.",
+    1
+  ],
+  "advanced-2019-p2:44": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C"
+      ]
+    },
+    "Write $Q=P+t(R-P)$ with $P=(\\lambda,0,0)$ and $R=(1,1,\\nu)$. Then $t=\\mu$, $t\\nu=1$ and $\\lambda(1-t)+t=0$. These exclude 0 and 1. For either sign of $1/2$, choose $\\nu=1/t$ and $\\lambda=t/(t-1)$. Select A and C.",
+    1
+  ],
+  "advanced-2019-p2:45": [
+    {
+      "kind": "number",
+      "value": 6.2
+    },
+    "Differentiating $(1+x)^n$ gives the binomial sums of k and $k^2$ at 1 as $n2^{n-1}$ and $n(n+1)2^{n-2}$. The other entries are $n(n+1)/2$ and $4^n$. Equating diagonal products gives $n=4$. Integrating the expansion of $(1+x)^4$ from 0 to 1 gives $(32-1)/5=6.2$.",
+    1
+  ],
+  "advanced-2019-p2:51": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Differentiation gives $f'=-\\pi\\sin x\\cos(\\pi\\cos x)$. Zeros occur for $\\sin x=0$ or $\\cos x=\\pm1/2$. Together these give all positive multiples of $\\pi/3$. Thus Y forms an arithmetic progression and contains the three angles in T. Match II–Q–T, option B.",
+    1
+  ],
+  "advanced-2019-p2:52": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The derivative $g'=-2\\pi\\cos x\\sin(2\\pi\\sin x)$ vanishes for $\\sin x=0,\\pm1/2,\\pm1$. These include the sets P and S. The successive positive roots $\\pi/6,\\pi/2,5\\pi/6,\\pi$ have unequal gaps. Thus W also satisfies R. Choose IV–P–R–S, option B.",
+    1
+  ],
+  "advanced-2019-p2:53": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Measure along the line of centres from the first centre. The outer diameter runs from $-3$ to $5+4=9$, giving centre coordinate 3 and radius 6. The radical axis is at $(25+9-16)/10=9/5$. Hence the half-chords of the small and outer circles are $\\sqrt{9-(9/5)^2}=12/5$ and $\\sqrt{36-(6/5)^2}=12\\sqrt6/5$. Their ratio is $\\sqrt6$, giving II–Q, option C.",
+    1
+  ],
+  "advanced-2019-p2:54": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Along the centre line the outer diameter spans $-3$ to 9. Its midpoint gives $(h,k)=(9/5,12/5)$, so $2h+k=6$. The chord lies at $9/5$ along that line. The area ratio is $12/[2(3+9/5)]=5/4$. The tangent at M is $3x+4y=-15$. Comparing with $y=mx-2\\alpha m^2$ gives $2\\alpha(9/16)=15/4$, or $\\alpha=10/3$. The incorrect match is IV–S, option D.",
+    1
+  ],
+  "advanced-2017-p1:3": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "D"
+      ]
+    },
+    "At height x above the block, tension is $(M+\\mu x)g$ and wave speed is $\\sqrt{T/\\mu}$. The travel time integral $\\int dx/v(x)$ is the same in either direction. Midpoint velocities point in opposite directions. Speed falls on descending, so at constant frequency the wavelength shortens. Speed depends only on local tension and linear density. Select A and D.",
+    1
+  ],
+  "advanced-2017-p1:13": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Straight uniform motion requires $\\vec E+\\vec v\\times\\vec B=0$. In II with S, the cross product is $(E_0/B_0)\\hat y\\times B_0\\hat z=E_0\\hat x$. Field iii cancels it exactly. Multiplying by the electron charge still gives zero. Choose D.",
+    1
+  ],
+  "advanced-2017-p1:14": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In IV the proton has nonzero transverse speed along x. Field S bends that component into circular motion about z. The electric field i accelerates the proton along positive z. The combined path winds about the positive z axis with increasing pitch. Select A.",
+    1
+  ],
+  "advanced-2017-p1:15": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "A proton initially at rest (III) accelerates toward negative y under field ii. With magnetic field R along positive y, velocity remains antiparallel to the field, so $\\vec v\\times\\vec B=0$ throughout. This gives straight motion along negative y, option B.",
+    1
+  ],
+  "advanced-2017-p1:16": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The finite work term $P\\Delta V$ applies to constant pressure, an isobaric process (iii). Work on the system is $-P(V_2-V_1)$, expression II. In plot P the segment from 1 to 2 is horizontal. Match II–iii–P, option D.",
+    1
+  ],
+  "advanced-2017-p1:17": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "A vertical path in a PV diagram keeps volume fixed. Thus plot S is isochoric (ii), and $W=-\\int P\\,dV=0$ because there is no volume change. The corresponding expression is III. Select III–ii–S, option B.",
+    1
+  ],
+  "advanced-2017-p1:18": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Laplace's correction treats the rapid compressions and rarefactions as adiabatic (iv). From $PV^\\gamma$ constant, work on the gas is $(P_2V_2-P_1V_1)/(\\gamma-1)$, expression I. The steeper expansion curve is Q. Select D.",
+    1
+  ],
+  "advanced-2017-p2:11": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "The path difference goes from zero at the perpendicular bisector to its maximum d on the source axis. The highest order is $d/\\lambda=1.8\\times10^{-3}/(600\\times10^{-9})=3000$. Thus the endpoint is bright and about 3000 orders occur. Near the axis path difference changes more slowly with angle, increasing angular spacing. Choose B and C.",
+    1
+  ],
+  "advanced-2017-p2:14": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    "The normal at P passes through the centre and Q in the initial position. Its moment arm about Q is zero, so C holds. The tangent at S initially has arm R, hence torque magnitude $FR$. For a horizontal push towards the step, climbing can begin if $FR>MgR$ and contact is maintained. The opposite push gives the wrong rotation. The direction and continuation of the applied force matter to the claim in D. The key accepts either C alone or C together with D.",
+    1
+  ],
+  "advanced-2017-p2:15": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The source delivers charge $CV_0$ at voltage $V_0$, supplying $CV_0^2$ of energy. The final electric field stores $CV_0^2/2$. Conservation of energy puts the other half into resistor heating, giving $E_C=E_D$ and option A.",
+    1
+  ],
+  "advanced-2017-p2:16": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "For a step from V to $V+\\delta$, source work is $C\\delta(V+\\delta)$ and stored energy increases by $C[(V+\\delta)^2-V^2]/2$. Their difference is $C\\delta^2/2$. Three equal steps of $V_0/3$ dissipate $3C(V_0/3)^2/2=CV_0^2/6$. Choose C.",
+    1
+  ],
+  "advanced-2017-p2:18": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The centre circles at radius $R-r$, so the inward normal force is $N=M\\omega_0^2(R-r)$. At impending slip the maximum upward friction balances weight, $\\mu N=Mg$. Cancelling mass gives $\\omega_{\\min}=\\sqrt{g/[\\mu(R-r)]}$, option A.",
+    1
+  ],
+  "advanced-2017-p1:31": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The plot is nonzero at the nucleus and crosses zero once at a finite positive radius. An s orbital has nonzero amplitude at the nucleus, and the number of radial nodes is $n-l-1$. For 2s this is one. Thus II matches ii and P, option C.",
+    1
+  ],
+  "advanced-2017-p1:32": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For hydrogen the 1s amplitude is proportional to $a_0^{-3/2}e^{-r/a_0}$, matching i. Since energies scale as $-1/n^2$, the ratio of the two excitation energies is $(1/4-1/16)/(1/4-1/36)=27/32$, matching S. Choose I–i–S, option A.",
+    1
+  ],
+  "advanced-2017-p1:33": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Term iii contains $r\\cos\\theta$ and vanishes in the xy plane, identifying a 2p orbital. A 1s orbital is spherically symmetric and has maximum density at the nucleus, as described by i and R. Changing nuclear charge rescales the radial distance without changing this distinction. I–iii–R is therefore incorrect, option C.",
+    1
+  ],
+  "advanced-2017-p1:34": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Acetophenone is a methyl ketone. In alkaline bromine the methyl group is exhaustively brominated and then cleaved as bromoform. The other fragment is benzoate, which gives benzoic acid upon acidification. This is the haloform reaction, II–i–S in A.",
+    1
+  ],
+  "advanced-2017-p1:35": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Benzaldehyde condenses with acetic anhydride in the presence of potassium acetate. This Perkin condensation gives cinnamic acid after hydrolysis, together with acetic acid from the anhydride. The two acids identify III–iii–P, option C.",
+    1
+  ],
+  "advanced-2017-p1:36": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Light splits bromine into radicals. A bromine radical abstracts benzylic hydrogen from toluene and the resonance-stabilised benzyl radical takes bromine from another bromine molecule, continuing the chain. This is side-chain substitution, I–ii–R, option D.",
+    1
+  ],
+  "advanced-2017-p2:33": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Catalytic manganese dioxide promotes $2\\mathrm{KClO_3}\\to2\\mathrm{KCl}+3\\mathrm{O_2}$. In excess oxygen phosphorus reaches oxidation state +5 according to $\\mathrm{P_4+5O_2\\to P_4O_{10}}$. The gas and oxide match C.",
+    1
+  ],
+  "advanced-2017-p2:34": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Excess oxygen produces phosphorus pentoxide, a strong dehydrating agent. Removing water from nitric acid gives its anhydride. The balanced reaction is $\\mathrm{P_4O_{10}+4HNO_3\\to4HPO_3+2N_2O_5}$. Nitrogen remains in oxidation state +5. Select B.",
+    1
+  ],
+  "advanced-2017-p2:35": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Excess methyl Grignard reagent adds twice to the ester. Workup leaves a tertiary alcohol with two methyl groups on the same carbon. Cold acid generates a carbocation, and attack by the neighbouring aromatic ring closes a five-membered ring. Acetyl chloride then acylates the less hindered aromatic position. Only A retains the geminal methyl groups, saturated fused ring and acetyl substituent.",
+    1
+  ],
+  "advanced-2017-p2:36": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The ester first becomes a tertiary alcohol on double methyl addition. Acid converts its OH group into a leaving group. Intramolecular aromatic attack forms a carbon–carbon bond and closes the ring, a Friedel–Crafts alkylation. Acetyl chloride and aluminium chloride then introduce an acyl group by Friedel–Crafts acylation. Choose D.",
+    1
+  ],
+  "advanced-2017-p1:37": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "For tangent $y=mx+c$ the zero-discriminant condition is $c^2=a^2m^2-16$. Hence $4a^2=17$. In D the squares are $17,16,1$, giving a right triangle. In A and B the largest square is 16 while the other sums are $17/4+1$ and $17/4+4$. In C the largest square is 64 while the others sum to 18. Select A, B and C.",
+    1
+  ],
+  "advanced-2017-p1:38": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Substitute $x=(p-y)/2$ to get $y^2+8y-8p=0$. The mean of its roots is $k=-4$. Two distinct points require $64+32p>0$, excluding $p=-2$. With $p=2$ the midpoint satisfies $2h-4=2$, so $h=3$. Choose C.",
+    1
+  ],
+  "advanced-2017-p1:40": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "For A the endpoint values are $-f(0)<0$ and $1-f(1)>0$. For B the integral is positive at zero, and at 1 it is less than $\\int_0^{\\pi/2-1}\\cos t\\,dt=\\cos1<1$. Both have interior zeros by continuity. In C the integral is below 1 while the exponential exceeds 1. D is strictly positive. Select A and B.",
+    1
+  ],
+  "advanced-2017-p1:41": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "D"
+      ]
+    },
+    "A real square $X^2$ has determinant $(\\det X)^2\\ge0$. Both B and D have determinant $-1$. The identity squares to itself, and a quarter-turn in the last two coordinates squares to the diagonal matrix in C. Hence only B and D are impossible.",
+    1
+  ],
+  "advanced-2017-p1:42": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "B"
+      ]
+    },
+    "Multiply by the conjugate of the denominator. The imaginary part becomes $(a-b)y/[(x+1)^2+y^2]$. Since $a-b=1$ and $y\\ne0$, equating to y gives $(x+1)^2+y^2=1$. Thus $x=-1\\pm\\sqrt{1-y^2}$, choices A and B.",
+    1
+  ],
+  "advanced-2017-p1:46": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Infinitely many solutions require the determinant $(1-\\alpha^2)^2$ to vanish. At $\\alpha=1$ identical rows would require different right sides. At $-1$ all rows reduce to the single equation $x-y+z=1$. Therefore $1+\\alpha+\\alpha^2=1-1+1=1$.",
+    1
+  ],
+  "advanced-2017-p1:49": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The point satisfies $(-1)^2+1^2=2=a^2$, the circle I. Its tangent is $-x+y=2$, giving $m=1$ and intercept $a\\sqrt{1+m^2}=2$. Substitution into Q gives $(-1,1)$. Match I–ii–Q in B.",
+    1
+  ],
+  "advanced-2017-p1:50": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Substituting $y=x+8$ in $y^2=4ax$ gives $x^2+(16-4a)x+64=0$. For a double root at 8 take $a=8$, obtaining $(x-8)^2=0$. Then $m=1$ gives tangent i and contact point P, $(8,16)$. Match III–i–P in C.",
+    1
+  ],
+  "advanced-2017-p1:51": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Substituting the contact point into $x^2+a^2y^2=a^2$ gives $3+a^2/4=a^2$, hence $a=2$. The tangent is $\\sqrt3x+2y=4$. With $m=-\\sqrt3/2$ the intercept $\\sqrt{a^2m^2+1}=2$ and R yields $(\\sqrt3,1/2)$. Choose II–iv–R, option D.",
+    1
+  ],
+  "advanced-2017-p1:52": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Differentiate to obtain $f'=1/x-\\ln x$. It changes sign between 1 and e and stays negative beyond e. Also $f=x(1-\\ln x)+\\ln x$ tends to negative infinity. Thus II, ii and Q hold, option B.",
+    1
+  ],
+  "advanced-2017-p1:53": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "We have $f'=1/x-\\ln x$ and $f''=-1/x^2-1/x<0$. The derivative decreases from 1 at 1 to a negative value at e and tends to negative infinity. It therefore vanishes between 1 and e and decreases throughout $(e,e^2)$. Match II–iii–S, option B.",
+    1
+  ],
+  "advanced-2017-p1:54": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "For $0<x<1$, $f'=1/x-\\ln x>0$ and $f''=-1/x^2-1/x<0$. Thus III and R both fail. Also $f\\to-\\infty$, ruling out i. In contrast $f(1)>0>f(e^2)$ and $f'(1)>0>f'(e)$, with $f'\\to-\\infty$ and $f''\\to0$. The incorrect set is III–i–R, option C.",
+    1
+  ],
+  "advanced-2017-p2:37": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A normal perpendicular to both given normals is their cross product $(2,1,-2)\\times(3,-6,-2)=(-14,-2,-15)$. Reverse its sign and use the point $(1,1,1)$ to obtain $14(x-1)+2(y-1)+15(z-1)=0$. This gives $14x+2y+15z=31$, option C.",
+    1
+  ],
+  "advanced-2017-p2:38": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write the four position vectors as $p,q,r,s$. Subtract the first two equal expressions to get $(p-s)\\cdot(q-r)=0$. Thus PS is perpendicular to QR. Cyclic subtraction also gives QS perpendicular to PR and RS perpendicular to PQ. All three altitudes meet at S, the orthocentre. Choose D.",
+    1
+  ],
+  "advanced-2017-p2:39": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The chain rule gives $\\frac{d}{dx}\\sqrt{4+\\sqrt{9+\\sqrt x}}=1/(8\\sqrt x\\sqrt{9+\\sqrt x}\\sqrt{4+\\sqrt{9+\\sqrt x}})$. This is the given derivative. The value at zero already equals $\\sqrt7$, so the integration constant vanishes. At 256 the result is $\\sqrt{4+\\sqrt{9+16}}=3$, option A.",
+    1
+  ],
+  "advanced-2017-p2:40": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The secant slope between $1/2$ and 1 is $(1-1/2)/(1-1/2)=1$. By the mean value theorem some interior c has $f'(c)=1$. Since $f''>0$, the derivative increases strictly. Thus $f'(1)>1$, option D.",
+    1
+  ],
+  "advanced-2017-p2:46": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "C"
+      ]
+    },
+    "Multiply by $e^{-2x}$ to get $(e^{-2x}f(x))'=e^{-2x}(f'-2f)>0$. For positive x this product exceeds its initial value 1. Hence $f(x)>e^{2x}$ and $f'(x)>2f(x)>0$. Choose A and C.",
+    1
+  ],
+  "advanced-2017-p2:47": [
+    {
+      "kind": "option",
+      "value": [
+        "A",
+        "D"
+      ]
+    },
+    "For $x<1$ the prefactor simplifies to $1-x$, forcing the product to zero by boundedness of cosine. For $x>1$ it becomes $-(1+x)$, which tends to $-2$ while cosine oscillates between opposite signs infinitely often. Thus only the left limit exists. Choose A and D.",
+    1
+  ],
+  "advanced-2017-p2:48": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "Subtract column one from column two and expand to obtain $2\\cos x\\cos3x=\\cos4x+\\cos2x$. Each cosine is at most 1, and both equal 1 at zero. Differentiation gives $-2\\sin2x(4\\cos2x+1)$. Besides $0,\\pm\\pi/2$ there are roots of $\\cos2x=-1/4$. Select B and C.",
+    1
+  ],
+  "advanced-2017-p2:49": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "C"
+      ]
+    },
+    "The total area is $\\int_0^1(x-x^3)dx=1/4$. The left part must have area $1/8$, so $\\alpha^2/2-\\alpha^4/4=1/8$. This gives $2\\alpha^4-4\\alpha^2+1=0$. Only $\\alpha=\\sqrt{1-1/\\sqrt2}\\approx0.541$ lies between 0 and 1. Choose B and C.",
+    1
+  ],
+  "advanced-2017-p2:50": [
+    {
+      "kind": "option",
+      "value": [
+        "B",
+        "D"
+      ]
+    },
+    "On $k<x<k+1$ the numerator $k+1$ lies between x and $x+1$. Divide by $x(x+1)$ and integrate the bounds over all intervals. This yields $\\ln(100/2)<I<\\ln99$. Since $\\ln50>49/50$, select B and D.",
+    1
+  ],
+  "advanced-2017-p2:51": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The vectors have unit length and their directions QR and RP make the exterior angle $\\pi-R$. The cross product magnitude is $\\sin(\\pi-R)$. Since $P+Q=\\pi-R$, this is $\\sin(P+Q)$, option A.",
+    1
+  ],
+  "advanced-2017-p2:52": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The expression equals $-(\\cos P+\\cos Q+\\cos R)$. The three directed unit sides give $|X+Y+Z|^2=3-2(\\cos P+\\cos Q+\\cos R)\\ge0$. The desired sum is at least $-3/2$, attained when the three unit vectors sum to zero in an equilateral triangle. Choose B.",
+    1
+  ],
+  "advanced-2017-p2:53": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Every root t satisfies $t^2=t+1$. Multiplying by $t^{10}$ gives $t^{12}=t^{11}+t^{10}$. Apply this to both roots and multiply by their coefficients before adding. Thus $a_{12}=a_{11}+a_{10}$, option B.",
+    1
+  ],
+  "advanced-2017-p2:54": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For either root $t^4=3t+2=(7\\pm3\\sqrt5)/2$. As $a_4=28$ is rational, its irrational coefficient forces $p=q$. The rational part then gives $7p=28$, hence $p=q=4$ and $p+2q=12$. Choose D.",
+    1
+  ],
+  "nta26:691121155": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The first $n$ odd numbers total $n^2$, while the cubes total $[n(n+1)/2]^2$. Hence term $n$ is $(n+1)^2/4$. Summing gives $(9\\cdot10\\cdot19/6-1)/4=71$, choice B.",
+    1
+  ],
+  "nta26:691121156": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Replace each lower index by its complement. The sum is the coefficient of $x^r$ in $(1+x)^{30}(1+3x+3x^2+x^3)=(1+x)^{33}$. Thus $m=33$ (C).",
+    1
+  ],
+  "nta26:691121169": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Factor the denominator as $(x-3)(x+5)$. The integrand is $9/(x-3)+7/(x+5)$. On $x>3$, $9\\ln(x-3)+7\\ln(x+5)$ already gives $14\\ln3$ at 4. At 7 this is $9\\ln4+7\\ln12=32\\ln2+7\\ln3$. The sum is 39 (C).",
+    1
+  ],
+  "nta26:691121200": [
+    {
+      "kind": "number",
+      "value": 60
+    },
+    "About the end of the rod, $I=ML^2/3=40(3)^2/3=120$ in SI units. The sphere rotates about its own diameter shown 3 m from AB. Hence $2(10)R^2/5=120$, giving $R^2=30=\\alpha/2$ and $\\alpha=60$.",
+    1
+  ],
+  "nta26:691121218": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Ethyl directs bromination ortho and nitro directs it meta, selecting the same two equivalent sites. A has Br next to ethyl. Tin and acid reduce nitro to amino. Diazotisation followed by ethanol replaces it by H. Permanganate oxidises the ethyl side chain to COOH, giving 2-bromobenzoic acid E (B).",
+    1
+  ],
+  "nta26:695278241": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Put $\\theta=\\tan^{-1}(3/4)$. The first argument is $\\tan(\\theta-x)$, so the first term has local derivative $-1$. With $u=\\sin^{-1}x$, the second argument is $\\tan(u/2)$, so the second term is $u$. Thus $y'=-1+1/\\sqrt{1-x^2}=1$ at the given point (C).",
+    1
+  ],
+  "nta26:695278243": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Symmetry allows doubling the area on $[0,\\pi]$. Up to $\\pi/2$, $x\\sin x\\le x\\le\\pi-x$. Beyond it, concavity gives $\\sin x\\ge2(\\pi-x)/\\pi$, so the line is lower. The area is $2[\\int_0^{\\pi/2}x\\sin x\\,dx+\\int_{\\pi/2}^{\\pi}(\\pi-x)\\,dx]=2(1+\\pi^2/8)$, choice B.",
+    1
+  ],
+  "nta26:695278248": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Use $\\tan3t-\\tan t=\\sin2t/(\\cos3t\\cos t)=2\\sin t/\\cos3t$. Applying this at $3^\\circ,9^\\circ,27^\\circ$ makes $2A$ telescope to $\\tan81^\\circ-\\tan3^\\circ=B$. Thus $B/A=2$.",
+    1
+  ],
+  "nta26:695278249": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "The squared lengths are $\\sec^2\\theta_k$ and $\\csc^2\\theta_k$. Use $\\sec^2 t=4\\csc^2(2t)-\\csc^2 t$. Doubling the angles shifts the list by one, with $2\\theta_n=\\pi-\\theta_1$ giving the same squared sine as the first. Thus the numerator is $(4-1)$ times the denominator, giving 3.",
+    1
+  ],
+  "nta26:695278269": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Rayleigh's criterion for a circular aperture is $\\theta=1.22\\lambda/R$ with R the diameter. Hence $R=1.22(500\\times10^{-9})/(5\\times10^{-7})=1.22$ m, or 122 cm (B).",
+    1
+  ],
+  "nta26:695278287": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Water gives high-spin aqua ions here. Cr(II), Co(II), Cu(II) and Mn(II) have $d^4,d^7,d^9,d^5$ configurations with 4, 3, 1 and 5 unpaired electrons. Using $\\sqrt{n(n+2)}$ BM gives 4.90, 3.87, 1.73 and 5.92. The matches are A–III, B–I, C–IV, D–II (D).",
+    1
+  ],
+  "nta26:695278290": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Finkelstein exchange uses NaI to introduce iodine. Swarts fluorination uses $\\mathrm{SbF_3}$. Sandmeyer chlorination uses cuprous chloride, and Fittig coupling joins aryl halides with sodium in dry ether. Thus A–III, B–I, C–IV, D–II (B).",
+    1
+  ],
+  "nta26:695278292": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The amino group strongly activates both ortho positions and the para position. Bromine water gives 2,4,6-tribromoaniline. Cold nitrous acid converts the amino group to a diazonium group. After tetrafluoroborate formation, copper and nitrite replace that group with nitro. Renumbering gives 1,3,5-tribromo-2-nitrobenzene (B).",
+    1
+  ],
+  "nta26:695278294": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The one-letter codes are R for arginine, D for aspartic acid, K for lysine and E for glutamic acid. The two acidic amino acids are nonessential, lysine is essential and arginine is conditionally essential, grouped with essential here. The codes give A–II, B–I, C–IV, D–III (A).",
+    1
+  ],
+  "nta26:695278295": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Phenol and phthalic anhydride form phenolphthalein. The pink form in base has an extended conjugated system. In excess NaOH, hydroxide adds to the central carbon, making it tetrahedral and breaking conjugation between the rings. X is colourless (D).",
+    1
+  ],
+  "nta26:695278377": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Completing the square gives $(z+2)^2=-12$, so $z=-2\\pm2\\sqrt3\\,i$. After adding $\\sqrt3\\,i$ the squared moduli are $4+27$ and $4+3$. Their sum is 38 (D).",
+    1
+  ],
+  "nta26:695278382": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Summing the geometric series gives $\\alpha=(1/4)/(1-1/2)=1/2$ and $\\beta=(1/3)/(1-1/3)=1/2$. As $0.2=(\\sqrt5)^{-2}$ and $0.04=5^{-2}$, the expression equals $\\alpha^{-2}+\\beta^{-2}=8$ (C).",
+    1
+  ],
+  "nta26:695278387": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Set $u=x/2$. The derivative of $16\\sin u\\cos^3u$ with respect to $u$ is $16\\cos^2u(1-4\\sin^2u)$. It changes from positive to negative at $u=\\pi/6$, and both endpoints give zero. The maximum is $16(1/2)(\\sqrt3/2)^3=3\\sqrt3$ (B).",
+    1
+  ],
+  "nta26:695278388": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Cross the directions $(2,-5,6)$ and $(0,1,-1)$ to get $(-1,2,2)$, of length 3. The given points differ by $(1,2,3)$. Project onto the common normal to get $|-1+4+6|/3=3$ (B).",
+    1
+  ],
+  "nta26:695278397": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "At zero the left limit is $6+e^{-1}$ whereas $g(0)=12$. Elsewhere both terms are continuous. On $x>0$, $g=2\\max((x-2)(x-3),0)$, giving corners at 2 and 3. The negative branch is smooth. Thus $\\alpha=1,\\ \\beta=3$ and the sum is 4.",
+    1
+  ],
+  "nta26:695278401": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Planck's constant is energy times time (III). Potential is energy per charge, with charge of dimension AT (IV). Work function has energy dimensions (I), and frequency is inverse time (II). Thus A–III, B–IV, C–I, D–II (A).",
+    1
+  ],
+  "nta26:695278436": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Use the qualitative resonance model intended here. In tropone (x), shifting the carbonyl pi pair to oxygen gives an aromatic six-pi-electron ring, favouring a strong single-bond contribution. In acetate (z) the two C–O bonds share the double bond equally. Acetone (y) has a localised carbonyl. Taking the aromatic contribution as dominant gives the keyed prediction $x>z>y$ (D). Resonance drawings alone do not establish measured lengths.",
+    1
+  ],
+  "nta26:695278440": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Me and $\\mathrm{CH_3}$ are the same group. The central carbon therefore has two identical substituents and is achiral. Its mirror image can be superimposed by exchanging the indistinguishable methyl positions. The molecules are identical (B).",
+    1
+  ],
+  "nta26:695278302": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Subtract consecutive sums to get $a_n=S_n-S_{n-1}=6n+2$. Hence $\\sum_{n=1}^{10}a_n^2=36(385)+24(55)+4(10)=15220$ (C).",
+    1
+  ],
+  "nta26:695278303": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The transpose equations give the last row $(3,1,1)$ and first row $(2,1,1)$. The other equations give last column $(1,3,1)^T$ and first column $(2,1,3)^T$. Calling the central entry $u$, expansion gives $3-u=1$, so $u=2$. Now $\\det(A+I)=3(6-3)-(2-9)+(1-9)=8$. Since $\\det A=1$, $\\det(A^2+A)=8$. The adjugate determinant in order three is its square, 64 (D).",
+    1
+  ],
+  "nta26:695278304": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For infinitely many solutions the coefficient determinant must vanish. The cross product of the first two rows is $(9t,t,-11)$. Dotting with the third gives $27t+t^3-11f(t)=0$. Hence $f'(t)=(27+3t^2)/11>0$ everywhere, so B.",
+    1
+  ],
+  "nta26:695278305": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Write each summand as $264[1/(n(n+1))-1/((n+1)(n+2))]$. Intermediate fractions cancel, leaving $264(1/2-1/132)=130$ (B).",
+    1
+  ],
+  "nta26:695278307": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Assume equally likely origins and a uniformly visible adjacent pair within each name. ANANTPUR has two AN pairs among seven, KANPUR one among five. By Bayes' rule the requested probability is $(2/7)/(2/7+1/5)=10/17$ (B).",
+    1
+  ],
+  "nta26:695278308": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Total frequency is 26 and the weighted sum is $40+42+18+20+24+90=234$, giving mean 9. The sum of absolute deviations with frequencies is $8(4)+6(2)+2(0)+2(1)+2(3)+6(6)=88$. Divide by 26 to get $44/13$ (C).",
+    1
+  ],
+  "nta26:695278309": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The focal distance $ae=4$ gives $a=5$ and $b^2=25-16=9$. At $x=3$, $\\alpha^2/9=1-9/25=16/25$, so $|\\alpha|=12/5$. Using base OS, the area is $4(12/5)/2=24/5$ (C).",
+    1
+  ],
+  "nta26:695278310": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Complete squares to obtain $(x-3)^2+(y-4)^2=4$ and $y=-(x+3)^2-4$. The vertex $(-3,-4)$ lies $\\sqrt{6^2+8^2}=10$ from the centre. Continue the line from vertex through centre by one radius to get the maximum $10+2=12$ (C).",
+    1
+  ],
+  "nta26:695278311": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In an equilateral triangle the orthocentre is the centroid. The sums of coordinates of P, Q, R are 8, 4 and 4 respectively. Averaging gives $\\alpha+\\beta=16/3$, so $9(\\alpha+\\beta)=48$ (D).",
+    1
+  ],
+  "nta26:695278312": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Put $t=\\cos x$. Then $p=12t-3t^2$ increases on $[-1,1]$ since $12-6t>0$. Every value from $-15$ through 9 occurs. The 25 integers in this interval sum to $25(-15+9)/2=-75$ (C).",
+    1
+  ],
+  "nta26:695278313": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "From $(2,5,2)$ to P the displacement is $(3,1,5)$ of squared length 35. Its dot product with the direction $(2,3,4)$ is 29 and the direction has squared length 29. Removing the parallel component leaves $35-29^2/29=6$ (C).",
+    1
+  ],
+  "nta26:695278314": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The cross-product equation makes $\\vec r-\\vec b$ parallel to $\\vec a$. As $\\vec r$ is perpendicular to $\\vec a$, subtract the projection of $\\vec b$ along $\\vec a$. Thus $|3\\vec r|^2=9(5-(-1)^2/9)=44$ (A).",
+    1
+  ],
+  "nta26:695278315": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Equality of the z coordinates gives $a\\mu=0$, hence $\\mu=0$. The point must be $(4,0,-1)$. Matching the other coordinates gives $\\lambda=1$ and $a=3$, so this point is attained. Its squared distance is $16+1=17$ (C).",
+    1
+  ],
+  "nta26:695278316": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "As printed, all $x<-1$ admit $1\\le y\\le x^2$, so the entire region has infinite area. Choice B refers to the bounded positive component. There $x^2=27/x$ at $x=3$ and the upper curve reaches 1 at 27. Its area is $\\int_1^3(x^2-1)\\,dx+\\int_3^{27}(27/x-1)\\,dx=20/3+54\\ln3-24=54\\ln3-52/3$.",
+    1
+  ],
+  "nta26:695278317": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Let $b=a+1\\ne0$. Using $\\cos t=1-t^2/2+O(t^4)$, the numerator has leading term $(3b^2+2)x^2/2$ and the denominator $b^2x^2$. Equating the limit to 2 gives $b^2=2$. Thus the product of $-1\\pm\\sqrt2$ is $-1$ (C).",
+    1
+  ],
+  "nta26:695278318": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Substitute $x=2t$ to get $\\frac12\\int_0^\\infty(\\ln2+\\ln t)/(1+t^2)\\,dt$. The integral with $\\ln t$ changes sign under $t=1/u$, so it vanishes. The other integral gives $(\\ln2/2)[\\tan^{-1}t]_0^\\infty=\\pi\\ln2/4$ (B).",
+    1
+  ],
+  "nta26:695278319": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Setting $x=y=0$ gives $f(0)=0$. Differentiate in x to obtain $f'((x+y)/3)=f'(x)$. Choosing $y=-x$ yields $f'(x)=3$, so $f(x)=3x$. Now $g'=3e^x(1+x)$ changes from negative to positive at $-1$. The minimum is $3-3/e$ (B).",
+    1
+  ],
+  "nta26:695278320": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Put $t=\\tan x$. Since $\\csc^2 x=1+1/t^2$, the transformed integrand is $(3-1/t^2)(1+t^2)=2+3t^2-1/t^2$. Hence $[2t+t^3+1/t]_{1/\\sqrt3}^{\\sqrt3}=32/(3\\sqrt3)$ (C).",
+    1
+  ],
+  "nta26:695278321": [
+    {
+      "kind": "number",
+      "value": 72
+    },
+    "The ordered pair $(f(2),f(3))$ can be $(1,4),(4,1),(2,3),(3,2)$. Each excludes just one value from the four possible images $3,4,5,6$ of 1. Assign the remaining three images bijectively in $3!$ ways. Total $4\\cdot3\\cdot3!=72$.",
+    1
+  ],
+  "nta26:695278322": [
+    {
+      "kind": "number",
+      "value": 126
+    },
+    "A must win the final game. With $k$ wins for B, the preceding $4+k$ games contain exactly four wins for A. Sum over $k=0$ to 4 to obtain $\\sum\\binom{4+k}{4}=1+5+15+35+70=126$.",
+    1
+  ],
+  "nta26:695278323": [
+    {
+      "kind": "number",
+      "value": 21
+    },
+    "Choosing $-x^4$ exactly $r$ times gives exponent $7r-3n$. For nonzero coefficients at 7 and 14 the indices are consecutive, $r,r+1$. Cancellation needs $\\binom nr=\\binom n{r+1}$, so $n=2r+1$. Then $7r-3(2r+1)=7$ gives $r=10$, hence 21. This assumes both terms occur, since absent powers could both have zero coefficient.",
+    1
+  ],
+  "nta26:695278324": [
+    {
+      "kind": "number",
+      "value": 2048
+    },
+    "Each summand is $\\tan^{-1}(2^p)-\\tan^{-1}(2^{p-1})$ by the tangent difference formula, with the difference in the principal interval. The sum telescopes and the initial $\\pi/4$ cancels $\\tan^{-1}1$. Thus $\\tan\\alpha=2^{11}=2048$.",
+    1
+  ],
+  "nta26:695278326": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The standard ten-division vernier has least count $1/10$ mm. The seventh coincidence means a reading of $7(0.1)=0.7$ mm or 0.07 cm at closure. Its zero lies to the right, so the error is positive (C).",
+    1
+  ],
+  "nta26:695278327": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Since $LC$ has dimensions of time squared, $R/\\sqrt{LC}$ has resistance per time. Resistance is voltage per current, of dimensions $ML^2T^{-3}A^{-2}$. Dividing by time gives $ML^2T^{-4}A^{-2}$ (A).",
+    1
+  ],
+  "nta26:695278328": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "At depth $d$ the usual uniform-density model gives $g_d=g(1-d/R)$. At equal small height, $g_h\\simeq g(1-2d/R)$. The decrease as a percentage is approximately $100d/R=100(16/6400)=0.25$ (B).",
+    1
+  ],
+  "nta26:695278329": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Let the right pair descend with acceleration $a$. Taking both masses together gives $T_1=(4+6)(g-a)$. For the bottom mass alone, $T_2=6(g-a)$. Thus $T_1/T_2=10/6=5/3$ (A).",
+    1
+  ],
+  "nta26:695278330": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "A is the nearest choice. If A denotes the wedge acceleration and $s''$ the relative acceleration, projection along the incline gives $s''=6-0.8A$. Horizontal momentum balance gives $12A+1.6s''=24$. Thus $A=90/67$ and $s''=330/67$ in SI units, giving $t=\\sqrt{17.6/(330/67)}\\approx1.89$ s. The listed 2 s exactly would use $24/12$ as the wedge acceleration, which is actually the centre-of-mass acceleration.",
+    1
+  ],
+  "nta26:695278331": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Young's modulus is tensile stress divided by longitudinal strain within the elastic limit. Changing geometry changes the extension under a given load through $\\Delta L=FL/(AY)$, but the steel has the same modulus (C).",
+    1
+  ],
+  "nta26:695278332": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For constant molar heat capacities, $C_p-C_v=R$ gives $(\\gamma-1)C_v=R$. Substituting this into $\\Delta U=nC_v\\Delta T$ proves I. Equipartition gives $C_v=fR/2$, so II also holds. The relation to f alone does not prove the internal energy change. Both are true with the stated distinction (B).",
+    1
+  ],
+  "nta26:695278333": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The zeroth law establishes temperature and the first law introduces internal energy. Isothermal ideal-gas expansion has $\\Delta U=0$, hence heat supplied equals work done by the gas. Multiplication by an intensive variable preserves extensivity, while division by mass makes an extensive quantity specific and intensive. A, B and D hold (C).",
+    1
+  ],
+  "nta26:695278334": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Set the bottom and top nodes to 0 and 5 V. Let L and M be left and middle potentials. Then $I_1=M+10-L$. Kirchhoff's law gives $(2L-5)/4=I_1=(5-2M)/2$. Solving gives $L=7.5,M=0$ V. Hence $I_1=2.5$ A, $I_3=L/4=1.875$ A and $I_2=(5-L)/4+(5-M)/2=1.875$ A (A).",
+    1
+  ],
+  "nta26:695278335": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The electron has charge $-e$, so the negative field accelerates it along the initial velocity. Its momentum is $mv_0+2eE_0t$. Thus $\\lambda=h/(mv_0+2eE_0t)=4\\lambda_0/(1+2eE_0t/(mv_0))$ (C).",
+    1
+  ],
+  "nta26:695278336": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Since $r_n\\propto n^2$, the ratio fixes $n_i=2n_f$. Taking the intended levels 4 and 2 gives $1/\\lambda=R(1/4-1/16)=3R/16$, so $\\lambda\\approx486$ nm (C). The ratio alone leaves the absolute levels unspecified. A 2 to 1 transition has the same ratio and gives about 121.5 nm.",
+    1
+  ],
+  "nta26:695278337": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For fixed capacitance, $I_d=dQ/dt=C\\,dV/dt$. Thus $dV/dt=4/(6\\times10^{-6})\\approx0.67\\times10^6$ V/s, giving $\\alpha=0.67$ (B).",
+    1
+  ],
+  "nta26:695278338": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Each powered branch has emf 15 V and resistance 9 ohms. Three identical branches in parallel retain 15 V with equivalent resistance 3 ohms. The bottom branch is a 9 ohm load, so its current from A to B is $15/(3+9)=1.25$ A (B).",
+    1
+  ],
+  "nta26:695278339": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Fringe spacing is $\\lambda D/d$. In the medium, wavelength falls by a factor of 1.2 with the same geometry. Thus the new spacing is $2.4/1.2=2$ micrometres (B).",
+    1
+  ],
+  "nta26:695278340": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The refractive index is $c/v=3/2.12\\approx\\sqrt2$. At minimum deviation the two internal angles equal $60^\\circ/2=30^\\circ$. Thus $\\sin i=\\sqrt2\\sin30^\\circ$, giving $i\\approx45^\\circ$ and deviation $2i-60^\\circ\\approx30^\\circ$ (B).",
+    1
+  ],
+  "nta26:695278341": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Einstein's photoelectric equation gives $\\phi=hc/\\lambda-eV_s$. The photon energy is $6.00\\times10^{-19}$ J and the maximum kinetic energy is $0.32\\times10^{-19}$ J. Subtraction gives $\\alpha=5.68$ (C).",
+    1
+  ],
+  "nta26:695278342": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "A symmetric biconvex lens has two equal contributions to power. Replacing one curved face by a plane halves the power and doubles $f_o$. The usual microscope estimate $M\\approx(L/f_o)M_e$ then predicts twice the tube length (A). This estimate assumes the object can stay near the new focal plane. At strictly fixed object distance, a sharp real intermediate image is not guaranteed.",
+    1
+  ],
+  "nta26:695278343": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The breaking tensions are $12\\times10^8(8\\times10^{-7})=960$ N above and 480 N below. For added mass m, the upper condition is $10(m+40)\\le960$, so $m\\le56$. The lower condition is $10(m+10)\\le480$, so $m\\le38$. The smaller limit is 38 kg (B).",
+    1
+  ],
+  "nta26:695278344": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Write $X=1/(\\omega C)$. Reducing angular frequency to a quarter makes the reactance $4X$. Since impedance triples, $R^2+16X^2=9(R^2+X^2)$. Rearranging yields $R/X=\\sqrt{7/8}$ (C).",
+    1
+  ],
+  "nta26:695278345": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "LED 1 is fed by $A\\lor B$. LED 2 requires $A\\land C\\land(A\\lor B)$, which simplifies to $A\\land C$. With A and C both high, LED 1 is also high regardless of B. The listed input is $(1,0,1)$ (C).",
+    1
+  ],
+  "nta26:695278346": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Shear modulus satisfies $G=(F/A)/(\\Delta x/L)$. With $A=L^2$ and $L=0.05$ m, $\\Delta x=F/(GL)=10/(10^5\\cdot0.05)=0.002$ m or 2 mm.",
+    1
+  ],
+  "nta26:695278347": [
+    {
+      "kind": "number",
+      "value": 13
+    },
+    "In SI units the specified speed is 10 m/s. Starting from rest, $v^2=2gs$ gives $s=100/20=5$ m fallen. The height remaining above ground is $18-5=13$ m.",
+    1
+  ],
+  "nta26:695278348": [
+    {
+      "kind": "number",
+      "value": 349
+    },
+    "Consecutive crests at fixed time differ by $2\\pi$ in phase. Hence $0.018\\Delta x=2(3.14)$, giving $\\Delta x=348.89$ cm or 349 cm to the nearest integer.",
+    1
+  ],
+  "nta26:695278349": [
+    {
+      "kind": "number",
+      "value": 12
+    },
+    "Magnetic force $q\\vec v\\times\\vec B$ is perpendicular to the field. Therefore $\\vec a\\cdot\\vec B=4(3)-(x/2)(2)=0$, which gives $x=12$.",
+    1
+  ],
+  "nta26:695278350": [
+    {
+      "kind": "number",
+      "value": 6
+    },
+    "The identical parallel inductors share the current equally from zero initial current. If each carries i, the series inductor carries $2i$. With energy $LI^2/2$, the three energies are in ratio $4:1:1$. Thus the total is six times that of the second inductor.",
+    1
+  ],
+  "nta26:695278351": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "On strong heating, silver carbonate decomposes to oxide and carbon dioxide. The oxide further decomposes to silver and oxygen. Thus each mole of carbonate leaves two moles of silver. The residue weighs $2.76(216/276)=2.16$ g (B).",
+    1
+  ],
+  "nta26:695278352": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Use the Aufbau $n+l$ ordering. The sums for A through E are 5, 4, 7, 6 and 3 respectively. The magnetic quantum number does not split these levels in this model. Increasing order is E, B, A, D, C (D).",
+    1
+  ],
+  "nta26:695278353": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Electrons obey the position–momentum uncertainty relation. For the same atom the 3p orbital extends farther than 2p. Lithium has different nuclear charge and shielding from hydrogen, so their 2s energies differ. Chromium has the half-filled $3d^54s^1$ arrangement beyond argon. Thus A, B and D hold (B).",
+    1
+  ],
+  "nta26:695278354": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Take 100 g solution. Water contributes $90/18=5$ mol and urea contributes $10/60=1/6$ mol. The water mole fraction is $5/(5+1/6)=30/31=0.96774\\ldots$, nearest to D.",
+    1
+  ],
+  "nta26:695278355": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The molar solubility is $s=x/y$. Dissociation gives $[M^{2+}]=3s$ and $[A^{3-}]=2s$, so $K_{sp}=(3s)^3(2s)^2=108s^5$. Dividing $2s$ by this gives $y^4/(54x^4)$ (A).",
+    1
+  ],
+  "nta26:695278356": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Count millimoles of acid and base equivalents. A has 4 of base and 2.5 of acid, leaving excess base. B has 0.2 of each and is approximately neutral. C receives only 1 of base for 2 acid equivalents, leaving acidic bisulfate. Hence $\\mathrm{pH}_C<\\mathrm{pH}_B<\\mathrm{pH}_A$ (C).",
+    1
+  ],
+  "nta26:695278357": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "At constant temperature and volume let x be the pressure equivalent of A consumed. Total pressure is $(p_i-x)+x+x=p_i+x$, so the remaining A pressure is $2p_i-p_t$. First-order integration gives $k=t^{-1}\\ln[p_i/(2p_i-p_t)]$ (A).",
+    1
+  ],
+  "nta26:695278358": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Across period two electronegativity increases from N through O to F, so I holds. In $\\mathrm{OF_2}$ both fluorines are $-1$, requiring oxygen at $+2$. In $\\mathrm{Na_2O}$ both sodium atoms are $+1$, requiring oxygen at $-2$. Both statements are true (A).",
+    1
+  ],
+  "nta26:695278359": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The intermediate positive oxidation states of nitrogen tend to disproportionate in acid. Nitrogen forms multiple bonds through p–p overlap, and lone-pair repulsion weakens the short N–N single bond relative to P–P. Heavier group members are denser. One 2s and three 2p orbitals allow covalency four. Thus only A and E hold (D).",
+    1
+  ],
+  "nta26:695278360": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "In interstitial compounds, small atoms occupy holes in a metal lattice and hinder slip. The products are typically hard, high-melting and retain metallic conductivity. They can be nonstoichiometric. The description as very soft and ionic is the exception (B).",
+    1
+  ],
+  "nta26:695278361": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Carbon monoxide donates a carbon lone pair into an empty metal orbital to give a sigma bond. A filled metal d orbital can donate back into the empty CO $\\pi^*$ orbital. These interactions reinforce the metal–carbon bond and weaken the internal C–O bond. A, C and D hold (B).",
+    1
+  ],
+  "nta26:695278362": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In an octahedral field, the two orbitals pointing at ligands rise while three pointing between ligands fall. The splitting is $\\Delta_o$ and the weighted shifts sum to zero, giving $+0.6\\Delta_o$ and $-0.4\\Delta_o$. The field therefore lifts the free ion's d-orbital degeneracy. Both statements hold (A).",
+    1
+  ],
+  "nta26:695278363": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Alkyl groups donate electron density inductively, destabilising a negatively charged carbon as substitution increases. This gives methyl, primary, secondary, tertiary in decreasing stability. Allylic and benzylic anions delocalise the negative charge by resonance. I is true and II false (C).",
+    1
+  ],
+  "nta26:695278364": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In D, cleaving the substituted double bond gives $\\mathrm{CH_3CO(CH_2)_4COCH_3}$. An internal alpha carbon attacks the distant carbonyl to close a five-membered ring. Dehydration gives adjacent acetyl and methyl groups on its double bond. The haloform reaction converts acetyl to carboxylate with yellow iodoform. Acidification gives the drawn acid.",
+    1
+  ],
+  "nta26:695278365": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The primary propyl electrophile can rearrange by hydride shift to the more stable isopropyl electrophile, favouring isopropylbenzene. An alkyl substituent activates the ring, favouring further alkylation. Thus B and C are intended (choice B), with “inevitable” describing the usual tendency. Excess benzene can suppress multiple substitution.",
+    1
+  ],
+  "nta26:695278366": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In A, largely covalent AgCN favours attack through nitrogen on benzyl bromide to give $\\mathrm{C_6H_5CH_2NC}$. In B, benzylamine undergoes the carbylamine reaction with chloroform and base. C and D lack the benzylic methylene, and E with KCN favours nitrile formation. A and B only (choice A).",
+    1
+  ],
+  "nta26:695278367": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Pentan-1-ol loses water under acid-catalysed dehydration to give pent-1-ene. Concentrated sulfuric or phosphoric acid promotes elimination. With the diol, loss of two water molecules across C1–C2 and C3–C4 gives conjugated $\\mathrm{CH_2{=}CH{-}CH{=}CH_2}$. This is D.",
+    1
+  ],
+  "nta26:695278368": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Benzylamine is more basic because its lone pair is separated from the ring. Gabriel substitution cannot normally install amino directly on an aryl carbon. Hofmann rearrangement of phenylacetamide gives benzylamine, with nitrogen on the side chain. Diazotisation and warming of the last compound give a nitrophenol soluble in base. B and C are incorrect (C).",
+    1
+  ],
+  "nta26:695278369": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Ring closure creates a new stereocentre at C1, giving alpha and beta anomers. The alpha form has the lower melting point and rotation near $+112^\\circ$, the beta form near $+19^\\circ$. Crystallisation near 303 and 371 K gives alpha and beta respectively. A, B and E hold (D).",
+    1
+  ],
+  "nta26:695278370": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Potassium dichromate is a primary standard, but sodium dichromate absorbs moisture, making direct weighing unreliable. Phenolphthalein behaves as a weak acid indicator and gives its pink ion in alkaline solution. Both assertions are false (B).",
+    1
+  ],
+  "nta26:695278371": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Count bonds plus lone pairs on the central atom. Five electron domains correspond to the requested model. $\\mathrm{SF_4}$ has $4+1$, $\\mathrm{ClF_3}$ has $3+2$, and $\\mathrm{XeF_2}$ and $\\mathrm{ICl_2^-}$ each have $2+3$. The remaining species have four, six or seven domains. Count 4.",
+    1
+  ],
+  "nta26:695278372": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 41
+        },
+        {
+          "kind": "number",
+          "value": 42
+        }
+      ]
+    },
+    "Each mole of barium sulfate contains one mole of S. With the printed mass 231, the percentage is $100(0.6/0.2)(32/231)=41.56\\%$, rounding to 42. With the usual rounded molar mass 233, it becomes $41.20\\%$, rounding to 41. The key accepts these two integers separately.",
+    1
+  ],
+  "nta26:695278373": [
+    {
+      "kind": "number",
+      "value": 175
+    },
+    "Intramolecular hydrogen bonding makes ortho-nitrophenol steam volatile. Phenol has 16 g oxygen per 94 g, whereas mononitrophenol has 48 per 139 g. The difference in oxygen percentages is $100(48/139-16/94)\\approx17.51$. In tenths of a percentage point this rounds to 175.",
+    1
+  ],
+  "nta26:695278374": [
+    {
+      "kind": "number",
+      "value": 230
+    },
+    "The slope of $\\log_{10}K_p$ against $1/T$ is $(1.5-3.5)/(0.07-0.05)=-100$. The van 't Hoff equation gives this slope as $-\\Delta H^\\circ/(R\\ln10)$. Thus $|\\Delta H^\\circ/R|=100\\ln10\\approx230$ K.",
+    1
+  ],
+  "nta26:695278375": [
+    {
+      "kind": "number",
+      "value": 46
+    },
+    "One percent remains, so $kt=\\ln100$. From the half-life, $k=\\ln2/6.93$. Therefore $t=6.93\\log_{10}(100)/\\log_{10}2=6.93(2)/0.3010\\approx46$ minutes.",
+    1
+  ],
+  "nta26:691121453": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Sum inside the first column by linearity, since the other columns are fixed. Put $u=2k+1$ and $s=k(k+1)/2$. The new column is $(s,-2su/3,-3s^2)^T$ by the sums of powers. Expanding along it gives $3su[3k(k+2)+1-ku]-(2su/3)[3k(k+2)+1-15ku]-42s^2u$ after collecting cofactors. Equivalently, direct simplification of the determinant gives $7su/3$. Hence $k(k+1)(2k+1)=84$, attained at 3 (A).",
+    1
+  ],
+  "nta26:691121504": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Use products minus reactants. $\\Delta H^\\circ=2(42)-8-80=-4$ kJ/mol and $\\Delta S^\\circ=400-140-250=10$ J/(mol K). Thus $\\Delta G^\\circ=-4-600(0.010)=-10$ kJ/mol (B).",
+    1
+  ],
+  "nta26:6952782140": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Start with the sum of all cubes up to 15 and subtract twice the even cubes to reverse their signs. This gives $(15\\cdot16/2)^2-2(8)(7\\cdot8/2)^2=14400-12544=1856$ (B).",
+    1
+  ],
+  "nta26:6952782148": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Use the tangent addition formula. With $s=\\alpha+\\beta$ and $\\alpha\\beta=1/3$, it gives $(2-s)/(s-1/3)=1$. Thus $s=7/6$ and $6s=7$ (B).",
+    1
+  ],
+  "nta26:6952782149": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Half-angle identities give $2\\cos(\\theta/2)[\\cos(\\theta/2)-\\sqrt3\\sin(\\theta/2)]=0$. The solutions in the interval are $\\pm\\pi,\\pi/3,-5\\pi/3$. Their sum is $-4\\pi/3$ (B).",
+    1
+  ],
+  "nta26:6952782152": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Since $\\sin x=x-x^3/6+O(x^5)$, $\\sin^2x=x^2-x^4/3+O(x^6)$. The numerator starts with $x^4$ and the denominator with $x^4/3$, giving 3 (B).",
+    1
+  ],
+  "nta26:6952782153": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Pair x with $-x$. The two logistic factors add to one, so the integral is $32\\int_0^{\\pi/4}\\cos^4 x\\,dx$. Use $8\\cos^4x=3+4\\cos2x+\\cos4x$ to obtain $[12x+8\\sin2x+\\sin4x]_0^{\\pi/4}=3\\pi+8$ (B).",
+    1
+  ],
+  "nta26:6952782159": [
+    {
+      "kind": "number",
+      "value": 1279
+    },
+    "AM–GM gives the attained minimum $2\\sqrt{\\alpha\\beta}$ when $\\tan^4\\theta=\\beta/\\alpha$. The maximum of g is $\\alpha$ at $\\pi/2$. Equality implies $\\alpha=4\\beta$. Thus the GP starts at 2 with ratio $1/2$. Its sum is $4(1-2^{-10})=1023/256$, giving 1279.",
+    1
+  ],
+  "nta26:6952782185": [
+    {
+      "kind": "number",
+      "value": 600
+    },
+    "The listed 600 J (B) uses a constant applied pressure of $3\\times10^5$ Pa times a volume decrease of $2\\times10^{-3}$ cubic metres. A bulk modulus alone does not specify that applied pressure. For a reversible isothermal ideal gas with this initial modulus, $B_i=P_i$ and the work would instead be $P_iV_i\\ln3=900\\ln3$ J. The path assumption matters here.",
+    1
+  ],
+  "nta26:6952782196": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In a high-spin tetrahedral field, each e electron contributes $-0.6\\Delta_t$ and each $t_2$ electron $+0.4\\Delta_t$. Occupancies $(2,0),(2,2),(3,3),(4,4)$ give $-1.2,-0.4,-0.6,-0.8$ in these units. Thus A–III, B–IV, C–I, D–II (C).",
+    1
+  ],
+  "nta26:6952782202": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Hot copper dehydrates the tertiary alcohol to 2-methylpropene. Protonation forms the tert-butyl electrophile. For the ring substitution assumed by the key, COOH directs it meta, giving B. This prediction is conditional because COOH also strongly deactivates the ring and ordinary Friedel–Crafts alkylation is unfavourable. Direct addition to form an ester is a competing interpretation.",
+    1
+  ],
+  "nta26:6952782204": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Vitamin C deficiency impairs collagen formation and causes scurvy. B6 deficiency can cause convulsions through disturbed neurotransmitter synthesis. B2 deficiency causes cheilosis, and vitamin A deficiency causes xerophthalmia. Thus A–III, B–I, C–IV, D–II (C).",
+    1
+  ],
+  "nta26:6911211201": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Dividing both polynomials by $x$ shows $f(x)=f(1/x)$ for nonzero x, so 2 and $1/2$ have the same image. Both quadratics have positive leading coefficients and negative discriminants. Thus the quotient stays positive and misses zero. Neither property holds (D).",
+    1
+  ],
+  "nta26:6911211205": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Write $A=I+N$ with $N^3=0$. Thus $B=99N+\\binom{99}{2}N^2$. Only entry (3,1) of $N^2$ is nonzero, equal to 9. Therefore $b_{21}=b_{32}=297$ and $b_{31}=9(99+99\\cdot49)$. The ratio is $150-1=149$ (C).",
+    1
+  ],
+  "nta26:6911211208": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The sum is 56 and sum of squares is $7(16+8^2)=560$. Removing known values gives $\\alpha+\\beta=16$ and $\\alpha^2+\\beta^2=136$, so their product is 60. In order they are 6 and 10. The new roots 20 and 21 give $x^2-41x+420=0$ (B).",
+    1
+  ],
+  "nta26:6911211214": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The direction vectors $(1,2,-3)$ and $(2,4,-5)$ have cross product $(2,-1,0)$. Project the displacement $(6,-3,-3)$ between given points onto this normal. The distance is $|12+3|/\\sqrt5=3\\sqrt5$ (C).",
+    1
+  ],
+  "nta26:6911211220": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The term with numerator $x^3$ integrates to zero by odd symmetry. The rest simplifies to $(1+|x|)/(1+|x|)^2$. Doubling the positive half gives $2\\int_0^1 dx/(1+x)=2\\ln2$ (B).",
+    1
+  ],
+  "nta26:6911211222": [
+    {
+      "kind": "number",
+      "value": 30
+    },
+    "Factor $1-x^3=(1-x)[(1-x)^2+3x]$. Raising to the tenth power and matching terms gives $a_r=\\binom{10}r3^r$. Hence $9a_9/a_{10}=9(10)/3=30$.",
+    1
+  ],
+  "nta26:6911211269": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Prolonged HI reduction converts the straight six-carbon chain to hexane. Catalytic aromatisation gives benzene. Friedel–Crafts acylation with benzoyl chloride produces benzophenone. The two phenyl rings and one carbonyl give seven pi bonds, hence 14 electrons. Add four oxygen lone-pair electrons to obtain 18 (D).",
+    1
+  ],
+  "nta26:691121529": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Taking the transpose of the cofactor matrix and adding the given matrix gives B with rows $(16,3,-6),(-10,0,4),(8,0,\\alpha-2)$. Expansion down column two gives $30\\alpha+36=66$, hence $\\alpha=1$. Now $\\det A=15\\alpha+6=21$, so $\\det(\\operatorname{adj} A)=21^2=441$ (C).",
+    1
+  ],
+  "nta26:691121533": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Integrate the even part $[(1+x)^{12}+(1-x)^{12}]/2$ from 0 to 2. This gives $(3^{13}+1)/26$. The displayed series inside parentheses omits the constant term's integral 2. Thus the left side is $3^{13}+1-52=3^{13}-51$, giving C.",
+    1
+  ],
+  "nta26:691121539": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Rearranging gives $\\vec b\\times(3\\vec c-2\\vec a)=0$, so $\\vec c=2\\vec a/3+t\\vec b$. Dotting with $\\vec a$ gives $15=52/3+35t$, hence $t=-1/15$. The required dot product is $(2/3)(-6)-15/15=-5$ (B).",
+    1
+  ],
+  "nta26:691121541": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Factor $x^4+x^2+1=(x^2+x+1)(x^2-x+1)$. Cancellation leaves $\\sqrt x/\\sqrt{1+x^3}$. With $u=x^{3/2}$ the integral becomes $\\frac23\\int_0^{2\\sqrt2}du/\\sqrt{1+u^2}=\\frac23\\ln(2\\sqrt2+3)$ (C).",
+    1
+  ],
+  "nta26:691121544": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Set $h=x-\\pi/2$. The right limit is $b\\lim(1-\\cos h)/(4h^2)=b/8$, hence $b=8/3$ and the upper limit is 2. The quadratic changes sign at 1. With $F(x)=x^3/3+x^2-3x$, the result is $F(2)-2F(1)=2/3+10/3=4$ (D).",
+    1
+  ],
+  "nta26:691121589": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The key counts three fully conjugated aromatic frameworks (C). Tropylium has six pi electrons, phenanthrene has fourteen, and the four-membered dication has two with two vacant p orbitals. The quinone is cross-conjugated and the last anion has a saturated interruption. The partially saturated fused structure still contains a local benzene ring. Counting every molecule containing an aromatic ring would give four.",
+    1
+  ],
+  "nta26:8606541129": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Since $x^3=1$ and $x\\ne1$, the sum $x^k+x^{-k}$ is 2 when 3 divides k and $-1$ otherwise. Among 1 through 25 there are eight multiples of 3. Taking fourth powers gives $8(16)+17=145$ (C).",
+    1
+  ],
+  "nta26:8606541145": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Put $h=x-1$. Taylor expansion gives $f(3+h)=18+2h^2+o(h^2)$. Taking the log of the indicated power yields $(18/h^2)\\ln(1+h^2/9+o(h^2))$, which tends to 2 (A).",
+    1
+  ],
+  "nta26:8606541142": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The denominator is even, so the odd numerator term contributes zero. With $u=x+\\pi/6$ on the positive half, the integral is $2\\pi\\int_{\\pi/6}^{\\pi/3}(1-\\sin u)^{-1}du$. Rationalising gives the primitive $\\tan u+\\sec u$. The difference is $(\\sqrt3+2)-\\sqrt3=2$, giving $4\\pi$ (D).",
+    1
+  ],
+  "nta26:8606541141": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Write $\\vec c=(x,y,z)$. The first two cross-product components give $z-y=4$ and $2x+z=7$. With $x+y+z=4$ these yield $(2,-1,3)$, also satisfying the third component. Thus $\\vec a+\\vec c=(1,1,5)$ with squared norm 27 (C).",
+    1
+  ],
+  "nta26:8606541127": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The quadratic $2x^2-3x+1$ has minimum $-1/8$ and is at most 1 precisely for $0\\le x\\le3/2$. On this interval the first argument has absolute numerator at most 5 and denominator at least $13/2$, so it adds no restriction. Thus $\\alpha+2\\beta=3$ (A).",
+    1
+  ],
+  "nta26:8606541140": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Antisymmetry gives $(\\vec c+\\vec d)\\times(2,3,4)=0$. Equal lengths imply $\\vec c+\\vec d=\\pm(2,3,4)$. The dot products are 4 and $-4$. A circle needs $K^2-5K+4=0$ and $K^2=3K-2$. The common root is 1 (C).",
+    1
+  ],
+  "nta26:8606541147": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "The fraction equals $2/(n+1)^2-1/n^2$. Therefore $b_n=a_n-2/n^2$ satisfies $b_{n+1}=b_n/2$ with $b_1=-1$. The sum is $-1/(1-1/2)=-2$, whose absolute value is 2.",
+    1
+  ],
+  "nta26:8606541152": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Force magnitude equals the absolute slope of potential energy. The slopes in magnitude for AB, BC, CD and DE are $1,3,0,1/2$. Thus $F_{BC}>F_{AB}>F_{DE}>F_{CD}$ (C).",
+    1
+  ],
+  "nta26:8606541195": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Lead(II) and chromate precipitate as $\\mathrm{PbCrO_4}$. In excess hydroxide amphoteric lead(II) forms $\\mathrm{[Pb(OH)_4]^{2-}}$ with two sodium counterions. Four acetates coordinate to lead in the last reaction, giving $\\mathrm{(NH_4)_2[Pb(CH_3COO)_4]}$. These are the species in D.",
+    1
+  ],
+  "nta26:8606541185": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Manganese in manganate is at $+6$. Two ions lose one electron each to reach $+7$, while one gains two to reach $+4$. Balancing gives $3\\mathrm{MnO_4^{2-}}+4\\mathrm{H^+}\\to2\\mathrm{MnO_4^-}+\\mathrm{MnO_2}+2\\mathrm{H_2O}$ (D).",
+    1
+  ],
+  "nta26:8606541191": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Hydrogen uptake shows two double bonds. Cleavage must preserve one six-membered ring and isolate a two-carbon fragment as oxalic acid. In B the two adjacent inner carbons of the conjugated diene stay joined after both double bonds cleave, while the outer carbons give adjacent COOH groups on the intact ring.",
+    1
+  ],
+  "nta26:8606541180": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Point E is below both endpoints, so equilibrium is a mixture approached from either side. B is above A by 5.40, making the forward endpoint difference positive. Going from A to E lowers G by 0.84, and B to E lowers it by $5.40+0.84=6.24$ kJ/mol. D and E (C) describe these total changes. The reaction Gibbs energy at equilibrium itself is zero.",
+    1
+  ],
+  "nta26:8606541196": [
+    {
+      "kind": "number",
+      "value": 20
+    },
+    "Nitration gives nitrobenzene and reduction gives aniline. Acetylation protects the amine as acetanilide. Nitration favours para over the crowded ortho sites. Hydrolysis and neutralisation give para-nitroaniline, $\\mathrm{C_6H_6N_2O_2}$. Nitrogen accounts for $100(28/138)=20.29\\%$, rounding to 20.",
+    1
+  ],
+  "nta26:860654827": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The largest argument occurs at the upper tangent from the origin to the circle of radius 3 centred at 5. The right triangle gives $|z|=4$, $\\cos\\theta=4/5$ and $\\sin\\theta=3/5$. Thus $5z=16+12i$ and the required expression is $34(4^2+12^2)/(4^2+16^2)=20$ (D).",
+    1
+  ],
+  "nta26:860654833": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The first inequality gives $4\\le x^2\\le16$, so $A=[-4,-2]\\cup[2,4]$. The second gives $B=(-\\infty,1)\\cup(3,\\infty)$. Removing A from B gives $(-\\infty,-4)\\cup(-2,1)\\cup(4,\\infty)$ (C).",
+    1
+  ],
+  "nta26:860654842": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write $a=f'(1), b=f''(2)$. Differentiating gives $f'(x)=3x^2+2ax+2b$ and $f''(x)=6x+2a$. Thus $a=3+2a+2b$ and $b=12+2a$, giving $a=-27/5$ and $b=6/5$. Therefore $f'(5)=75+10a+2b=117/5$ (D).",
+    1
+  ],
+  "nta26:860654845": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In the first quadrant the parabola encloses $\\int_0^2(4-x^2)\\,dx=16/3$ above the axis. The lower bound removes the triangle beneath $1-2x$ of base $1/2$ and height 1. This leaves $16/3-1/4=61/12$, giving $61+12=73$ (D).",
+    1
+  ],
+  "nta26:860654832": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Undo the powers of 2 in the denominators. The original sequence has ratio $2/\\sqrt2=\\sqrt2$. Thus $62=a_1[(\\sqrt2)^{10}-1]/(\\sqrt2-1)=31a_1/(\\sqrt2-1)$, yielding $a_1=2(\\sqrt2-1)$ (D).",
+    1
+  ],
+  "nta26:860654835": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Normalisation gives $14a+1+30b=30$. The condition is $E[X^2]=2$, so $8a-1+4(4a+1)+270b=60$. Solving gives $a=2$ and $b=1/30$. Thus $a/b=60$ (C).",
+    1
+  ],
+  "nta26:860654834": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Each multiple of 7 contributes one factor, with another from multiples of 49. Since $343>101$, the total exponent is $\\lfloor101/7\\rfloor+\\lfloor101/49\\rfloor=14+2=16$ (C).",
+    1
+  ],
+  "nta26:860654846": [
+    {
+      "kind": "number",
+      "value": 32
+    },
+    "For lower indices r and $r+1$, the two reciprocals are $(15-r)/(15\\binom{14}r)$ and $(r+1)/(15\\binom{14}r)$. Each factor therefore contributes $16/15$ above the corresponding reciprocal. The 13 factors give $\\alpha=16/15$ and $30\\alpha=32$.",
+    1
+  ],
+  "nta26:860654870": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In steady state no current flows through the capacitor branch, so the 2 ohm resistor drops no voltage. With the left rail positive only the lower ideal diode conducts. The loop current is $2.5/(1+4)=0.5$ A, giving 2 V across the rails. Thus $Q=5(2)=10$ microcoulombs (A).",
+    1
+  ],
+  "nta26:860654892": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Poisoned palladium reduces acyl chlorides by Rosenmund reduction. Stannous chloride and acid reduce nitriles in the Stephen reaction. Chromyl chloride oxidises a benzylic methyl group in the Etard reaction. CO and HCl with aluminium chloride formylate by Gattermann–Koch. Thus A–II, B–IV, C–I, D–III (B).",
+    1
+  ],
+  "nta26:860654893": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Nitro directs the first bromine meta. Reduction and neutralisation give 3-bromoaniline. Bromine water substitutes the three available positions 2, 4 and 6 directed by amino. Diazotisation followed by cuprous bromide replaces the amino group with another bromine. Total $1+3+1=5$ (B).",
+    1
+  ],
+  "nta26:444792158": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Summing probabilities gives $10k^2+9k=1$. Factoring as $(10k-1)(k+1)=0$ gives the admissible $k=0.1$. The event contains 4, 5 and 6, so its probability is $2k^2+2k+k^2+k=0.33$ (B).",
+    1
+  ],
+  "nta26:444792167": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "At $x=1$ the integral vanishes, so $f(1)=1$. Differentiation gives $6f=3f+3xf'+3x^2$, hence $(f/x)'=-1$. Integration with the initial value gives $f=2x-x^2$. Thus $f(2)-f(3)=0-(-3)=3$ (A).",
+    1
+  ],
+  "nta26:444792152": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The inverse sine requires $(3+2x)^2-(5-x)^2=(3x-2)(x+8)\\ge0$. The denominator pole at $-3/2$ is already excluded. The logarithm also requires $x<10$ and $x\\ne9$. Thus $6(-8+2/3+10+9)=70$ (C).",
+    1
+  ],
+  "nta26:444792164": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write P as $(1+2t,-1-3t,t)$. The distance condition gives $t=\\pm4$. The squared norm $2+10t+14t^2$ is smaller at $-4$, giving $(-7,11,-4)$. The new directions cross to $(-1,5,-3)$. Projecting $(2,-1,7)$ gives $28/\\sqrt{35}=4\\sqrt{7/5}$ (D).",
+    1
+  ],
+  "nta26:444792154": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The trace is 7 and determinant 1. Cayley–Hamilton gives $A^2-7A+I=0$, hence $A^{2023}(A^2-3A+I)=4A^{2024}$. Its determinant is $4^2(\\det A)^{2024}=16$ (B).",
+    1
+  ],
+  "nta26:444792162": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Both inverse tangents are strictly increasing and continuous. Their sum is zero at 0 and tends to $\\pi/2$ at the upper endpoint because the two positive arguments there are reciprocals. It therefore crosses $\\pi/6$ exactly once (A).",
+    1
+  ],
+  "nta26:444792170": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Split at $-1,0,1$. The floor values on successive intervals are $-2,-1,0,1$. The outer intervals each have length $\\pi/2-1$, the inner ones length 1. Thus the integral is $(\\pi/2-1)(1/2+1/5)+1/3+1/4=7(3\\pi-1)/60$ (C).",
+    1
+  ],
+  "nta26:444792156": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "With $u=1+x$, multiplying $\\sum_{k=1}^{100}ku^k$ by $u-1=x$ gives $100u^{101}-\\sum_{k=1}^{100}u^k$. Extract the coefficient of $x^{49}$ here. The hockey-stick identity gives $100\\binom{101}{49}-\\binom{101}{50}$ (A).",
+    1
+  ],
+  "nta26:444792171": [
+    {
+      "kind": "number",
+      "value": 49
+    },
+    "Let the first base be z. Since $\\alpha^2=\\beta,\\alpha\\beta=1$, the next two bases are $\\alpha z$ and $\\beta z$. Their twentieth powers together with the first sum to zero because $1+\\alpha^{20}+\\beta^{20}=0$. The final base is $14+7(-1)=7$. Hence $m^{10}=7^{20}$, giving positive $m=49$ (both signs solve the unrestricted equation).",
+    1
+  ],
+  "nta26:444792174": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The numerator is $\\cos60^\\circ\\cos36^\\circ$ by the sum and difference identity. The denominator is $\\sin30^\\circ\\sin18^\\circ$. The ratio becomes $(1+\\sqrt5)/(\\sqrt5-1)=(3+\\sqrt5)/2$, giving $3+1=4$.",
+    1
+  ],
+  "nta26:444792176": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Spring constant is force per length (II). Thermal conductivity is power per length per temperature (IV). Boltzmann's constant is energy per temperature (I). Reactance has resistance dimensions, power per current squared (III). The sequence gives A.",
+    1
+  ],
+  "nta26:444792218": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Hydrazine with strong base is Wolff–Kishner reduction. Ammoniacal silver is Tollens' reagent. Alkaline copper tartrate gives Fehling's test, and zinc amalgam in acid gives Clemmensen reduction. Thus A–III, B–I, C–IV, D–II (D).",
+    1
+  ],
+  "nta26:444792216": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Ionisation is slow when the bridgehead cannot approach planar geometry. The shorter bridge in II imposes a greater constraint than in I. III forms a tertiary cation stabilised by hyperconjugation. IV forms a trityl cation stabilised by resonance across three phenyl rings. Thus II, I, III, IV in increasing rate (C).",
+    1
+  ],
+  "nta26:444792208": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For a first-order reaction the initial rate per unit volume is $k[A]$. Runs 1 and 2 both start at 10 M despite the volume difference. Adding an equal volume of water halves the concentration in run 3 to 5 M. Thus run 3 is slower and runs 1 and 2 are equal (A).",
+    1
+  ],
+  "nta26:860654994": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The upper curves meet when $4x=8-4x^2$, giving $x=1$ on the allowed side. By symmetry the area is $4\\int_0^1\\sqrt x\\,dx+4\\int_1^{\\sqrt2}\\sqrt{2-x^2}\\,dx$. The first term gives $8/3$. Substituting $x=\\sqrt2\\sin t$ gives $\\pi-2$ for the second. Total $\\pi+2/3$ (C).",
+    1
+  ],
+  "nta26:860654981": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Multiply by the adjugate to obtain $(\\det A)X=(20,-10,10)^T$. Expanding the displayed adjugate gives determinant 100, equal to $(\\det A)^2$. Thus $|x+y+z|=|20-10+10|/10=2$ (D).",
+    1
+  ],
+  "nta26:860654980": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Zero is a solution. For $z=re^{it}\\ne0$, multiplying the equation by $e^{it}/r$ gives $4re^{3it}=-1$. Hence $r=1/4$ with three distinct arguments modulo $2\\pi$. Summing squared moduli gives $3/16$ (B).",
+    1
+  ],
+  "nta26:860654992": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The denominator begins with $x^2/2$. In the numerator the constant $1+c$ and linear coefficient $a-1-(c-2)$ must vanish. Thus $c=-1,a=-2$. The quadratic coefficient is $9/2-b^2-3/2=3-b^2$. For limit 2 this equals 1, so $b^2=2$. The sum is 7 (B).",
+    1
+  ],
+  "nta26:860654990": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Parameterise L by $(-1+2t,-1+3t,-3+6t)$. It meets the other line at $z=9$, hence $t=2$. A unit change in t travels $\\sqrt{4+9+36}=7$ along L. Thus the required points have $t=1,3$. Their coordinate sums are $11t-5$, giving $6+28=34$ (A).",
+    1
+  ],
+  "nta26:860654985": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Let the focal distances be u and v. Since $u+v=10$, the given expression is $100-3uv=37$, so $uv=21$ and $u^2+v^2=58$. The foci are at $(\\pm4,0)$. Expanding the squared distances gives $2(\\alpha^2+\\beta^2+16)=58$, hence 13 (B).",
+    1
+  ],
+  "nta26:860654996": [
+    {
+      "kind": "number",
+      "value": 9
+    },
+    "The AP gives $b=1/3$ and $a+c=2b$. The GP gives $ac=\\pm2b^2$. Since $ac\\le(a+c)^2/4=b^2$, take the negative sign. Thus $a^2+b^2+c^2=4b^2-2ac+b^2=9b^2=1$, giving 9 after multiplication.",
+    1
+  ],
+  "nta26:860654998": [
+    {
+      "kind": "number",
+      "value": 20
+    },
+    "Write $A=\\alpha+\\beta$ and $B=\\alpha-\\beta$. The angle bounds give $\\sin A=3\\sqrt{11}/10$ and $\\cos B=\\sqrt{55}/8$. Addition gives $\\sin2\\alpha=3(11\\sqrt5-1)/80$ and $\\cos2\\alpha=-\\sqrt{11}(9+\\sqrt5)/80$. Dividing gives $r=11,s=9$, hence 20.",
+    1
+  ],
+  "nta26:860654999": [
+    {
+      "kind": "number",
+      "value": 5
+    },
+    "The dot product is $-\\sqrt2(\\lambda-2)^2$, negative except at 2. The z-angle condition gives $0<\\lambda/\\sqrt{3+\\lambda^2}<\\sqrt3/2$. Squaring with positive $\\lambda$ yields $0<\\lambda<3$. Remove 2 to get $0+3+2=5$.",
+    1
+  ],
+  "nta26:8606541039": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The chain attached through oxygen is straight propyl. Include the carbonyl carbon as C1 of the acid chain and follow the longer branch to get seven carbons. Bromine is on C2 and methyl on C5. Thus propyl 2-bromo-5-methylheptanoate (A).",
+    1
+  ],
+  "nta26:8606541044": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "With R denoting cyclohexylmethyl, benzoylation gives $\\mathrm{PhCONHR}$. Lithium aluminium hydride reduces the amide carbonyl to a methylene, retaining the C–N bond. The product is $\\mathrm{PhCH_2NHR}$, the secondary amine in C.",
+    1
+  ],
+  "nta26:8606541043": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A adds methyl to tert-butyl aldehyde. C cleaves to tert-butyl methyl ketone and reduces it, while D directly reduces that ketone. All three give the requested alcohol. B has seven carbons and hydration retains the carbon count. E gives a ketone after enol tautomerisation. B and E fail (C).",
+    1
+  ],
+  "nta26:8606541361": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Put $u=\\cos\\theta$. The equation becomes $2\\sqrt3u^2+8u+2\\sqrt3=0$, giving $u=-\\sqrt3$ or $-1/\\sqrt3$. Only the latter is possible. On each of the five consecutive intervals of length $\\pi$ between multiples of $\\pi$ the cosine reaches this value exactly once, giving 5 (D).",
+    1
+  ],
+  "nta26:8606541363": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The shifted sines reduce up to signs to cosine and sine. Put $p=\\sin^2\\theta\\cos^2\\theta$. Then $f=4(1-2p)-2(1-3p)=2-2p$. Since $0\\le p\\le1/4$, the extrema are 2 and $3/2$. Thus $\\alpha+2\\beta=5$ (C).",
+    1
+  ],
+  "nta26:8606541367": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "At $-3/2$ the numerator must vanish, so $3-3a/4=0$ gives $a=4$. Cancellation gives $f(x)=(2x+1)/(2x-1)$ away from the exceptional points and $b=1/2$. To get output $7/5$ the input must be 3. Solving $f(x)=3$ gives $x=1$ (C).",
+    1
+  ],
+  "nta26:8606541355": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Put $u,v,w$ equal to the three cosines. The determinants in I are $1+2uvw-u^2-v^2-w^2$ and $2uvw$, giving a sum of squares of 1. In II subtract column two from column three to obtain $(-3,-3,0)^T$. Expansion then gives $24x-12$, so $p^2=4q^2$. Both statements are false (C).",
+    1
+  ],
+  "nta26:8606541369": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Reflect x to $\\pi/4-x$, which swaps the bounds and changes $\\tan2x$ to its reciprocal. The paired integrands add to 1. Hence twice the integral is the interval length $4\\pi/24$, giving $\\pi/12$ (C).",
+    1
+  ],
+  "nta26:8606541368": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Put $u=\\sqrt{(1+x)/(1-x)}$. Logarithmic differentiation gives $u'/u=1/(1-x^2)$, so $(e^xu)'$ equals the integrand. The initial condition gives $f=e^xu-1$, hence $f(1/2)=\\sqrt{3e}-1$ (B).",
+    1
+  ],
+  "nta26:8606541365": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Direct calculation gives $\\vec c=(-1,-1,0)$ and $\\vec d=(-2,2,-2)$. Since $\\vec a-\\vec b=(-2,2,5)$, the dot product is $4+4-10=-2$ (C).",
+    1
+  ],
+  "nta26:8606541354": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "S is an annulus centred at $(3/2,3/2)$ of radii $3/2,7/2$. The expression measures distance to $(-5/2,-3/2)$, which is $\\sqrt{4^2+3^2}=5$ from the centre. The nearest outer point is $5-7/2=3/2$ away (B).",
+    1
+  ],
+  "nta26:8606541357": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Use $\\binom{100}r/(r+1)=\\binom{101}{r+1}/101$. The new indices 51 through 101 give precisely half the binomial sum by symmetry of the odd row. Thus the answer is $2^{101}/(2\\cdot101)=2^{100}/101$ (D).",
+    1
+  ],
+  "nta26:8606541379": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Set $m=M/4$. Each cylinder cut across its midpoint contributes $m(3R^2+L^2)/12$. Each parallel cylinder contributes $mR^2/2+m(L/2)^2$ by the parallel-axis theorem. Adding two of each gives $3MR^2/8+ML^2/6$ (C).",
+    1
+  ],
+  "nta26:8606541388": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Induced emf from changing magnetic flux is Faraday's law. The displacement current term identifies Ampère–Maxwell. Electric flux in terms of enclosed charge gives Gauss's law. Magnetic circulation with conduction current alone is Ampère's circuital law. Hence A–II, B–III, C–IV, D–I (D).",
+    1
+  ],
+  "nta26:8606541418": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Work backwards from cyclohexyl isocyanide. The carbylamine reaction needs cyclohexylamine, formed by Hofmann rearrangement of cyclohexanecarboxamide with loss of its carbonyl carbon. Ammonia and heating convert cyclohexanecarboxylic acid to this amide, so P is D.",
+    1
+  ],
+  "nta26:8606541420": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "A and D have free anomeric hydroxyl groups, allowing ring opening to a reducing form. In B and C anomeric methoxy groups lock the acetals. They cannot open to free carbonyl compounds under the test conditions and give no silver mirror (B).",
+    1
+  ],
+  "nta26:444792459": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The class midpoints are 6, 10, 14 and 18. Hence $\\mu=(200+10\\lambda)/(14+\\lambda)$ and $E[X^2]=(3160+100\\lambda)/(14+\\lambda)$. Setting $E[X^2]-\\mu^2=19$ gives $(\\lambda-6)(19\\lambda+86)=0$. Thus $\\lambda=6,\\mu=13$, giving 19 (C).",
+    1
+  ],
+  "nta26:444792469": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Factor the radicand as $(2x+1)(2x+3)$. Differentiating $u=\\sqrt{(2x+1)/(2x+3)}$ gives $2/[(2x+3)\\sqrt{(2x+1)(2x+3)}]$. Thus $I=3u/4+20$ by the initial condition. At $1/2$ this is $3\\sqrt2/8+20$, hence $3+8+20=31$ (D).",
+    1
+  ],
+  "nta26:444792468": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Substitute $\\cos^2\\theta=(1+\\cos2\\theta)/2$ and $\\sin^2\\theta=(1-\\cos2\\theta)/2$. The expression becomes $4-\\cos2\\theta-3\\sin2\\theta$. The oscillating part has amplitude $\\sqrt{1+9}$, so the minimum is $4-\\sqrt{10}$ (C).",
+    1
+  ],
+  "nta26:444792467": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Replace the trig product by $\\sin(2|x|)$. The numerator is $(a-2)|x|+x^2+O(|x|^3)$. After division by x the limiting values are opposite unless $a=2$. Both then tend to $b=0$, giving $a+b=2$ (D).",
+    1
+  ],
+  "nta26:444792466": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The cross-product relation makes $\\vec a$ parallel to $\\vec b-2\\vec c$. Since $\\vec b\\cdot\\vec c=4$, the difference has length $\\sqrt{16+16-16}=4$. Thus $|\\vec a\\cdot\\vec c|=|4-2(4)|/4=1$ (D).",
+    1
+  ],
+  "nta26:444792465": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The cross product is $(-1,7,5)$. Hence $-\\lambda+7+5=11$ gives $\\lambda=1$. The projection length is $|\\vec b\\cdot\\vec c|/|\\vec c|=2/\\sqrt3$, so $9p^2=12$ (A).",
+    1
+  ],
+  "nta26:444792464": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Grouping the sine and cosine difference terms gives $\\cos(\\theta/2)-\\sin(\\theta/2)$. In quadrant II, $\\cos\\theta=-1/3$ from the given cotangent. Both half-angle functions are positive, giving $1/\\sqrt3-\\sqrt{2/3}=(1-\\sqrt2)/\\sqrt3$ (C).",
+    1
+  ],
+  "nta26:444792454": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Write $z=e^{i\\pi/6}$. Since $201=16(12)+9$, $z^{201}=e^{3\\pi i/2}=-i$. Hence $(z^{201}-i)^8=(-2i)^8=256$ (B).",
+    1
+  ],
+  "nta26:444792452": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The first condition gives $2\\le|x-3|\\le4$, hence six integers. In B the logarithm vanishes at 1 and 3, with 1 excluded. The polynomial contributes 4, with 2 excluded. Thus B has two elements. Of $2^6$ functions only the two constant ones fail to be onto, giving 62 (B).",
+    1
+  ],
+  "nta26:444792493": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "At the prism–film interface the critical angle is $\\sin^{-1}(1.5/\\sqrt3)=60^\\circ$. Thus $75^\\circ-r_1>60^\\circ$ requires $r_1<15^\\circ$. Snell's law gives $\\sin i<\\sqrt3\\sin15^\\circ$, a cutoff near $26.6^\\circ$ using exact angles (about $25^\\circ$ with the supplied approximations). B, C and D each satisfy the bound. A includes angles above the cutoff. The key accepts B, C or D individually.",
+    1
+  ],
+  "nta26:444792517": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Both benzylic chains oxidise to COOH. In the intended diamide route, ammonia gives phthalamide and two Hofmann rearrangements replace the amide groups by amino groups. For II, bromination occurs ortho to amino on both sides since para is occupied. Diazotisation and reduction replace amino by H, leaving 3,5-dibromotoluene. Both are intended true (D).",
+    1
+  ],
+  "nta26:444792514": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Zinc removes the adjacent bromines to give a double bond. Protonation can place the carbocation beside the methyl-bearing ring carbon. A hydride shift then places the charge on that tertiary carbon. It has seven adjacent C–H bonds for hyperconjugation versus six on the ethyl-bearing alternative. Bromide capture gives A.",
+    1
+  ],
+  "nta26:444792540": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The cross product $\\vec c=(2,-2,1)$ has length 3. Then $3|\\vec d|\\sin(\\pi/4)=3$ gives $|\\vec d|^2=2$. Squaring the distance gives $11=9+2-2\\vec a\\cdot\\vec d$, so the dot product is zero (D).",
+    1
+  ],
+  "nta26:444792535": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The first focal half-distance is 4, so $a=5,b=3$ and $l_1=2b^2/a=18/5$. Thus $l_2=2l_1^2/9=72/25$. With the same eccentricity, $l_2=2B(1-e^2)=18B/25$, giving $B=4$. The focal separation is $2Be=32/5$ (D).",
+    1
+  ],
+  "nta26:444792528": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Equal distances from $6i$ and $2i$ imply $z=x+4i$. Squaring the other condition gives $25[(x-8)^2+36]=9(x^2+36)$, or $x^2-25x+136=0$. The two roots 8 and 17 give $8^2+17^2+2(16)=385$ (B).",
+    1
+  ],
+  "nta26:444792544": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Let $u=(\\ln t)/2$. Half-angle identities make the integrand $\\tfrac12\\csc^2u-\\cot u$, the derivative of $-t\\cot u$. The given value fixes the constant to zero on this interval. Therefore $\\alpha=-\\cot(\\pi/8)=-(1+\\sqrt2)$ (C).",
+    1
+  ],
+  "nta26:444792532": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Multiply S by $26!$. The denominators give exactly the odd-index binomial coefficients of row 26. Their sum is $2^{25}$ by subtracting the expansions at 1 and $-1$ and halving. Thus $13S=13(2^{25})/26!=2^{24}/25!$, giving 49 (C).",
+    1
+  ],
+  "nta26:444792543": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Equality of the function values at 1 gives $-\\alpha+2\\beta=2\\alpha+3-\\beta$. Equality of slopes gives $4\\alpha+2\\beta=\\alpha+3$. Solving gives $\\alpha=3/17,\\beta=21/17$, so $34(\\alpha+\\beta)=48$ (A).",
+    1
+  ],
+  "nta26:444792542": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Put $u=\\tan x-x$. The first contribution $e^x(e^u-1)/u$ tends to 1. For the other quotient, differentiating numerator and denominator gives $(\\sec x-1)/(\\sec^2x-1)=1/(\\sec x+1)$, tending to $1/2$. Thus $f(0)=3/2$ (B).",
+    1
+  ],
+  "nta26:444792531": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "From $a_1-3(n-1)/4=a_1/4$ get $a_1=n-1$. Then $5n(n-1)/8=525/2$ gives $n=21$ and $a_1=20$. The seventeenth term is $20-12=8$, hence $S_{17}=17(20+8)/2=238$ (C).",
+    1
+  ],
+  "nta26:444792537": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Collect the difference-angle terms to obtain $\\sin(x/2)+\\cos(x/2)$. Quadrant III gives $\\cos x=-5/13$, and $x/2$ is in quadrant II. Thus the sum is $3/\\sqrt{13}-2/\\sqrt{13}=1/\\sqrt{13}$ (A).",
+    1
+  ],
+  "nta26:444792562": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The series impedance is $\\sqrt{60^2+(70-150)^2}=100$ ohms. The power factor is $R/Z=60/100=6/10$, hence $\\alpha=6$ (D).",
+    1
+  ],
+  "nta26:444792572": [
+    {
+      "kind": "number",
+      "value": 210
+    },
+    "While A slides on B, the friction magnitudes at A–B, B–C and the floor are $0.5(40)=20$, $0.5(100)=50$ and $0.5(180)=90$ N. B moves right at constant speed, so tension balances $20+50=70$ N. On C the tension and both contact frictions act right. Thus $F=70+50+90=210$ N.",
+    1
+  ],
+  "nta26:444792574": [
+    {
+      "kind": "number",
+      "value": 3730
+    },
+    "For a fixed amount of ideal gas in a rigid cylinder, $p/T$ is constant with $T$ in kelvin. The listed answer doubles the Celsius reading from 50 to 100, so $p_2=3230(373/323)=3730$ Pa. The wording is ambiguous. Doubling the absolute temperature instead would give 6460 Pa.",
+    1
+  ],
+  "nta26:444792591": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Look at the carbon bonded to chlorine. A vinylic carbon lies on the double bond (III), a benzylic carbon is next to the ring (IV), and an allylic carbon is next to a double bond (I). The saturated isopropyl chloride is II. Thus A–III, B–IV, C–II, D–I (B).",
+    1
+  ],
+  "nta26:444792588": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The benzyl anion delocalises charge onto the para carbon. The formyl group in IV lets that charge spread further onto oxygen. Bromine in I is net electron withdrawing here, while methyl and methoxy donate, the latter more strongly through resonance. Relative to unsubstituted II the order is IV > I > II > V > III (A).",
+    1
+  ],
+  "nta26:444792592": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Sodium displaces the phenolic hydrogen, giving sodium phenoxide and $H_2$. Benzoic acid protonates bicarbonate, forming carbonic acid which breaks down to water and $CO_2$. The two gas molar masses add to $2+44=46$ (A).",
+    1
+  ],
+  "nta26:444792577": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For reversible expansion integrate $-nRT\\,dV/V$ to get II. Free expansion has zero external pressure (I). At constant external pressure the work is minus pressure times volume change. The larger volume is labelled $V_f$ in the table, so expansion goes from $V_i$ to $V_f$ (III) and compression reverses that path (IV). A–II, B–I, C–III, D–IV (A).",
+    1
+  ],
+  "nta26:444792589": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Alkyl substitution stabilises the double bond through hyperconjugation. I has four alkyl substituents and III has three. Of the two disubstituted structures, trans II keeps the methyl groups farther apart than cis IV. Hence I > III > II > IV (B).",
+    1
+  ],
+  "nta26:444792585": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        }
+      ]
+    },
+    "In II, square planar $d^8$ nickel cyanide, tetrahedral $d^5$ manganese bromide and high-spin octahedral $d^6$ cobalt fluoride have 0, 5 and 4 unpaired electrons respectively. This gives 0, 5.9 and 4.9 BM using $\\sqrt{n(n+2)}$, so II is true. In I, three bidentate carbonates give octahedral Co(III). Low-spin $d^6$ would have zero moment (A). Treating carbonate as weak enough for high spin instead gives four unpaired electrons and 4.9 BM (C). The key accepts A or C separately.",
+    1
+  ],
+  "nta26:444792586": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In I, cobalt(III) fluoride is high-spin $d^6$, titanium(III) is $d^1$, vanadium(V) is $d^0$ and iron(III) cyanide is low-spin $d^5$. Their unpaired counts are 4, 1, 0, 1, so three species are paramagnetic. In II cyanide gives low-spin Fe(II) and Fe(III) with 0 and 1 unpaired, while water gives high-spin ions with 4 and 5. Both statements hold (D).",
+    1
+  ],
+  "nta26:444792607": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Since $40=2^3\\cdot5$, count both primes. In $60!$ the exponent of 5 is $12+2=14$ and that of 2 is $30+15+7+3+1=56$. The maximum is $\\min(14,\\lfloor56/3\\rfloor)=14$ (C).",
+    1
+  ],
+  "nta26:444792613": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "A displacement between the base points is $(1,-1,-3)$. The cross product of directions is $(0,-3\\alpha^2,3\\alpha)$. For $\\alpha\\ne0$ the absolute scalar triple product divided by the cross product magnitude is $|\\alpha-3|/\\sqrt{\\alpha^2+1}$. Equating this to $\\sqrt2$ gives $\\alpha^2+6\\alpha-7=0$. Both roots are nonzero and sum to $-6$ (B). At zero the parallel lines are $\\sqrt{10}$ apart.",
+    1
+  ],
+  "nta26:444792601": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Require $|(x-1)^2-3|\\ge1$. Hence $(x-1)^2\\ge4$ or $(x-1)^2\\le2$. The endpoints in order are $-1,1-\\sqrt2,1+\\sqrt2,3$, whose sum is 4 (C).",
+    1
+  ],
+  "nta26:444792602": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The sum of squares gives $m=9(10)(19)/6=285$. Put $t=15/x$ so applying the substitution twice returns $x$. Then $3f(x)+2f(t)=5x$ and $2f(x)+3f(t)=5t$. Eliminate $f(t)$ to get $f(x)=3x-30/x$. Thus $f(5)-f(2)=9-(-9)=18$ (A).",
+    1
+  ],
+  "nta26:444792616": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The expression inside the floor tends to $\\pi/2$, strictly between 1 and 2, so the left limit is $b^2\\sin(\\pi/2)=b^2$. On the right write the quotient as $(\\sin x/x)(1-\\cos x)/x^2$, tending to $1/2$. Continuity gives $a=b^2=1/2$ and $a^2+b^2=3/4$ (A).",
+    1
+  ],
+  "nta26:444792618": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Differentiate $x^9/(1+x^2+2x^9)$ to recover the integrand. The limit makes the additive constant zero, and at 1 the derivative is $16/16=1$. Expanding along the first row gives $\\det A=1-\\alpha^2$. For order 3 each adjugate squares the determinant, so $(1-\\alpha^2)^4=81$. Only $\\alpha^2=4$ is nonnegative (D).",
+    1
+  ],
+  "nta26:444792606": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Put $a=1/3$ and $b=4/7$. The bracket of degree $n$ contains every $a^ib^j$ with $i+j=n$ once. Multiply the two convergent geometric series and remove the constant term. The result is $1/[(1-a)(1-b)]-1=(3/2)(7/3)-1=5/2$ (D).",
+    1
+  ],
+  "nta26:444792620": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Differentiate numerator and denominator with respect to $t$ at $t=x$ to get $x^2y'-2xy=3$. Divide by $x^4$ to find $(y/x^2)'=3/x^4$. Thus $y=Cx^2-1/x$. Since $y(1)=2$, $C=3$, so $2y(2)=2(12-1/2)=23$ (A).",
+    1
+  ],
+  "nta26:444792637": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Start with C. To obtain A, change only C's upper right block to $k_1$, then reflect the entire capacitor horizontally to get A. Increasing the permittivity increases capacitance. Changing C's upper left block to $k_2$ and reflecting gives B and decreases capacitance. Thus $C_A>C_C>C_B$ (D).",
+    1
+  ],
+  "nta26:444792669": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The N-terminus and C-terminus are distinct, so order matters. Choose the first residue in 3 ways, the second in 2 and the last in 1. This gives $3!=6$ sequences (B).",
+    1
+  ],
+  "nta26:444792661": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "All have octahedral Co(III). Ligand field strength falls from cyanide to ammonia to water to fluoride. Replacing one ammonia by water puts IV between I and II. Since the absorbed wavelength varies inversely with the splitting, increasing wavelength gives III < I < IV < II < V (A).",
+    1
+  ],
+  "nta26:8606541668": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Set $t=x^{1/6}$. Then $dx=6t^5dt$ and the denominator is $t^3(t+2)$. Thus integrate $6[t-2+4/(t+2)]$ to get $3t^2-12t+24\\ln(t+2)+C$. The value at zero gives $C=-26$. At 1 the result is $-35+24\\ln3$, so $a+b=-11$ (A).",
+    1
+  ],
+  "nta26:8606541656": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The sum is $\\sum_{r=0}^{1000}(1+x)^{1000-r}x^r$. Multiplying by $(1+x)-x=1$ telescopes it to $(1+x)^{1001}-x^{1001}$. The two coefficients therefore add to $\\binom{1001}{499}+\\binom{1001}{500}=\\binom{1002}{500}$ by Pascal's identity (B).",
+    1
+  ],
+  "nta26:8606541669": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Divide by $x^2$ to obtain $(y/x)'=\\cot x$. Hence $y=x(C+\\ln\\sin x)$ and the initial condition gives $C=1$. The required combination is $\\pi(1-\\ln2)-2\\pi(1-\\tfrac12\\ln2)=-\\pi$ (D).",
+    1
+  ],
+  "nta26:8606541667": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Away from the endpoints and zero, the floor of cosine is 0. The floor of sine is $-1$ on the negative half and 0 on the positive half. Splitting at $-1,0,1$ gives integrand values 6, 12, 12, 16 in order. Isolated points do not affect the integral. Its value is $(6+16)(\\pi/2-1)+24=11\\pi+2$ (C).",
+    1
+  ],
+  "nta26:8606541665": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Project P onto the first line. Its parameter is $(2,2,0)\\cdot(1,2,1)/6=1$, so the foot is $(2,2,2)$ and reflection gives $Q=(1,2,3)$. From the base of the second line the displacement is $(-8,-7,-2)$. Subtracting its squared projection onto $(3,2,-2)$ gives squared distance $117-34^2/17=49$. The distance is 7 (B).",
+    1
+  ],
+  "nta26:8606541660": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The inclinations of BP and AQ are $\\alpha/2$ and $\\pi/2+\\beta/2=\\alpha/2+\\pi/4$ respectively, by the half-angle identities. Their intersection $(x,y)$ lies above the axis to the right of A. The angle subtended there by AB is $45^\\circ$. For the two vectors to A and B, the absolute cross product $4y$ thus equals the dot product $x^2+y^2-4$. Hence $x^2+y^2-4y-4=0$ (C).",
+    1
+  ],
+  "nta26:8606541655": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The first term is $2/3^{25}$. The remaining terms form a geometric series with first term $10/3^{25}$, ratio 6 and 25 terms. Adding gives $[2+10(6^{25}-1)/5]/3^{25}=2^{26}$ (D).",
+    1
+  ],
+  "nta26:8606541651": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "In quadrants I to IV the signs of sine and cosine are respectively $(+,+),(+,-),(-,-),(-,+)$. Tangent and cotangent both have the product sign. The sums are therefore $4,-2,0,-2$. Axes are excluded, so the distinct range values sum to $4-2+0=2$ (B).",
+    1
+  ],
+  "nta26:8606541674": [
+    {
+      "kind": "number",
+      "value": 170
+    },
+    "Write the point on the line as $P+t(3,-1,0)=(4+2\\mu,0,-1+3\\mu)$. The distance gives $|t|=13$. Hence $\\alpha=t$ and $2\\mu=39+3t$. For $t=13$, $\\beta=116$ is positive, so use $t=-13$. Then $\\mu=0$, $\\beta=-1$ and $\\alpha^2+\\beta^2=169+1=170$.",
+    1
+  ],
+  "nta26:8606541682": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Pressure is force per area (I). Dynamic viscosity is shear stress divided by velocity gradient, giving $ML^{-1}T^{-1}$ (IV). Surface tension is force per length (III), while total surface energy has dimensions of work (II). Thus A–IV, B–III, C–I, D–II (C).",
+    1
+  ],
+  "nta26:8606541714": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Controlled oxidation at the tertiary hydrogen of isobutane gives tert-butanol (C). With copper at the stated pressure and temperature, $2CH_4+O_2\\to2CH_3OH$ (D). In A the oxide catalyst favours methanal, B gives ethanoic acid and acidified permanganate in E cleaves the double bond to ethanoic acid. Thus C and D only (B).",
+    1
+  ],
+  "main:u0jxs6AIyc81iqYkTi5ac": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "An implication is false only when its premise is true and conclusion false. Here that requires $\\neg p$ true and $q$ false. Hence the negated implication is $\\neg p\\land\\neg q$ (B).",
+    1
+  ],
+  "main:1lduko4ka": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Sunlight splits $NO_2$ into an oxygen atom X and nitric oxide Y. The atom combines with molecular oxygen A in a collision with a third body to form ozone B. Thus X, Y, A and B are $[O],NO,O_2,O_3$ (A).",
+    1
+  ],
+  "main:ipjGSX6f0qTqN81aZasAz": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Methoxy favours para acylation, giving a side chain $-COCH_2CH_2COOH$ after work-up. The keyed D assumes a second, intramolecular acylation at the adjacent ring carbon to close a six-membered ring. Clemmensen reduction then converts both ketones to methylene groups, giving the methoxytetralin shown in D. Ring closure is essential here. If only the open-chain acid is formed, reduction alone does not establish that ring.",
+    1
+  ],
+  "main:O6iqlXQI4VzUBBe6yQ1klus9fsh": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Zn/HCl reduces the ketone carbonyl to $CH_2$ without removing a carbon. This gives 3-ethylhexane. At high temperature on chromia, the six-carbon chain cyclises and loses hydrogen to form an aromatic ring. The remaining ethyl branch gives ethylbenzene (A).",
+    1
+  ],
+  "main:kVSPeXxIAApR5Q2Lqa1kltbfgba": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Neutral aniline directs nitration ortho and para, with the less crowded para position favoured. In the strong acid mixture some substrate reacts as the meta-directing anilinium ion, so B is also formed. The usual direct nitration distribution at 288 K has slightly more para than meta product. The major product is labelled (A) in the diagram, which is choice C.",
+    1
+  ],
+  "main:iUkWqMAH0xTL4z6Kp81kltba0ui": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Protonating the terminal carbon of the alkene gives the more substituted intermediate $CH_3CH(NO_2)CH^+CH_3$. Benzene attacks that centre and loses a proton to restore aromaticity. The resulting $PhCH(CH_3)CH(NO_2)CH_3$ matches A.",
+    1
+  ],
+  "main:1lh27c4zz": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Orlon is an acrylic fibre. Addition across the double bond of acrylonitrile $CH_2=CHCN$ leaves a nitrile group on alternate backbone carbons. The repeat unit $-CH_2-CH(CN)-$ identifies polyacrylonitrile (B).",
+    1
+  ],
+  "main:Y0WyzhyoqvkDIBRvDO7k9k2k5h6vlx7": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "In the penicillin nucleus, the carbon bearing the carboxyl group, the carbon shared by the two rings and the carbon bearing the acylamino group each have four distinct substituents. The carbon with two methyl groups is achiral. This gives 3 centres for the usual penicillin G structure.",
+    1
+  ],
+  "main:uPVTXW6JTEgHxcDHEH1klusa7ul": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In the crossed Cannizzaro reaction formaldehyde is oxidised and the aromatic aldehyde becomes $ArCH_2OH$. NaH followed by ethyl bromide forms $ArCH_2OEt$. Hot excess HI cleaves the aryl methyl ether to phenol and converts the benzyl ether to benzyl iodide. The product is $p$-hydroxybenzyl iodide (D).",
+    1
+  ],
+  "main:LvJgYMAUKkGOF5zBiD3rsa0w2w9jx8xqv63": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Reinsert a double bond between the two backbone carbons in the repeating unit $-CH_2-C(CH_3)_2-$. This gives $CH_2=C(CH_3)_2$, isobutylene. The addition polymer is polyisobutylene (C).",
+    1
+  ],
+  "main:29xueOjJdeXKlYk2qC1klru99e6": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Brominate first with $Br_2/Fe$ while the nitro group directs substitution meta. Reduce $NO_2$ to $NH_2$ with Sn/HCl. Cold $NaNO_2/HCl$ gives the diazonium salt, and CuBr/HBr replaces that group by Br in the Sandmeyer reaction. This is the intended sequence C, whose first reagent appears misprinted.",
+    1
+  ],
+  "main:1l6nx1uxw": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "A is flexible polychloroprene (elastomer III). B is nylon-6,6 with interchain hydrogen bonding (fibre II). C is PVC, which softens on heating (thermoplastic IV). D represents the phenol–formaldehyde resin that crosslinks on curing (thermoset I). Hence A–III, B–II, C–IV, D–I (B).",
+    1
+  ],
+  "main:1l6rlwimr": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "Sulfurous and sulfuric acids have only S–O connections to oxygen. Disulfuric acid has an S–O–S bridge. Only peroxodisulfuric acid $H_2S_2O_8$ contains the bridge $-S-O-O-S-$, so the count is 1.",
+    1
+  ],
+  "main:ZwyvPwEQPk1tyvs63T1kls8zk0d": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The strongly withdrawing nitro group disfavours positive charge at the nearer alkene carbon. HCl therefore gives the chloride on the side closer to the methoxy group. In dry acetone iodide replaces that chloride as NaCl precipitates. The methoxy group stays in place, giving pair A.",
+    1
+  ],
+  "main:dMSAl9UY4rzBS43UQT1kludmcsw": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Sodium amide eliminates HBr from $CH_3CH=CHBr$ to form propyne. Three propyne molecules can cyclotrimerise in the hot tube. The three methyl groups in the symmetric product occupy alternate ring positions, giving 1,3,5-trimethylbenzene (A).",
+    1
+  ],
+  "main:FZp6IAeQMHnGO3LU7gCrN": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The midpoint is $(0,2,5)$ and the segment direction $(6,10,2)$ gives normal $(3,5,1)$. The required plane is $3x+5y+z=15$. The four left sides are 14, 9, 15 and 14 respectively, so only $(4,1,-2)$ lies on it (C).",
+    1
+  ],
+  "main:fAKoq2g2nwk89EPqhM1klsb4m09": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Acidic hydrolysis retains the nitrile carbon and gives propanoic acid. Thionyl chloride converts it into propanoyl chloride. Hydrogen on poisoned palladium effects Rosenmund reduction, stopping at propanal $CH_3CH_2CHO$ (A).",
+    1
+  ],
+  "main:B8frC15krJkPnwFBdf7k9k2k5lkxwrs": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "PHBV is formed from 3-hydroxybutanoic and 3-hydroxypentanoic acids. In each, carbon 3 is bonded to H, OH, $CH_2COOH$ and a distinct alkyl group. It is stereogenic. The monomers of the other three polymers have no such centre (C).",
+    1
+  ],
+  "main:1l6ny5r8i": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "The Freundlich equation is $x/m=kP^{1/n}$. Taking logs gives $\\log(x/m)=\\log k+(1/n)\\log P$. Thus a straight line requires a log pressure axis. Graph (a) curves on those axes, and (b) and (c) are straight against pressure itself. Only (d) fits, so 3 fail.",
+    1
+  ],
+  "main:luz2v3zq": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Friedel–Crafts acylation opens succinic anhydride to give $PhCOCH_2CH_2COOH$. Clemmensen reduction turns only the ketone into methylene, giving $Ph(CH_2)_3COOH$. Concentrated sulfuric acid promotes intramolecular acylation at the ortho carbon. This closes a six-membered ring with the carbonyl next to benzene, giving 1-tetralone (A).",
+    1
+  ],
+  "main:1l6kq9u25": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Neoprene is polychloroprene (II). Teflon has the $-CF_2-CF_2-$ repeat unit from tetrafluoroethene (III). Acrilan is an acrylonitrile-based fibre (I), while natural rubber is cis-1,4-polyisoprene (IV). Thus A–II, B–III, C–I, D–IV (A).",
+    1
+  ],
+  "main:YUD8iIqGopDGAM9BpkbdN": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Chlorine adds across the terminal double bond to give $ArCH_2CH_2CHClCH_2Cl$. With $AlCl_3$ the terminal chloride can participate in intramolecular Friedel–Crafts alkylation. Closing the six-membered ring at the less hindered site para to methoxy leaves chlorine on the penultimate side-chain carbon. That structure is D.",
+    1
+  ],
+  "main:jaoe38c1lsd8qgsn": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Adding deuterium to the less substituted end leaves a tertiary carbocation on the methyl-bearing carbon. Chloride traps this centre. This fixes the positions of D and Cl, ruling out A and B. The key selects the opposite-face addition product D. A planar carbocation can also be attacked on the other face, so the Markovnikov rule alone does not establish an exclusive stereochemical outcome.",
+    1
+  ],
+  "main:1ktn0labb": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Dacron is polyethylene terephthalate. Cutting its ester links gives a two-carbon diol and a benzene ring with carboxyl groups at opposite positions. These are ethylene glycol and terephthalic acid (B).",
+    1
+  ],
+  "main:Dics8KboHjma5GXxTc7k9k2k5dzypss": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "Write the side chain as $ArCH(OH)CH(NHCOCHCl_2)CH_2OH$. The first two CH carbons each have four different substituents. The terminal $CH_2$ has two hydrogens and $CHCl_2$ has two chlorines, so neither counts. There are 2 chiral carbons.",
+    1
+  ],
+  "main:BINwkByPwnFMgGtH8Q1kluce9ld": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In the Solvay process $2NH_3+H_2O+CO_2$ gives ammonium carbonate, so A is water. Another $CO_2$ (B) and water convert carbonate into two bicarbonates. In brine, sparingly soluble sodium bicarbonate precipitates, making C $NaHCO_3$ (D).",
+    1
+  ],
+  "main:ifASjcJfTU5dfaRe": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Reading the missing separator between terms 3 and 4 as a plus, include $r=0$ since the difference there is zero. Symmetry of row 21 of Pascal's triangle gives $\\sum_{r=0}^{10}\\binom{21}{r}=2^{20}$. The full row 10 sums to $2^{10}$. Subtract to obtain $2^{20}-2^{10}$ (C).",
+    1
+  ],
+  "main:Flxhl1DSbx9y3bhh4A1kmj8jtn5": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Hot alkali disproportionates white phosphorus according to $P_4+3OH^-+3H_2O\\to PH_3+3H_2PO_2^-$. The reducing salt A is hypophosphite. Excess silver ion oxidises P from $+1$ to $+5$, releasing four electrons per phosphorus. Each $Ag^+$ takes one, so one mole of hypophosphite gives 4 mol Ag.",
+    1
+  ],
+  "main:mBKFVALcCJ82lpPpc9jgy2xukg38qwbw": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Acidification of sulfite liberates $SO_2$, so Y is sulfur dioxide. Excess NaOH converts it back to $Na_2SO_3$ (X). Then $Na_2SO_3+SO_2+H_2O\\to2NaHSO_3$, so Z is sodium hydrogen sulfite (B).",
+    1
+  ],
+  "main:1l58k33jj": [
+    {
+      "kind": "number",
+      "value": 1
+    },
+    "The count depends on which atoms are included. Each terminal F has three lone pairs, so each tetrafluoride has at least twelve in the whole molecule. Only water has exactly two in total, giving the listed 1. If counting just central atoms, S, Xe, C and O have 1, 2, 0 and 2 respectively, which would give 2.",
+    1
+  ],
+  "main:2wKz6rJGqBZP9jufpP1kluc60hc": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "UV light splits $Br_2$ homolytically. Abstraction at the benzylic $CH_2$ gives a secondary radical stabilised by resonance with the ring. Reaction with $Br_2$ therefore gives $ArCHBrCH_3$ while the nitrile remains in place (A).",
+    1
+  ],
+  "main:KLIGyyeNa2wGDQBt": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Adding the two expansions cancels odd powers of the radical. The polynomial becomes $2[x^5+10x^3(x^3-1)+5x(x^3-1)^2]$. Its odd terms are $2[x^5-10x^3+5x^7+5x]$, whose coefficients sum to $2(1-10+5+5)=2$ (A).",
+    1
+  ],
+  "main:1l6dwvb9t": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In D, when $q$ is true the consequent $\\neg p\\lor q$ is true, and when $q$ is false the implication is automatically true. A and C fail for $p=q=$ false, and B fails for $p$ true and $q$ false. Only D is a tautology.",
+    1
+  ],
+  "main:H9iLe4hN4Na9MbnjaR1kltbsa7r": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Rhodium with CO and hydrogen causes hydroformylation. Adding H and CHO across the double bond introduces one extra carbon and saturates the chain. The linear product from but-1-ene is pentanal, $CH_3(CH_2)_3CHO$ (D).",
+    1
+  ],
+  "main:xiFczmWDIlWsJaI5R6eQf": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Phenelzine has an N–N hydrazine unit (R). Chloroxylenol has OH attached to a benzene ring (S). Uracil is a pyrimidine dione (P), whereas ranitidine contains a five-membered aromatic oxygen ring, furan (Q). Thus A–R, B–S, C–P, D–Q (A).",
+    1
+  ],
+  "main:1l6jlzhn2": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Phenol and formaldehyde yield novolac (II). Butadiene with styrene makes Buna-S (III). With glycol, the ortho diacid gives glyptal (I) while the para diacid gives Dacron (IV). Thus A–II, B–III, C–I, D–IV (B).",
+    1
+  ],
+  "main:fuctW6ydtkJWkjVJSe1kls809rh": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Copper at 573 K dehydrogenates ethanol to ethanal. Wacker oxidation of ethene and controlled DIBAL-H reduction of acetonitrile followed by hydrolysis also give ethanal. Acidified chromium trioxide oxidises the primary alcohol through to ethanoic acid, so B fails to give ethanal as the final product.",
+    1
+  ],
+  "main:luz2v3vu": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Acidic hydration of propene favours the secondary carbocation and hence propan-2-ol as product A. In hydroboration boron adds to the less substituted end. Oxidation replaces it by OH, giving propan-1-ol as product B. This pair is choice B.",
+    1
+  ],
+  "main:1ktial1be": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Phenol reacts with formaldehyde at an ortho or para position to form hydroxymethylphenols. Their condensation links aromatic rings through methylene bridges in novolac. The ortho intermediate is listed in C.",
+    1
+  ],
+  "main:lux1NO9EicUg4menyMp4W": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Molecular $N_2O_3$ has a weak N–N linkage between NO and $NO_2$ units. Dimerisation of $NO_2$ gives $O_2N-NO_2$, also with an N–N bond. Molecular $N_2O_5$ has the oxygen bridge $O_2N-O-NO_2$. Thus only the first two qualify (D).",
+    1
+  ],
+  "main:1krt51lq7": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Chloroprene is 2-chlorobuta-1,3-diene (ii). Polymerising it gives neoprene (iii). The nitrile group identifies acrylonitrile (iv), while the methyl-substituted diene is isoprene (i). Thus a–ii, b–iii, c–iv, d–i (B).",
+    1
+  ],
+  "main:nI1OEdaJt88amEXW4s3rsa0w2w9jwveow17": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "HI protonates both ether oxygens. Iodide displaces methyl from the aryl methyl ether, leaving phenolic OH. In the other ether the electron-withdrawing cyano group destabilises positive charge at its neighbouring carbon, favouring cleavage on the isopropyl side. The retained cyanohydrin $ArCH(OH)CN$ with phenolic OH matches A.",
+    1
+  ],
+  "main:1ktie6y5g": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "For a fixed amount of ideal gas, $PV=nRT$. At constant temperature this product is a positive constant for every pressure. Plotting the product against pressure gives the horizontal line A.",
+    1
+  ],
+  "main:E36Nb9UgyKdJvIbRBu1kltad830": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The two OH groups of ethylene glycol esterify with oxalic acid to form cyclic ethylene oxalate. At 210 °C this decomposes with loss of two molecules of $CO_2$, leaving $CH_2=CH_2$ (C).",
+    1
+  ],
+  "main:1l6mdmsag": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Terylene is PET. Its ester links join the $-OCH_2CH_2O-$ fragment from ethane-1,2-diol to the para-disubstituted aromatic fragment from benzene-1,4-dicarboxylic acid. This pair is C.",
+    1
+  ],
+  "main:qIJ9ZjI7F6Z8xGU4JTnIv": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Ring opening of caprolactam gives the nylon-6 repeat $-NH(CH_2)_5CO-$. The carbonyl carbon counts towards the six carbons, leaving five methylene groups per amide. This is C.",
+    1
+  ],
+  "main:1ks093wsl": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The centre is $(1,3)$ and radius 2. Its distance from P is $2\\sqrt2$, so each radius to a contact point makes $45^\\circ$ with the line to P. The chord AB subtends $90^\\circ$ and has length $2\\sqrt2$. The equal chord AD on the other side makes BD a diameter. Hence the angle at A is right and the area is $(2\\sqrt2)^2/2=4$ (C).",
+    1
+  ],
+  "main:Yrn6AmEckCM9wHxSTwOeB": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In hydrated copper sulfate four water molecules coordinate directly to copper through oxygen. The remaining water is held in the hydrogen-bonded crystal lattice. Hence $5-4=1$ water molecule is outside the direct coordination sphere (D).",
+    1
+  ],
+  "main:m6rp5ou4": [
+    {
+      "kind": "number",
+      "value": 8
+    },
+    "Complete hydrogenation using four equivalents of $H_2$ corresponds to four reducible pi bonds. The symmetric structure $CH_3-C\\equiv C-C\\equiv C-CH_3$ also makes all six hydrogens equivalent, explaining one monobromo derivative. Each triple bond contributes four pi electrons, giving 8.",
+    1
+  ],
+  "main:GY79PprET9C2uLQMjO1kltbqcng": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Maltose contains two D-glucose units joined by an $\\alpha(1\\to4)$ linkage. Check the glucose OH pattern at C2 and C3 (down then up), then inspect the free anomeric carbon on the right. For alpha its OH points down, opposite to $CH_2OH$. Only C meets both tests.",
+    1
+  ],
+  "main:t5YnLW26gxvHAuFtGWAUV": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In hot concentrated alkali chlorine disproportionates. Five Cl atoms gain one electron each while one loses five. Thus $3Cl_2+6OH^-\\to5Cl^-+ClO_3^-+3H_2O$. The products are chloride and chlorate (D).",
+    1
+  ],
+  "main:luz2v4ix": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Read the plotted horizontal axis as $\\sqrt C$ as indicated by its units. Curve A rises sharply on dilution because the degree of ionisation increases, indicating a weak electrolyte. B follows the nearly linear strong-electrolyte relation $\\Lambda_m=\\Lambda_m^0-K\\sqrt C$. Hence A weak, B strong (B).",
+    1
+  ],
+  "main:WwOKVgesqjKMVoM414iNi": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Light initiates radical chlorination at the benzylic position. Monochlorination converts $ArCH_3$ to $ArCH_2Cl$. Hot water hydrolyses this benzylic chloride, leaving the aryl chlorine intact. The product is para-chlorobenzyl alcohol (C).",
+    1
+  ],
+  "main:1ktn1krbn": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "$N_2O$ has the sequence N–N–O. Molecular $N_2O_3$ and $N_2O_4$ also contain direct nitrogen–nitrogen links. In $N_2O_5$ the groups are linked through oxygen as $O_2N-O-NO_2$, so D is the exception.",
+    1
+  ],
+  "main:0waZvheKJvBtoKmW521klus6eqw": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Diazonium replacement with cuprous chloride is Sandmeyer (ii), whereas copper and HCl indicate Gattermann (iv). Sodium in ether couples alkyl halides by Wurtz (i) and aryl halides by Fittig (iii). Thus a–ii, b–iv, c–i, d–iii (A).",
+    1
+  ],
+  "main:a4Ho9K9YLjgEdhgojkBGq": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The free amino group is more nucleophilic than the resonance-stabilised amide nitrogen. It replaces the acid chloride's Cl while triethylamine traps HCl. This gives $CH_2=C(Cl)CONHCH_2CONH_2$. Radical polymerisation opens only the alkene, retaining Cl and the whole amide side chain on the same backbone carbon (D).",
+    1
+  ],
+  "main:cp0XElnr3HAHyjDD": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write hydroxyapatite as $Ca_{10}(PO_4)_6(OH)_2$. Replacing the two hydroxide ions with two fluoride ions preserves charge and the phosphate framework. This gives fluorapatite $Ca_{10}(PO_4)_6F_2$, equivalently $3Ca_3(PO_4)_2\\cdot CaF_2$ (D).",
+    1
+  ],
+  "main:ahavE1fKEZurNYTQAk1kludosg5": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Cold bromine in carbon disulfide favours monobromination. Phenol directs ortho and para, with less crowding at para, so A is para-bromophenol. Chloroform with base followed by acidic work-up is the Reimer–Tiemann reaction, giving mainly ortho-hydroxybenzaldehyde as B. The pair is D.",
+    1
+  ],
+  "main:luz2v45v": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Number the structures left to right across the top and then the bottom. In 2 and 8 an enone provides a polar, conjugated carbonyl and adjacent alkyl C–H bonds provide hyperconjugation. In 5 and 6 nitro withdraws inductively and by resonance, while the benzylic CH permits hyperconjugation. Anisole lacks a directly attached alkyl carbon, and xylene lacks a separate mesomeric substituent. Thus 2, 5, 6 and 8 qualify, giving 4.",
+    1
+  ],
+  "main:19nbBbCnM7kQT1i5FF1kltbpb4s": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A primary amine reacts with chloroform and alcoholic base to form an isocyanide. The original phenyl–nitrogen bond survives, so the product from aniline is $C_6H_5-N\\equiv C$, phenyl isocyanide (D).",
+    1
+  ],
+  "main:5388TayMCc5WShfkatV3j": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The monomer is $HO(CH_2)_3COOH$. Each ester link consumes one alcohol OH and one carboxyl group with loss of water. The repeat therefore has three methylene groups and one ester group, $-CO(CH_2)_3O-$ (C).",
+    1
+  ],
+  "main:jaoe38c1lse8cgh2": [
+    {
+      "kind": "number",
+      "value": 0
+    },
+    "One equivalent of $PhMgBr$ is consumed by the acidic phenolic proton, forming benzene and magnesium phenoxide. No reagent remains for aldehyde addition. The newly formed benzene has 0 hydroxyl groups, the keyed count. Aqueous ammonium chloride also regenerates the starting hydroxybenzaldehyde, which has one OH. The diagram does not explicitly distinguish these two species.",
+    1
+  ],
+  "main:BzciDdZsWdfZIcjNREqmk": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In the conventional Lewis structures $H_2SO_3$ has one terminal S=O, $H_2SO_4$ has two, and $H_2S_2O_7$ has two on each sulfur. The bridging oxygen makes only single bonds. The decreasing counts are 4, 2, 1, hence C.",
+    1
+  ],
+  "main:SgnJviwV2f7T6LAsf77k9k2k5hlj4lr": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Disproportionation gives $P_4+3NaOH+3H_2O\\to PH_3+3NaH_2PO_2$. Acidification of the salt gives $H_3PO_2$, with structure $H_2P(=O)OH$. Only the O–H hydrogen is ionisable, so basicity is 1 (C).",
+    1
+  ],
+  "main:nAqEV97sVQGIs96r5S1kmlnce30": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The condensed acid forms according to $PCl_3+5H_3PO_3\\to3H_4P_2O_5+3HCl$. Its structure is $HO-P(H)(=O)-O-P(H)(=O)-OH$. Two hydrogens are bonded directly to phosphorus. Only the two terminal O–H groups supply ionisable hydrogen, giving 2 (C).",
+    1
+  ],
+  "main:OQLKCrFpifIF1WUlhA1klsblv1b": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A first reduces nitrobenzene to aniline. Both A and C then use nitrous acid to produce a diazonium salt, which couples mainly para to the amino group of aniline. B lacks the diazotisation step required to form the azo linkage. Thus B alone fails (D).",
+    1
+  ],
+  "main:ACONOwd5OqKGAiGvG0W6b": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A tetrahedron of four phosphorus atoms has six edges. In $P_4O_6$ each edge is bridged by one oxygen, giving a P–O–P unit with two bonds. This makes $6\\times2=12$ P–O bonds (C).",
+    1
+  ],
+  "main:1ktfrx2o4": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Histamine stimulates acid secretion by gastric parietal cells via H2 receptors. Its structural signature is an imidazole ring attached to $-CH_2CH_2NH_2$. This is the five-membered ring with two nitrogen atoms in B.",
+    1
+  ],
+  "main:1l6rm3jcv": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "Bithionol is a sulfide linking two dichlorophenol rings. The sulfur bridge joins the rings without removing any of their chlorine substituents, so the molecule contains $2\\times2=4$ chlorine atoms.",
+    1
+  ],
+  "main:1ks07sngu": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "If the premise is true, P is false and $P\\lor Q$ forces Q true. The implication therefore always holds. In D, $\\neg(P\\Rightarrow Q)=\\neg(\\neg P\\lor Q)=P\\land\\neg Q$, so its biconditional also always holds. Hence D.",
+    1
+  ],
+  "main:eYAroKHt6FfFsKStvJk5k": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Nitrous acid replaces the primary aliphatic amino group by OH with release of nitrogen. The hydroxy acid $HO(CH_2)_4COOH$ then self-condenses through ester bonds. Its repeat is $-O(CH_2)_4CO-$ (D).",
+    1
+  ],
+  "main:1l55nqtyq": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The trade name Tagamet refers to cimetidine. Identify the methyl-substituted imidazole ring, then follow the sulfur-containing chain to the cyanoguanidine group. These features occur together in C.",
+    1
+  ],
+  "main:1l6gqzemm": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Esterification joins a hydrophobic stearate chain to the water-attracting polyether chain of polyethylene glycol. The resulting ester has no charged head group. It is a non-ionic detergent (D).",
+    1
+  ],
+  "main:pWqCYqgfrOjOf1ZrX1dys": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In diborane each boron has two terminal hydrogen atoms, giving four ordinary two-centre bonds. The two remaining H atoms each bridge the borons in a three-centre bond sharing one electron pair. Thus the counts are 4 and 2 (D).",
+    1
+  ],
+  "main:TdNQKjXEIYCqvP9V": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In cold dilute alkali $Cl_2+2OH^-\\to Cl^-+ClO^-+H_2O$. The two chlorine atoms go from oxidation state zero to $-1$ and $+1$. Thus chloride and hypochlorite are produced (C).",
+    1
+  ],
+  "main:FrleKOpX9kV4yTWIC0jgy2xukfqcz1nw": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The consequent $p\\to(p\\lor q)$ always holds. If $p$ is true then the disjunction is true, and if $p$ is false the implication holds automatically. Any implication with this consequent is a tautology (A).",
+    1
+  ],
+  "main:QxnF8rPasnsorqAIPG1klus7k3h": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Base forms an enolate at a carbon next to one aldehyde. It attacks the other aldehyde intramolecularly. Counting the two shared aromatic carbons, the two carbons of the donor arm and all three of the acceptor arm gives a seven-membered ring. Heating dehydrates the aldol to the conjugated aldehyde in A.",
+    1
+  ],
+  "main:1lgvttobo": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Buna-S contains butadiene and styrene. The former gives the $-CH_2-CH=CH-CH_2-$ fragment by 1,4-addition. Styrene adds a saturated $-CH(Ph)-CH_2-$ fragment with a pendant phenyl group. Both appear in A.",
+    1
+  ],
+  "main:1krurl06m": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The OH groups remain directly attached to aromatic rings, identifying phenol units. The rings are joined by methylene bridges derived from formaldehyde. This linear phenol–formaldehyde resin is novolac (A).",
+    1
+  ],
+  "main:1l54zeapq": [
+    {
+      "kind": "number",
+      "value": 2
+    },
+    "The straight-chain alcohols are butan-1-ol and butan-2-ol. The branched isomers are 2-methylpropan-1-ol and 2-methylpropan-2-ol. Only butan-2-ol has a carbon attached to OH, H, methyl and ethyl. Its two enantiomers R and S give the count 2.",
+    1
+  ],
+  "main:1ktjxkhsx": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Sulfurous acid is $HO-S(=O)-OH$, with one double bond. Peroxodisulfuric acid has an O–O bridge and pyrosulfuric acid a single bridging oxygen. In each there are two terminal S=O groups per sulfur, hence four per molecule. The counts are 1, 4, 4 (D).",
+    1
+  ],
+  "main:1ldpopskj": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The chlorine monoxide radical combines with nitrogen dioxide to form chlorine nitrate $ClONO_2$ (X). Hydrolysis gives $ClONO_2+H_2O\\to HOCl+HNO_3$. Thus Y is hypochlorous acid and Z is nitric acid (C).",
+    1
+  ],
+  "main:tQ0sDDYFT8rORJK1E1jgy2xukfjcr8u3": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "At the CMC surfactants begin aggregating in the bulk as well as occupying the interface. Polar heads face water, with nonpolar tails directed into the micelle centre or out of the water at the surface. The diagram labelled (D) shows both orientations and is listed as choice C.",
+    1
+  ],
+  "main:jaoe38c1lscr2ute": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Excess ammonia can displace chloride at both primary ends of the chain. The resulting ammonium groups lose protons on treatment with NaOH, giving free $H_2N(CH_2)_4NH_2$. This double substitution gives butane-1,4-diamine (D).",
+    1
+  ],
+  "main:SWEwhQ3jZbQCEVRMtlh3A": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Apply De Morgan's law to obtain $[(p\\land\\neg q)\\lor(p\\land r)]\\land(\\neg q\\land r)$. The last factor forces both $\\neg q$ and $r$ true, so the bracket reduces to $p$. Rearranging gives $(p\\land r)\\land\\neg q$ (C).",
+    1
+  ],
+  "main:1l549runj": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Cimetidine and ranitidine both contain a thioether link. Saccharin contains a sulfonyl group. Histamine consists of an imidazole ring and an aminoethyl group, with formula $C_5H_9N_3$. It contains no sulfur (C).",
+    1
+  ],
+  "main:luz2v3lv": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The intended Wurtz coupling joins two cyclobutane rings at the more reactive C–Br sites, leaving one chlorine on each ring. Mg insertion followed by $D_2O$ replaces the two chlorines by D. In the other branch $CoF_2$ exchanges the chlorines for fluorines. Both products retain the two linked rings, giving B.",
+    1
+  ],
+  "main:1lgrl39go": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Mg insertion generates a carbon nucleophile at the former C–Br site. Intramolecular attack on its own carbonyl would close a strained three-membered ring. Intermolecular attack on a second molecule instead joins the chains. Aqueous work-up protonates the alkoxide, leaving a ketone on the donor and a bromide on the acceptor, as in D.",
+    1
+  ],
+  "main:RQXU1QZmaI8cAm09q9pZQ": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Complete squares to get centres $(1,1)$ and $(3,3)$ with both radii 2. Their separation is $2\\sqrt2$. The common chord is perpendicular to the line of centres at its midpoint, so half its length is $\\sqrt{4-2}=\\sqrt2$. The area is half the product of diagonals, $(2\\sqrt2)^2/2=4$ (A).",
+    1
+  ],
+  "main:fle61OqBeWId3MqtE91klrf9elk": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Protonation at the terminal carbon gives a secondary carbocation adjacent to a quaternary carbon. A 1,2-methyl shift transfers the positive charge to a tertiary carbon. Iodide then gives $(CH_3)_2C(I)CH(CH_3)_2$ (D).",
+    1
+  ],
+  "main:CCu7Lz2ZPgiZBrWE3984l": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Dilute acid hydrolyses the acetate ester to a phenol, leaving the aryl methyl ether intact. The two adjacent phenolic OH groups can now condense with oxalic acid to form $-O-CO-CO-O-$ links. The repeat retaining methoxy and using both neighbouring oxygens is D.",
+    1
+  ],
+  "main:2F94R80p9Cz2PzZEV11klrur6k1": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A stable cold arenediazonium salt requires a primary amino group directly on the ring. Aniline (C) satisfies this. Its diazonium ion couples with the electron-rich naphthoxide ion to give a conjugated, coloured azo compound.",
+    1
+  ],
+  "main:mdQud17aY3e3WX6XcB1klurfm78": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In the allene fragment the two outer carbons have three sigma bonds each and one pi bond, so each is $sp^2$. The central carbon has two sigma bonds and two perpendicular pi bonds, hence $sp$. The methyl carbon is $sp^3$. In order this gives $sp^2,sp,sp^2,sp^3$ (A).",
+    1
+  ],
+  "main:1l54yu147": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Ethylene glycol has two hydroxyl groups and terephthalic acid has two carboxyl groups. Their repeated condensation forms ester links along the Dacron backbone. Both statements are true and the monomer chemistry explains why Dacron is a polyester (A).",
+    1
+  ],
+  "main:1fM0uOKXgH77sdhdAcrUU": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Amphoteric alumina dissolves in concentrated alkali as soluble sodium tetrahydroxoaluminate, $Na[Al(OH)_4]$. Passing $CO_2$ lowers the alkalinity, precipitating hydrated alumina, $Al_2O_3\\cdot xH_2O$. This pair is C.",
+    1
+  ],
+  "main:1l549ceo4": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Identify the characteristic lines by wavelength. Lithium gives crimson at 670.8 nm, sodium yellow near 589.2 nm, rubidium a near-infrared line at 780 nm and caesium a blue line at 455.5 nm. Thus A–I, B–II, C–III, D–IV (A).",
+    1
+  ],
+  "main:O1CrpwejP1w9RrxfWoFIc": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Distribute OR over AND to obtain $(\\neg p\\lor p)\\land(\\neg p\\lor\\neg q)$. The first factor is always true, leaving $\\neg p\\lor\\neg q$. By the definition of implication this is $p\\to\\neg q$ (B).",
+    1
+  ],
+  "main:mVNWmmA8w3jSuVLJMb1klrens2x": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Caprolactam opens to form nylon-6 (iii). Chloroprene polymerises to neoprene (iv). Natural rubber is cis-1,4-polyisoprene (i), while acrylonitrile copolymerises with butadiene to give Buna-N (ii). Thus a–iii, b–iv, c–i, d–ii (B).",
+    1
+  ],
+  "main:ULfpKyttaXSSvkv1GS1klurzimr": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Thionyl chloride replaces both the primary benzylic alcohol OH and the secondary alcohol OH by chlorine. The phenolic C–O bond is on an aromatic carbon and resists this substitution. The product with phenolic OH retained and two aliphatic chlorides is C.",
+    1
+  ],
+  "main:hAUxfzeSOEKdF4vGZL7k9k2k5hizmsn": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "In B the premise $\\neg(p\\lor\\neg q)$ is $\\neg p\\land q$. Whenever it holds, $q$ is true, so the conclusion $p\\lor q$ must hold. Otherwise the implication is true by a false premise. A fails when both are false, and C and D fail when exactly the appropriate one is true (respectively $q$ alone and $p$ alone). Thus B.",
+    1
+  ],
+  "main:luz2v3rx": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "CO and HCl with dry $AlCl_3/CuCl$ indicate Gattermann–Koch formylation. Benzene undergoes electrophilic substitution, replacing a ring H by CHO. This gives benzaldehyde (A).",
+    1
+  ],
+  "main:aNkWGXORkOhBbtm2GPJ9x": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Identify the $-NH-CO-NH-$ portion as a urea residue. The $-CH_2-$ bridges form when methylol derivatives of urea condense. Their one-carbon source is formaldehyde (C).",
+    1
+  ],
+  "main:mmGUwBBHnUbWiqmGtM1kltac45k": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "First acylate benzene with acetyl chloride and $AlCl_3$. Clemmensen reduction gives ethylbenzene. The ethyl group directs bromination mainly para. Nitration then favours the equivalent positions ortho to the more activating ethyl group, giving 4-bromo-2-nitroethylbenzene (B).",
+    1
+  ],
+  "main:lGXfO6lCgykyXQyZzz3rsa0w2w9jx0w6xqr": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Washing soda is $Na_2CO_3\\cdot10H_2O$. It loses nine water molecules to form the monohydrate. Further heating removes the last water molecule, leaving white anhydrous sodium carbonate, also called soda ash (B).",
+    1
   ]
 }

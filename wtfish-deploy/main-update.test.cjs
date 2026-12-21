@@ -340,3 +340,31 @@ test('corrected option explanations follow the displayed order',()=>{
     for(const letter of Object.keys(q.options))assert.equal(isCorrectResponse(q,letter),letter===choice,id);
   }
 });
+
+test('every graded record has worked steps, a reference, or an explicit concern',()=>{
+  const concerns=require('./ui/lib/concerns.json');
+  const load=name=>JSON.parse(fs.readFileSync(path.join(dir,'worked',name+'.json')));
+  const coverage=load('coverage'),worked=load('index');
+  for(const [id,q] of questions){
+    if(api.exports.scoringKey(q))assert.ok(Number.isInteger(coverage[id])||Object.hasOwn(concerns,id),id);
+  }
+  for(const id of Object.keys(require('./worked/solutions.json')))assert.ok(Number.isInteger(worked[id]),id);
+  assert.ok(Object.keys(worked).length>=12942);
+});
+
+test('worked explanations preserve discrete alternatives in practice and CBT',()=>{
+  for(const [id,yes,no] of [
+    ['nta26:695278372',['41','42'],['40','41.5','43']],
+    ['nta26:444792493',['B','C','D'],['A','B,C,D']],
+    ['nta26:444792585',['A','C'],['B','D','A,C']],
+    ['advanced-2017-p2:14',['C','C,D'],['D','B,C']]
+  ]){
+    const q=questions.get(id);
+    assert.ok(require('./worked/solutions.json')[id]);
+    for(const value of [...yes,...no]){
+      const expected=yes.includes(value);
+      assert.equal(isCorrectResponse(q,value),expected,id+' '+value);
+      assert.equal(scorePaper([q],{0:{saved:value}}).total.correct,Number(expected),id+' '+value);
+    }
+  }
+});
