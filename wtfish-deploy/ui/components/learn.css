@@ -138,3 +138,68 @@ html[data-study-theme=dark] .solo .solo-result.wt-check[data-state=Correct]{back
 .advanced-score>b{font-size:26px}
 .advanced-score :is(summary,p){font-size:13px;margin:6px 0}
 .advanced-score summary{cursor:pointer;font-weight:600}
+
+/* Chapter detail, practice history and test analysis */
+.reef-bar{display:grid;align-items:center;gap:10px;grid-template-columns:minmax(0,1fr) minmax(38px,1fr) auto;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.reef-bar progress{width:100%;height:8px;accent-color:#199a8a}
+.reef-bar b{font-variant-numeric:tabular-nums}
+.reef-tasks,.reef-log,.reef-plots,.reef-compare{font-size:14px;margin-top:14px;min-width:0;overflow-wrap:anywhere}
+.reef-tasks summary,.reef-log summary,.reef-compare summary{cursor:pointer;font-weight:650;padding:10px 0}
+.reef-log[open]{flex-basis:100%}
+.reef-tasks,.reef-log[open],.reef-compare,.reef-plots{padding:10px 14px;border:1px solid var(--edge,#d3dfea);border-radius:14px}
+.reef-compare summary,.reef-plots h3{color:#164872}
+.reef-compare p,.reef-plots h3,.chapter-report p{margin:12px 0;line-height:1.5}
+.reef-plots h3{font-weight:700}
+.reef-plots svg,.reef-trends{width:100%;max-width:550px;margin:8px auto;display:block}
+.reef-plots circle,.reef-trends circle{cursor:pointer}
+.reef-plots text{fill:#354865}
+.reef-visits{display:flex;overflow:auto;gap:6px;padding-bottom:8px}
+.reef-visits button,.reef-compare button,.reef-toggle,.chapter-report button,.reef-compare input,.revision-flags select,.reef-plots select,.chapter-report select{
+ padding:8px 12px;border:1px solid #c7d6e3;background:#f2f7fd;color:#194579;border-radius:10px;min-height:40px;max-width:100%;min-width:0;font-weight:600;font-size:13px
+}
+.reef-compare input{width:92px}
+.reef-compare button{display:block;margin-top:10px}
+.reef-visits button[aria-pressed=true]{background:#11467d;color:#fff}
+.reef-theme{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+.chapter-report select,.chapter-report button{background:var(--lift);color:var(--tone);border-color:var(--edge);margin:12px 0 4px;display:block}
+.chapter-report a,.learn-filters p a,.learn-today a{color:var(--tone);text-decoration:underline}
+.chapter-report h3{font-weight:650}
+.learn-line label input[type=number]{max-width:98px}
+.learn-filters p{font-size:13px;line-height:1.5}
+.revision-flags select{margin-left:4px}
+@media (prefers-reduced-motion:no-preference){
+ .learn-block[open],.reef-log[open],.chapter-report[open],.reef-plots,.learn-block .badges,.solo .chapter-end{animation:reef-in .19s ease-out}
+ @keyframes reef-in{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+@media(max-width:540px){
+ .reef-tasks,.reef-log[open],.reef-compare,.reef-plots{padding:8px}
+ .reef-tasks input[type=date]{width:100%}
+ .reef-tasks label{min-width:0}
+ .chapter-report .reef-bar{grid-template-columns:auto 1fr auto}
+ .reef-bar{gap:5px}
+}
+main[data-exam=dark]{background:#08111d;color:#f1f6fb}
+main[data-exam=dark] :is(nav,section,aside.bg-white,aside>.bg-white){background:#101e2e;color:#e6f2fe;border-color:#31465d}
+main[data-exam=dark] :is(section,aside,nav) .border-slate-200{border-color:#324860}
+main[data-exam=dark] nav button[aria-pressed=false],main[data-exam=dark] article p.text-slate-600{color:#b9cbdf}
+main[data-exam=dark] nav button:hover{color:#12283b}
+main[data-exam=dark] article :is(.text-slate-900,.text-slate-800,.text-slate-700,legend){color:#e4effe}
+main[data-exam=dark] article :is(label,input:not([type=radio]):not([type=checkbox]),.match-table,.match-explanation){background:#f1f6fb;color:#10283c}
+main[data-exam=dark] article :is(label,.match-table) *{color:#10283c}
+main[data-exam=dark] article label:has(input:checked){background:#b4f9e6;outline:2px solid #66ecd0}
+main[data-exam=dark] article img{background:white;border-radius:5px}
+main[data-exam=dark] aside :is(p,li,h2){color:#d8e7f9}
+main[data-exam=dark] article button{color:#195083;background:#edf6ff}
+main[data-exam=dark] .reef-toggle{background:#193549;color:#75ecda;border-color:#356279}
+main[data-exam=dark] article button.text-slate-700,
+main[data-exam=dark] article button.text-slate-800,
+main[data-exam=dark] article button.text-slate-900{background:#18374c;color:#b4f5e5;border-color:#517389}
+main[data-exam=dark] aside .text-slate-600,main[data-exam=dark] section p[aria-live]{color:#b1cbe0}
+.method{margin-top:12px;background:#e4f5f2;color:#11483f;border:1px solid #b9e1dc;border-radius:12px;padding:12px}
+.method summary{cursor:pointer;font-weight:650}
+.method p{margin:9px 0}
+.learn-today input[type=number]{width:92px}
+@media(max-width:1023px) and (min-height:630px){
+ main[data-exam] section[aria-labelledby=question-heading]>div:last-child{position:sticky;bottom:0;background:inherit;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ main[data-exam] section[aria-labelledby=question-heading] article :is(input,label){scroll-margin-bottom:210px}
+}

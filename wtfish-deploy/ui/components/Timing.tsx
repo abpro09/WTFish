@@ -1,3 +1,4 @@
+import {TestPlots} from './Reports';
 import {useEffect,useRef} from 'react';
 import {getSubject,subjects,type PaperQuestion} from '../lib/mockExam';
 import {outcome} from '../lib/review';
@@ -9,9 +10,10 @@ export function useTiming(attempt:Attempt|null,save?:(v:Attempt)=>void){
   const checkpoint=useRef(save);
   const previous=useRef<{ms:number;index:number}|null>(null);
   const totals=useRef({...attempt?.times});
+  const visits=useRef([...(attempt?.visits||[])]);
   useEffect(()=>{checkpoint.current=save},[save]);
   useEffect(()=>{
-    if(!attempt){totals.current={};previous.current=null;return}
+    if(!attempt){visits.current=[];totals.current={};previous.current=null;return}
     function record(a:Attempt){
       const old=previous.current,now=Math.min(Date.now(),a.deadline);
       if(old){
@@ -19,7 +21,8 @@ export function useTiming(attempt:Attempt|null,save?:(v:Attempt)=>void){
         totals.current[old.index]=(totals.current[old.index]||0)+delta;
       }
       previous.current=a.submitted||document.hidden?null:{ms:now,index:a.index};
-      checkpoint.current?.({...a,times:{...totals.current}});
+      if(!a.submitted&&visits.current.at(-1)!==a.index)visits.current.push(a.index);
+      checkpoint.current?.({...a,visits:[...visits.current],times:{...totals.current}});
     }
     record(attempt);
     if(attempt.submitted)return;
@@ -55,6 +58,7 @@ export function Timing({attempt,questions,minutes}:{attempt:Attempt;questions:Pa
       return set.length?<p key={s}><b>{s} · {duration(sum)}</b> · {duration(errors.reduce((n,r)=>n+r.time,0))} on {errors.length} wrong answers</p>:null;
     })}
     {!!lost.length&&<p>Review Q{lost[0].i+1} first. It used {duration(lost[0].time)}, the longest of your incorrect attempts.</p>}
+    <TestPlots questions={questions} attempt={attempt}/>
     <div>{rows.map(r=><div key={r.i}><b>Q{r.i+1} · {r.subject}</b><span>{r.label} · {duration(r.time)}</span>
       <progress max={Math.max(budget,...visited.map(v=>v.time))} value={r.time} aria-label={'Time on question '+(r.i+1)}/></div>)}</div>
   </details>

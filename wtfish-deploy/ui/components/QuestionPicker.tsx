@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
+import {levels,unitOf,syllabusUrl,textFor,cue} from '../lib/catalogue';
 import {Share} from './StudyKit';
 import {combined,concept,pref,remember,cards} from '../lib/learning';
 import {useSolo} from '../lib/solo';
@@ -40,6 +41,12 @@ export default function QuestionPicker({
   const [shift,setShift]=useState('');
   const [month,setMonth]=useState('');
   const [topic,setTopic]=useState('');
+  const [grade,gradeBy]=useState('');
+  const [unit,filterUnit]=useState('');
+  const [level,rate]=useState('');
+  const [subtopic,focus]=useState('');
+  const [years,addYears]=useState<string[]>([]);
+  const [limit,cap]=useState('10');
   const [preset,setPreset]=useState('');
   const [presets,store]=useState(()=>{try{const d=JSON.parse(pref('presets','[]'));return Array.isArray(d)?d:[]}catch{return []}});
   const params=new URLSearchParams(location.hash.split('?')[1]);
@@ -54,6 +61,8 @@ export default function QuestionPicker({
       }
     }catch{}
   },[map]);
+  // Freeze the unseen result list while its cards are being previewed.
+  const [snapshot,freeze]=useState<Set<string>>();
   const [ids, setIds] = useState<string[]>([]);
   const [notice, note] = useState("");
   const [query, search] = useState(()=>new URLSearchParams(location.hash.split('?')[1]).get('q')||'');
@@ -81,7 +90,10 @@ export default function QuestionPicker({
   const [withSteps,enable]=useState(false);
   const {coverage:steps,failed,reload}=useSolutionIndex();
   const current = useMemo(()=>new Set(items.map((r) => r.id)),[items]);
-  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem||r.question.question_value.text].join(' ').toLowerCase()),[items]);
+  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem,concept(r.id)?.title,textFor(r.question)].join(' ').toLowerCase()),[items]);
+  const keywords=useMemo(()=>items.map(r=>cue(r)),[items]);
+  const facets=useMemo(()=>Array.from(new Set(keywords.filter(Boolean))).sort(),[keywords]);
+  const units=useMemo(()=>items.map(unitOf),[items]);
   const picked = ids.filter((id) => current.has(id));
   const chosen = new Set(picked);
   function update(next: string[]) {
@@ -95,11 +107,15 @@ export default function QuestionPicker({
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   function apply(d:any={}){
     search(d.query||'');choose(d.subject||'');select(d.exam||'');changeYear(d.year||'');view(d.scope||'');
-    setChapters(d.chapters||[]);enable(!!d.withSteps);setMonth(d.month||'');setShift(d.shift||'');setKind(d.kind||'');setTopic(d.topic||'');go(0);
+    gradeBy(d.grade||'');filterUnit(d.unit||'');rate(d.level||'');focus(d.subtopic||'');addYears(d.years||[]);setChapters(d.chapters||[]);enable(!!d.withSteps);setMonth(d.month||'');setShift(d.shift||'');setKind(d.kind||'');setTopic(d.topic||'');go(0);
   }
-  const activeFilters=[...chapters,month,shift,topic,kind,subject,year,scope,exam,withSteps?'With solutions':''].filter(Boolean);
+  const activeFilters=[...chapters,...years,grade,unit,level,subtopic,month,shift,topic,kind,subject,year,scope,exam,withSteps?'With solutions':''].filter(Boolean);
   const matches = items.filter(
     (r,pos) =>
+      (!grade||units[pos]?.grade.includes(grade.slice(-2)))&&
+      (!unit||(r.exam==='JEE Main'&&(unit==='Main 2027 unit'?!!units[pos]:!units[pos])))&&
+      (!level||(log.levels?.[r.id]||'Unrated')===level)&&
+      (!subtopic||keywords[pos]===subtopic)&&
       (!chapters.length||chapters.includes(r.chapter))&&
       (!month||r.paper.includes(month))&&
       (!shift||(shift==='Shift 1'?/Morning|Shift 1/.test(r.paper):/Evening|Shift 2/.test(r.paper)))&&
@@ -108,15 +124,16 @@ export default function QuestionPicker({
       (!withSteps||hasSteps(steps?.[r.id])) &&
       (!subject || r.question.subject === subject) &&
       (!exam || r.exam === exam) &&
-      (!year || String(r.question.bank?.year) === year) &&
+      ((!year&&!years.length) || String(r.question.bank?.year) === year||years.includes(String(r.question.bank?.year))) &&
       (!scope ||
         (scope === "Bookmarked"?saved.has(r.id):
          scope === "Guessed"?log.flags?.[r.id]==='Guessed':
          scope === "Correct"?profile.latest.get(r.id)?.ok:
          scope === "Incorrect"?profile.latest.get(r.id)?.ok===false:
          scope === "Repeat misses"?(profile.latest.get(r.id)?.misses||0)>1:
-         scope === "Unseen"? !profile.known.has(r.id):
+         scope === "Unseen"? !(snapshot||profile.known).has(r.id):
          scope === "Attempted"? profile.latest.has(r.id):
+         scope === "Unattempted"?!profile.latest.has(r.id):
          scope === "Scored only" ? !!practiceAnswer(r.question) :
          scope === "Ranges" ? hasRange(practiceAnswer(r.question)) :
          scope === "Multiple accepted answers" ? practiceAnswer(r.question)?.kind==='any_of' :
@@ -131,6 +148,7 @@ export default function QuestionPicker({
             : (onlyPractice?!practiced[r.id]:!seen.has(r.id)))) &&
       terms.every(q=>searchable[pos].includes(q)),
   );
+  const filteredBatch=matches.filter(r=>practiceAnswer(r.question)).slice(0,Math.max(0,Math.min(100,Math.floor(Number(limit)||0))));
   function solve(first:TaggedQuestion){
     const same=items.filter(r=>r.id!==first.id&&r.exam===first.exam&&r.question.subject===first.question.subject&&
       r.chapter===first.chapter&&practiceAnswer(r.question)&&(!withSteps||hasSteps(steps?.[r.id])));
@@ -147,9 +165,10 @@ export default function QuestionPicker({
   const index = Math.min(page, last);
   const rows = matches.slice(index * pageSize, index * pageSize + pageSize);
   useEffect(()=>{
-    const visible=rows.map(r=>r.id).filter(id=>concept(id)&&!log.viewed?.[id]);
-    if(visible.length&&scope!=="Unseen")changeLog(l=>({...l,viewed:{...l.viewed,...Object.fromEntries(visible.map(id=>[id,1]))}}));
+    const visible=rows.map(r=>r.id).filter(id=>!log.viewed?.[id]);
+    if(visible.length)changeLog(l=>({...l,viewed:{...l.viewed,...Object.fromEntries(visible.map(id=>[id,1]))}}));
   },[rows.map(r=>r.id).join()]);
+  useEffect(()=>{freeze(scope==='Unseen'?new Set(profile.known):undefined)},[scope]);
   const add = rows
     .filter((r) => !chosen.has(r.id))
     .slice(0, 100 - picked.length)
@@ -189,7 +208,7 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen", "Attempted","Correct","Incorrect","Bookmarked","Guessed","Repeat misses","Ranges","Multiple accepted answers","External references","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
+      options: ["Scored only","Unseen","Unattempted", "Attempted","Correct","Incorrect","Bookmarked","Guessed","Repeat misses","Ranges","Multiple accepted answers","External references","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
@@ -245,9 +264,16 @@ export default function QuestionPicker({
             <select aria-label="Session month" value={month} onChange={e=>{setMonth(e.target.value);go(0)}}><option value="">All months</option>{['January','February','March','April','May','June','July','August','September','October','November','December'].map(m=><option key={m}>{m}</option>)}</select>
             <select aria-label="Exam shift" value={shift} onChange={e=>{setShift(e.target.value);go(0)}}><option value="">All shifts</option><option>Shift 1</option><option>Shift 2</option></select>
             <select aria-label="Curated concept" value={topic} onChange={e=>{setTopic(e.target.value);go(0)}}><option value="">Curated concepts</option>{cards.filter(c=>c.ids.length).map(c=><option key={c.title}>{c.title}</option>)}</select>
+            <select value={grade} aria-label="School class" onChange={e=>{gradeBy(e.target.value);go(0)}}><option value="">All classes</option><option>Class 11</option><option>Class 12</option></select>
+            <select value={unit} aria-label="Syllabus mapping" onChange={e=>{filterUnit(e.target.value);go(0)}}><option value="">All syllabi</option><option>Main 2027 unit</option><option>Main unmapped</option></select>
+            <select value={level} aria-label="Personal difficulty" onChange={e=>{rate(e.target.value);go(0)}}><option value="">My difficulty</option>{levels.concat('Unrated').map(v=><option key={v}>{v}</option>)}</select>
+            <select value={subtopic} aria-label="Topic keyword" onChange={e=>{focus(e.target.value);go(0)}}><option value="">All topic keywords</option>{facets.map(v=><option key={v}>{v}</option>)}</select>
+            <select value="" aria-label="Include another year" onChange={e=>{if(e.target.value)addYears([...years,e.target.value]);go(0)}}><option value="">Include another year</option>{filters[2].options.filter(v=>v!==year&&!years.includes(v)).map(v=><option key={v}>{v}</option>)}</select>
+            {years.map(v=><button key={v} onClick={()=>{addYears(years.filter(y=>y!==v));go(0)}}>{v} ×</button>)}
+            <p>Class and <a href={syllabusUrl} target="_blank" rel="noreferrer">2027 Main units ↗</a> use broad chapter tags. Check individual syllabus details. Topic keywords use text where available. Rate difficulty after checking an answer.</p>
             <input placeholder="Name this search" aria-label="Search name" maxLength={36} value={preset} onChange={e=>setPreset(e.target.value)}/>
             <button disabled={!preset.trim()} onClick={()=>{
-              const name=preset.trim(),next=[{name,query,subject,exam,year,scope,chapters,withSteps,kind,month,shift,topic},...presets.filter(d=>d.name!==name)].slice(0,15);
+              const name=preset.trim(),next=[{name,grade,unit,level,subtopic,years,query,subject,exam,year,scope,chapters,withSteps,kind,month,shift,topic},...presets.filter(d=>d.name!==name)].slice(0,15);
               store(next);remember('presets',JSON.stringify(next));setPreset('');
             }}>Save search</button>
             {presets.map(d=><span key={d.name}><button onClick={()=>apply(d)}>{d.name}</button><button aria-label={'Delete '+d.name} onClick={()=>{
@@ -259,6 +285,13 @@ export default function QuestionPicker({
         <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['External references','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
         {failed?<p role="status">Solution list unavailable. <button type="button" onClick={reload}>Retry solution list</button></p>:
           (withSteps||scope==='External references')&&!steps&&<p role="status">Finding questions with solutions…</p>}
+        <details className="learn-filters batch-run"><summary>Practise or test these results</summary>
+          <div className="learn-line">
+            <label>Questions (1–100) <input type="number" min="1" max="100" value={limit} onChange={e=>cap(e.target.value)}/></label>
+            <button disabled={locked||!filteredBatch.length} onClick={()=>openPractice(filteredBatch,'Filtered practice')}>Practise {filteredBatch.length}</button>
+            <button disabled={locked||!filteredBatch.length} onClick={()=>start(filteredBatch.map(r=>r.id),'Filtered test',Math.min(180,3*filteredBatch.length))}>Timed test · {Math.min(180,3*filteredBatch.length)} min</button>
+          </div><p>Uses the first matching questions with a scoring key. Save a timed set from the instructions.</p>
+        </details>
         <div className="bar">
           <h2>{matches.length.toLocaleString("en-US")} {matches.length===1?'match':'matches'}</h2>
           {!onlyPractice&&<button
@@ -274,6 +307,8 @@ export default function QuestionPicker({
               <small>
                 {r.question.subject} · {r.chapter}
                 {r.suggested ? " (suggested)" : ""}
+                {unitOf(r)&&' · Class '+unitOf(r)!.grade+(r.exam==='JEE Main'?' · Unit '+unitOf(r)!.unit:'')}
+                {log.levels?.[r.id]&&' · Rated '+log.levels[r.id]}
               </small>
               {!onlyPractice&&<button
                 className="pick"
@@ -305,7 +340,7 @@ export default function QuestionPicker({
             <QuestionStatus q={r.question} coverage={steps}/>
             <p>{seen.has(r.id)?'Test attempted ':''}
               {practiced[r.id]?(practiced[r.id].correct?'Practice correct':'Practice mistake'):''}</p>
-            <details>
+            <details onToggle={e=>{if(e.currentTarget.open&&!log.viewed?.[r.id])changeLog(l=>({...l,viewed:{...l.viewed,[r.id]:1}}))}}>
               <summary>Full preview</summary>
               <div className="rounded-xl bg-white p-4 text-slate-900 [color-scheme:light]">
                 <fieldset disabled>

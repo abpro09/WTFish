@@ -3,6 +3,7 @@ import {ArrowRight,ArrowUpRight,Atom,BookOpen,ChartNoAxesColumn,Check,ChevronRig
 import type {TaggedQuestion} from './ChapterTestBuilder';
 import type {OpenPractice} from './PracticePlan';
 import {useSolo} from '../lib/solo';
+import {combined,dateKey} from '../lib/learning';
 import {queue,readPlan} from '../lib/revision';
 import {subjects} from '../lib/mockExam';
 import {chapterRows} from '../lib/chapterPractice';
@@ -54,9 +55,9 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
   const revision=queue(log,all);
   const wrong=retry.flatMap(id=>all.has(id)?[all.get(id)!]:[]).slice(0,30);
   const rows=Object.entries(log.items).filter(([id])=>all.has(id));
-  const today=new Date().toDateString();
-  const done=rows.filter(([,r])=>new Date(r.at).toDateString()===today).length;
-  const right=rows.filter(([,r])=>r.correct).length;
+  const profile=useMemo(()=>combined(log,historyEntries,all),[log,historyEntries,all]);
+  const done=profile.days.get(dateKey())?.size||0;
+  const right=Array.from(profile.latest.values()).filter(r=>r.ok).length;
   const stats=useMemo(()=>subjects.map(s=>{
     const map=chapterRows(items,exam,s);
     return [map.size,Array.from(map.values()).reduce((total,a)=>total+a.length,0)];
@@ -91,9 +92,9 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
           <div><b>{done} <span>/ {log.goal} PYQs</span></b><p>{reached?'Daily goal reached':done?'Checked today':rows.length?'Start today’s practice':'Start your first question'}</p></div>
         </div>
         <div className="daily-numbers">
-          <div><b>{format(rows.length)}</b>Practised</div>
-          <div><b>{rows.length?Math.round(100*right/rows.length)+'%':'—'}</b>Accuracy</div>
-          <div><b>{format(revision.total)}</b>To revisit</div>
+          <div><b>{format(profile.latest.size)}</b>Attempted</div>
+          <div><b>{profile.latest.size?Math.round(100*right/profile.latest.size)+'%':'—'}</b>Accuracy</div>
+          <div><b>{format(profile.due.length)}</b>Due now</div>
         </div>
       </section>
     </div>
@@ -121,6 +122,7 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
       <span>New here? Try one PYQ from each subject.</span>
       <button disabled={locked} onClick={()=>open(subjects.map(subject=>items.find(r=>r.exam===exam&&r.question.subject===subject&&r.question.practice_answer&&!['dropped','bonus'].includes(r.question.practice_answer.kind))!).filter(Boolean),'First dive')}>Try 3 questions →</button>
     </div>}
+    <Learning homeExam={exam} all={all} history={historyEntries} open={open} locked={locked} tab={5}/>
     <section className="by-subject">
       <div className="dash-title">
         <h2>Practice by subject</h2>
@@ -140,7 +142,7 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
         })}
       </div>
     </section>
-    <Learning all={all} history={historyEntries} open={open} locked={locked} tab={5}/>
+
     <section className="dash-tools">
       <div className="dash-title"><h2>Study tools</h2></div>
       <div>{tools.map(([name,detail,Icon,tab])=>

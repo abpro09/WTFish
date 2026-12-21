@@ -63,3 +63,20 @@ Six entries in `lib/accepted.json` have a `replaces` field. This documents a sup
 | main:lvc57i6o | 658 | 661 | [68019114144](https://www.nta.ac.in/Download/Notice/Notice_20240422121837.pdf) | Frequency with the stated constants |
 
 The July 2022 document is labelled provisional final. The 2021 equilibrium and 2023 permutation mappings use the unique numerical result in the subject and shift, supported by independent calculations. The bank lacks native NTA IDs for those records. Retain this distinction when comparing further releases. Automated checks cover key binding, calculations listed above, formula rendering and interactions. They do not certify the academic content of other archived explanations.
+
+### Practice, planning and analytics
+
+The existing version-one practice log accepts optional fields for private notes, ratings, revision tasks, reminders and trial summaries. Keep these optional when changing the format. A trial contains time, outcome, help and optional reason. Keep the last twelve per record. The calendar counts each question once per local day across practice and submitted tests. Latest-answer accuracy uses the latest graded attempt per distinct question. A chapter needs at least five distinct attempts for a strength label. Older activity without timestamps cannot be reconstructed.
+
+The exam deadline remains authoritative. Timing records visible milliseconds and the question visit sequence separately from saved answers. The timing chart reads this information only after submission. The friend comparison uses a temporary manually entered score. Share links include only public question IDs and duration. Achievement cards are generated locally.
+
+The broad class groups in lib/catalogue.ts are suggestions. Check Main unit numbers against https://jeemain.nta.nic.in/document/syllabus-2027/ before updating. A chapter association cannot certify an individual PYQ. Keyword cues and personal difficulty ratings are search aids. Only reviewed groups of distinct record IDs in lib/learning.ts may generate concept follow-ups. Check actual stems, subject, answer and scope before adding a group. Keep supplemental solution notes separate from the archive and update the expected keys in review.test.cjs when extending lib/methods.ts.
+
+For the release audit, build the website before running the tests so the complete question bank is available.
+
+```sh
+npm run build
+node --test --test-concurrency=1 ../discovery.test.cjs ../main-update.test.cjs
+npm test
+node bank-audit.cjs
+```

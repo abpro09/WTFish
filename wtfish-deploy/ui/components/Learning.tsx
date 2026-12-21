@@ -8,6 +8,7 @@ import type {Entry} from '../lib/studyLog';
 import type {TaggedQuestion as Row} from './ChapterTestBuilder';
 import type {OpenPractice} from './PracticePlan';
 import {Share} from './StudyKit';
+import {Calendar,Trends} from './Reports';
 import {marks} from '../lib/projection';
 import {practiceAnswer} from '../lib/practiceAnswer';
 
@@ -17,13 +18,13 @@ export const labs=[
 export function LabLinks({tab}:{tab:number}){
   return <div className="lab-links">{labs.map(([name,path,Icon],i)=><a href={'#/'+path} key={name} aria-current={tab===7+i?'page':undefined}><Icon size={17}/>{name}</a>)}</div>;
 }
-type Inputs={all:Map<string,Row>;history:Entry[];open:OpenPractice;locked:boolean;tab:number;start?:(ids:string[],label:string,minutes:number)=>void};
+type Inputs={homeExam?:string;all:Map<string,Row>;history:Entry[];open:OpenPractice;locked:boolean;tab:number;start?:(ids:string[],label:string,minutes:number)=>void};
 const pc=(n:number)=>Math.round(100*n)+'%';
 const until=(date:string)=>date?Date.parse(date)/day-dateKey():null;
 const weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-export function Learning({all,history,open,locked,tab,start}:Inputs){
+export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   const {log,update,warning}=useSolo();
-  const plan=log.plan||defaults;
+  const plan=homeExam?{...(log.plan||defaults),exam:homeExam}:log.plan||defaults;
   const p=useMemo(()=>combined(log,history,all),[log,history,all]);
   const groups=useMemo(()=>syllabus(all,p,plan.exam),[all,p,plan.exam]);
   const today=dateKey();
@@ -31,17 +32,24 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
   const minutes=custom??plan.minutes;
   const [search,find]=useState('');
   const [shown,more]=useState(100);
+  const [sort,order]=useState('Due first');
+  const [fromDate,from]=useState('');
+  const [pinnedOnly,setPinned]=useState(false);
   const [filter,choose]=useState('');
   const [subject,select]=useState('Physics');
   const [picked,pick]=useState<string[]>([]);
   const [flash,show]=useState(0);
   function save(patch:Partial<Plan>){update(l=>({...l,plan:{...(l.plan||defaults),...patch}}))}
   const days=until(plan.date);
-  const take=(ids:string[],title:string)=>open(ids.flatMap(id=>all.has(id)?[all.get(id)!]:[]),title,false,undefined,true);
+  const take=(ids:string[],title:string)=>open(ids.flatMap(id=>all.has(id)?[all.get(id)!]:[]),title,false,undefined,/revision|notebook|due for/i.test(title));
   const week=[...Array(7)].map((_,i)=>today+i);
   const goal=plan.target?' · Target '+plan.target+' marks':'';
   const planLine=plan.exam+(days===null?'':days<0?' · Update your exam date':days===0?' · Exam today':' · '+days+' days left')+goal;
   const daily=planFor(groups,plan,today);
+  const reminders=(log.reminders||[]).filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
+  const target=plan.weekdays.length*log.goal;
+  const [other,customise]=useState(false);
+  const [manual,adjust]=useState('20');
   const transfers=cards.flatMap(card=>{
     const drill=log.drills?.[card.title];
     const old=card.ids.filter(id=>p.latest.get(id)?.ok===false).sort((a,b)=>p.latest.get(b)!.at-p.latest.get(a)!.at)[0];
@@ -57,8 +65,10 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
     take([d.id],d.card.title);
   }
   const dueProof=transfers.find(d=>plan.exam==='JEE Main'&&d.when<=Date.now()&&d.id&&d.state!=='Passed delayed revision');
-  const count=Math.max(1,Math.min(60,Math.floor(minutes/3)));
+  const available=other?Math.max(1,Math.min(360,+manual||0)):minutes;
+  const count=Math.max(1,Math.min(120,Math.floor(available/3)));
   const due=p.due.filter(id=>all.get(id)?.exam===plan.exam);
+  const reviews=p.pending.filter(id=>all.get(id)?.exam===plan.exam);
   const fresh=(g:typeof daily,n=count)=>[...g.rows].sort((a,b)=>Number(p.known.has(a.id))-Number(p.known.has(b.id))).slice(0,n).map(r=>r.id);
   const streak=p.streak+' day'+(p.streak===1?'':'s')+' in a row';
   const lastWeek=[...Array(7)].reduce((sum,_,i)=>sum+(p.days.get(today-i)?.size||0),0);
@@ -69,17 +79,28 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
       daily&&plan.weak.includes(daily.label)?'You marked this chapter for extra practice.':
       daily&&daily.state==='Needs attention'?daily.right+' of '+daily.done+' correct. Revisit this chapter.':
       'Today’s subject rotation · '+daily?.subject+'. New questions come first.';
+    const sprint=groups.flatMap(g=>g.rows.filter(r=>!p.known.has(r.id)).slice(0,1));
+    const challenge=(amount:number,offset:number)=>Array.from({length:Math.min(amount,sprint.length)},(_,i)=>sprint[(offset+i)%sprint.length].id);
     return <div className="learn-home">
       <LabLinks tab={tab}/>
       <section className="learn-block learn-today">
         <div><small>Today · {planLine}</small><h2>{name}</h2><p>{reason}</p>
-          <p>{streak} · {lastWeek} this week · {p.due.length} due{plan.test&&plan.tests&&until(plan.test)!>=0?' · '+plan.tests+' on '+plan.test:''}</p></div>
+          {reminders[0]&&<p><a href="#/planner">{reminders[0].title} · {reminders[0].date}</a></p>}
+          <p>{streak} · {lastWeek} in 7 days · {due.length} due in {plan.exam}{plan.test&&plan.tests&&until(plan.test)!>=0?' · '+plan.tests+' on '+plan.test:''}</p></div>
         <div>
-          {!dueProof&&<label>Available time <select value={minutes} onChange={e=>time(+e.target.value)}>
-            {[...new Set([5,10,15,30,60,plan.minutes])].sort((a,b)=>a-b).map(v=><option key={v} value={v}>{v} min</option>)}</select></label>}
-          <button className="learn-go" disabled={locked||!options.length} onClick={()=>dueProof?prove(dueProof):take(options,name||'Today')}>{dueProof?'Prove it today':'Practise '+options.length+' PYQs'}<ArrowRight size={16}/></button>
+          {!dueProof&&<label>Available time <select value={other?'custom':minutes} onChange={e=>{customise(e.target.value==='custom');if(e.target.value!=='custom')time(+e.target.value)}}>
+            {[...new Set([5,10,15,30,60,plan.minutes])].sort((a,b)=>a-b).map(v=><option key={v} value={v}>{v} min</option>)}<option value="custom">Custom</option></select></label>}
+          {!dueProof&&other&&<label>Minutes <input type="number" min="1" max="360" value={manual} onChange={e=>adjust(e.target.value)}/></label>}
+          <button className="learn-go" disabled={locked||!options.length||(!dueProof&&other&&(!Number.isInteger(+manual)||+manual<1||+manual>360))} onClick={()=>dueProof?prove(dueProof):take(options,name||'Today')}>{dueProof?'Prove it today':'Practise '+options.length+' PYQs'}<ArrowRight size={16}/></button>
         </div>
       </section>
+      {plan.celebrate&&<details className="learn-filters"><summary>Practice challenges</summary>
+        <div className="learn-line">
+          {!!sprint.length&&<button disabled={locked} onClick={()=>take(challenge(3,today),'Daily challenge')}>Daily mix · {Math.min(3,sprint.length)}</button>}
+          {!!sprint.length&&<button disabled={locked} onClick={()=>take(challenge(12,Math.floor(today/7)),'Weekly challenge')}>Weekly mix · {Math.min(12,sprint.length)}</button>}
+          {reviews.length>0&&<button disabled={locked} onClick={()=>take(reviews.slice(0,5),'Revision challenge')}>Revision challenge · {Math.min(5,reviews.length)}</button>}
+        </div><p>{sprint.length?'Mixed practice chooses unseen questions from different chapters.':'No fresh tagged questions left in this exam.'} Early revision keeps the original due date.</p>
+      </details>}
     </div>;
   }
   const exam=<label>Exam<select value={plan.exam} onChange={e=>save({exam:e.target.value})}><option>JEE Main</option><option>JEE Advanced</option></select></label>;
@@ -100,39 +121,50 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
         save({weak:plan.weak.filter(x=>x!==g.label).concat(v==='weak'?[g.label]:[]),done:plan.done.filter(x=>x!==g.label).concat(v==='done'?[g.label]:[])});
       }}><option value="">Automatic</option><option value="weak">Priority</option><option value="done">Completed</option></select></label>)}
     </details>
-    <h2>Next seven days</h2><p>Overdue reviews stay in Revision. Priorities use your settings, recent accuracy, last practice and subject rotation. A chapter needs five attempts before we flag low accuracy.</p>
+    <Calendar/>
+    <h2>Next seven days</h2>
+    <p>{target} question goal · {plan.weekdays.length*plan.minutes} study minutes · {p.due.length} due for revision</p>
+    {days!==null&&days>=0&&days<=30&&<p>{days<=7?'Final week · Prioritise recall and short review sets.':'Final month · Reserve Wednesdays and Sundays for revision.'}</p>}<p>Overdue reviews stay in Revision. Priorities use your settings, recent accuracy, last practice and subject rotation. A chapter needs five attempts before we flag low accuracy.</p>
     {week.map(d=>{
       const wd=new Date(day*d).getUTCDay(),g=planFor(groups,plan,d);
       const delta=days===null?Infinity:days-(d-today);
       const mock=plan.test&&Date.parse(plan.test)===d*day;
       const rest=!plan.weekdays.includes(wd);
       const revise=delta<=7||wd===0||(delta<=30&&wd===3)||d===today&&due.length>0;
-      const n=Math.max(1,Math.min(60,Math.floor(plan.minutes/3)));
+      const n=Math.max(1,Math.min(120,Math.floor(plan.minutes/3)));
+      const scheduledReview=reviews.filter(id=>dateKey(p.tasks[id].due)===d||(d===today&&p.tasks[id].due<=Date.now()));
+      const scheduled=reminders.filter(r=>Date.parse(r.date)===d*day);
       return <div className="learn-row" key={d}><b>{weekday[wd]} · {dateLabel(d)}</b>
+        {scheduled.map((t,i)=><span key={i}>{t.title}</span>)}
         {mock?plan.tests||'Coaching test':delta<=0?delta===0?'Exam day':'Plan complete':rest?'Rest day':wd===6&&plan.minutes>=180&&delta>2?
         <a href="#/paper-archive">Schedule a mock · Choose a paper →</a>:
-        revise&&due.length?<button disabled={locked} onClick={()=>take(due.slice(0,n),'Revision')}>Review {Math.min(n,due.length)} due</button>:
+        scheduledReview.length?<button disabled={locked} onClick={()=>take(scheduledReview.slice(0,n),'Revision')}>Review {Math.min(n,scheduledReview.length)} scheduled</button>:
         g&&<button disabled={locked} onClick={()=>take(fresh(g,n),g.chapter)}>{revise?'Revisit':'Practise'} {g.chapter} · {Math.min(n,g.rows.length)} PYQs</button>}</div>;
     })}
     {warning&&<p role="alert">{warning}</p>}
   </section>;
   if(tab===7){
-    const options=Array.from(new Set([...p.pending,...Object.keys(log.notes||{}),...Object.keys(log.flags||{}),...Array.from(p.latest.keys()).filter(id=>p.latest.get(id)!.misses)])).filter(id=>all.has(id));
+    const options=Array.from(new Set([...p.pending,...Object.keys(log.notes||{}).filter(id=>log.notes?.[id]),...Object.keys(log.important||{}).filter(id=>log.important?.[id]),...Object.keys(log.flags||{}),...Array.from(p.latest.keys()).filter(id=>p.latest.get(id)!.misses)])).filter(id=>all.has(id));
     const visible=options.filter(id=>{
       const v=p.latest.get(id);
-      return (!filter||(filter==='Due'?p.due.includes(id):filter==='Repeated'?(v?.misses||0)>1:filter==='Guessed'?log.flags?.[id]==='Guessed':v?.reason===filter))
+      return (!fromDate||dateKey(p.tasks[id]?.last||v?.at||0)===Date.parse(fromDate)/day)
+        &&(!filter||(filter==='Important'?log.important?.[id]:filter==='Due'?p.due.includes(id):filter==='Repeated'?(v?.misses||0)>1:filter==='Guessed'?log.flags?.[id]==='Guessed':v?.reason===filter))
         &&[id,all.get(id)!.chapter,all.get(id)!.question.subject,log.notes?.[id]].join(' ').toLowerCase().includes(search.toLowerCase());
     });
+    if(sort==='Latest first')visible.sort((a,b)=>(p.tasks[b]?.last||p.latest.get(b)?.at||0)-(p.tasks[a]?.last||p.latest.get(a)?.at||0));
+    if(sort==='Chapter')visible.sort((a,b)=>all.get(a)!.chapter.localeCompare(all.get(b)!.chapter));
     const selection=(picked.length?picked:visible).slice(0,100);
     return <section className="learn-block revision-book">
-      <h2>Prove it tomorrow</h2><p>Try a different PYQ on the same idea after 24 hours. We currently match four hand-picked concepts. A retry alone cannot pass the new-question check.</p>
+      <h2>Prove it tomorrow</h2><p>Try a different PYQ on the same idea after 24 hours. We currently match {cards.filter(c=>c.ids.length).length} hand-picked concepts. A retry alone cannot pass the new-question check.</p>
       {transfers.map(d=><div className="learn-row" key={d.card.title}><div><b>{d.card.title}</b><p>{d.state}</p></div>
         {d.state!=='Passed delayed revision'&&(d.id?d.when>Date.now()?<span>Due {new Date(d.when).toLocaleString('en-IN')}</span>:<button disabled={locked} onClick={()=>prove(d)}>Try the follow-up</button>:<span>No fresh match available</span>)}</div>)}
       <h2>Mistake notebook · {p.due.length} due</h2>
       <p>Timed and practice mistakes appear together. Reviews after 1, 3, 7, 14 and 30 days advance only after a correct, unaided attempt on or after the due date.</p>
       <div className="learn-line no-print">
         <input aria-label="Find a mistake" placeholder="Chapter, ID or note" value={search} onChange={e=>{find(e.target.value);pick([])}}/>
-        <select aria-label="Mistake filter" value={filter} onChange={e=>{choose(e.target.value);pick([])}}><option value="">All reasons</option>{['Due','Repeated','Guessed',...Object.keys(reasons)].map(s=><option key={s}>{s}</option>)}</select>
+        <select aria-label="Revision order" value={sort} onChange={e=>order(e.target.value)}><option>Due first</option><option>Latest first</option><option>Chapter</option></select>
+        <label>Last review <input type="date" value={fromDate} onChange={e=>{from(e.target.value);pick([])}}/></label>
+        <select aria-label="Mistake filter"  value={filter} onChange={e=>{choose(e.target.value);pick([])}}><option value="">All reasons</option>{['Important','Due','Repeated','Guessed',...Object.keys(reasons)].map(s=><option key={s}>{s}</option>)}</select>
         <button disabled={locked||!selection.length} onClick={()=>take(selection,'Notebook')}>Retry {selection.length}</button>
         <button disabled={locked||!selection.length} onClick={()=>start?.(selection,'Notebook test',Math.min(180,selection.length*3))}>Test {selection.length}</button>
         <Share key={selection.join()} ids={selection}/><button disabled={!visible.length} onClick={()=>print()}>Print</button>
@@ -145,17 +177,27 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
           <label><input type="checkbox" disabled={picked.length>=100&&!picked.includes(id)} checked={picked.includes(id)} onChange={()=>pick(picked.includes(id)?picked.filter(k=>k!==id):[...picked,id])}/> {r.chapter}
             <p>{r.paper} · {id}</p><p>{v?.misses||0} misses · {v?.reason||log.flags?.[id]||task?.status||'Note'} {task?' · Due '+new Date(task.due).toLocaleDateString('en-IN'):''}</p>
             {log.notes?.[id]&&<p>{log.notes[id]}</p>}</label>
+          <details className="reef-log"><summary>History and notes</summary>
+            <p>Up to 12 tracked practice attempts, newest first. Older attempts may have only a summary.</p>
+            {(log.trials?.[id]||[]).slice().reverse().map((t,j)=><p key={j}>{new Date(t.at).toLocaleString('en-IN')} · {t.ok?'Correct':'Needs practice'}{t.help?' · Assisted':''} · {t.seconds}s {t.reason||''}</p>)}
+            {history.filter(t=>t.mistakes?.includes(id)).map(t=><p key={t.id}>{new Date(t.at).toLocaleDateString('en-IN')} · {t.title} · {t.reasons?.[id]||'Missed'}</p>)}
+            <label>Private note<textarea maxLength={1500} value={log.notes?.[id]||''} onChange={e=>{const value=e.target.value;update(l=>({...l,notes:{...l.notes,[id]:value}}))}}/></label>
+            <button aria-pressed={!!log.important?.[id]} onClick={()=>update(l=>({...l,important:{...l.important,[id]:!l.important?.[id]}}))}>Important</button>
+          </details>
           <button disabled={locked} onClick={()=>take([id],r.chapter)}>Revisit</button></div>;
       })}
       {visible.length>shown&&<button className="no-print" onClick={()=>more(n=>n+100)}>Show more</button>}
     </section>;
   }
   if(tab===10){
-    const list=cards.filter(c=>c.subject===subject);
+    const recommended=cards.filter(c=>c.ids.some(id=>p.latest.get(id)?.ok===false||p.due.includes(id)));
+    const list=cards.filter(c=>c.subject===subject&&(!pinnedOnly||log.pinned?.includes(c.title)));
     const pins=log.pinned||[];
     return <section className="learn-block flashcards">
       <h2>Quick recall</h2><p>Try to answer each prompt before opening the card. Links use hand-matched questions.</p>
-      {tabs}<div className="learn-line no-print"><button onClick={()=>show((flash+1+Math.floor(Math.random()*(list.length-1)))%list.length)}>Random card</button><button onClick={()=>print()}>Print sheet</button></div>
+      {!!recommended.length&&<div className="learn-line no-print"><b>From your mistakes</b>{recommended.map(c=><button key={c.title} onClick={()=>{setPinned(false);select(c.subject);show(cards.filter(v=>v.subject===c.subject).indexOf(c))}}>{c.title}</button>)}</div>}
+      {tabs}<div className="learn-line no-print"><button aria-pressed={pinnedOnly} onClick={()=>{setPinned(!pinnedOnly);show(0)}}>Saved only</button><button disabled={list.length<2} onClick={()=>show((flash+1+Math.floor(Math.random()*(list.length-1)))%list.length)}>Random card</button><button onClick={()=>print()}>Print sheet</button></div>
+      {!list.length&&<p>No saved cards for this subject yet.</p>}
       {[...list.slice(flash),...list.slice(0,flash)].map((c,i)=><article className="flash" key={c.title+flash}>
         <small>{c.title}{pins.includes(c.title)?' · Saved':''}</small><h3>{c.hint}</h3>
         <details><summary>Reveal answer</summary><p>{c.formula}</p><p>{c.trap}</p></details>
@@ -163,7 +205,8 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
         <div className="learn-line no-print"><button onClick={()=>update(l=>({...l,pinned:pins.includes(c.title)?pins.filter(x=>x!==c.title):[...pins,c.title]}))}>{pins.includes(c.title)?'Unpin':'Pin card'}</button>
         {!!c.ids.length&&<button disabled={locked} onClick={()=>take(c.ids,c.title)}>Practise {c.ids.length} related PYQs</button>}</div>
       </article>)}
-      <label>My formula notebook<textarea rows={5} value={log.formulas||''} maxLength={10000} onChange={e=>{const value=e.target.value;update(l=>({...l,formulas:value}))}}/></label>{warning&&<p role="alert">{warning}</p>}
+      {log.formulas&&<p className="print-only">{log.formulas}</p>}
+      <label className="no-print">My formula notebook<textarea rows={5} value={log.formulas||''} maxLength={10000} onChange={e=>{const value=e.target.value;update(l=>({...l,formulas:value}))}}/></label>{warning&&<p role="alert">{warning}</p>}
     </section>;
   }
 
@@ -180,7 +223,9 @@ export function Learning({all,history,open,locked,tab,start}:Inputs){
     <p aria-live="polite">{search||'Choose a day for the exact count. Brighter squares mean more activity.'}</p>
     <div className="learn-kpis">{[[p.days.get(today)?.size||0,'Today'],[lastWeek,'Last 7 days'],[Array.from(p.days).reduce((n,[d,s])=>n+(d>today-30?s.size:0),0),'Last 30 days'],[p.streak,'Day streak'],[p.longest,'Best streak'],[studied.length,'Unique PYQs'],[Math.round(Object.values(log.days||{}).reduce((n,v)=>n+v.seconds,0)/60),'Practice min tracked'],[p.pending.filter(id=>p.tasks[id].stage>0).length,'Delayed passes'],[tests.length?Math.max(...tests.map(t=>marks(t).score)):'—','Best / 300']].map(([v,k])=><div key={k}><strong>{v}</strong>{k}</div>)}</div>
     <label><input type="checkbox" checked={plan.celebrate} onChange={()=>save({celebrate:!plan.celebrate})}/> Show milestones</label>
-    {plan.celebrate&&<p className="badges">{[studied.length&&'First Dive',p.longest>=7&&'Deep Diver · 7 days',lastWeek>=log.goal*7&&'Weekly goal reached',p.pending.some(id=>p.tasks[id].stage>0)&&'Delayed recall'].filter(Boolean).join(' · ')||'Check your first answer to earn First Dive.'}</p>}
+    {plan.celebrate&&<p className="badges">{[studied.length&&'First Dive',p.longest>=7&&'Deep Diver · 7 days',target>0&&lastWeek>=target&&'Weekly goal reached',p.pending.some(id=>p.tasks[id].stage>0)&&'Delayed recall'].filter(Boolean).join(' · ')||'Check your first answer to earn First Dive.'}</p>}
+    <Trends history={history} all={all} profile={p}/>
+    {plan.celebrate&&groups.filter(g=>g.done===g.rows.length).map(g=><p className="badges" key={g.label}>Chapter complete · {g.label}</p>)}
     <h2>Subject accuracy</h2>
     {subjects.map(s=>{
       const rs=studied.filter(([id])=>all.get(id)?.question.subject===s);

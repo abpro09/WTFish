@@ -481,7 +481,7 @@ export default function ChapterTestBuilder({
             seen={seen}
           />
         ) : tab===4 ? (
-          <ChapterPractice items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
+          <ChapterPractice entries={history} items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
         ) : tab===5 ? (
           <Dashboard historyEntries={history} items={items} all={all} retry={retry} go={switchTab} open={openPractice} locked={!ready||!!active}/>
         ) : tab === 1 ? (

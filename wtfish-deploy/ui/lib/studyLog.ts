@@ -6,6 +6,7 @@ import {
   type ResponseState,
 } from "./mockExam";
 export type Attempt = {
+  visits?:number[];
   times?: Record<number,number>;
   deadline: number;
   index: number;

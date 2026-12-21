@@ -46,9 +46,9 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
 
   const elapsed=()=>Math.round((clock.current.ms+(clock.current.start?Date.now()-clock.current.start:0))/1000);
   useEffect(()=>{
-    assisted.current=!!(id&&log.help?.[id]&&!log.items[id]);
+    assisted.current=!!(id&&log.help?.[id]&&!log.items[id])||!!responses[index]?.hinted;
     clock.current={start:document.hidden?0:Date.now(),ms:0};
-    if(id&&card&&!log.viewed?.[id])update(p=>({...p,viewed:{...p.viewed,[id]:1}}));
+    if(id&&!log.viewed?.[id])update(p=>({...p,viewed:{...p.viewed,[id]:1}}));
     function visibility(){
       const t=clock.current;
       if(t.start)t.ms+=Date.now()-t.start;
@@ -151,7 +151,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
   }
   function edit(value:string){
     flag(false);
-    set(prev=>({...prev,[index]:{value,missed:draft.missed}}));
+    set(prev=>({...prev,[index]:{value,missed:draft.missed,hinted:assisted.current}}));
   }
   function check(){
     if(!answer||submitted||!value.trim())return;
@@ -163,7 +163,8 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     update(prev=>{
       const next=checked(prev,q,saved,Date.now());
       if(!id||next===prev)return next;
-      const after=tryRow(next,id,!missed,assisted.current,elapsed());
+      const prior=prev.tasks?.[id]??combined(prev,tests,all||new Map()).tasks[id];
+      const after=tryRow(prior?{...next,tasks:{...next.tasks,[id]:prior}}:next,id,!missed,assisted.current,elapsed());
       return after;
     });
   }
@@ -172,7 +173,10 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     update(prev=>{
       const old=prev.items[id];
       if(!old||old.correct)return prev;
-      return {...prev,items:{...prev.items,[id]:{...old,reason:old.reason===reason?undefined:reason}}};
+      const label=old.reason===reason?undefined:reason;
+      const list=[...(prev.trials?.[id]||[])];
+      if(list.length)list[list.length-1]={...list[list.length-1],reason:label};
+      return {...prev,trials:{...prev.trials,[id]:list},items:{...prev.items,[id]:{...old,reason:label}}};
     });
   }
   const checkButton=<button className="solo-primary" disabled={!value.trim()} onClick={check}><Check size={17}/> Check answer</button>;
@@ -213,7 +217,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
         <fieldset disabled={submitted||!answer} className="solo-question">
           <ExamQuestion key={index} question={q} value={value} invalid={invalid&&incomplete} revealAnswer={submitted} onChange={edit}/>
         </fieldset>
-        {!submitted&&hint&&<details key={'hint-'+index} className="lesson-hint" onToggle={e=>{if(e.currentTarget.open&&id){assisted.current=true;update(p=>({...p,help:{...p.help,[id]:1}}))}}}><summary>Hint</summary><p>{hint}</p></details>}
+        {!submitted&&hint&&<details key={'hint-'+index} className="lesson-hint" onToggle={e=>{if(e.currentTarget.open&&id){assisted.current=true;set(prev=>({...prev,[index]:{...draft,hinted:true}}));update(p=>({...p,help:{...p.help,[id]:1}}))}}}><summary>Hint</summary><p>{hint}</p></details>}
         {invalid&&!incomplete&&invalidInteger&&<p role="alert">{q.answer_format==='single_digit_integer'?'Enter a digit from 0 to 9.':'Enter an integer.'}</p>}
         {!answer?null:
           !submitted?<div className="solo-controls">

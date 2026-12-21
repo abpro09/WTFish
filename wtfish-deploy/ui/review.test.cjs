@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const bundle = require('esbuild').buildSync({
-  stdin:{contents:"export * from './lib/learning';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/learning';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
   write:false,bundle:true,platform:'node',format:'cjs'
 }).outputFiles[0].text;
 const api={};
@@ -191,4 +191,63 @@ test('each original Advanced paper has consistent section totals and flags',()=>
     const max=year===2017?61:year===2019?62:year===2020?66:60;
     assert.equal(advancedScore(questions,{}).max,max,year+' Paper '+paper);
   }
+});
+
+test('broad syllabus units keep similarly named chapters separate and leave uncertain chapters unmapped',()=>{
+  const {unitOf}=api.exports;
+  const row=(subject,chapter)=>({chapter,question:{subject}});
+  assert.equal(unitOf(row('Physics','Thermodynamics')).unit,8);
+  assert.equal(unitOf(row('Chemistry','Thermodynamics')).unit,4);
+  assert.equal(unitOf(row('Mathematics','Probability')).grade,'11 / 12');
+  assert.equal(unitOf(row('Chemistry','Environmental Chemistry')),undefined);
+  assert.equal(unitOf(row('Physics','Mixed · chapter unassigned')),undefined);
+});
+test('calendar changes only the chosen reminder and preserves the original',()=>{
+  const items=[{date:'2026-12-01',title:'mock A'},{date:'2026-12-02',title:'mock B'}];
+  const modified=api.exports.moveReminder(items,1,{date:'2027-01-01',done:true});
+  assert.equal(items[1].date,'2026-12-02');
+  assert.equal(modified[0],items[0]);
+  assert.equal(modified[1].title,'mock B');
+  assert.equal(modified[1].done,true);
+});
+test('retry history is bounded per record and notes and other records are unchanged',()=>{
+  let log={items:{},notes:{a:'private'}};
+  log=tryRow(log,'b',false,false,40,1);
+  for(let n=1;n<=20;n++)log=tryRow(log,'a',n%2===0,false,n,n);
+  assert.equal(log.trials.a.length,12);
+  assert.equal(log.trials.a[0].at,9);
+  assert.equal(log.trials.a[11].ok,true);
+  assert.equal(log.trials.b[0].seconds,40);
+  assert.equal(log.notes.a,'private');
+  assert.equal(log.days[0].ids.length,2);
+});
+test('chapter evidence combines both attempt types without counting an ID twice',()=>{
+  const all=new Map(Array.from({length:5},(_,i)=>[String(i),{id:String(i),exam:'JEE Main',chapter:'Optics',question:q(String(i),'Optics')}]));
+  const items=Object.fromEntries(['0','1','2','3'].map(id=>[id,{at:11,correct:false,misses:1}]));
+  const practice={items};
+  const chapter=p=>api.exports.syllabus(all,p,'JEE Main')[0];
+  assert.equal(chapter(combined(practice,[],all)).state,'Building evidence');
+  const record={ids:['0','4'],seen:['0','4'],at:14,mistakes:['4'],correct:1,incorrect:1,result:{times:{1:184000},responses:{1:{review:true}}}};
+  const both=chapter(combined(practice,[record],all));
+  assert.equal(both.done,5);
+  assert.equal(both.right,1);
+  assert.equal(both.slow,1);
+  assert.equal(both.unsure,1);
+  assert.equal(both.state,'Needs attention');
+});
+test('concept sets are disjoint and all linked IDs and alternative methods resolve to usable keys',()=>{
+  const ids=cards.flatMap(c=>c.ids);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.ok(cards.every(c=>!c.ids.length||c.ids.length>=3));
+  const path=require('path').resolve(__dirname,'../../out/wtfish/bank.js');
+  if(!require('fs').existsSync(path))return;
+  const records=JSON.parse(require('fs').readFileSync(path,'utf8').slice(12,-1));
+  const map=new Map(records.map(r=>[r.id,r.question]));
+  for(const id of [...ids,...Object.keys(api.exports.methods)]){
+    assert.ok(map.has(id),id);
+    assert.notEqual(api.exports.outcome(map.get(id),{}),'Ungraded',id);
+    if(ids.includes(id))assert.equal(api.exports.concept(id).subject,map.get(id).subject);
+  }
+  const keys={'nta26:6911211':'C','main:m6rk3fqa':'C','main:m9e5j3sx':'45','main:1lgrhjnmi':'D','main:m9gxgbfa':'D','main:lv9s25lo':'16','main:jaoe38c1lsc3x2ws':'A'};
+  for(const id of Object.keys(api.exports.methods))assert.equal(api.exports.outcome(map.get(id),answer(keys[id])),'Correct',id);
 });

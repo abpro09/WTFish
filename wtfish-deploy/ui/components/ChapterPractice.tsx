@@ -1,4 +1,5 @@
 "use client";
+import {ChapterReport} from './ChapterReport';
 import {useSolutionIndex,hasSteps} from './WorkedSolution';
 import {useMemo,useState} from 'react';
 import {ArrowRight,Atom,FlaskConical,Search,Sigma} from 'lucide-react';
@@ -10,8 +11,8 @@ import type {TaggedQuestion} from './ChapterTestBuilder';
 import type {OpenPractice} from './PracticePlan';
 
 const icons=[Atom,FlaskConical,Sigma];
-export default function ChapterPractice({items,open,log,seen,locked}:{
-  items:TaggedQuestion[];open:OpenPractice;log:PracticeLog;seen:Set<string>;locked:boolean;
+export default function ChapterPractice({entries,items,open,log,seen,locked}:{
+  entries:import("../lib/studyLog").Entry[];items:TaggedQuestion[];open:OpenPractice;log:PracticeLog;seen:Set<string>;locked:boolean;
 }){
   const [last]=useState(()=>{
     const p=readPlan();
@@ -66,6 +67,7 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
       <span>{failed?'Solution index unavailable':index?shown.reduce((n,c)=>n+(withSteps.get(c)?.length||0),0).toLocaleString('en-US')+' with steps':'Checking coverage…'}</span>
     </div>
     {failed&&<button type="button" onClick={reload}>Retry solution list</button>}
+    <ChapterReport groups={visible} shown={shown} history={entries} index={index} locked={locked} run={(set,name)=>open(set,name)}/>
     <div className="chapter-count"><h2>Choose a chapter</h2><span aria-live="polite">{shown.length} {shown.length===1?'chapter':'chapters'}</span></div>
     <div className="chapter-tiles">
       {shown.map(chapter=>{

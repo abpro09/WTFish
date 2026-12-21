@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import ExamQuestion from "@/components/ExamQuestion";
 import {advancedScore,rule} from '../lib/advanced';
 import {Timing,useTiming} from './Timing';
+import {Compare} from './Reports';
+import {pref,remember} from '../lib/learning';
 import {Share} from './StudyKit';
 import {ResultForecast} from './Projection';
 import {MistakeReview,type ReviewTools} from "./MistakeReview";
@@ -61,6 +63,8 @@ export default function MockExam({
   allowTextOnly?: boolean;
   onBack?: () => void;
 }) {
+  const [dark,setDark]=useState(()=>pref('examTheme','Classic')==='Dark');
+  const toggleTheme=()=>{remember('examTheme',dark?'Classic':'Dark');setDark(!dark)};
   const [textOnly, setTextOnly] = useState(false);
   const cleanQuestions = allowTextOnly ? paper.filter(isTextOnly) : [];
   const questions = textOnly ? cleanQuestions : paper;
@@ -155,6 +159,7 @@ export default function MockExam({
               <span key={item} className="rounded-md bg-blue-50 px-3 py-2 text-blue-900">{item}</span>
             ))}
           </div>
+          <label className="reef-theme"><input type="checkbox" checked={dark} onChange={toggleTheme}/> Dark reading mode during test</label>
           <ul className="my-6 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
             {onProgress && <li>{storageWarning || "This browser saves your test. The timer keeps running if you leave."}</li>}
             {advancedScore(questions,{})&&<li>Also scored by each original JEE Advanced section. For multi-correct questions, a proper subset earns one point per correct selection only when no wrong option is marked. Unanswered questions earn zero. See <a className="underline" target="_blank" rel="noreferrer" href="https://jeeadv.ac.in/archive.html">original marking instructions</a>.</li>}
@@ -205,7 +210,7 @@ export default function MockExam({
   const hasChanges = (response?.draft?.trim() ?? "") !== (response?.saved ?? "");
 
   return (
-    <main className="flex min-h-dvh flex-col bg-slate-100 text-slate-900 [color-scheme:light] lg:h-dvh">
+    <main data-exam={dark?"dark":"classic"} className="flex min-h-dvh flex-col bg-slate-100 text-slate-900 [color-scheme:light] lg:h-dvh">
       <header className="wt-timer-bar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#142948] px-4 py-3 text-white sm:px-6">
         <div>
           <p className="text-xs font-semibold text-blue-200">WTFish {section&&questions.every(q=>rule(q))&&(' · Section '+section.section+' · +'+section.full+' / '+section.wrong+(section.partial?' · Partial credit':''))}</p>
@@ -242,6 +247,7 @@ export default function MockExam({
         <section className="order-2 flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white lg:order-1 lg:min-h-0" aria-labelledby="question-heading">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200 px-4 py-3 sm:px-6">
             <h2 id="question-heading" className="text-lg font-bold">Question {question.question_number}</h2>
+            <button type="button" aria-pressed={dark} className="reef-toggle" onClick={toggleTheme}>{dark?'Classic':'Dark'} mode</button>
             <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
               {format(question)}
             </span>
@@ -413,6 +419,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
             </tbody>
           </table>
         </div>
+        {tools?.entry&&<Compare entry={tools.entry}/>}
         {tools?.entry?.result&&<Timing attempt={tools.entry.result} minutes={tools.entry.minutes||180} questions={questions}/>}
         <p className="my-4 text-xs leading-5 text-slate-600">
           Correct +4, incorrect −1, unanswered 0. The maximum reflects available questions with answer keys.

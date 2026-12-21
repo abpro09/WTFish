@@ -4,6 +4,7 @@ import type {PaperQuestion,PracticeAnswer} from '../lib/mockExam';
 import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
 import {guide} from '../lib/presentation';
 import {pref} from '../lib/learning';
+import {methods} from '../lib/methods';
 import Formula from './Formula';
 
 type Entry=[PracticeAnswer,string,number,string[]?,string?,string?];
@@ -75,6 +76,7 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   const [status,change]=useState<'ready'|'busy'|'failed'>('ready');
   const [open,toggle]=useState(expanded);
   const lesson=guide(question);
+  const method=id&&Object.hasOwn(methods,id)?methods[id]:undefined;
   const [retry,refresh]=useState(0);
   const [guided,guideSteps]=useState(()=>expanded&&pref('guided','off')==='on');
   const [shown,reveal]=useState(1);
@@ -84,8 +86,8 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
     window.addEventListener('fish-guide',changed);
     return ()=>window.removeEventListener('fish-guide',changed);
   },[expanded]);
-  const parts=entry?.[2]&&guided?entry[1].split(/\n+/).filter(Boolean):[];
-  const progressive=parts.length>1&&parts.every(s=>!(s.split('$').length%2===0)&&!s.includes('\\begin{')&&!s.includes('$$'));
+  const parts=entry?.[1]&&guided&&!entry[3]?.length&&!entry[4]?entry[1].split(/\n+/).filter(Boolean):[];
+  const progressive=parts.length>1&&parts.every(s=>!(s.split('$').length%2===0)&&!s.includes('\\begin{')&&!s.includes('$$')&&!s.includes('[FIG_')&&!s.includes('\\[')&&!s.includes('\\('));
   const remaining=progressive&&shown<parts.length;
 
   useEffect(()=>{
@@ -124,6 +126,8 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
     {open&&<div className="worked-content" aria-live="polite">
       {entry?<><Explanation entry={remaining?[entry[0],parts.slice(0,shown).join('\n'),entry[2],entry[3]]:entry}/>
         {remaining&&<div className="kit-buttons"><button onClick={()=>reveal(shown+1)}>Next step · {shown}/{parts.length}</button><button onClick={()=>reveal(parts.length)}>Show all steps</button></div>}
+        {!remaining&&method&&<details className="method"><summary>WTFish · Another approach and answer check</summary>
+          <p>{method[0]}</p><b>Quick method</b><p>{method[1]}</p><b>Check your reasoning</b><p>{method[2]}</p></details>}
         {!remaining&&lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}
 
       </>:status==='failed'?<><div>Couldn’t load the solution.</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div>Loading steps…</div>}

@@ -1,7 +1,7 @@
 import type {PracticeLog} from './solo';
 import type {PaperQuestion} from './mockExam';
 export type Flag='Guessed'|'Couldn’t start';
-export type Draft={value:string;checked?:boolean;missed?:boolean;stuck?:boolean};
+export type Draft={value:string;hinted?:boolean;checked?:boolean;missed?:boolean;stuck?:boolean};
 export type SessionPlan={title:string;ids:string[];index:number;drafts:Record<number,Draft>;chapter:boolean;stepsOnly?:boolean};
 const resumeKey='wtfish.resume.v1';
 function chapterKey(q:PaperQuestion,stepsOnly=false){
