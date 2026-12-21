@@ -1,4 +1,8 @@
 "use client";
+import {Kit} from './StudyKit';
+import {concept,tryRow,drillOption,combined} from '../lib/learning';
+import type {TaggedQuestion} from './ChapterTestBuilder';
+import type {Entry} from '../lib/studyLog';
 import {createPortal} from 'react-dom';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,RotateCcw,Check,BookOpen} from 'lucide-react';
@@ -17,8 +21,8 @@ import {feedback,outcome,reasons,type Reason} from '../lib/review';
 import {checked,useSolo} from '../lib/solo';
 
 
-export default function PracticePaper({title,questions,onBack,chapter=false,resume,review=false}:{
-  title:string;questions:PaperQuestion[];onBack:()=>void;chapter?:boolean;resume?:SessionPlan;review?:boolean;
+export default function PracticePaper({title,questions,onBack,all,tests=[],follow,chapter=false,resume,review=false}:{
+  all?:Map<string,TaggedQuestion>;tests?:Entry[];follow?:(item:TaggedQuestion,title:string)=>void;title:string;questions:PaperQuestion[];onBack:()=>void;chapter?:boolean;resume?:SessionPlan;review?:boolean;
 }){
   const [index,go]=useState(resume?.index??0);
   const [responses,set]=useState<Record<number,Draft>>(resume?.drafts??{});
@@ -33,12 +37,52 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
   const q=questions[index];
   const id=q.bank?.id;
   const record=id?log.items[id]:undefined;
-  const lesson=guide(q);
+  const [focus,setFocus]=useState(false);
+  const [zoom,magnify]=useState('');
+  const clock=useRef({start:Date.now(),ms:0});
+  const assisted=useRef(false);
+  const card=id?concept(id):undefined;
+  const hint=guide(q).hint||card?.hint;
+
+  const elapsed=()=>Math.round((clock.current.ms+(clock.current.start?Date.now()-clock.current.start:0))/1000);
+  useEffect(()=>{
+    assisted.current=!!(id&&log.help?.[id]&&!log.items[id]);
+    clock.current={start:document.hidden?0:Date.now(),ms:0};
+    if(id&&card&&!log.viewed?.[id])update(p=>({...p,viewed:{...p.viewed,[id]:1}}));
+    function visibility(){
+      const t=clock.current;
+      if(t.start)t.ms+=Date.now()-t.start;
+      t.start=document.hidden?0:Date.now();
+    }
+    document.addEventListener('visibilitychange',visibility);
+    return ()=>document.removeEventListener('visibilitychange',visibility);
+  },[index,id]);
+  const candidates=card&&id&&all&&follow&&(!log.drills?.[card.title]?.id||log.drills[card.title].origin===id)
+    ?drillOption(card,id,combined(log,tests,all),all):[];
+  function transfer(){
+    if(!card||!id||!all||!follow||!candidates.length)return;
+    const [now,next]=candidates;
+    update(p=>({...p,drills:{...p.drills,[card.title]:{origin:id,id:now,next,due:Date.now()+86400000,state:'Needs review'}}}));
+    follow(all.get(now)!,card.title);
+  }
   const answer=practiceAnswer(q);
   const draft=responses[index]||{value:''};
   const {value}=draft;
   const submitted=!!draft.checked;
   const status=submitted?outcome(q,{saved:value}):undefined;
+  useEffect(()=>{
+    if(!id||!submitted)return;
+    const node=dialog.current?.querySelector('.worked');
+    if(!node||typeof IntersectionObserver==='undefined')return;
+    const tracker=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)&&node.querySelector('.worked-steps,.worked-source')){
+        tracker.disconnect();update(p=>({...p,solutions:{...p.solutions,[id]:Date.now()}}));
+      }
+    });
+    const observer=new MutationObserver(()=>{tracker.unobserve(node);tracker.observe(node)});
+    observer.observe(node,{childList:true,subtree:true});tracker.observe(node);
+    return ()=>{tracker.disconnect();observer.disconnect()};
+  },[id,submitted]);
   const wrong=status==='Incorrect';
   const missed=questions.flatMap((_,i)=>responses[i]?.missed?[i]:[]);
   const completed=Object.values(responses).filter(d=>d.checked).length;
@@ -50,7 +94,7 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
     (q.answer_format==='single_digit_integer'&&(Number(value)<0||Number(value)>9)));
   useEffect(()=>{
     const el=dialog.current!;
-    el.showModal();
+    el.showModal();el.querySelector('h1')?.focus({preventScroll:true});
     // One browser history entry per practice session, never one per swipe.
     if(!history.state?.wtPractice)history.pushState({...history.state,wtPractice:true},'');
     function pop(){back.current()}
@@ -69,7 +113,7 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
   function stuck(){
     if(!id||!answer)return;
     set(prev=>({...prev,[index]:{value:'',checked:true,stuck:true}}));
-    update(prev=>mark(prev,id,'Couldn’t start'));
+    update(prev=>tryRow(mark(prev,id,'Couldn’t start'),id,false,true,elapsed()));
   }
   function close(){
     if(history.state?.wtPractice)history.back();
@@ -88,7 +132,7 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
   }
   function beginSwipe(e:React.TouchEvent<HTMLDialogElement>){
     touch.current=null;
-    if(e.touches.length!==1||e.target instanceof Element&&e.target.closest('input,textarea,select,form,summary,a,button'))return;
+    if(e.touches.length!==1||e.target instanceof Element&&e.target.closest('input,textarea,select,form,a,button:not(.learn-kit button),canvas,.fish-zoom'))return;
     const t=e.touches[0];
     if(t.clientX<20||t.clientX>window.innerWidth-20)return;
     // Let wide matching lists and equations scroll within their own cells.
@@ -116,7 +160,12 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
     const missed=outcome(q,{saved})==='Incorrect';
     set(prev=>({...prev,[index]:{value:saved,checked:true,missed}}));
     answerChecked(!!(record||id&&log.flags?.[id]));
-    update(prev=>checked(prev,q,saved,Date.now()));
+    update(prev=>{
+      const next=checked(prev,q,saved,Date.now());
+      if(!id||next===prev)return next;
+      const after=tryRow(next,id,!missed,assisted.current,elapsed());
+      return after;
+    });
   }
   function reflect(reason:Reason){
     if(!id)return;
@@ -127,18 +176,27 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
     });
   }
   const checkButton=<button className="solo-primary" disabled={!value.trim()} onClick={check}><Check size={17}/> Check answer</button>;
-  return createPortal(<dialog className="solo" ref={dialog} onCancel={e=>{e.preventDefault();close()}}
+  return createPortal(<dialog className={'solo'+(focus?' fish-focus':'')} ref={dialog} onCancel={e=>{e.preventDefault();if(zoom)magnify('');else close()}}
+    onClickCapture={e=>{if(e.target instanceof HTMLImageElement){e.preventDefault();e.stopPropagation();magnify(e.target.src)}}}
     onTouchStart={beginSwipe} onTouchCancel={()=>{touch.current=null}} onTouchEnd={finishSwipe}
     onTouchMove={e=>{
       const start=touch.current;
       if(start&&(e.touches.length!==1||Math.abs(e.touches[0].clientY-start.y)>Math.max(14,Math.abs(e.touches[0].clientX-start.x))))touch.current=null;
     }}
     onKeyDown={e=>{
-      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target as Element).closest('input,textarea,select,form,summary,[contenteditable]'))return;
+      if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target as Element).closest('input:not([type=radio]):not([type=checkbox]),textarea,select,form,summary,[contenteditable]'))return;
+      if(zoom)return;
+      const key=e.key.toLowerCase(),node=dialog.current!;
+      if(key==='f'){e.preventDefault();setFocus(v=>!v);return}
+      if(key==='b'){e.preventDefault();node.querySelector<HTMLButtonElement>('.solo-heading button')?.click();return}
+      if(key==='h'){e.preventDefault();node.querySelector<HTMLElement>('.lesson-hint summary')?.click();return}
+      if(!submitted&&key==='enter'&&!(e.target as Element).closest('button,a')){e.preventDefault();check();return}
+      if(!submitted&&/^[1-4]$/.test(key)){e.preventDefault();const option=node.querySelectorAll<HTMLInputElement>('.solo-question input[type=radio],.solo-question input[type=checkbox]')[Number(key)-1];option?.focus();option?.click();return}
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
         e.preventDefault();move(index+(e.key==='ArrowRight'?1:-1));
       }
     }} aria-label="Untimed practice">
+    {zoom&&<div className="fish-zoom"><button autoFocus onClick={()=>magnify('')}>Close image</button><img src={zoom} alt="Enlarged question figure"/></div>}
     <header><div><button onClick={close}><ArrowLeft size={17}/> Back</button>
       <b><BookOpen size={17}/> Untimed practice</b><span>{completed} / {questions.length} reviewed</span>
     </div></header>
@@ -149,12 +207,13 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
           <SaveQuestion key={id||index} question={q}/>
         </div>
         <div className="solo-meta">{q.subject}{!chapter&&' · '+q.bank?.chapter}<Source key={id} q={q}/></div>
-        {chapter&&<p className="swipe-tip">Swipe left for next · Right for previous</p>}
+        <Kit key={'kit-'+index} q={q} focus={focus} toggle={()=>setFocus(!focus)} submitted={submitted} elapsed={elapsed}/>
+        {chapter&&<p className="swipe-tip" >Swipe left for next · Right for previous</p>}
         {!submitted&&record&&!record.correct&&<p className="solo-note">You missed this before. Try it again from scratch.</p>}
         <fieldset disabled={submitted||!answer} className="solo-question">
           <ExamQuestion key={index} question={q} value={value} invalid={invalid&&incomplete} revealAnswer={submitted} onChange={edit}/>
         </fieldset>
-        {!submitted&&lesson.hint&&<details key={index} className="lesson-hint"><summary>Hint</summary><p>{lesson.hint}</p></details>}
+        {!submitted&&hint&&<details key={'hint-'+index} className="lesson-hint" onToggle={e=>{if(e.currentTarget.open&&id){assisted.current=true;update(p=>({...p,help:{...p.help,[id]:1}}))}}}><summary>Hint</summary><p>{hint}</p></details>}
         {invalid&&!incomplete&&invalidInteger&&<p role="alert">{q.answer_format==='single_digit_integer'?'Enter a digit from 0 to 9.':'Enter an integer.'}</p>}
         {!answer?null:
           !submitted?<div className="solo-controls">
@@ -168,6 +227,13 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
               {!wrong&&!!record?.misses&&<p>You corrected an earlier practice mistake.</p>}</>}
             </div>
             {id&&<RevisionFlags id={id}/>}
+            {card&&<section className="proof">
+              <strong>Prove it tomorrow · {card.title}</strong>
+              <p>{card.formula}</p><p>{card.trap}</p>
+              {log.drills?.[card.title]&&<p>{log.drills[card.title].state}</p>}
+              {(wrong||draft.stuck)&&candidates.length>0&&<button onClick={transfer}>Try a different question now →</button>}
+              {log.drills?.[card.title]?.id&&log.drills[card.title].id!==id&&<p>Check Revision for your follow-up.</p>}
+            </section>}
             <WorkedSolution key={index} question={q} expanded/>
             {!draft.stuck&&wrong&&id&&<div className="wt-reflect">
               <div className="wt-tabs" role="group" aria-label="Reason for this mistake"><b>What went wrong?</b>
@@ -187,7 +253,7 @@ export default function PracticePaper({title,questions,onBack,chapter=false,resu
         <div className={'solo-controls solo-bottom'+(chapter?' chapter-controls':'')}>
           <button disabled={!index} aria-label="Previous" onClick={()=>move(index-1)}>{chapter?<><ArrowLeft size={17}/><span>Previous</span></>:'Previous'}</button>
           {chapter&&!submitted&&answer&&checkButton}
-          {submitted&&<button onClick={()=>{edit('');dialog.current?.scrollTo(0,0)}}><RotateCcw size={15}/> Retry</button>}
+          {submitted&&<button onClick={()=>{assisted.current=false;clock.current={start:Date.now(),ms:0};edit('');dialog.current?.scrollTo(0,0)}}><RotateCcw size={15}/> Retry</button>}
           {!last?<button aria-label={chapter?'Next from this chapter':'Next'} className={chapter&&!submitted?'':'solo-primary'} onClick={()=>move(index+1)}>Next <ArrowRight size={16}/></button>:
             <button className={chapter&&!submitted?'':'solo-primary'} onClick={close}>Done</button>}
         </div>

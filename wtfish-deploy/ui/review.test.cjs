@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const bundle = require('esbuild').buildSync({
-  stdin:{contents:"export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/learning';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
   write:false,bundle:true,platform:'node',format:'cjs'
 }).outputFiles[0].text;
 const api={};
@@ -136,4 +136,59 @@ test('submission records marks once, restores older results and rejects incompar
   questions[0].bank.exam='JEE Main';
   questions.forEach(o=>o.subject='Physics');
   assert.equal(comparable(partial,bank),undefined);
+});
+
+const {schedule,day,tryRow,combined,drillOption,cards,rule,advancedScore}=api.exports;
+test('review intervals require delayed unassisted performance',()=>{
+  const first=schedule(undefined,1);
+  assert.equal(first.due,day+1);
+  const early=schedule(first,20,true);
+  assert.equal(early.stage,0);
+  assert.equal(early.due,first.due);
+  const assisted=schedule(early,early.due,true,true);
+  assert.equal(assisted.stage,0);
+  let next=assisted;
+  for(const interval of [3,7,14,30,30]){
+    const now=next.due;
+    next=schedule(next,now,true);
+    assert.equal(next.due-now,interval*day);
+  }
+  assert.equal(schedule(next,next.due,false).stage,0);
+});
+test('transfer excludes the original, prior tests and earlier views and distinguishes a retry',()=>{
+  const c=cards[0];
+  const [origin,old,immediate,later]=c.ids;
+  const all=new Map(c.ids.map(id=>[id,{question:q(id,c.title)}]));
+  const log={items:{},viewed:{[old]:1},drills:{[c.title]:{origin,id:immediate,next:later,due:day}}};
+  const profile=combined(log,[{ids:[later],seen:[]}],all);
+  assert.equal(drillOption(c,origin,profile,all).join(),immediate);
+  const after=tryRow(log,immediate,true,false,30,20);
+  assert.equal(after.drills[c.title].state,'Correct on a new question');
+  assert.equal(after.drills[c.title].id,later);
+  assert.equal(tryRow(after,later,true,false,40,day+1).drills[c.title].state,'Passed delayed revision');
+  assert.equal(tryRow(after,later,true,true,40,day+1).drills[c.title].state,'Needs further practice');
+  assert.notEqual(tryRow(after,origin,true,false,40,day+1).drills[c.title].state,'Passed delayed revision');
+});
+test('paper marking uses the original JEE Advanced section after shuffling',()=>{
+  const item=(year,n,key=multi)=>({...q('advanced-'+year+'-p1:'+n,'Unit',key,'JEE Advanced'),source:'JEE Advanced '+year+' · Paper 1 · Physics Q'+n,question_number:1});
+  assert.equal(rule(item(2026,5)).wrong,-1);
+  assert.equal(rule(item(2025,5)).wrong,-2);
+  assert.equal(rule(item(2021,5)).full,2);
+  assert.equal(rule(item(2021,19)).full,4);
+  assert.equal(rule(item(2017,10)).wrong,0);
+  const run=v=>advancedScore([item(2026,5)],{0:answer(v)});
+  assert.equal(run('A').score,1);
+  assert.equal(run('A,C').score,4);
+  assert.equal(run('A,D').score,-1);
+  assert.equal(run('A,A').score,-1);
+  assert.equal(advancedScore([item(2026,5)],{}).score,0);
+  assert.equal(advancedScore([q('main:id','Unit')],{}),undefined);
+});
+test('each original Advanced paper has consistent section totals and flags',()=>{
+  for(let year=2017;year<=2026;year++)for(const paper of [1,2]){
+    const n=year===2021?19:year<=2022?18:year<=2024?17:year===2026&&paper===2?18:16;
+    const questions=Array.from({length:n},(_,i)=>({...q('advanced-'+year+'-p'+paper+':'+(i+1),'Unit',multi,'JEE Advanced'),source:'JEE Advanced '+year+' · Paper '+paper+' · Physics Q'+(i+1)}));
+    const max=year===2017?61:year===2019?62:year===2020?66:60;
+    assert.equal(advancedScore(questions,{}).max,max,year+' Paper '+paper);
+  }
 });

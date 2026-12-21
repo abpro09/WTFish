@@ -9,6 +9,9 @@ export const reasons = {
   Misread: 'Underline what is asked and look for words like “incorrect” or “except”.',
   Time: 'Solve it untimed first. Then try a similar PYQ with a two-minute limit.',
   Guess: 'Write a reason for each choice before committing to your answer.',
+  'Careless slip':'Check signs, units and the option you marked.',
+  'Could not start':'Write down the given quantities and one applicable principle.',
+  Other:'Leave a short reminder for your next attempt.',
 };
 export type Reason = keyof typeof reasons;
 export type Topic = { exam:string; subject:Subject; chapter:string };

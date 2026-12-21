@@ -5,6 +5,9 @@ import { Check, ChevronDown, ChevronLeft, Clock, LayoutGrid, UserRound } from "l
 import { useEffect, useRef, useState } from "react";
 
 import ExamQuestion from "@/components/ExamQuestion";
+import {advancedScore,rule} from '../lib/advanced';
+import {Timing,useTiming} from './Timing';
+import {Share} from './StudyKit';
 import {ResultForecast} from './Projection';
 import {MistakeReview,type ReviewTools} from "./MistakeReview";
 import {format} from "../lib/review";
@@ -67,9 +70,7 @@ export default function MockExam({
   const [paletteOpen, setPaletteOpen] = useState(false);
   const confirmation = useRef<HTMLDialogElement>(null);
   const questionPanel = useRef<HTMLElement>(null);
-  const saveRef=useRef(onProgress);
-  useEffect(()=>{saveRef.current=onProgress},[onProgress]);
-  useEffect(()=>{if(attempt)saveRef.current?.(attempt)},[attempt]);
+  useTiming(attempt,onProgress);
   const deadline = attempt?.deadline;
   const index = attempt?.index;
   const submitted = attempt?.submitted;
@@ -156,6 +157,7 @@ export default function MockExam({
           </div>
           <ul className="my-6 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
             {onProgress && <li>{storageWarning || "This browser saves your test. The timer keeps running if you leave."}</li>}
+            {advancedScore(questions,{})&&<li>Also scored by each original JEE Advanced section. For multi-correct questions, a proper subset earns one point per correct selection only when no wrong option is marked. Unanswered questions earn zero. See <a className="underline" target="_blank" rel="noreferrer" href="https://jeeadv.ac.in/archive.html">original marking instructions</a>.</li>}
             <li>Use Save &amp; Next or Mark for Review &amp; Next to save your response.</li>
             <li>Saved responses count even when marked for review. The test submits when time expires.</li>
             {ungraded>0 && <li className="font-semibold text-amber-800">{ungraded} ungraded. Dropped, bonus and unkeyed questions do not affect your score or mistakes.</li>}<li>Practice scoring uses exact answers, including all selected options. No partial credit. Correct +4, incorrect −1, unanswered 0.</li>
@@ -171,6 +173,7 @@ export default function MockExam({
               const first = questionOrder[0];
               setAttempt({ index: first, deadline: Date.now() + duration * 1000, responses: { [first]: {} } });
             }}>Start test</button>
+            {questions.every(q=>q.bank?.id)&&<Share ids={questions.map(q=>q.bank!.id)} minutes={minutes}/>}
             {onKeep&&<button className={neutral} disabled={kept||!!storageWarning} onClick={onKeep}>{kept?"Saved in My papers":"Save paper for later"}</button>}
 
           </div>
@@ -189,6 +192,7 @@ export default function MockExam({
   }
 
   const question = questions[attempt.index];
+  const section=rule(question);
   const response = attempt.responses[attempt.index];
   const subject = getSubject(question);
   const statusByIndex = questions.map((_, position) => getStatus(attempt.responses[position]));
@@ -204,11 +208,12 @@ export default function MockExam({
     <main className="flex min-h-dvh flex-col bg-slate-100 text-slate-900 [color-scheme:light] lg:h-dvh">
       <header className="wt-timer-bar flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-[#142948] px-4 py-3 text-white sm:px-6">
         <div>
-          <p className="text-xs font-semibold text-blue-200">WTFish.site</p>
+          <p className="text-xs font-semibold text-blue-200">WTFish {section&&questions.every(q=>rule(q))&&(' · Section '+section.section+' · +'+section.full+' / '+section.wrong+(section.partial?' · Partial credit':''))}</p>
           <h1 className="text-base font-bold sm:text-lg">{title}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm sm:gap-6">
           {onProgress ? <button className="underline" onClick={onBack}>← Back · {storageWarning || "Timer continues"}</button> : <span className="inline-flex items-center gap-2 text-blue-100"><UserRound size={16} aria-hidden="true" /> Candidate <strong className="text-white">Guest</strong></span>}
+          {document.fullscreenEnabled&&<button onClick={()=>{const action=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();action.catch(()=>{})}}>Toggle full screen</button>}
           <span role="timer" aria-label="Time remaining" className={`inline-flex items-center gap-2 rounded-md px-3 py-2 font-mono font-semibold tabular-nums ${remaining <= 300 ? "bg-red-800" : "bg-[#233d61]"}`}>
             <Clock size={16} aria-hidden="true" /> {clockText(remaining)}
           </span>
@@ -360,6 +365,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
   onBack?: () => void;
 }) {
   const { total, bySubject } = scorePaper(questions, attempt.responses);
+  const adv=advancedScore(questions,attempt.responses);
   return (
     <main className="wt-results min-h-screen bg-slate-100 px-4 py-10 text-slate-900">
       <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
@@ -367,9 +373,22 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
           {onBack ? <button type="button" className={neutral} onClick={onBack}>← Back</button> : <Link href="/paper-archive" className={neutral}>Back to papers</Link>}<p className="text-sm font-semibold text-blue-800">{title}</p></div>
         <h1 className="mt-2 text-3xl font-bold">Test results</h1>
         <p className="mt-2 text-sm text-slate-600">{attempt.submitted === "timeout" ? "Time expired. Your saved responses were submitted automatically." : "Your saved responses have been submitted."}</p>
+        {adv&&<section className="advanced-score">
+          <h2>JEE Advanced · Section marking</h2><b>{adv.score} / {adv.max}</b>
+          <p>{adv.partial} marks from partial credit · {adv.negative} penalty marks. Based on the questions included. The practice breakdown below counts exact answers separately.</p>
+          <details><summary>Marks per question</summary>
+            {questions.map((q,i)=><p key={i}>Q{i+1} · {q.subject} · Section {rule(q)!.section} · {adv.points[i]===null?'Ungraded':adv.points[i]+' / '+rule(q)!.full}</p>)}
+          </details>
+        </section>}
         <div className="my-5 rounded-lg bg-blue-50 p-4 text-blue-950">
           <p className="text-sm font-semibold">Practice score</p>
           <p className="mt-1 text-3xl font-bold tabular-nums">{total.score} <span className="text-lg text-blue-800">/ {total.maxScore}</span></p>
+        </div>
+        <div className="score-facts">
+          <span>Gained <b>+{4*total.correct}</b></span>
+          <span>Penalty <b>−{total.incorrect}</b></span>
+          <span>Accuracy <b>{total.incorrect+total.correct?Math.round(100*total.correct/(total.incorrect+total.correct))+'%':'—'}</b></span>
+          <span>Attempted <b>{total.maxScore?Math.round(400*(total.correct+total.incorrect)/total.maxScore)+'%':'—'}</b></span>
         </div>
         {tools?.entry&&<ResultForecast entry={tools.entry} bank={tools.bank} score={total.score} max={total.maxScore}/>}
         <div className="overflow-x-auto">
@@ -394,6 +413,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
             </tbody>
           </table>
         </div>
+        {tools?.entry?.result&&<Timing attempt={tools.entry.result} minutes={tools.entry.minutes||180} questions={questions}/>}
         <p className="my-4 text-xs leading-5 text-slate-600">
           Correct +4, incorrect −1, unanswered 0. The maximum reflects available questions with answer keys.
         </p>

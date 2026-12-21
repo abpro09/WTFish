@@ -1,3 +1,4 @@
+import {advancedScore} from './advanced';
 import {
   scoringKey, isCorrectResponse,
   scorePaper,
@@ -5,6 +6,7 @@ import {
   type ResponseState,
 } from "./mockExam";
 export type Attempt = {
+  times?: Record<number,number>;
   deadline: number;
   index: number;
   responses: Partial<Record<number, ResponseState>>;
@@ -24,6 +26,7 @@ export type Entry = {
   at: number;
   ids?: string[];
   minutes?: number;
+  advanced?: ReturnType<typeof advancedScore>;
   score?: number; maxScore?: number;
   correct: number;
   incorrect: number;
@@ -119,7 +122,7 @@ export function checkpoint(
         correct,
         incorrect,
         skipped, ungraded, score, maxScore,
-        result:attempt,
+        result:attempt,advanced:advancedScore(questions,attempt.responses),
         seen,
         mistakes,
       },

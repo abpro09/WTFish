@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import type {PaperQuestion,PracticeAnswer} from '../lib/mockExam';
 import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
 import {guide} from '../lib/presentation';
+import {pref} from '../lib/learning';
 import Formula from './Formula';
 
 type Entry=[PracticeAnswer,string,number,string[]?,string?,string?];
@@ -75,6 +76,18 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   const [open,toggle]=useState(expanded);
   const lesson=guide(question);
   const [retry,refresh]=useState(0);
+  const [guided,guideSteps]=useState(()=>expanded&&pref('guided','off')==='on');
+  const [shown,reveal]=useState(1);
+  useEffect(()=>{
+    if(!expanded)return;
+    const changed=()=>guideSteps(pref('guided','off')==='on');
+    window.addEventListener('fish-guide',changed);
+    return ()=>window.removeEventListener('fish-guide',changed);
+  },[expanded]);
+  const parts=entry?.[2]&&guided?entry[1].split(/\n+/).filter(Boolean):[];
+  const progressive=parts.length>1&&parts.every(s=>!(s.split('$').length%2===0)&&!s.includes('\\begin{')&&!s.includes('$$'));
+  const remaining=progressive&&shown<parts.length;
+
   useEffect(()=>{
     if(!id||!key||entry||lesson.review)return;
     let active=true;
@@ -109,8 +122,9 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   return <div className="worked" ref={box}>
     {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?(external?'Hide reference':'Hide solution'):(external?'View reference':'View solution')} <span aria-hidden="true">{open?'−':'+'}</span></button>}
     {open&&<div className="worked-content" aria-live="polite">
-      {entry?<><Explanation entry={entry}/>
-        {lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}
+      {entry?<><Explanation entry={remaining?[entry[0],parts.slice(0,shown).join('\n'),entry[2],entry[3]]:entry}/>
+        {remaining&&<div className="kit-buttons"><button onClick={()=>reveal(shown+1)}>Next step · {shown}/{parts.length}</button><button onClick={()=>reveal(parts.length)}>Show all steps</button></div>}
+        {!remaining&&lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}
 
       </>:status==='failed'?<><div>Couldn’t load the solution.</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div>Loading steps…</div>}
     </div>}

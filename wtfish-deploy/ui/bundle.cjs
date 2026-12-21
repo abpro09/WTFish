@@ -19,7 +19,7 @@ esbuild.build({
   let index=0;
   function route(){
     const page=location.hash.slice(1).split("?")[0];
-    const tabs={'/build-test':0,'/practice':4,'/paper-archive':3,'/pyqs':1,'/progress':2};
+    const tabs={'/build-test':0,'/practice':4,'/paper-archive':3,'/pyqs':1,'/progress':2,'/revision':7,'/planner':8,'/insights':9,'/formulas':10};
     if(!Array.isArray(window.bank)||window.bank.length!==15100) return root.render(<p>Question data did not load. Please refresh to try again.</p>);
     root.render(page==='/saved-questions'?<Saved/>:<Studio key={++index} initialTab={tabs[page]??(!page&&new URLSearchParams(location.search).has('chapter')?0:5)} bank={window.bank}/>);
     scrollTo(0,0)

@@ -2,6 +2,8 @@
 import {useEffect,useRef} from 'react';
 import {ArrowLeft,Fish,Bookmark,Menu,BookOpen,Library,Timer,ChartNoAxesColumn,Layers,GraduationCap,House} from 'lucide-react';
 import Link from 'next/link';
+import {Appearance} from './StudyKit';
+import {labs} from './Learning';
 import QuickFind from './QuickFind';
 import type {TaggedQuestion} from './ChapterTestBuilder';
 import './practice.css';
@@ -53,6 +55,8 @@ export default function SiteNav({tab=6,items,go}:{tab?:number;items?:TaggedQuest
         <div className="wt-dropdown" onClick={()=>{if(menu.current)menu.current.open=false}}>
           <small>Study</small>
           {destinations.map(([text,href,Icon,target])=><Link aria-current={tab===target?'page':undefined} key={text} href={href}><Icon size={17}/>{text}</Link>)}
+          {labs.map(([name,path,Icon],i)=><Link key={path} aria-current={tab===7+i?'page':undefined} href={'/'+path}><Icon size={17}/>{name}</Link>)}
+          <div onClick={e=>e.stopPropagation()}><Appearance/></div>
           <small>Guides</small>
           <a href="/jee-main-pyqs"><GraduationCap size={17}/>JEE Main</a>
           <a href="/jee-advanced-pyqs"><GraduationCap size={17}/>JEE Advanced</a>

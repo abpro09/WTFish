@@ -1,4 +1,4 @@
-import {useMemo,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowRight,ArrowUpRight,Atom,BookOpen,ChartNoAxesColumn,Check,ChevronRight,Clock,FileText,FlaskConical,Layers,Library,RotateCcw,Settings2,Sigma,Target,X} from 'lucide-react';
 import type {TaggedQuestion} from './ChapterTestBuilder';
 import type {OpenPractice} from './PracticePlan';
@@ -6,6 +6,8 @@ import {useSolo} from '../lib/solo';
 import {queue,readPlan} from '../lib/revision';
 import {subjects} from '../lib/mockExam';
 import {chapterRows} from '../lib/chapterPractice';
+import {Learning} from './Learning';
+import type {Entry} from '../lib/studyLog';
 import Ocean from './Ocean';
 
 const format=(n:number)=>n.toLocaleString('en-US');
@@ -39,8 +41,8 @@ function SubjectArt({i}:{i:number}){
   </svg>
 }
 
-export default function Dashboard({items,all,open,locked,retry,go}:{
-  items:TaggedQuestion[];all:Map<string,TaggedQuestion>;open:OpenPractice;locked:boolean;retry:string[];
+export default function Dashboard({items,all,open,locked,retry,go,historyEntries}:{
+  historyEntries:Entry[];items:TaggedQuestion[];all:Map<string,TaggedQuestion>;open:OpenPractice;locked:boolean;retry:string[];
   go:(tab:number,complete?:boolean)=>void;
 }){
   const {log,update,warning}=useSolo();
@@ -48,6 +50,7 @@ export default function Dashboard({items,all,open,locked,retry,go}:{
   const pending=readPlan();
   const resume=pending&&pending.ids.every(id=>all.has(id))?pending:undefined;
   const [exam,choose]=useState(()=>history.state?.homeExam??(resume?all.get(resume.ids[0])!.exam:'JEE Main'));
+  useEffect(()=>{if(!history.state?.homeExam&&log.plan?.exam)choose(log.plan.exam)},[log.plan?.exam]);
   const revision=queue(log,all);
   const wrong=retry.flatMap(id=>all.has(id)?[all.get(id)!]:[]).slice(0,30);
   const rows=Object.entries(log.items).filter(([id])=>all.has(id));
@@ -69,8 +72,8 @@ export default function Dashboard({items,all,open,locked,retry,go}:{
         <div className="sea-copy">
           <div className="sea-tag"><BookOpen size={16}/> JEE Main &amp; Advanced</div>
           <h1>{log.name?'Hi, '+log.name:'Study room'}</h1>
-          {paused?<p><b>{paused.title}</b><br/>Question {paused.index+1} of {paused.ids.length} · Untimed practice</p>:
-            <p>{format(all.size)} questions across {papers} paper sets. <br/>Solve at your pace or take a timed test.</p>}
+          {paused?<p><b>{paused.title}</b> <br/>Question {paused.index+1} of {paused.ids.length} · Untimed practice</p>:
+            <p>{format(all.size)} questions across {papers} paper sets. <br/>Free practice and mock tests. No login required.</p>}
           <div className="sea-actions">
             {paused&&<button className="start" aria-label={'Continue '+paused.title+' · Question '+(paused.index+1)+' of '+paused.ids.length} onClick={()=>open(paused.ids.map(id=>all.get(id)!),paused.title,paused.chapter,paused)}>Continue practice <ArrowRight size={17}/></button>}
             <button className={paused?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
@@ -114,6 +117,10 @@ export default function Dashboard({items,all,open,locked,retry,go}:{
       {wrong.length>0&&<button disabled={locked} onClick={()=>open(wrong,'Test mistakes · Untimed',false,undefined,true)}><RotateCcw size={16}/> Practise test mistakes ({wrong.length})</button>}
       {paused&&<button onClick={()=>go(3,true)}><FileText size={16}/>Take a full paper</button>}
     </div>}
+    {!rows.length&&!historyEntries.length&&!paused&&<div className="first-dive">
+      <span>New here? Try one PYQ from each subject.</span>
+      <button disabled={locked} onClick={()=>open(subjects.map(subject=>items.find(r=>r.exam===exam&&r.question.subject===subject&&r.question.practice_answer&&!['dropped','bonus'].includes(r.question.practice_answer.kind))!).filter(Boolean),'First dive')}>Try 3 questions →</button>
+    </div>}
     <section className="by-subject">
       <div className="dash-title">
         <h2>Practice by subject</h2>
@@ -133,6 +140,7 @@ export default function Dashboard({items,all,open,locked,retry,go}:{
         })}
       </div>
     </section>
+    <Learning all={all} history={historyEntries} open={open} locked={locked} tab={5}/>
     <section className="dash-tools">
       <div className="dash-title"><h2>Study tools</h2></div>
       <div>{tools.map(([name,detail,Icon,tab])=>

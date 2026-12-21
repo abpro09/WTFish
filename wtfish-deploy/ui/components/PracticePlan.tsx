@@ -68,10 +68,10 @@ export default function PracticePlan({all,retry,open,full,locked,home,chapters,p
       </div>
     </div>
     <div className="wt-plan-choices">
-      {resume&&<button className="cta" disabled={locked} onClick={()=>open(resume.ids.map(id=>all.get(id)!),resume.title,resume.chapter,resume)}>
+      {resume&&<button className={priority?undefined:"cta"} disabled={locked} onClick={()=>open(resume.ids.map(id=>all.get(id)!),resume.title,resume.chapter,resume)}>
         Continue {resume.title} · Question {resume.index+1} of {resume.ids.length} <ArrowRight size={16}/>
       </button>}
-      <button className={!resume?'cta':undefined} onClick={chapters}>Practice by chapter <ArrowRight size={16}/></button>
+      <button className={!priority&&!resume?'cta':undefined} onClick={chapters}>Practice by chapter <ArrowRight size={16}/></button>
       {home&&<button onClick={papers}>Take a full paper</button>}
       {!!revision.ids.length&&<button className="revision-retry" disabled={locked} onClick={()=>revisit(revision.ids.map(id=>all.get(id)!),'Revision')}>Retry {revision.label}</button>}
       {!!testMisses.length&&<button disabled={locked} onClick={()=>revisit(testMisses.slice(0,30),'Test mistakes · Untimed')}>Practise test mistakes ({Math.min(testMisses.length,30)})</button>}

@@ -2,6 +2,7 @@
 import type {SessionPlan} from '../lib/revision';
 import {ScoreHistory} from './Projection';
 import {marks} from '../lib/projection';
+import {Learning,LabLinks} from './Learning';
 import Dashboard from './Dashboard';
 import ChapterPractice from './ChapterPractice';
 import SiteNav from './SiteNav';
@@ -363,20 +364,20 @@ export default function ChapterTestBuilder({
             
             <h1>
               {
-                ["Build a test", "Question bank", "My progress", "Paper library","Practice by chapter","Study room"][
+                ["Build a test", "Question bank", "My progress", "Paper library","Practice by chapter","Study room","","Revision","Study planner","Learning insights","Formula cards"][
                   tab
                 ]
               }
             </h1>
             <p>
-              {tab===4?'Tap a chapter to start. Swipe left for the next PYQ or right to go back. No timer.':
+              {tab>=7?['Review mistakes, notes and delayed practice.','Plan your week around the time you have.','See what you practised and what to work on next.','Recall the result, then apply it to a PYQ.'][tab-7]:tab===4?'Tap a chapter to start. Swipe left for the next PYQ or right to go back. No timer.':
                 tab===3?'Choose a shift to practise or take a timed test.':
                 tab===0?'Choose chapters, then set your question count and time.':
                 tab===2?'Review your answers and practise weak chapters.':
                 format(all.size)+' questions · ' +new Set(items.map(r=>r.paper)).size+' paper sets · Progress saved in this browser'}
             </p>
           </div>
-          {tab!==4&&<div className="stats">
+          {tab<4&&<div className="stats">
             <div>
               <b>{local.length}</b>Tests
             </div>
@@ -426,11 +427,12 @@ export default function ChapterTestBuilder({
             </button>
           </section>
         )}
+        {(tab>=7||tab===2)&&<LabLinks tab={tab}/>}
         {tab===2&&ready&&<ScoreHistory entries={history} bank={all} papers={()=>switchTab(3,true)}/>}
         {tab===2&&<PracticePlan all={all} retry={retry} full={tab===2}
           home={false} locked={!ready||!!active} open={openPractice}
           chapters={()=>switchTab(4)} papers={()=>switchTab(3,true)}/>}
-        {practice&&<PracticePaper questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={()=>setPractice(undefined)}/>}
+        {practice&&<PracticePaper key={practice.items[0].id} tests={history} all={all} follow={(row,label)=>openPractice([row],label,false,undefined,true)} questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={()=>setPractice(undefined)}/>}
 
         {tab === 3 && !!log.papers?.length && (
           <section className="panel">
@@ -470,7 +472,7 @@ export default function ChapterTestBuilder({
             ))}
           </section>
         )}
-        {tab === 3 ? (
+        {tab>=7 ? <Learning all={all} history={history} open={openPractice} locked={!ready||!!active} tab={tab} start={start}/> : tab === 3 ? (
           <PaperDesk completeOnly={completeOnly} showAll={()=>{window.history.replaceState(window.history.state,"","#/paper-archive");fullPapers(false)}} openPractice={openPractice}
             items={items}
             update={update}
@@ -481,9 +483,9 @@ export default function ChapterTestBuilder({
         ) : tab===4 ? (
           <ChapterPractice items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
         ) : tab===5 ? (
-          <Dashboard items={items} all={all} retry={retry} go={switchTab} open={openPractice} locked={!ready||!!active}/>
+          <Dashboard historyEntries={history} items={items} all={all} retry={retry} go={switchTab} open={openPractice} locked={!ready||!!active}/>
         ) : tab === 1 ? (
-          <QuestionPicker key={tab} openPractice={openPractice} onlyPractice={false} practiced={solo.items}
+          <QuestionPicker entries={history} key={tab} openPractice={openPractice} onlyPractice={false} practiced={solo.items}
             items={items}
             locked={!ready || !!active}
             seen={seen}
@@ -534,6 +536,7 @@ export default function ChapterTestBuilder({
               <article key={r.id} className="row">
                 <div>
                   <h3>{r.title}</h3>
+                  {r.advanced&&<p>Advanced section marks · {r.advanced.score} / {r.advanced.max}</p>}
                   <p>
                     {new Date(r.at).toLocaleString()} ·{" "}
                     {r.path

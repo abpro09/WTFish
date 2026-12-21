@@ -5,7 +5,7 @@ import {outcome, type Reason} from './review';
 import type {PaperQuestion} from './mockExam';
 
 export type RecordItem={ at:number; correct:boolean; misses:number; value:string; reason?:Reason };
-export type PracticeLog={name:string;goal:number;flags?:Record<string,Flag>;items:Record<string,RecordItem>};
+export type PracticeLog=import("./learning").Learning&{name:string;goal:number;flags?:Record<string,Flag>;items:Record<string,RecordItem>};
 const storage='wtfish.practice.v1';
 const changed='wtfish-practice';
 const empty:PracticeLog={name:'',goal:5,items:{}};
