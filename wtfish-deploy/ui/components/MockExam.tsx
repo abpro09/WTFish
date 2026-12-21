@@ -5,6 +5,7 @@ import { Check, ChevronDown, ChevronLeft, Clock, LayoutGrid, UserRound } from "l
 import { useEffect, useRef, useState } from "react";
 
 import ExamQuestion from "@/components/ExamQuestion";
+import {ResultForecast} from './Projection';
 import {MistakeReview,type ReviewTools} from "./MistakeReview";
 import {format} from "../lib/review";
 import {practiceAnswer} from "@/lib/practiceAnswer";
@@ -370,6 +371,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
           <p className="text-sm font-semibold">Practice score</p>
           <p className="mt-1 text-3xl font-bold tabular-nums">{total.score} <span className="text-lg text-blue-800">/ {total.maxScore}</span></p>
         </div>
+        {tools?.entry&&<ResultForecast entry={tools.entry} bank={tools.bank} score={total.score} max={total.maxScore}/>}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Score breakdown by subject</caption>
@@ -381,7 +383,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
             <tbody>
               {[...subjects.filter((name) => questions.some((question) => getSubject(question) === name)).map((name) => ({ name, result: bySubject[name] })), { name: "Total", result: total }].map(({ name, result }) => (
                 <tr key={name} className="border-b border-slate-200">
-                  <th scope="row" className="px-2 py-3">{name}</th>
+                  <th scope="row" className="px-2 py-3 whitespace-nowrap">{name}</th>
                   <td className="px-2">{result.correct}</td>
                   <td className="px-2">{result.incorrect}</td>
                   <td className="px-2">{result.skipped}</td>

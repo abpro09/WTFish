@@ -24,6 +24,7 @@ export type Entry = {
   at: number;
   ids?: string[];
   minutes?: number;
+  score?: number; maxScore?: number;
   correct: number;
   incorrect: number;
   skipped: number; ungraded?: number;
@@ -93,7 +94,7 @@ export function checkpoint(
 ): Log {
   if (log.history.some((r) => r.id === s.id)) return log;
   if (!attempt.submitted) return { ...log, active: { ...s, attempt } };
-  const { correct, incorrect, skipped, ungraded } = scorePaper(
+  const { correct, incorrect, skipped, ungraded, score, maxScore } = scorePaper(
     questions,
     attempt.responses,
   ).total;
@@ -117,7 +118,7 @@ export function checkpoint(
         minutes: s.minutes,
         correct,
         incorrect,
-        skipped, ungraded,
+        skipped, ungraded, score, maxScore,
         result:attempt,
         seen,
         mistakes,

@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const bundle = require('esbuild').buildSync({
-  stdin:{contents:"export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
   write:false,bundle:true,platform:'node',format:'cjs'
 }).outputFiles[0].text;
 const api={};
@@ -72,4 +72,68 @@ test('saved retries count once, survive skips, and close on correction',()=>{
 test('recovered keys do not turn ungraded history into correct answers',()=>{
   const history=[{correct:0,incorrect:1,seen:['a','b','d'],mistakes:['a']},{correct:0,incorrect:1,seen:['c'],mistakes:['c'],path:'/external'}];
   assert.equal([...progress(history,bank).latest.keys()].join(','),'a');
+});
+
+const {shifts,scenarios,project,crlRank:rank,percentile,candidates,marks,comparable,recent}=api.exports;
+test('JEE Main projections reproduce shift anchors and ordered CRL ranges',()=>{
+  assert.equal(new Set(shifts.map(s=>s.date)).size,38);
+  for(const scenario of scenarios){
+    const annual=[2025,2026].map(y=>project(150,scenario,candidates,y));
+    const total=project(150,scenario);
+    assert.equal(total.count,annual[0].count+annual[1].count);
+    assert.equal(total.low,Math.min(...annual.map(a=>a.low)));
+    assert.equal(total.high,Math.max(...annual.map(a=>a.high)));
+  }
+  assert.equal(rank(99),16015);
+  assert.equal(rank(99.5),7997);
+  assert.equal(rank(99,2*candidates),32030);
+  for(const s of shifts)for(const p of [95,98,99])assert.equal(percentile(s['p'+p],s),p);
+  assert.equal(project(-1,'Typical'),undefined);
+  assert.equal(project(301,'Typical'),undefined);
+  assert.equal(project(NaN,'Typical'),undefined);
+  for(const group of scenarios){
+    let prev;
+    for(let i=0;i<=300;i++){
+      const r=project(i,group);
+      assert.ok(r.count>0&&r.low<=r.high&&r.high<=100&&r.low>=0);
+      assert.ok(r.best>=1&&r.worst<=candidates&&r.best<=r.worst);
+      if(prev)assert.ok(r.low>=prev.low&&r.high>=prev.high&&r.best<=prev.best&&r.worst<=prev.worst);
+      prev=r;
+    }
+  }
+  assert.ok(project(150,'Tougher').worst<project(150,'Easier').worst);
+});
+test('submission records marks once, restores older results and rejects incomparable mocks',()=>{
+  const questions=Array.from({length:75},(_,i)=>({...q('mock'+i,'test'),subject:['Physics','Chemistry','Mathematics'][i%3],
+    source:'JEE Main 2026 · 02 April · Shift 1 · Q'+(i+1)}));
+  const ids=questions.map(r=>r.bank.id);
+  const bank=new Map(questions.map((question,i)=>[ids[i],{question}]));
+  const session={id:'t',ids,title:'Test',minutes:180};
+  const attempt={deadline:1000,index:1,responses:{0:answer('45'),1:answer('3'),2:{draft:'45'}}};
+  const active=checkpoint({history:[]},session,questions,attempt,1);
+  assert.equal(active.history.length,0);
+  const log=checkpoint(active,session,questions,{...attempt,submitted:'timeout'},1001);
+  const entry=log.history[0];
+  assert.equal(entry.score,3);
+  assert.equal(entry.maxScore,300);
+  assert.equal(checkpoint(log,session,questions,attempt,1002).history.length,1);
+  const legacy={...entry,score:undefined,maxScore:undefined};
+  assert.equal(marks(legacy).score,3);
+  assert.equal(marks(legacy).max,300);
+  assert.equal(comparable(legacy,bank).shift.p99,178);
+  assert.equal(recent(Array(7).fill(entry),bank).length,5);
+  for(const patch of [{minutes:60},{ids:ids.slice(0,10)},{ids:ids.map(()=>ids[0])},{maxScore:280},{result:attempt},
+    {correct:0,incorrect:0},{path:'import'},{result:{submitted:'manual',invalid:true}}])
+    assert.equal(comparable({...entry,...patch},bank),undefined);
+  const partial={...entry,ids:ids.slice(0,72),maxScore:288,score:144,correct:36,incorrect:0,skipped:36};
+  assert.equal(comparable(partial,bank).scaled,150);
+  questions[0].source='JEE Main 2025 (Online) 2nd April Evening Shift · Record abc';
+  assert.equal(comparable(partial,bank).shift,undefined);
+  questions.forEach(o=>o.source=questions[0].source);
+  assert.equal(comparable(partial,bank).shift.p99,203);
+  questions[0].bank.exam='JEE Advanced';
+  assert.equal(comparable(partial,bank),undefined);
+  questions[0].bank.exam='JEE Main';
+  questions.forEach(o=>o.subject='Physics');
+  assert.equal(comparable(partial,bank),undefined);
 });

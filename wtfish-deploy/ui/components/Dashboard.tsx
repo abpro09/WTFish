@@ -14,7 +14,7 @@ const tools=[
   ['Question bank','Find a specific PYQ',Library,1],
   ['Build a test','Set chapters and time',Clock,0],
   ['Papers & mix','Browse years and shifts',Layers,3],
-  ['Progress','Review your mistakes',ChartNoAxesColumn,2]
+  ['Progress','Marks, rank & mistakes',ChartNoAxesColumn,2]
 ] as const;
 function SubjectArt({i}:{i:number}){
   return <svg className="subject-art" viewBox="0 0 138 120" aria-hidden="true" fill="none" stroke="currentColor">

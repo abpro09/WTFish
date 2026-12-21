@@ -1,5 +1,7 @@
 "use client";
 import type {SessionPlan} from '../lib/revision';
+import {ScoreHistory} from './Projection';
+import {marks} from '../lib/projection';
 import Dashboard from './Dashboard';
 import ChapterPractice from './ChapterPractice';
 import SiteNav from './SiteNav';
@@ -424,6 +426,7 @@ export default function ChapterTestBuilder({
             </button>
           </section>
         )}
+        {tab===2&&ready&&<ScoreHistory entries={history} bank={all} papers={()=>switchTab(3,true)}/>}
         {tab===2&&<PracticePlan all={all} retry={retry} full={tab===2}
           home={false} locked={!ready||!!active} open={openPractice}
           chapters={()=>switchTab(4)} papers={()=>switchTab(3,true)}/>}
@@ -535,7 +538,7 @@ export default function ChapterTestBuilder({
                     {new Date(r.at).toLocaleString()} ·{" "}
                     {r.path
                       ? "Earlier manual entry"
-                      : "WTFish · " + (4 * r.correct - r.incorrect) + " marks"}
+                      : "WTFish · " + marks(r).score + " / " + marks(r).max + " marks"}
                   </p>
                 </div>
                 <span>
