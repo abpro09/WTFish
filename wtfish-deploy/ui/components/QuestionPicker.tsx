@@ -6,7 +6,7 @@ import {QuestionIntro,Source} from './QuestionIntro';
 import {guide} from '../lib/presentation';
 import {QuestionStatus} from './QuestionStatus';
 import {hasRange,practiceAnswer} from '../lib/practiceAnswer';
-import {solutionIndex,hasSteps,hasReference} from './WorkedSolution';
+import {useSolutionIndex,hasSteps,hasReference} from './WorkedSolution';
 import ExamQuestion from "./ExamQuestion";
 import SaveQuestion from "./SaveQuestion";
 import { subjects } from "../lib/mockExam";
@@ -51,13 +51,7 @@ export default function QuestionPicker({
     }
   }, []);
   const [withSteps,enable]=useState(false);
-  const [steps,load]=useState<Record<string,number>>();
-  const [failed,fail]=useState(false);
-  useEffect(()=>{
-    if(steps)return;
-    fail(false);
-    solutionIndex().then(load).catch(()=>fail(true));
-  },[withSteps,steps]);
+  const {coverage:steps,failed,reload}=useSolutionIndex();
   const current = useMemo(()=>new Set(items.map((r) => r.id)),[items]);
   const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem||r.question.question_value.text].join(' ').toLowerCase()),[items]);
   const picked = ids.filter((id) => current.has(id));
@@ -84,7 +78,6 @@ export default function QuestionPicker({
          scope === "Ungraded" ? !practiceAnswer(r.question) :
          scope === "External references" ? hasReference(steps?.[r.id]) :
          scope === "Flagged for review" ? !!guide(r.question).review :
-         scope === "Answer key only" ? steps&&!guide(r.question).review&&!!practiceAnswer(r.question)&&!Number.isInteger(steps[r.id]) :
          scope === "Selected"
           ? chosen.has(r.id)
           : scope === "Practice mistakes" ? practiced[r.id]&&!practiced[r.id].correct
@@ -147,7 +140,7 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","External references","Answer key only","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
+      options: ["Scored only","Unseen", "Attempted","Ranges","Multiple accepted answers","External references","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
@@ -176,7 +169,7 @@ export default function QuestionPicker({
               aria-label={f.label}
               onChange={(e) => {
                 f.change(e.target.value);
-                if(['Answer key only','External references','Flagged for review'].includes(e.target.value))enable(false);
+                if(['External references','Flagged for review'].includes(e.target.value))enable(false);
                 go(0);
               }}
             >
@@ -187,8 +180,9 @@ export default function QuestionPicker({
             </select>
           ))}
         </div>
-        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['Answer key only','External references','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
-        {(withSteps||['Answer key only','External references','Flagged for review'].includes(scope))&&!steps&&<p role="status">{failed?'Could not load the solution list. Untick and retry.':'Finding questions with solutions…'}</p>}
+        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['External references','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
+        {failed?<p role="status">Solution list unavailable. <button type="button" onClick={reload}>Retry solution list</button></p>:
+          (withSteps||scope==='External references')&&!steps&&<p role="status">Finding questions with solutions…</p>}
         <div className="bar">
           <h2>{matches.length.toLocaleString("en-US")} {matches.length===1?'match':'matches'}</h2>
           {!onlyPractice&&<button

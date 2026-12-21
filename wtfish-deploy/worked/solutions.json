@@ -7769,5 +7769,1682 @@
     },
     "Boron stays at +3. Each of the four hydride H atoms changes from $-1$ to $+1$, so a borohydride ion loses eight electrons. Chlorine changes from $+5$ in chlorate to $-1$ in chloride, gaining six electrons. Matching the transfers requires three borohydrides and four chlorates. The smallest common electron count is $3(8)=4(6)=24$, so $n=24$.",
     1
+  ],
+  "advanced-2017-p2:29": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    "I can ionise to a resonance-stabilised benzyl cation and III to a tertiary cation (A). I and II have primary reaction centres open to backside attack (B). Such attack on chiral IV inverts its configuration (C). D assumes a particular ionisation reactivity order. The mechanism and medium are unspecified, so the key accepts ABC with or without D.",
+    1
+  ],
+  "advanced-2018-p1:26": [
+    {
+      "kind": "range",
+      "min": 2989,
+      "max": 2995
+    },
+    "The sulphate supplies $1584/132=12$ mol, giving 12 mol gypsum and 24 mol ammonia. The nickel salt supplies $952/238=4$ mol, exactly enough for four moles of $[\\mathrm{Ni(NH_3)_6}]\\mathrm{Cl_2}$. Include the two waters in gypsum. Total mass $=12(172)+4(232)=2992$ g.",
+    1
+  ],
+  "advanced-2018-p1:28": [
+    {
+      "kind": "range",
+      "min": 9.9,
+      "max": 10.1
+    },
+    "The cell transfers two electrons. The reaction quotient is $x/1$ because magnesium is oxidised. By Nernst, $\\ln x=2(F/R)(2.70-2.67)/300=2.30=\\ln10$, so $x=10$.",
+    1
+  ],
+  "advanced-2018-p1:29": [
+    {
+      "kind": "range",
+      "min": 2.2,
+      "max": 2.23
+    },
+    "Use the initial mole ratio $n_A/n_B=(5\\cdot1/400)/(1\\cdot3/300)=5/4$. Both pressure and temperature equalise, so the final volumes have this same ratio. A takes $5/9$ of the total 4 cubic metres, or $2.22$ m³.",
+    1
+  ],
+  "advanced-2018-p1:30": [
+    {
+      "kind": "range",
+      "min": 18.5,
+      "max": 19.5
+    },
+    "Raoult's law gives $(20+P_B^*)/2=45$, so pure B has vapour pressure 70 Torr. Then $20(1-x_B)+70x_B=22.5$, giving $x_B=0.05$. Thus $x_A/x_B=0.95/0.05=19$.",
+    1
+  ],
+  "advanced-2018-p1:31": [
+    {
+      "kind": "range",
+      "min": 4.3,
+      "max": 4.6
+    },
+    "Write the solubility as s. Then $[A^+]=s$ and $[B^-]=s/(1+[H^+]/K_a)$ because the remaining anion is protonated. Hence $s^2=2\\times10^{-10}(1+10^5)$, giving $s\\approx4.47\\times10^{-3}$ M and $Y=4.47$.",
+    1
+  ],
+  "advanced-2018-p2:25": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 5
+        },
+        {
+          "kind": "number",
+          "value": 6
+        }
+      ]
+    },
+    "Count molecules with an oxygen linking two central atoms. Molecular $\\mathrm{N_2O_5}$, both phosphorus oxides and both condensed phosphorus acids have bridges, giving five. The usual thiosulphate and disulphite skeletons have S–S bonds. The asymmetric form of $\\mathrm{N_2O_3}$ has N–N, whereas drawing the symmetric nitrous anhydride as O=N–O–N=O adds one. Both 5 and 6 are accepted.",
+    1
+  ],
+  "advanced-2018-p2:26": [
+    {
+      "kind": "range",
+      "min": 6.4,
+      "max": 6.5
+    },
+    "Add the roasting reaction $2\\mathrm{PbS}+3\\mathrm{O_2}\\to2\\mathrm{PbO}+2\\mathrm{SO_2}$ to the self-reduction $2\\mathrm{PbO}+\\mathrm{PbS}\\to3\\mathrm{Pb}+\\mathrm{SO_2}$. Each mole of oxygen therefore gives one mole of lead. The mass ratio is $207/32=6.47$ kg per kg.",
+    1
+  ],
+  "advanced-2018-p2:27": [
+    {
+      "kind": "range",
+      "min": 120,
+      "max": 130
+    },
+    "Oxalic acid supplies $225/90=2.5$ mmol. Each molecule loses two electrons, while acidic permanganate accepts five. Thus the manganese amount is $2.5(2/5)=1$ mmol. Assuming no competing loss, this corresponds to $1(55+71)=126$ mg of manganese chloride.",
+    1
+  ],
+  "advanced-2018-p2:29": [
+    {
+      "kind": "range",
+      "min": 490,
+      "max": 500
+    },
+    "Haloform cleavage and acidification give benzoic acid, then heating with ammonia gives benzamide. Hofmann rearrangement gives aniline and bromination gives 2,4,6-tribromoaniline. The final amount is $10(0.60)(0.50)(0.50)=1.5$ mol. With molar mass $72+4+240+14=330$, the mass is 495 g.",
+    1
+  ],
+  "advanced-2018-p2:30": [
+    {
+      "kind": "range",
+      "min": -14.7,
+      "max": -14.5
+    },
+    "Reverse the water formation reaction and add copper oxidation. This gives $\\Delta G^\\circ=100000$ J/mol. At the threshold $0=100000+8(1250)\\ln(p_{\\rm H_2}/0.01)$. Hence $\\ln p_{\\rm H_2}=-10-2\\ln10=-14.6$ for pressure in bar.",
+    1
+  ],
+  "advanced-2018-p2:31": [
+    {
+      "kind": "range",
+      "min": 8430,
+      "max": 8570
+    },
+    "Taking the forward to reverse Arrhenius ratio in the given convention gives $K=4\\exp[(E_b-E_f)/RT]=4e^2$. Hence $|\\Delta G^\\circ|=RT\\ln K=2500(2\\ln2+2)=8500$ J/mol.",
+    1
+  ],
+  "advanced-2018-p2:32": [
+    {
+      "kind": "range",
+      "min": -11.82,
+      "max": -11.42
+    },
+    "Two A atoms supply the electrons for one B. Thus $Q=2^2/1=4$. At zero emf $\\Delta G^\\circ=-RT\\ln4$. Since $\\Delta H^\\circ=2\\Delta G^\\circ$, we obtain $\\Delta S^\\circ=\\Delta G^\\circ/T=-2(8.3)(0.7)=-11.62$ J per mole per kelvin.",
+    1
+  ],
+  "advanced-2019-p1:35": [
+    {
+      "kind": "range",
+      "min": 6.7,
+      "max": 6.8
+    },
+    "Experiments 1 and 2 show zero order in B. The changes from 1 to 3 and from 1 to 4 show first order in C and A respectively. Scale the first rate to get $Y=6(0.15/0.2)(0.15/0.1)=6.75$.",
+    1
+  ],
+  "advanced-2019-p2:27": [
+    {
+      "kind": "range",
+      "min": 288,
+      "max": 288.3
+    },
+    "Rhombic sulphur consists of eight-atom molecules. For each atom the balanced reaction is $\\mathrm{S+6HNO_3\\to H_2SO_4+6NO_2+2H_2O}$. One mole of $\\mathrm{S_8}$ gives 16 mol water, or $16(18)=288$ g.",
+    1
+  ],
+  "advanced-2019-p2:29": [
+    {
+      "kind": "range",
+      "min": 2.3,
+      "max": 2.31
+    },
+    "For fraction decomposed f, the mole ratio is $1+f/2=1.45$, so 10% remains. Using the reaction rate convention $-\\tfrac12 d[A]/dt=k[A]$, we have $2kt=\\ln10$. Hence $t=2302.6$ s and $Y=2.303$. The factor two comes from the reactant coefficient.",
+    1
+  ],
+  "advanced-2020-p1:31": [
+    {
+      "kind": "range",
+      "min": 0.11,
+      "max": 0.11
+    },
+    "Use the three concordant readings of 9.0 mL. Oxalic acid is diprotic, so the endpoint requires $2(5.00)(0.10)=1.00$ mmol of hydroxide. Dividing by 9.0 mL gives $0.111\\ldots$ M, or 0.11 M.",
+    1
+  ],
+  "advanced-2020-p1:32": [
+    {
+      "kind": "range",
+      "min": 0.25,
+      "max": 0.25
+    },
+    "Read the equilibrium plateaus, ignoring the brief overshoot. With A at 1 bar the two equilibrium constants are 10 and 100. Using $\\Delta G^\\circ=-RT\\ln K$, the ratio is $1000\\ln10/(2000\\ln100)=0.25$.",
+    1
+  ],
+  "advanced-2020-p1:34": [
+    {
+      "kind": "range",
+      "min": 6,
+      "max": 6.2
+    },
+    "The amounts are 0.20 mol Al and 0.25 mol acid. Two Al require three acid molecules, so the acid limits the reaction. Each mole of acid gives one mole of hydrogen. Thus $V=nRT/P=0.25(0.082)(300)=6.15$ L.",
+    1
+  ],
+  "advanced-2020-p1:35": [
+    {
+      "kind": "range",
+      "min": 1.19,
+      "max": 1.21
+    },
+    "Each decay chain loses $(238-206)/4=8$ alpha particles. In three half-lives the fraction decayed is $7/8$. The count is $(68\\times10^{-6}/238)(6.022\\times10^{23})(7/8)(8)=1.2044\\times10^{18}$, so $Z\\approx1.20$.",
+    1
+  ],
+  "advanced-2020-p1:36": [
+    {
+      "kind": "range",
+      "min": 18,
+      "max": 18
+    },
+    "Acid activation of the ester generates an acyl electrophile. Intramolecular attack by an adjacent phenyl ring closes a five-membered ketone ring. Four benzene rings contribute $4(4)=16$ degrees of unsaturation. The new ring and the carbonyl add one each, giving 18.",
+    1
+  ],
+  "advanced-2020-p2:31": [
+    {
+      "kind": "range",
+      "min": 2.8,
+      "max": 3.2
+    },
+    "The steep section centres at 6 mL, so half neutralisation occurs at 3 mL. Equal concentrations of B and its conjugate acid give $\\mathrm{pOH}=pK_b$. The graph reads pH about 11 there, hence $pK_b=14-11=3$.",
+    1
+  ],
+  "advanced-2020-p2:32": [
+    {
+      "kind": "range",
+      "min": 0.2,
+      "max": 0.2
+    },
+    "For an ideal mixture $P=P_B^*+x_A(P_A^*-P_B^*)$. The slope is $(0.4-0.3)/(0.50-0.25)=0.4$ bar. Extrapolate to zero A to get $P_B^*=0.3-0.25(0.4)=0.20$ bar.",
+    1
+  ],
+  "advanced-2020-p2:34": [
+    {
+      "kind": "range",
+      "min": 18.6,
+      "max": 18.6
+    },
+    "Diazotised aniline couples with 2-naphthol to give an azo dye, $\\mathrm{C_{16}H_{12}N_2O}$, of molar mass 248. The aniline amount is $9.3(1.00)/93=0.10$ mol. One-to-one coupling at 75% yield gives $0.10(0.75)(248)=18.6$ g.",
+    1
+  ],
+  "advanced-2020-p2:35": [
+    {
+      "kind": "range",
+      "min": 935,
+      "max": 935
+    },
+    "For $\\mathrm{SnO_2+C\\to Sn+CO_2}$, the enthalpy change is $581-394=187$ kJ/mol and the entropy change is $52+210-56-6=200$ J per mole per kelvin. Set $\\Delta G=0$ at the threshold to obtain $T=187000/200=935$ K.",
+    1
+  ],
+  "advanced-2020-p2:36": [
+    {
+      "kind": "range",
+      "min": 0.2,
+      "max": 0.2
+    },
+    "At saturation $[\\mathrm{S^{2-}}]=1.25\\times10^{-22}/0.05=2.5\\times10^{-21}$ M. The overall dissociation constant gives $[H^+]^2=10^{-21}(0.1)/(2.5\\times10^{-21})=0.04$. The limiting concentration is 0.20 M. More acid suppresses precipitation.",
+    1
+  ],
+  "advanced-2021-p1:24": [
+    {
+      "kind": "range",
+      "min": 1.62,
+      "max": 1.62
+    },
+    "Hydrolysis gives propyne, so P contains $4/40=0.10$ mol. Methylation gives $0.075$ mol of but-2-yne. Three alkyne molecules form one hexamethylbenzene. With 40% yield the mass is $(0.075/3)(0.40)(162)=1.62$ g.",
+    1
+  ],
+  "advanced-2021-p1:36": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 9
+        },
+        {
+          "kind": "number",
+          "value": 13
+        },
+        {
+          "kind": "number",
+          "value": 14
+        }
+      ]
+    },
+    "Number the methyl-bearing alkene carbon 1. Allylic abstraction at C3 gives two bromination positions with two configurations each. At C6 the two resonance placements are equivalent by reflection, giving two more. Abstraction on the methyl gives one bromomethyl product and two configurations of the exocyclic alkene product. This gives $4+2+3=9$. Including C4 and C5 substitution adds two pairs to give 13. Formally including the vinylic H adds one more, giving 14. The key allows all three counts. Vinylic substitution is not normally expected under these conditions.",
+    1
+  ],
+  "advanced-2021-p1:37": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 8
+        },
+        {
+          "kind": "number",
+          "value": 12
+        }
+      ]
+    },
+    "Cleavage of two double bonds yields four carbonyl groups. Excess hydroxylamine converts them into four oximes. Each $\\mathrm{C=N-OH}$ contributes one trigonal carbon and one trigonal nitrogen, giving 8. Counting the oxygens as planar through lone-pair conjugation adds four. The key accepts 8 or 12.",
+    1
+  ],
+  "advanced-2021-p2:27": [
+    {
+      "kind": "range",
+      "min": 0.8,
+      "max": 0.9
+    },
+    "Since $\\alpha=\\Lambda_m/\\Lambda_m^\\infty$, dilution changes the degree from $\\alpha=y/4$ to $3\\alpha$. Equate the dissociation constants before and after dilution. Cancelling $C\\alpha^2$ gives $20(1-3\\alpha)=9(1-\\alpha)$. Therefore $\\alpha=11/51$ and $y=44/51\\approx0.863$.",
+    1
+  ],
+  "advanced-2021-p2:28": [
+    {
+      "kind": "range",
+      "min": 3.57,
+      "max": 3.57
+    },
+    "Anilinium chloride has molar mass 129 using the supplied masses, so 1.29 g is 0.010 mol. Reducing one nitro group requires six electrons. Each tin(II) ion gives two on oxidation to tin(IV). Thus $x=3(0.010)(119)=3.57$ g.",
+    1
+  ],
+  "advanced-2021-p2:29": [
+    {
+      "kind": "range",
+      "min": 1.23,
+      "max": 1.23
+    },
+    "Acidic reduction converts one mole of nitrobenzene to one mole of anilinium chloride. With the supplied chlorine mass, the salt has molar mass 129. Therefore $y=(1.29/129)(6\\cdot12+5+14+32)=1.23$ g.",
+    1
+  ],
+  "advanced-2021-p2:30": [
+    {
+      "kind": "range",
+      "min": 1.87,
+      "max": 1.88
+    },
+    "One acidic permanganate ion oxidises five ferrous ions. Multiply the titrated amount by ten for the full flask. The total is $0.0125(0.03)(5)(10)=0.01875$ mol, giving $x=1.875$.",
+    1
+  ],
+  "advanced-2021-p2:31": [
+    {
+      "kind": "range",
+      "min": 18.7,
+      "max": 18.8
+    },
+    "Permanganate accepts five electrons per ion. The 25 mL aliquot therefore has $5(0.03)(0.0125)$ mol iron(II). Multiplying by ten and by 56 gives 1.05 g iron. Its mass percentage is $100(1.05)/5.6=18.75$.",
+    1
+  ],
+  "advanced-2022-p1:19": [
+    {
+      "kind": "range",
+      "min": 89,
+      "max": 91
+    },
+    "The reaction releases $20(14.8)=296$ kJ at constant volume. Three moles of gas disappear, so $\\Delta H=-296-3(8.3)(298)/1000=-303.42$ kJ. By Hess's law $2X-2(61.32)=-303.42$. Thus $|X|\\approx90.39$ kJ/mol.",
+    1
+  ],
+  "advanced-2022-p1:20": [
+    {
+      "kind": "range",
+      "min": 0.74,
+      "max": 0.8
+    },
+    "Add standard free energies using $\\Delta G^\\circ=-nFE^\\circ$. The three reductions transfer 3, 2 and 2 electrons respectively. The combined potential is $[3(1.68)+2(1.21)-2(1.03)]/7=0.771$ V.",
+    1
+  ],
+  "advanced-2022-p1:21": [
+    {
+      "kind": "range",
+      "min": 10,
+      "max": 10.04
+    },
+    "The hydroxide converts the carbonic acid into another 0.01 mol bicarbonate. There are now 0.02 mol bicarbonate and 0.01 mol carbonate. This buffer uses the second dissociation, so $\\mathrm{pH}=10.32+\\log(0.01/0.02)=10.02$.",
+    1
+  ],
+  "advanced-2022-p1:22": [
+    {
+      "kind": "range",
+      "min": 0.31,
+      "max": 0.33
+    },
+    "There are $3.74/187=0.020$ mol copper(II). Reduction to copper(I) iodide liberates one iodine molecule per two copper ions. The 0.010 mol iodine oxidises hydrogen sulphide to 0.010 mol elemental sulphur. Thus X weighs $0.010(32)=0.32$ g.",
+    1
+  ],
+  "advanced-2022-p1:23": [
+    {
+      "kind": "range",
+      "min": 2.37,
+      "max": 2.41
+    },
+    "The amount of $\\mathrm{P_4}$ is $1.24/124=0.010$ mol. Disproportionation gives one mole of phosphine per mole of $\\mathrm{P_4}$. In forming $\\mathrm{Cu_3P_2}$, two phosphine molecules correspond to three copper ions. The anhydrous sulphate mass is $0.010(3/2)(159)=2.385$ g.",
+    1
+  ],
+  "advanced-2022-p1:24": [
+    {
+      "kind": "range",
+      "min": 1.49,
+      "max": 1.51
+    },
+    "The alcohol group is replaced by bromine while the aryl bromide remains. Thus R is $\\mathrm{C_7H_6Br_2}$ of molar mass 250. Each mole gives two moles of silver bromide. One gram gives $2(188)/250=1.504$ g AgBr.",
+    1
+  ],
+  "advanced-2022-p1:25": [
+    {
+      "kind": "range",
+      "min": 1.3,
+      "max": 1.32
+    },
+    "Hydrolysis gives phenoxide, which on acidification gives phenol. Sulphonation followed by nitration gives 2,4,6-trinitrophenol, $\\mathrm{C_6H_3N_3O_7}$. Its molar mass is $72+3+42+112=229$. The percentage of hydrogen is $300/229=1.31$.",
+    1
+  ],
+  "advanced-2022-p1:26": [
+    {
+      "kind": "range",
+      "min": 135.8,
+      "max": 136.2
+    },
+    "Trimerisation gives $(15/3)(0.80)=4$ mol benzene. Rearranged alkylation gives 2 mol cumene. Oxidation and acid cleavage give 1 mol phenol after the stated yield. Acetylation gives 1 mol phenyl acetate, $\\mathrm{C_8H_8O_2}$, weighing 136 g.",
+    1
+  ],
+  "advanced-2022-p1:27": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "D"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "For side-on overlap the xy plane through the nuclei is a nodal plane of both pi orbitals, giving D. The extra antibonding node is perpendicular to the axis, excluding B and C. For end-on overlap, counting the two parent p nodal planes in a schematic picture gives A, though the combined orbital need not have two exact planar nodes. The key accepts D or AD.",
+    1
+  ],
+  "advanced-2022-p2:22": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 2
+        },
+        {
+          "kind": "number",
+          "value": 4
+        },
+        {
+          "kind": "number",
+          "value": 6
+        }
+      ]
+    },
+    "A xenon fluoride with n fluorine atoms gives n molecules of HF per molecule on complete hydrolysis by fluorine balance. The usual difluoride gives 2. The accepted values 4 and 6 correspond to the tetrafluoride and hexafluoride. The key lists discrete alternatives because the fluorination extent is unspecified.",
+    1
+  ],
+  "advanced-2022-p2:29": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    "Diborane and ammonia can form B–N intermediates that yield BN on heating. The oxide follows $\\mathrm{B_2O_3+2NH_3\\to2BN+3H_2O}$. Thus B and C qualify. Including direct high-temperature nitridation of elemental boron adds A. The accepted selections are BC and ABC. Simple neutralisation of the acid in D gives an ammonium salt.",
+    1
+  ],
+  "advanced-2022-p2:31": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "C"
+          ]
+        }
+      ]
+    },
+    "Succinic anhydride gives $\\mathrm{PhCOCH_2CH_2COOH}$, reduced to $\\mathrm{Ph(CH_2)_3COOH}$. Both are acids. The acid chloride R cyclises to tetralone S. Both P and S contain ketones that form oximes. Dialkylcadmium gives a ketone from R, excluding D. Enol bromination of S depends on conditions, so A and C are required and B is optional.",
+    1
+  ],
+  "advanced-2024-p1:25": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 8000
+        },
+        {
+          "kind": "number",
+          "value": 8120
+        },
+        {
+          "kind": "number",
+          "value": 8300
+        }
+      ]
+    },
+    "For an ideal gas enthalpy depends only on temperature. The graph gives $\\Delta T=415-335=80$ K. Using $C_p=C_v+R$ gives $5(12+8.3)(80)=8120$ J. The monatomic formula $5R/2$ gives 8300 J using the supplied R, or 8000 J using $C_p=5C_v/3$. The rounded data explain the three accepted values.",
+    1
+  ],
+  "advanced-2024-p2:21": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "In a polar medium phosphorus(V) chlorides can form tetrahalophosphonium cations and hexahalophosphate anions. Halogen exchange can give the mixed anion $[\\mathrm{PCl_4F_2}]^-$ and then $[\\mathrm{PF_6}]^-$. Allowing exchange on the cation gives the fully fluorinated pair in A. Both A and B retain phosphorus(V), whereas C and D include phosphorus(III). The key accepts either A or B individually.",
+    1
+  ],
+  "advanced-2024-p2:29": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 4
+        },
+        {
+          "kind": "number",
+          "value": 5
+        }
+      ]
+    },
+    "The cobalt carbonyl nitrosyl, tetrachlorophosphonium, tetracyanocuprate(I) and the $\\mathrm{P_4}$ cage give four tetrahedral structures. Xenon tetrafluoride, tetrachloroiodate and tetrachloropalladate(II) are square planar. The ambiguous case is the formal d⁹ cobalt cyanide species. Including a distorted tetrahedral arrangement for it raises the count to five. The key accepts 4 and 5.",
+    1
+  ],
+  "advanced-2025-p1:25": [
+    {
+      "kind": "range",
+      "min": 2.2,
+      "max": 2.3
+    },
+    "Water contributes appreciably here. With $h=[H^+]$, charge balance gives $h=K_w/h+K_aC/(h+K_a)$. Since $h\\gg K_a$, $h^2\\approx K_w+K_aC=5\\times10^{-14}$. Thus $X=\\sqrt5\\approx2.236$.",
+    1
+  ],
+  "advanced-2025-p1:26": [
+    {
+      "kind": "range",
+      "min": -7.2,
+      "max": -7
+    },
+    "Multiply $(P+a/V_m^2)(V_m-b)=RT$ by $V_m^2$ and rearrange to get $PV_m^3-(Pb+RT)V_m^2+aV_m-ab=0$. The requested ratio is $-(300\\cdot0.060+0.082\\cdot300)/6=-7.10$ mol per cubic decimetre.",
+    1
+  ],
+  "advanced-2025-p2:25": [
+    {
+      "kind": "range",
+      "min": 10.85,
+      "max": 11.1
+    },
+    "A cubic close-packed unit cell contains $8/8+6/2=4$ atoms. The edge is $4\\times10^{-8}$ cm. Density is mass per cell divided by volume, $4(105.6)/[6\\times10^{23}(4\\times10^{-8})^3]=11$ g/cm³.",
+    1
+  ],
+  "advanced-2025-p2:26": [
+    {
+      "kind": "range",
+      "min": 3.85,
+      "max": 4.15
+    },
+    "There are 2 mmol barium and 10 mmol iodate. Precipitation consumes 4 mmol iodate, leaving about $6/300=0.020$ M. Thus $s\\approx K_{sp}/(0.020)^2=3.95\\times10^{-6}$ M, giving $X=3.95$.",
+    1
+  ],
+  "advanced-2025-p2:27": [
+    {
+      "kind": "range",
+      "min": 15.5,
+      "max": 16.5
+    },
+    "Write uptake as $q=kC^m$. Then $m=\\log(10/4)/\\log(16/10)$. With the given rounded logarithm this is $0.4/0.2=2$. Doubling the concentration from 10 to 20 therefore gives $4(2)^2=16$ mg/g.",
+    1
+  ],
+  "advanced-2025-p2:28": [
+    {
+      "kind": "range",
+      "min": 4,
+      "max": 4.25
+    },
+    "Set the initial A concentration to a. At 40% completion the actual R concentration is $10a-0.4a=9.6a$. The approximate rate uses $10a$ instead. The relative overestimate is $100(10-9.6)/9.6=4.17$%.",
+    1
+  ],
+  "advanced-2025-p2:29": [
+    {
+      "kind": "range",
+      "min": 2.4,
+      "max": 2.55
+    },
+    "In SI units $\\pi=\\rho gh=1000(10)(0.02)=200$ Pa. The mass concentration is 2000 g/m³. Using $\\pi=c_{\\rm mass}RT/M$ gives $M=2000(8.3)(300)/200=24900$ g/mol, so $X=2.49$.",
+    1
+  ],
+  "advanced-2025-p2:30": [
+    {
+      "kind": "range",
+      "min": 105.4,
+      "max": 105.6
+    },
+    "A mole of butane gives four carbon dioxide and five water molecules. Thus $\\Delta G^\\circ=4(-394)+5(-237)+18=-2743$ kJ/mol. The 6.5 oxygen molecules take 26 electrons. Using $E=-\\Delta G/(26F)$ gives $X=2743/26=105.5$.",
+    1
+  ],
+  "advanced-2025-p2:31": [
+    {
+      "kind": "range",
+      "min": 7.5,
+      "max": 7.8
+    },
+    "Both centres contain Mn(III), a d⁴ ion. Weak-field bromide leaves four unpaired electrons and strong-field cyanide leaves two. Adding the spin-only moments gives $\\sqrt{4(6)}+\\sqrt{2(4)}=7.73$ BM.",
+    1
+  ],
+  "advanced-2026-p2:32": [
+    {
+      "kind": "range",
+      "min": 85018,
+      "max": 85138.02
+    },
+    "Nitrile hydrolysis gives acetic acid, followed by alpha bromination and amination to glycine (75 g/mol). Ring opening gives 6-aminohexanoic acid (131 g/mol). Linking 1000 units into one open chain removes 999 waters, so the polymer mass is $500(75+131)-999(18)=85018$ g.",
+    1
+  ],
+  "advanced-2026-p2:33": [
+    {
+      "kind": "range",
+      "min": 1991,
+      "max": 2053
+    },
+    "One kilogram of A contains 20 mol, mixed with 5 mol B. Raoult's law gives $100=0.8(105)+0.2P_B^*$, so $P_B^*=80$ mm Hg. Pure B vapour occupies $0.08(300)(760/80)=228$ L/mol. The liquid occupies $57/0.5=114$ mL/mol. The ratio is $228/0.114=2000$.",
+    1
+  ],
+  "nta26:8606541425": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 3
+        },
+        {
+          "kind": "number",
+          "value": 6
+        }
+      ]
+    },
+    "Replace bromine by OH without changing connectivity. The chiral alcohols are pentan-2-ol, 2-methylbutan-1-ol and 3-methylbutan-2-ol. Each has one carbon bearing four different substituents. That gives three constitutional structures or six individual enantiomers, both accepted.",
+    1
+  ],
+  "advanced-2020-p1:49": [
+    {
+      "kind": "range",
+      "min": 8,
+      "max": 8
+    },
+    "AM–GM gives $\\sum3^{y_i}\\ge3\\cdot3^3=81$ and $\\prod x_i\\le3^3=27$, with equality when each triple is constant. Therefore $m=4$ and $M=3$. The requested value is $\\log_2 64+\\log_3 9=6+2=8$.",
+    1
+  ],
+  "advanced-2020-p1:50": [
+    {
+      "kind": "range",
+      "min": 1,
+      "max": 1
+    },
+    "The sums give $c(2^n-1-2n)=2n(n-1)$. For $n=1,2$ no positive c works. For $n=3,4,5,6$ the candidates are $12,24/7,40/21,60/51$. For $n\\ge7$, $2^n>2n^2+1$ by induction since the left doubles and the right grows more slowly. Thus $c<1$ there. Only 12 works, giving one value.",
+    1
+  ],
+  "advanced-2020-p1:51": [
+    {
+      "kind": "range",
+      "min": 1,
+      "max": 1
+    },
+    "Put $t=\\pi x-\\pi/4$. Then $f=(3-\\cos2t)\\sin t+\\sin3t=\\sin t(5-2\\sin^2t)$. The second factor is positive. On the given domain the sine is nonnegative for $1/4\\le x\\le5/4$, an interval of length 1.",
+    1
+  ],
+  "advanced-2020-p1:52": [
+    {
+      "kind": "range",
+      "min": 108,
+      "max": 108
+    },
+    "Set $d=\\vec a\\cdot\\vec b$ and use $\\vec c=-\\vec a-\\vec b$. The numerator becomes $-9-2d$ and the denominator $16-9=7$. Thus $-9-2d=3$, giving $d=-6$. The squared cross product is $9(16)-(-6)^2=108$.",
+    1
+  ],
+  "advanced-2020-p1:53": [
+    {
+      "kind": "range",
+      "min": 5,
+      "max": 5
+    },
+    "Both endpoints $-1,1$ are multiple roots, hence roots of the derivative. Rolle's theorem adds an interior root of the derivative, then at least two roots of the second derivative between these three. The lower bound 5 is attained by $f=(x^2-1)^2$, with derivatives $4x(x^2-1)$ and $12x^2-4$.",
+    1
+  ],
+  "advanced-2020-p1:54": [
+    {
+      "kind": "range",
+      "min": 1,
+      "max": 1
+    },
+    "Expand $\\log(1-x)/x=-1-x/2+O(x^2)$. Exponentiation gives $(1-x)^{1/x}-e^{-1}=-x/(2e)+O(x^2)$. Only $a=1$ leaves a finite nonzero limit.",
+    1
+  ],
+  "advanced-2020-p2:49": [
+    {
+      "kind": "range",
+      "min": 495,
+      "max": 495
+    },
+    "Order the days $d_1<d_2<d_3<d_4$. Subtract $0,1,2,3$ respectively to remove the mandatory gaps. This bijectively selects four distinct days from 1 through 12, giving $\\binom{12}4=495$.",
+    1
+  ],
+  "advanced-2020-p2:50": [
+    {
+      "kind": "range",
+      "min": 1080,
+      "max": 1080
+    },
+    "The occupancies must be 2, 2, 1, 1. Choose the two double rooms in $\\binom42=6$ ways. Assign six people in $6!/(2!2!)=180$ ways for each choice. The product is 1080.",
+    1
+  ],
+  "advanced-2020-p2:51": [
+    {
+      "kind": "range",
+      "min": 8,
+      "max": 8
+    },
+    "Given a square ends the process, only sums 4 and 9 matter. All earlier nonterminal rolls contribute the same factor to both probabilities. There are three ordered pairs for 4 and four for 9. Thus $p=4/7$ and $14p=8$.",
+    1
+  ],
+  "advanced-2020-p2:52": [
+    {
+      "kind": "range",
+      "min": 19,
+      "max": 19
+    },
+    "Substitution gives $f(1-x)=2/(4^x+2)=1-f(x)$. Subtracting $f(1/2)$ removes the unpaired term. The remaining 38 terms form 19 complementary pairs, giving 19.",
+    1
+  ],
+  "advanced-2020-p2:53": [
+    {
+      "kind": "range",
+      "min": 4,
+      "max": 4
+    },
+    "Since $F'=f$, the integrand is the derivative of $f(x)\\cos x+F(x)\\sin x$. The integral is therefore $-f(\\pi)-f(0)=6-f(0)$. Equating this to 2 gives $f(0)=4$.",
+    1
+  ],
+  "advanced-2020-p2:54": [
+    {
+      "kind": "range",
+      "min": 0.5,
+      "max": 0.5
+    },
+    "Put $s=\\sin2\\theta$. Then $f=1+s+(1-s)^2=(s-1/2)^2+7/4$. The turning points of s at 1 and $-1$ give local maxima of f. Minima occur at $s=1/2$, namely $\\pi/12$ and $5\\pi/12$. The coefficients sum to 0.5.",
+    1
+  ],
+  "advanced-2021-p1:43": [
+    {
+      "kind": "range",
+      "min": 76.1,
+      "max": 76.4
+    },
+    "The complement requires all three draws to lie in 1 through 80. Replacement makes the draws independent, so $p_1=1-(4/5)^3=61/125$. Multiplication by $625/4$ gives 76.25.",
+    1
+  ],
+  "advanced-2021-p1:44": [
+    {
+      "kind": "range",
+      "min": 24.4,
+      "max": 24.6
+    },
+    "The minimum exceeds 40 precisely when all three draws lie in 41 through 100. Thus $p_2=1-(3/5)^3=98/125$. The requested product is $98/4=24.5$.",
+    1
+  ],
+  "advanced-2021-p1:45": [
+    {
+      "kind": "range",
+      "min": 0.95,
+      "max": 1.05
+    },
+    "The first and third coefficient rows sum to twice the second. Consistency requires $\\alpha+\\gamma-1=2\\beta$. Expanding the determinant along its first row gives $\\alpha-2\\beta+\\gamma=1$.",
+    1
+  ],
+  "advanced-2021-p1:46": [
+    {
+      "kind": "range",
+      "min": 1.45,
+      "max": 1.55
+    },
+    "The sole row dependence is $R_1-2R_2+R_3=0$, giving the plane $\\alpha-2\\beta+\\gamma-1=0$. The squared distance from $(0,1,0)$ is $(-2-1)^2/(1+4+1)=1.5$.",
+    1
+  ],
+  "advanced-2021-p1:47": [
+    {
+      "kind": "range",
+      "min": 8.95,
+      "max": 9.05
+    },
+    "The product of distances is $|2x^2-(y-1)^2|/3$. On the line it becomes $2x^2/3$. The intersections have opposite x-coordinates, so $RS^2=(2x)^2+(4x)^2=270$. Thus $x^2=13.5$ and $\\lambda^2=9$.",
+    1
+  ],
+  "advanced-2021-p1:48": [
+    {
+      "kind": "range",
+      "min": 77.1,
+      "max": 77.18
+    },
+    "On $y-1=2x$ the chord gives $20x^2=270$, so $|2x^2-(y-1)^2|=27$. Its perpendicular bisector through $(0,1)$ is $y-1=-x/2$. Substitution gives $7x^2/4=27$. The new squared chord is $4x^2+x^2=540/7\\approx77.143$.",
+    1
+  ],
+  "advanced-2021-p2:45": [
+    {
+      "kind": "range",
+      "min": 1.49,
+      "max": 1.51
+    },
+    "For fixed radius r, moving the centre left to $(r,0)$ only improves clearance from the parabola. On this circle $x+y^2=(1+2r)x-x^2$. For $r\\ge1/2$ its maximum is $(r+1/2)^2$. Requiring this to be at most 4 gives $r\\le1.5$, with equality feasible.",
+    1
+  ],
+  "advanced-2021-p2:46": [
+    {
+      "kind": "range",
+      "min": 1.95,
+      "max": 2.05
+    },
+    "For centre $(h,0)$ and radius r we need $h\\ge r$. On the circle $x+y^2=r^2+h+1/4-(x-h-1/2)^2$. For $r\\ge1/2$ the maximum occurs at $x=h+1/2$. The largest radius uses $h=r$ and $(r+1/2)^2=4$. Hence $\\alpha=h+1/2=2$.",
+    1
+  ],
+  "advanced-2021-p2:47": [
+    {
+      "kind": "range",
+      "min": 56.9,
+      "max": 57.1
+    },
+    "The derivative is the product in the integrand. Only the eleven odd-index roots change its sign. It is positive above 21, so 21 is a minimum. Alternating backwards gives six minima and five maxima. Thus $2(6)+3(5)+6(5)=57$.",
+    1
+  ],
+  "advanced-2021-p2:48": [
+    {
+      "kind": "range",
+      "min": 5.9,
+      "max": 6.1
+    },
+    "Differentiate and factor to get $f_2'(x)=4900(x-1)^{48}(x-7)$. The even power causes no sign change at 1. At 7 the sign changes from negative to positive. There is one minimum and no maximum, giving $6(1)+4(0)+8(1)(0)=6$.",
+    1
+  ],
+  "advanced-2021-p2:49": [
+    {
+      "kind": "range",
+      "min": 1.99,
+      "max": 2.01
+    },
+    "Reflection $x\\mapsto\\pi/2-x$ preserves the interval and turns sine squared into cosine squared. Adding the two integrals gives $2S_1=\\pi/4$, so $16S_1/\\pi=2$.",
+    1
+  ],
+  "advanced-2021-p2:50": [
+    {
+      "kind": "range",
+      "min": 1.49,
+      "max": 1.51
+    },
+    "The weight is unchanged by $x\\mapsto\\pi/2-x$. Adding reflected integrals therefore gives $2S_2=\\int|4x-\\pi|\\,dx$ over the stated interval. The graph comprises two triangles each of base $\\pi/8$ and height $\\pi/2$. Thus $S_2=\\pi^2/32$ and the answer is 1.5.",
+    1
+  ],
+  "advanced-2022-p1:37": [
+    {
+      "kind": "range",
+      "min": 2.35,
+      "max": 2.37
+    },
+    "Put $t=\\tan^{-1}(\\pi/\\sqrt2)$, between $\\pi/4$ and $\\pi/2$. The three inverse functions give $t$, $\\pi-2t$ and $\\pi/2-t$. The middle value uses the principal branch of arcsine. The weighted sum is $3t/2+(\\pi-2t)/4+\\pi/2-t=3\\pi/4\\approx2.356$.",
+    1
+  ],
+  "advanced-2022-p1:38": [
+    {
+      "kind": "range",
+      "min": 0.49,
+      "max": 0.51
+    },
+    "Put $h=\\sqrt{x}-\\sqrt\\alpha$. The denominator is $\\sqrt\\alpha+\\ln(e^h-1)=\\sqrt\\alpha+\\ln h+o(1)$ as $h\\to0^+$. Thus $g(x)\\to2$. Continuity gives $f(2)=\\sin(\\pi/6)=0.5$.",
+    1
+  ],
+  "advanced-2022-p1:39": [
+    {
+      "kind": "range",
+      "min": 0.79,
+      "max": 0.81
+    },
+    "Subtract each pair's union from its individual counts to get overlaps 80, 90 and 70. Their sum counts each person with all three symptoms three times. The number with at least two is therefore $240-2(30)=180$. The complement has probability $720/900=0.8$.",
+    1
+  ],
+  "advanced-2022-p1:40": [
+    {
+      "kind": "range",
+      "min": 0.49,
+      "max": 0.51
+    },
+    "Divide top and bottom by z and put $w=2/z+4z$. Since $(w+3)/(w-3)=1+6/(w-3)$ is real, w must be real. Its imaginary part is $(4-2/|z|^2)\\operatorname{Im}z$. The second factor is nonzero, hence $|z|^2=1/2$.",
+    1
+  ],
+  "advanced-2022-p1:41": [
+    {
+      "kind": "range",
+      "min": 4,
+      "max": 4
+    },
+    "Rearranging gives $z^2=-i\\bar z$. Zero is a solution. For nonzero z, taking moduli gives $|z|=1$. Multiplication by z now gives $z^3=-i$, with three distinct unit roots. Including zero gives 4.",
+    1
+  ],
+  "advanced-2022-p1:42": [
+    {
+      "kind": "range",
+      "min": 18900,
+      "max": 18900
+    },
+    "Since $A_i$ is a quadratic in i with leading coefficient $d_1d_2=10$, its successive differences increase by 20. Thus $A_{i+1}-A_i=1000+20(i-50)=20i$. Summing for $i=90$ through 99 gives $20(10)(90+99)/2=18900$.",
+    1
+  ],
+  "advanced-2022-p1:43": [
+    {
+      "kind": "range",
+      "min": 569,
+      "max": 569
+    },
+    "For leading digit 2, start with $6^3$ possibilities and exclude the six numbers starting with 200 and the number 2020. For 3 all $6^3$ work. For 4 the hundreds digit can be 0, 2, 3 or 4, with both remaining digits unrestricted since 4477 is allowed. Total $209+216+4(36)=569$.",
+    1
+  ],
+  "advanced-2022-p1:44": [
+    {
+      "kind": "range",
+      "min": 0.82,
+      "max": 0.86
+    },
+    "Take A at the origin and the legs along the axes. The circumcentre is $(1/2,3/2)$ with radius $\\sqrt{10}/2$. The smaller centre is $(r,r)$. Internal tangency gives $(r-1/2)^2+(r-3/2)^2=(\\sqrt{10}/2-r)^2$. Discarding zero gives $r=4-\\sqrt{10}\\approx0.838$.",
+    1
+  ],
+  "advanced-2025-p1:41": [
+    {
+      "kind": "range",
+      "min": 1.15,
+      "max": 1.25
+    },
+    "Using position vectors, $S=(P+5Q+6R)/12$ and $E=(P+R)/2$. Thus $S-E=5(Q-P)/12$ while $F-E=(Q-P)/2$. Dividing lengths gives $6/5=1.2$.",
+    1
+  ],
+  "advanced-2025-p1:43": [
+    {
+      "kind": "range",
+      "min": 2.35,
+      "max": 2.45
+    },
+    "Expand the integral as $x+x^3/3+O(x^5)$. The linear term must vanish, so $\\beta=-\\alpha/2$. The cubic coefficient must be 2, giving $\\alpha/6-\\beta/2=2$. Hence $\\alpha=24/5$, $\\beta=-12/5$, with sum 2.4.",
+    1
+  ],
+  "advanced-2025-p2:41": [
+    {
+      "kind": "range",
+      "min": 0.7,
+      "max": 0.8
+    },
+    "Set $y=xv$. Then $xv'=(v-1)^2$. Integration with $v(1)=0$ gives $1/(1-v)=1+\\ln x$. Thus $y(e)=e/2$ and $y(e^2)=2e^2/3$. The required ratio is $2(e/2)^2/(2e^2/3)=0.75$.",
+    1
+  ],
+  "advanced-2025-p2:43": [
+    {
+      "kind": "range",
+      "min": 0.27,
+      "max": 0.33
+    },
+    "Out of all bulbs, the defective shares from units 1 and 2 are respectively $0.4(0.15)=0.06$ and $0.2(2/5)=0.08$. Unit 3 accounts for $0.20-0.06-0.08=0.06$ of all bulbs as defects. It produces one fifth of output, so its defect rate is $0.06/0.2=0.30$.",
+    1
+  ],
+  "advanced-2025-p2:46": [
+    {
+      "kind": "range",
+      "min": 0.2,
+      "max": 0.3
+    },
+    "Since $g(0)=2$, the inverse function and chain rules give $(f\\circ g^{-1})'(2)=f'(0)/g'(0)$. For f this is the logarithmic derivative $2/4$ at zero. For g the derivative at zero is $8/(1+1)^2=2$. Their quotient is 0.25.",
+    1
+  ],
+  "advanced-2026-p2:52": [
+    {
+      "kind": "range",
+      "min": 2.4,
+      "max": 2.6
+    },
+    "Solving $\\sin x+\\cos x=1$ gives the first four crossings at $0,\\pi/2,2\\pi,5\\pi/2$. An antiderivative of the second curve minus the first is $e^{-x}(1-\\cos x)$. Its values at the crossings are $0,e^{-\\pi/2},0,e^{-5\\pi/2}$. Add absolute differences to get $\\beta=2e^{-\\pi/2}+e^{-5\\pi/2}$. The logarithm gives $5/2$ after scaling.",
+    1
+  ],
+  "advanced-2026-p2:53": [
+    {
+      "kind": "range",
+      "min": 7.4,
+      "max": 7.6
+    },
+    "Subtraction gives $x=y$ in the first quadrant. Implicit differentiation gives slopes $-x/(4y)=-1/4$ and $-4x/y=-4$. Thus $\\tan\\theta=|(-4+1/4)/(1+1)|=15/8$, so $4\\tan\\theta=7.5$.",
+    1
+  ],
+  "advanced-2026-p2:54": [
+    {
+      "kind": "range",
+      "min": 0.74,
+      "max": 0.76
+    },
+    "By symmetry take the wedge $0\\le y\\le x$ and multiply its area by eight. The tighter constraint there is $4x^2+y^2\\le1$. Setting $u=2x,v=y$ gives a unit sector of angle $t=\\tan^{-1}(1/2)$ and halves its area on transforming back. Hence $\\alpha=8t/4=2t$. The double-angle identity gives $\\cot\\alpha=3/4$.",
+    1
+  ],
+  "main:1ldu63yht": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 6860
+        },
+        {
+          "kind": "number",
+          "value": 3
+        }
+      ]
+    },
+    "The possible triples (red, white, orange) are $(1,1,3),(2,1,2),(1,2,2)$. This gives 3 if only the types matter. For distinct fruits the total is $7(5)\\binom83+[\\binom72(5)+7\\binom52]\\binom82=1960+4900=6860$. Both conventions are accepted.",
+    1
+  ],
+  "advanced-2018-p1:12": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 1.2
+        },
+        {
+          "kind": "number",
+          "value": 2
+        }
+      ]
+    },
+    "The two semicircles have radii r and $r/4$ because radius varies inversely with field. Total time is $\\pi(r+r/4)/\\pi=5r/4$. The total horizontal distance is $2(r+r/4)$, giving average horizontal speed 2 m/s. Using net displacement $2(r-r/4)$ gives average horizontal velocity 1.2 m/s. Both readings are accepted.",
+    1
+  ],
+  "advanced-2018-p2:13": [
+    {
+      "kind": "range",
+      "min": 23.6,
+      "max": 24.4
+    },
+    "Each photon supplies $6.25(1.6\\times10^{-19})=10^{-18}$ J, giving $2\\times10^{20}$ electrons per second. Each delivers momentum $\\sqrt{2meV}=1.2\\times10^{-23}$ kg m/s. Force equals momentum per second, $2.4\\times10^{-3}$ N, so $n=24$.",
+    1
+  ],
+  "advanced-2018-p2:6": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "A",
+            "C"
+          ]
+        }
+      ]
+    },
+    "Successive resonances differ by half a wavelength. Thus $\\lambda=2(83.9-50.7)=66.4$ cm and $v=500(0.664)=332$ m/s. The first listed length is near $3\\lambda/4=49.8$ cm, excluding D. The difference has magnitude 0.9 cm but the signed correction is negative. Hence A and C hold, and the key also allows B.",
+    1
+  ],
+  "advanced-2018-p2:7": [
+    {
+      "kind": "range",
+      "min": 6.29,
+      "max": 6.31
+    },
+    "The impulse gives $v_0=1/0.4=2.5$ m/s. Integrating velocity from zero to one time constant gives $v_0\\tau(1-e^{-1})=2.5(4)(0.63)=6.30$ m.",
+    1
+  ],
+  "advanced-2018-p2:8": [
+    {
+      "kind": "range",
+      "min": 29.6,
+      "max": 30.4
+    },
+    "On returning to ground the initial speed is recovered. After impact its square is halved. Since height scales as $v^2\\sin^2\\theta$, the new height is $120(1/2)\\sin^2 30^\\circ/\\sin^2 45^\\circ=30$ m.",
+    1
+  ],
+  "advanced-2019-p1:16": [
+    {
+      "kind": "range",
+      "min": 0.99,
+      "max": 1.01
+    },
+    "Layers in series add reciprocal capacitances. Thus $1/C=\\frac{d}{K\\epsilon_0 A}\\frac1N\\sum_{m=1}^N(1+m/N)^{-1}$. The sum with its $1/N$ factor tends to $\\int_0^1 dx/(1+x)=\\ln2$. Inverting gives $\\alpha=1$.",
+    1
+  ],
+  "advanced-2019-p1:18": [
+    {
+      "kind": "range",
+      "min": 49,
+      "max": 51
+    },
+    "For internal ray angle r to the axis, total reflection requires $\\cos r\\ge n_2/n_1=0.96$. Time is $Ln_1/(c\\cos r)$ and is largest at the limiting angle. Thus $t_{\\max}=9.6(1.5)/(0.96\\cdot3\\times10^8)=50$ ns, giving 50.",
+    1
+  ],
+  "advanced-2019-p2:10": [
+    {
+      "kind": "range",
+      "min": 0.62,
+      "max": 0.64
+    },
+    "The rod provides emf $B\\ell v=1(0.10)(0.01)=10^{-3}$ V. The time constant is $L/R=1$ ms. At this time $I=(B\\ell v/R)(1-e^{-1})=0.63\\times10^{-3}$ A, giving $x=0.63$.",
+    1
+  ],
+  "advanced-2019-p2:13": [
+    {
+      "kind": "range",
+      "min": 130,
+      "max": 140
+    },
+    "The mass difference releases $0.005(931)=4.655$ MeV. Opposite momenta give the daughter recoil energy $4.44(4/222)=0.080$ MeV. The excitation energy is $4.655-4.44-0.080=0.135$ MeV. Neglecting the much smaller photon recoil gives 135 keV.",
+    1
+  ],
+  "advanced-2020-p1:13": [
+    {
+      "kind": "range",
+      "min": 25.6,
+      "max": 25.6
+    },
+    "Torque balance gives $N_Lx_L=N_Rx_R$. When the slipping finger switches, its kinetic friction equals the other finger's limiting static friction. Its distance then equals $0.32/0.40=0.8$ times the other distance. Initially $x_R=40$ cm, so the left stops at 32 cm and the right next stops at $0.8(32)=25.6$ cm.",
+    1
+  ],
+  "advanced-2020-p1:14": [
+    {
+      "kind": "range",
+      "min": 3.65,
+      "max": 3.85
+    },
+    "The curved edge has radius $h/2$. Neglecting curvature around the much wider glass gives a pressure difference $2\\gamma/h$. At the limit $\\rho gh=2\\gamma/h$, hence $h=\\sqrt{2(0.07)/(1000\\cdot10)}=0.00374$ m, or 3.74 mm.",
+    1
+  ],
+  "advanced-2020-p1:15": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "range",
+          "min": 0.5,
+          "max": 0.5
+        },
+        {
+          "kind": "range",
+          "min": 3.13,
+          "max": 3.15
+        }
+      ]
+    },
+    "The axial force is $F=A/x^3-kx$. At equilibrium $A=k\\ell^4$, so $F'(\\ell)=-4k$. Thus $\\omega=2\\sqrt{k/m}$ and ordinary frequency is $\\sqrt{k/m}/\\pi$. The latter gives $\\delta=\\pi$ (about 3.14). Reading frequency as angular frequency gives the other accepted value 0.5.",
+    1
+  ],
+  "advanced-2020-p1:18": [
+    {
+      "kind": "range",
+      "min": 6.4,
+      "max": 6.4
+    },
+    "By Gauss's law each flux is proportional to the charge inside. Integrating concentric rings out to radius a gives $2\\pi\\sigma_0(a^2/2-a^3/(3R))$. The factors after removing $2\\pi\\sigma_0R^2$ are $1/6$ and $5/192$ for the two surfaces. Their ratio is 6.4.",
+    1
+  ],
+  "advanced-2020-p2:13": [
+    {
+      "kind": "range",
+      "min": 2.05,
+      "max": 2.05
+    },
+    "At compression x, the adiabatic law gives $p=p_0(1-x/R)^{-3\\gamma}$. The excess over water pressure is approximately $3\\gamma p_0x/R$. Integrate this excess times $4\\pi R^2$ from 0 to a for the net work. The coefficient is $X=3\\gamma/2=2.05$.",
+    1
+  ],
+  "advanced-2020-p2:14": [
+    {
+      "kind": "range",
+      "min": 0.26,
+      "max": 0.28
+    },
+    "Heating changes $R_3$ to $300(1+0.0004\\cdot100)=312$ ohms. The two dividers give potentials relative to Q of $50(312/372)$ and $50(500/600)$. Their difference is 0.269 V.",
+    1
+  ],
+  "advanced-2020-p2:15": [
+    {
+      "kind": "range",
+      "min": 1.3,
+      "max": 1.3
+    },
+    "Each capacitor has maximum relative error 0.5%. The series value $C_1C_2/(C_1+C_2)$ increases with both inputs and scales linearly when both change by the same fraction, so its error is also 0.5%. For $U=CV^2/2$ add twice the voltage error, giving $0.5+2(0.02/5)(100)=1.3$%.",
+    1
+  ],
+  "advanced-2020-p2:17": [
+    {
+      "kind": "range",
+      "min": 55,
+      "max": 55
+    },
+    "Steady currents are $5/5=1$ A and $20/10=2$ A. Work against induced emfs equals the magnetic energy. Taking the positive mutual coupling indicated by the key, $U=L_1I_1^2/2+L_2I_2^2/2+MI_1I_2=5+40+10=55$ mJ.",
+    1
+  ],
+  "advanced-2020-p2:18": [
+    {
+      "kind": "range",
+      "min": 8.32,
+      "max": 8.34
+    },
+    "At steady state absorbed power $700(0.05)=35$ W balances heat loss $mc k\\Delta T=1(4200)(0.001)\\Delta T$. Thus $\\Delta T=35/4.2=8.33$°C.",
+    1
+  ],
+  "advanced-2021-p1:10": [
+    {
+      "kind": "range",
+      "min": 2.9,
+      "max": 3.1
+    },
+    "Let the distances to the origin and the second charge be $r_1,r_2$. Zero potential requires $r_1=\\sqrt3r_2$. Squaring gives $x^2+y^2=3[(x-2)^2+y^2]$. Completing the square gives $(x-3)^2+y^2=3$, so $b=3$ m.",
+    1
+  ],
+  "advanced-2021-p1:12": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C",
+            "D"
+          ]
+        }
+      ]
+    },
+    "The parallel boundaries conserve $n\\sin i=n_1\\sin\\theta>1$, so the ray cannot enter air. For $n_2>n_1$ it returns after total reflection at air. For $n_2=1$ reflection occurs immediately. Thus C and D hold. For lower $n_2$ reflection normally also occurs at one interface, but $n_2=n_1\\sin\\theta$ gives the limiting grazing case. The key accepts CD and BCD.",
+    1
+  ],
+  "advanced-2021-p1:5": [
+    {
+      "kind": "range",
+      "min": 0.45,
+      "max": 0.55
+    },
+    "Both initial components are 5 m/s, giving peak height $5^2/(2\\cdot10)=1.25$ m. Falling this distance in 0.5 s requires zero initial vertical velocity. Vertical momentum conservation gives the other part zero vertical velocity too, so $t=0.5$ s.",
+    1
+  ],
+  "advanced-2021-p1:6": [
+    {
+      "kind": "range",
+      "min": 7.3,
+      "max": 7.7
+    },
+    "The peak is reached after 0.5 s at $x=2.5$ m and height 1.25 m. The vertical fall in 0.5 s implies no vertical impulse to either half. One half carries all the horizontal momentum and moves at 10 m/s. It travels 5 m more, landing at $x=7.5$ m.",
+    1
+  ],
+  "advanced-2021-p2:11": [
+    {
+      "kind": "range",
+      "min": 90,
+      "max": 105
+    },
+    "The current is $500/100=5$ A. Capacitor and lamp voltages are in quadrature, so $V_C=\\sqrt{200^2-100^2}=100\\sqrt3$ V. Thus $C=I/(2\\pi fV_C)=5/(10000\\pi\\sqrt3)$ F. Using the stated approximation gives 100 microfarads.",
+    1
+  ],
+  "advanced-2021-p2:12": [
+    {
+      "kind": "range",
+      "min": 55,
+      "max": 62
+    },
+    "The lamp voltage is the in-phase component of the supply voltage. Therefore $\\cos\\varphi=100/200=1/2$. The current leads in this capacitive circuit and the phase magnitude is 60 degrees.",
+    1
+  ],
+  "advanced-2021-p2:7": [
+    {
+      "kind": "range",
+      "min": 0.29,
+      "max": 0.31
+    },
+    "The glass itself occupies $5/2.5=2$ cm³. At neutral buoyancy the glass and trapped air together displace 5 cm³ of water. The air must therefore occupy 3 cm³. Its volume loss is $3.3-3=0.3$ cm³, so $X=0.3$.",
+    1
+  ],
+  "advanced-2021-p2:8": [
+    {
+      "kind": "range",
+      "min": 9,
+      "max": 10.1
+    },
+    "At the sinking threshold the displaced volume is 5 cm³, including 2 cm³ of glass. The gas has shrunk to 3 cm³. Boyle's law gives $p=10^5(3.3/3)=1.1\\times10^5$ Pa. Thus the pressure rise is $10^4$ Pa and $Y=10$.",
+    1
+  ],
+  "advanced-2021-p2:9": [
+    {
+      "kind": "range",
+      "min": 0.16,
+      "max": 0.2
+    },
+    "Before the string tightens, horizontal momentum remains 0.2 kg m/s. Its line of action is the floor, 0.9 m below the pivot. Thus angular momentum about the pivot is $J=0.2(0.9)=0.18$ kg m²/s.",
+    1
+  ],
+  "advanced-2022-p1:1": [
+    {
+      "kind": "range",
+      "min": 2.2,
+      "max": 2.4
+    },
+    "Let the original mass of A be M. A retains $M/8$, while B has $23M/8$. The added shell has $7/8$ of the original volume, so the new radii are $R/2$ and $R\\sqrt[3]{15}/2$. As escape speed squared scales as mass over radius, $(v_B/v_A)^2=23/\\sqrt[3]{15}$. Thus $n=2.3$.",
+    1
+  ],
+  "advanced-2022-p1:2": [
+    {
+      "kind": "range",
+      "min": 2.3,
+      "max": 2.35
+    },
+    "The rest mass increases by $20.011-20.009=0.002$ u, requiring 1.86 MeV. At threshold the products move together, so the centre-of-mass motion retains about $4/(16+4)$ of the incident energy. Thus $n=1.86(1+4/16)=2.325$ MeV.",
+    1
+  ],
+  "advanced-2022-p1:3": [
+    {
+      "kind": "range",
+      "min": 7.9,
+      "max": 8.1
+    },
+    "Trace the two nodes of $C_3$. Both connect directly across the 2 V source, so the potential difference is fixed independently of the left branch. Its charge is $4\\,\\mu\\mathrm F\\times2\\,\\mathrm V=8\\,\\mu\\mathrm C$.",
+    1
+  ],
+  "advanced-2022-p1:4": [
+    {
+      "kind": "range",
+      "min": 5.95,
+      "max": 6.05
+    },
+    "The rod extends 1 cm farther from the lens horizontally, giving object distances $40/3$ and $43/3$ cm. From $v=fu/(u-f)$ for positive distances, images are at 40 and $430/13$ cm. Their separation along the axis is $90/13$ cm. Thus $\\tan\\alpha=30\\sqrt3/90=1/\\sqrt3$, giving $n=6$.",
+    1
+  ],
+  "advanced-2022-p1:5": [
+    {
+      "kind": "range",
+      "min": 0.48,
+      "max": 0.56
+    },
+    "At release the rotation is $\\alpha t^2/2=\\pi/3$, so the height is $1-\\cos(\\pi/3)=1/2$ m. The vertical component of velocity is $\\alpha t\\sin(\\pi/3)=\\sqrt{\\pi/3}$. Its extra rise is $\\pi/60$ m, so $x=\\pi/6\\approx0.524$.",
+    1
+  ],
+  "advanced-2022-p1:6": [
+    {
+      "kind": "range",
+      "min": 2.8,
+      "max": 2.92
+    },
+    "About the contact point gravity gives torque $mgR\\sin30^\\circ=5$ N m. The two opposite forces give an opposing couple $2rF=1$ N m. For rolling, $(I_{\\rm cm}+mR^2)a/R=5-1$. Since $I_{\\rm cm}=2mR^2/5$, $a=20/7\\approx2.857$ m/s².",
+    1
+  ],
+  "advanced-2022-p1:7": [
+    {
+      "kind": "range",
+      "min": 3.98,
+      "max": 4.02
+    },
+    "The field ramp induces a constant emf $A\\beta=0.04$ V. For an initially relaxed circuit $Lq''+q/C=0.04$, giving current amplitude $0.04\\sqrt{C/L}=0.004$ A. The maximum is 4 mA.",
+    1
+  ],
+  "advanced-2022-p1:8": [
+    {
+      "kind": "range",
+      "min": 0.93,
+      "max": 0.97
+    },
+    "The ascent covers $d/2$ as before. From the same height the descent time is scaled by $\\sqrt{g/g'}=0.9$. The unchanged horizontal speed gives $d'=d/2+0.9d/2=0.95d$, so $n=0.95$.",
+    1
+  ],
+  "advanced-2023-p1:9": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 80
+        },
+        {
+          "kind": "number",
+          "value": 150
+        },
+        {
+          "kind": "number",
+          "value": 220
+        }
+      ]
+    },
+    "The right mirror has focal length 12 cm. An object 10 cm away forms a virtual image 60 cm behind it, 80 cm from the lens. The lens focuses that beam $10(80)/(80-10)=80/7$ cm to its left. Place the left mirror so this point is at its pole, focus or centre of curvature. The pole or centre returns a beam through the same conjugate, while the focus sends parallel rays to the lens, which focuses at S. Adding 0, 10 or 20 cm gives $n=80,150,220$.",
+    1
+  ],
+  "advanced-2025-p1:11": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 0.5
+        },
+        {
+          "kind": "number",
+          "value": 0.75
+        }
+      ]
+    },
+    "Trace backwards from O through the cavity. At the air-to-glass Brewster angle $\\tan i=\\sqrt3$, so $i=60^\\circ$. The cavity chord has length $R\\cos60^\\circ=R/2$, placing its other endpoint $R/4$ above O. There the glass angle is $30^\\circ$ by Snell's law, so the glass segment is horizontal. Its distance from the large centre is $3R/4$, hence $\\sin\\theta=0.75$. The alternative 0.5 is the sine of the glass-side Brewster angle for direct glass-to-air reflection. The key accepts either interpretation.",
+    1
+  ],
+  "advanced-2025-p1:9": [
+    {
+      "kind": "range",
+      "min": 21,
+      "max": 25
+    },
+    "The average energy density is $u=35\\times10^7(6\\times10^{-34})(10^{15})=2.1\\times10^{-10}$ J/m³. For a sinusoidal wave the electric and magnetic contributions together give $u=B_0^2/(2\\mu_0)$. Thus $B_0\\approx2.30\\times10^{-8}$ T, giving $\\alpha\\approx23$.",
+    1
+  ],
+  "advanced-2025-p2:10": [
+    {
+      "kind": "range",
+      "min": 11.7,
+      "max": 11.9
+    },
+    "The first photon supplies $13.6+10=23.6$ eV. Positronium has reduced mass $m_e/2$, halving the binding energy to 6.8 eV. After reserving 5 eV for centre-of-mass motion the emitted photon gets $10+6.8-5=11.8$ eV. The difference is 11.8 eV.",
+    1
+  ],
+  "advanced-2025-p2:12": [
+    {
+      "kind": "range",
+      "min": 2.3,
+      "max": 2.4
+    },
+    "Kepler's law gives $\\omega_2/\\omega_1=(r_1/r_2)^{3/2}=1.21^{3/2}=1.331$. Opposite directions make the relative angular speed their sum. Thus the relative period is $24/(1+1.331)$ hours, so $p=2.331$.",
+    1
+  ],
+  "advanced-2025-p2:15": [
+    {
+      "kind": "range",
+      "min": 167,
+      "max": 171
+    },
+    "The horizontal velocity obeys $m\\dot v_x=-cv_x$, hence $v_x=135e^{-t/2}$ m/s. Integrate from 0 to 2 seconds to get $270(1-e^{-1})$. Using $e=2.7$ gives 170 m.",
+    1
+  ],
+  "advanced-2025-p2:16": [
+    {
+      "kind": "range",
+      "min": 26,
+      "max": 33
+    },
+    "Each pendulum reaches speed $\\sqrt{2gL(1-\\cos\\theta_0)}=4$ m/s at the lowest point. At maximum approach and recession the source and receiver have opposite velocities. The Doppler frequency span is $660(334/326-326/334)\\approx32.0$ Hz.",
+    1
+  ],
+  "advanced-2025-p2:9": [
+    {
+      "kind": "range",
+      "min": 1.65,
+      "max": 1.67
+    },
+    "The charge resides on the surface, where the mean squared distance from the axis is $2R^2/3$. Thus the dipole moment is $(Q\\omega/2)(2R^2/3)$. The solid sphere has angular momentum $2MR^2\\omega/5$. Their ratio gives $\\alpha=5/3\\approx1.667$.",
+    1
+  ],
+  "advanced-2026-p1:10": [
+    {
+      "kind": "range",
+      "min": 0.32,
+      "max": 0.34
+    },
+    "Each stage passes on the fraction $1-\\eta$ of its incoming heat. Thus $(1-\\eta)^5=1-211/243=32/243=(2/3)^5$. Taking the positive fifth root gives $\\eta=1/3$.",
+    1
+  ],
+  "advanced-2026-p1:4": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "The signed curvature difference is $1/0.2-1/(-0.2)=10$ per metre. Taking power as inverse focal length in the medium gives $10(1.5/n_L-1)$, the curved graph A. Taking optical power as the change in vergence gives $n_L/f=10(1.5-n_L)$, the straight graph B. Both vanish at index matching. The key accepts A or B separately.",
+    1
+  ],
+  "advanced-2026-p1:9": [
+    {
+      "kind": "range",
+      "min": 1.7,
+      "max": 1.75
+    },
+    "Let the rod mass be m. To first order the lower and upper halves displace weights $3mg$ and $mg$, acting at $L/4$ and $3L/4$. Subtract the rod's weight torque at $L/2$. The restoring coefficient is $mgL(3/4+3/4-1/2)=mgL$. With $I=mL^2/3$ this gives $\\omega^2=3g/L$ and $n=\\sqrt3$.",
+    1
+  ],
+  "advanced-2026-p2:11": [
+    {
+      "kind": "range",
+      "min": 0.43,
+      "max": 0.5
+    },
+    "The first minimum gives $\\lambda=a\\sin\\theta$. The maximum fractional error is $\\Delta a/a+\\cot\\theta\\,\\Delta\\theta$. For this small angle the angular term is about $40'/120'=1/3$. Adding $0.002/0.016=0.125$ gives about 0.458.",
+    1
+  ],
+  "advanced-2026-p2:16": [
+    {
+      "kind": "range",
+      "min": 1.9,
+      "max": 2.1
+    },
+    "Let y be the right liquid height in metres. With unit chamber area, Torricelli flow gives $dy/dt=\\sqrt{10}\\,10^{-4}\\sqrt{20(2-2y)}=0.002\\sqrt{1-y}$. Hence $\\sqrt{1-y}=1-0.001t$ and at 500 s the heights are 1.25 and 0.75 m. The columns are in parallel, each with air and liquid in series. In units of $\\varepsilon_0$ the initial capacitance inside is $15/2+1/2=8$. The final value is $n=1/(0.75+1.25/15)+1/(1.25+0.75/15)=1.9692$. The exterior cancels.",
+    1
+  ],
+  "advanced-2026-p2:17": [
+    {
+      "kind": "range",
+      "min": 0.14,
+      "max": 0.16
+    },
+    "About C the particle's horizontal and vertical momentum lever arms are $0.2(1+1/\\sqrt2)$ and $0.2/\\sqrt2$. Both angular momenta are clockwise. The disc gains magnitude $J=0.02(0.2)[100+10/\\sqrt2]\\approx0.4283$. Its pivot inertia is $3MR^2/2=0.06$. At maximum rise $Mgh=J^2/(2I)$, giving $h\\approx0.153$ m.",
+    1
+  ],
+  "advanced-2026-p2:18": [
+    {
+      "kind": "range",
+      "min": 17,
+      "max": 18
+    },
+    "The particle loses $0.01(100^2-90^2)=19$ J. Angular momentum about C transferred to the disc is $0.02[100(0.2+0.2/\\sqrt2)-90(0.2/\\sqrt2)]=0.4283$ in SI units. With $I_C=1.5(0.2)^2=0.06$, the disc gains $J^2/(2I_C)=1.53$ J. The loss is $19-1.53=17.47$ J.",
+    1
+  ],
+  "advanced-2026-p2:8": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "B",
+            "D"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "D"
+          ]
+        }
+      ]
+    },
+    "Opposite forces give no net acceleration. With $I=md^2/2$, energy gives $I\\omega^2/2=qEd\\sin\\theta$. The stated speed gives $\\sin\\theta=1/2$, hence $\\pi/6$ on the initial outward swing but also $5\\pi/6$ later. At $\\pi/3$ the gain is $\\sqrt3 qEd/2$. Once the field is off there is no torque. Thus D holds, with B also accepted for the first passage.",
+    1
+  ],
+  "main:m9ghxmzt": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "number",
+          "value": 4
+        },
+        {
+          "kind": "number",
+          "value": 3.5
+        }
+      ]
+    },
+    "Energy conservation gives $v^2=2gh/(1+I/(mR^2))$. The ring and solid sphere have inertia factors 1 and $2/5$. Hence $v_r^2/v_s^2=(1+2/5)/2=7/10=x/5$, so $x=3.5$. The key also accepts 4, the nearest integer.",
+    1
+  ],
+  "nta26:6911211245": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "C"
+          ]
+        }
+      ]
+    },
+    "For equal individual intensities $I_0$, the resultant is $2I_0(1+\\cos\\phi)$. Setting it to $I_0$ gives $\\cos\\phi=-1/2$. In one cycle the possible path differences are $\\lambda/3$ and $2\\lambda/3$, giving 2000 and 4000 angstroms. C and A are each accepted separately.",
+    1
+  ],
+  "nta26:691121560": [
+    {
+      "kind": "any_of",
+      "value": [
+        {
+          "kind": "option",
+          "value": [
+            "A"
+          ]
+        },
+        {
+          "kind": "option",
+          "value": [
+            "B"
+          ]
+        }
+      ]
+    },
+    "With three translational and two rotational degrees of freedom, $\\Delta U=(5/2)(8.3)(1.2)=24.9$ J. A massless piston at constant atmospheric pressure would require $P\\Delta V=R\\Delta T=9.96$ J, yet the stated dimensions give only $10^5(4\\times10^{-4})(0.025)=1$ J. The key accepts 24.8 or 25 J, close to the internal energy alone. The supplied data do not give a consistent heat input.",
+    1
   ]
 }

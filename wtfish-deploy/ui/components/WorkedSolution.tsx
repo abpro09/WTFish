@@ -2,7 +2,6 @@
 import {useEffect,useRef,useState} from 'react';
 import type {PaperQuestion,PracticeAnswer} from '../lib/mockExam';
 import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
-import {studyTip,topic} from '../lib/review';
 import {guide} from '../lib/presentation';
 import Formula from './Formula';
 
@@ -33,14 +32,33 @@ export function Explanation({entry}:{entry:Entry}){
     {images.length>0&&<small>Images open on ExamGoal in a new tab.</small>}
   </>;
 }
-let index:Promise<Record<string,number>>|undefined;
+type Coverage=Record<string,number>;
+let index:Promise<Coverage>|undefined;
+const listeners=new Set<(value:Coverage)=>void>();
 async function file(name:string){
-  const response=await fetch('./worked/'+name+'.json');
+  const response=await fetch('./worked/'+name+'.json',{cache:'no-cache'});
   if(!response.ok)throw Error('Could not load steps');
   return response.json();
 }
-export function solutionIndex():Promise<Record<string,number>>{
-  return index??=file('coverage').catch(error=>{index=undefined;throw error});
+function solutionIndex():Promise<Coverage>{
+  return index??=file('coverage').then((value:Coverage)=>{
+    if(!value||typeof value!=='object'||!Object.keys(value).length)throw Error('Empty solution list');
+    listeners.forEach(fn=>fn(value));
+    return value;
+  }).catch(error=>{index=undefined;throw error});
+}
+export function useSolutionIndex(){
+  const [coverage,set]=useState<Coverage>();
+  const [failed,fail]=useState(false);
+  const [attempt,retry]=useState(0);
+  useEffect(()=>{
+    let active=true;
+    function loaded(value:Coverage){if(active){set(value);fail(false)}}
+    listeners.add(loaded);
+    solutionIndex().then(loaded).catch(()=>{if(active)fail(true)});
+    return ()=>{active=false;listeners.delete(loaded)};
+  },[attempt]);
+  return {coverage,failed,reload:()=>{fail(false);retry(n=>n+1)}};
 }
 export default function WorkedSolution({question,expanded=false}:{question:PaperQuestion;expanded?:boolean}){
   return <SolutionPanel key={question.bank?.id||question.qid} question={question} expanded={expanded}/>;
@@ -53,26 +71,33 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   const box=useRef<HTMLDivElement>(null);
   const [external,markExternal]=useState(false);
   const [entry,set]=useState<Entry>();
-  const [status,change]=useState<'ready'|'busy'|'missing'|'failed'>('ready');
+  const [status,change]=useState<'ready'|'busy'|'failed'>('ready');
   const [open,toggle]=useState(expanded);
   const lesson=guide(question);
   const [retry,refresh]=useState(0);
   useEffect(()=>{
-    if(!id||!key||entry)return;
+    if(!id||!key||entry||lesson.review)return;
     let active=true;
     if(open)change('busy');
     (async()=>{
-      const bucket=(await solutionIndex())[id];
-      if(!Number.isInteger(bucket)){if(active)change('missing');return}
-      if(!active)return;
-      markExternal(hasReference(bucket));
-      if(!open)return;
-      const found:Entry=(await file(String(bucket)))[id];
-      if(!active)return;
-      if(!found||!key||found[0].kind!==key.kind||formatAnswer(found[0])!==formatAnswer(key)){
-        change('missing');return;
+      // A tab can outlive a deployment. Revalidate the map once if an entry
+      // has moved. Never show an explanation bound to a different answer.
+      for(let pass=0;pass<2;pass++){
+        const lookup=solutionIndex();
+        const bucket=(await lookup)[id];
+        if(!active)return;
+        if(hasSteps(bucket)||hasReference(bucket)){
+          markExternal(hasReference(bucket));
+          if(!open)return;
+          const found:Entry|undefined=(await file(String(bucket)))[id];
+          if(!active)return;
+          if(found&&found[0].kind===key.kind&&formatAnswer(found[0])===formatAnswer(key)){
+            set(found);change('ready');return;
+          }
+        }
+        if(index===lookup)index=undefined;
       }
-      set(found);change('ready');
+      change('failed');
     })().catch(()=>{if(active)change('failed')});
     return ()=>{active=false};
   },[open,retry,id,entry]);
@@ -81,12 +106,6 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   },[open,entry]);
   if(!id||!practiceAnswer(question))return null;
   if(lesson.review)return <div className="worked"><div className="worked-content" role="note"><h4>Flagged for review</h4><Formula>{lesson.review}</Formula></div></div>;
-  if(status==='missing')return <div className="worked">
-    <div className="worked-content">
-      <h4>Answer key only</h4>
-      <p>Worked steps aren’t available for this question yet.</p><div><b>Study tip · </b>{studyTip(topic(question))}</div>
-    </div>
-  </div>;
   return <div className="worked" ref={box}>
     {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?(external?'Hide reference':'Hide solution'):(external?'View reference':'View solution')} <span aria-hidden="true">{open?'−':'+'}</span></button>}
     {open&&<div className="worked-content" aria-live="polite">

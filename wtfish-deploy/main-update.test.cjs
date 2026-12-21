@@ -349,7 +349,7 @@ test('every graded record has worked steps, a reference, or an explicit concern'
     if(api.exports.scoringKey(q))assert.ok(Number.isInteger(coverage[id])||Object.hasOwn(concerns,id),id);
   }
   for(const id of Object.keys(require('./worked/solutions.json')))assert.ok(Number.isInteger(worked[id]),id);
-  assert.ok(Object.keys(worked).length>=12942);
+  assert.ok(Object.keys(worked).length>=13171);
 });
 
 test('worked explanations preserve discrete alternatives in practice and CBT',()=>{
@@ -365,6 +365,40 @@ test('worked explanations preserve discrete alternatives in practice and CBT',()
       const expected=yes.includes(value);
       assert.equal(isCorrectResponse(q,value),expected,id+' '+value);
       assert.equal(scorePaper([q],{0:{saved:value}}).total.correct,Number(expected),id+' '+value);
+    }
+  }
+});
+
+test('range and alternative keys always have local steps or an explicit dispute',()=>{
+  const concerns=require('./ui/lib/concerns.json');
+  const worked=JSON.parse(fs.readFileSync(path.join(dir,'worked/index.json')));
+  for(const [id,q] of questions){
+    const key=api.exports.scoringKey(q);
+    if(key?.kind!=='range'&&key?.kind!=='any_of')continue;
+    assert.ok(Object.hasOwn(worked,id)||Object.hasOwn(concerns,id),id);
+    const parts=key.kind==='any_of'?key.value:[key];
+    const intervals=[];
+    const check=(saved,expected)=>{
+      assert.equal(isCorrectResponse(q,saved),expected,id+' '+saved);
+      assert.equal(scorePaper([q],{0:{saved}}).total.correct,Number(expected),id+' '+saved);
+    };
+    for(const a of parts){
+      if(a.kind==='option')check(a.value.join(','),true);
+      else {
+        const [lo,hi]=a.kind==='range'?[a.min,a.max]:[a.value,a.value];
+        for(const n of [lo,(lo+hi)/2,hi])check(String(n),true);
+        intervals.push([lo,hi]);
+      }
+    }
+    intervals.sort((a,b)=>a[0]-b[0]);
+    let end;
+    for(const [lo,hi] of intervals){
+      if(end!==undefined&&lo>end)check(String((end+lo)/2),false);
+      end=Math.max(end??hi,hi);
+    }
+    if(intervals.length){
+      check(String(intervals[0][0]-0.001),false);
+      check(String(end+0.001),false);
     }
   }
 });

@@ -1,6 +1,6 @@
 "use client";
-import {solutionIndex,hasSteps} from './WorkedSolution';
-import {useEffect,useMemo,useState} from 'react';
+import {useSolutionIndex,hasSteps} from './WorkedSolution';
+import {useMemo,useState} from 'react';
 import {ArrowRight,Atom,FlaskConical,Search,Sigma} from 'lucide-react';
 import {subjects,type Subject} from '../lib/mockExam';
 import {chapterRows,chapterRun} from '../lib/chapterPractice';
@@ -19,10 +19,8 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
   });
   const [exam,chooseExam]=useState(last?.exam||'JEE Main');
   const [subject,choose]=useState<Subject>(last?.question.subject||'Physics');
-  const [index,load]=useState<Record<string,number>>();
-  const [failed,fail]=useState(false);
+  const {coverage:index,failed,reload}=useSolutionIndex();
   const [only,filter]=useState(false);
-  useEffect(()=>{solutionIndex().then(load).catch(()=>fail(true))},[]);
   const [query,find]=useState('');
   const chapters=useMemo(()=>chapterRows(items,exam,subject),[items,exam,subject]);
   const withSteps=useMemo(()=>{
@@ -59,6 +57,7 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
       <label><input type="checkbox" disabled={!index} checked={only} onChange={e=>filter(e.target.checked)}/> With worked solutions only</label>
       <span>{failed?'Solution index unavailable':index?shown.reduce((n,c)=>n+(withSteps.get(c)?.length||0),0).toLocaleString('en-US')+' with steps':'Checking coverage…'}</span>
     </div>
+    {failed&&<button type="button" onClick={reload}>Retry solution list</button>}
     <div className="chapter-count"><h2>Choose a chapter</h2><span aria-live="polite">{shown.length} {shown.length===1?'chapter':'chapters'}</span></div>
     <div className="chapter-tiles">
       {shown.map(chapter=>{
