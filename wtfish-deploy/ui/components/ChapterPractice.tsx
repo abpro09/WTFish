@@ -17,11 +17,19 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
     const p=readPlan();
     return p?.chapter?items.find(r=>r.id===p.ids[0]):undefined;
   });
-  const [exam,chooseExam]=useState(last?.exam||'JEE Main');
-  const [subject,choose]=useState<Subject>(last?.question.subject||'Physics');
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const target=params.get('subject');
+  const [exam,chooseExam]=useState(params.get('exam')==='JEE Advanced'?'JEE Advanced':params.has('exam')?'JEE Main':last?.exam||'JEE Main');
+  const [subject,choose]=useState<Subject>(subjects.find(s=>s===target)||last?.question.subject||'Physics');
   const {coverage:index,failed,reload}=useSolutionIndex();
-  const [only,filter]=useState(false);
-  const [query,find]=useState('');
+  const [only,filter]=useState(!!history.state?.withSteps);
+  const [query,find]=useState(history.state?.chapterQuery??params.get('chapter')??'');
+  function remember(nextExam:string,nextSubject:string,text:string,steps=only){
+    const url='#/practice?'+new URLSearchParams({exam:nextExam,subject:nextSubject,...(text?{chapter:text}:{})});
+    history.replaceState({...history.state,withSteps:steps,chapterQuery:text},'',url);
+    filter(steps);
+    find(text);
+  }
   const chapters=useMemo(()=>chapterRows(items,exam,subject),[items,exam,subject]);
   const withSteps=useMemo(()=>{
     const result=new Map<string,TaggedQuestion[]>();
@@ -39,22 +47,22 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
     <div className="chapter-tools">
       <div role="group" aria-label="Exam">
         {(['JEE Main','JEE Advanced'] as const).map(name=>
-          <button key={name} aria-pressed={exam===name} onClick={()=>{chooseExam(name);find('')}}>{name}</button>)}
+          <button key={name} aria-pressed={exam===name} onClick={()=>{chooseExam(name);remember(name,subject,'')}}>{name}</button>)}
       </div>
       <div role="group" aria-label="Subject">
         {subjects.map((s,i)=>{
           const Icon=icons[i];
-          return <button key={s} aria-pressed={subject===s} onClick={()=>{choose(s);find('')}}>
+          return <button key={s} aria-pressed={subject===s} onClick={()=>{choose(s);remember(exam,s,'')}}>
             <Icon size={17}/>{s==='Mathematics'?'Maths':s}</button>;
         })}
       </div>
     </div>
-    <label className="chapter-find"><Search size={17}/>
+    <div className="chapter-find"><Search size={17}/>
       <input type="search" placeholder={'Search '+subject+' chapters'} aria-label="Search practice chapters"
-        value={query} onChange={e=>find(e.target.value)}/>
-    </label>
+        value={query} onChange={e=>remember(exam,subject,e.target.value)}/>{query&&<button type="button" onClick={()=>remember(exam,subject,'')}>Clear</button>}
+    </div>
     <div className="steps-toggle">
-      <label><input type="checkbox" disabled={!index} checked={only} onChange={e=>filter(e.target.checked)}/> With worked solutions only</label>
+      <label><input type="checkbox" disabled={!index} checked={only} onChange={e=>remember(exam,subject,query,e.target.checked)}/> With worked solutions only</label>
       <span>{failed?'Solution index unavailable':index?shown.reduce((n,c)=>n+(withSteps.get(c)?.length||0),0).toLocaleString('en-US')+' with steps':'Checking coverage…'}</span>
     </div>
     {failed&&<button type="button" onClick={reload}>Retry solution list</button>}
@@ -74,11 +82,11 @@ export default function ChapterPractice({items,open,log,seen,locked}:{
           <span><strong>{chapter}</strong>
             <span>{rows.length} PYQs{index&&!only&&(steps?' · '+steps+' with steps':rows.some(r=>Number.isInteger(index[r.id]))?' · External references':' · Answer keys only')}{resume?' · Continue at Q'+(paused!.index+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
           </span>
-          <ArrowRight size={19}/>
+          <ArrowRight size={19}/>{done>0&&<progress aria-label={chapter+" practice progress"} max={rows.length} value={done}/>}
         </button>
       })}
     </div>
-    {!shown.length&&<p>{only?'No worked solutions for this selection yet.':'No matching chapters in '+subject+'.'} <button onClick={()=>{filter(false);find('')}}>Show all chapters</button></p>}
+    {!shown.length&&<p>{only?'No worked solutions for this selection yet.':'No matching chapters in '+subject+'.'} <button onClick={()=>{remember(exam,subject,'',false)}}>Show all chapters</button></p>}
     <p>Includes suggested chapter tags. Questions without a usable key stay in the question bank.</p>
   </section>;
 }

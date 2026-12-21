@@ -31,9 +31,9 @@ export default function SavedQuestionsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0d0b12] px-5 py-8 text-zinc-100">
-      <div className="mx-auto max-w-3xl">
-        <SiteNav/>
+    <main className="saved-page min-h-screen text-zinc-100">
+      <div className="frame">
+        <SiteNav/><div className="saved-content">
         <h1 className="mt-5 text-3xl font-bold">Saved questions</h1>
         <p className="mt-2 text-sm text-zinc-300">Questions and tags are saved in this browser.</p>
         {saved === null ? <p role="status" className="mt-4">Loading saved questions…</p> : saved.length ? (
@@ -58,8 +58,8 @@ export default function SavedQuestionsPage() {
               ))}
             </ul>
           </>
-        ) : <p className="mt-6 text-sm text-zinc-300">Open a paper and choose <strong>Save question</strong> to build your revision list.</p>}
-      </div>
+        ) : <div className="saved-empty"><h2>Your revision list is empty</h2><p>Choose <strong>Save question</strong> during practice to keep a PYQ here.</p><a href="#/practice">Practice by chapter →</a></div>}
+      </div></div>
     </main>
   );
 }

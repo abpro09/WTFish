@@ -28,7 +28,7 @@ export default function QuestionPicker({
 }) {
   const [ids, setIds] = useState<string[]>([]);
   const [notice, note] = useState("");
-  const [query, search] = useState("");
+  const [query, search] = useState(()=>new URLSearchParams(location.hash.split('?')[1]).get('q')||'');
   const [subject, choose] = useState("");
   const [exam, select] = useState("");
   const [year, changeYear] = useState("");

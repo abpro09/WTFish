@@ -27,8 +27,9 @@ export function PaperDesk({
     [year, setYear] = useState("All years"),
     [filter, setFilter] = useState("");
   useEffect(() => {
-    setFilter(new URLSearchParams(window.location.search).get("set") || "");
+    setFilter(completeOnly?"":new URLSearchParams(location.hash.split("?")[1]).get("set") || new URLSearchParams(window.location.search).get("set") || "");
   }, []);
+  const [mixOpen,toggleMix]=useState(false);
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
   const [chosen, select] = useState<string[]>([]);
@@ -128,15 +129,14 @@ export function PaperDesk({
   }
   return (
     <>
-      <div className="note">
-        <h2>Paper library</h2>
+      <details className="note paper-info"><summary>Paper details and imports</summary>
+
         <p>
           {items.length.toLocaleString("en-US")} questions ·{" "}
           {papers.length} paper sets. Sets may be partial or reordered. Year and shift labels follow each source. Practice tests use
           +4 / −1 with exact matching and no partial credit.
         </p>
         <Link href="/pyqs">Pick individual questions →</Link>
-      </div>
       <details className="panel">
         <summary>Import authorised previous-year questions</summary>
         <p>
@@ -170,7 +170,8 @@ export function PaperDesk({
         />
         <p role="status">{busy ? "Checking file…" : message}</p>
       </details>
-      <div className="layout">
+      </details>
+      <div className="layout paper-layout">
         <section>
           {completeOnly?<div className="resume"><div><h2>Full JEE Main papers</h2><p>2025–26 · 75 scored questions · 180 minutes</p></div><button onClick={showAll}>Show all papers</button></div>:<div className="pair filters">
             <select
@@ -210,7 +211,7 @@ export function PaperDesk({
             />
           </label>
           <div className="bar">
-            <h2>{visible.length} sets</h2>
+            <h2>{visible.length} {visible.length===1?"set":"sets"}</h2>
             {!!chosen.length && (
               <button onClick={() => select([])}>Clear selection</button>
             )}
@@ -255,7 +256,11 @@ export function PaperDesk({
             <p>No matching papers. Change the year or clear the search.</p>
           )}
         </section>
-        <aside className="panel">
+        <aside className="panel paper-mix">
+          <button className="mix-expand" aria-expanded={mixOpen} aria-controls="mix-choices" onClick={()=>toggleMix(!mixOpen)}>
+            {mixOpen?'Hide custom paper':'Mix papers into a test'} {chosen.length?' · '+chosen.length+' selected':''}<span aria-hidden="true">{mixOpen?'−':'+'}</span>
+          </button>
+          <div id="mix-choices">
           <small>CUSTOM PAPER</small>
           <h2>Mix three subjects</h2>
           <p>
@@ -307,6 +312,7 @@ export function PaperDesk({
             Choose 1–30 per subject and 1–180 minutes. The smallest subject pool
             limits the test size.
           </p>
+          </div>
         </aside>
       </div>
     </>
