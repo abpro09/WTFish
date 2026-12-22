@@ -9446,5 +9446,411 @@
     },
     "With three translational and two rotational degrees of freedom, $\\Delta U=(5/2)(8.3)(1.2)=24.9$ J. A massless piston at constant atmospheric pressure would require $P\\Delta V=R\\Delta T=9.96$ J, yet the stated dimensions give only $10^5(4\\times10^{-4})(0.025)=1$ J. The key accepts 24.8 or 25 J, close to the internal energy alone. The supplied data do not give a consistent heat input.",
     1
+  ],
+  "main:jaoe38c1lsfk8a0m": [
+    {
+      "kind": "number",
+      "value": 73
+    },
+    "For fixed solute concentration and dissociation, osmotic pressure is proportional to absolute temperature, $\\pi=iCRT$.\nThus $\\pi_2=7\\times10^5(283/273)$ Pa, or $72.56\\times10^4$ Pa to two decimal places in the coefficient.\nThe requested coefficient rounds to 73. Both temperatures were already in kelvin.",
+    1
+  ],
+  "main:jaoe38c1lsc6u3er": [
+    {
+      "kind": "number",
+      "value": 6
+    },
+    "CO has 14 electrons. NO⁺ also has 14, since the positive charge removes one electron from the neutral total of 15.\nBoth are isoelectronic with N₂. In the usual valence molecular orbital description each has eight bonding and two antibonding electrons.\nEach bond order is (8 − 2)/2 = 3, giving a sum of 6.",
+    1
+  ],
+  "main:1kruryaji": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Albumin is a globular protein with a largely water-compatible exterior, so it dissolves in water.\nFibrin and collagen form insoluble fibres. Myosin requires suitable salt conditions for extraction. Albumin is the water-soluble choice.",
+    1
+  ],
+  "main:ldqwh7u7": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Nessler’s reagent contains alkaline potassium tetraiodomercurate(II).\nFour iodides contribute −4 and mercury(II) contributes +2, leaving a complex of charge −2.\nTwo potassium ions balance it. The salt is K₂[HgI₄].",
+    1
+  ],
+  "main:07HBNTV4FkzqfYabzM1kmj7v421": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Mesityl oxide is the dehydration product of diacetone alcohol. Its structure is CH₃COCH=C(CH₃)₂.\nThe longest chain through the carbonyl contains five carbons. Numbering from the carbonyl end puts the ketone at 2, the double bond at 3 and a methyl group at 4.\nThis gives 4-methylpent-3-en-2-one.",
+    1
+  ],
+  "main:OFwhY75bqYtioWQosutex": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Wilkinson’s catalyst is chlorotris(triphenylphosphine)rhodium(I).\nThe metal is Rh, and each neutral ligand is PPh₃. Chloride balances the +1 charge on Rh.\nThe complex is RhCl(PPh₃)₃. Changing Rh to Ir or phenyl to ethyl changes the catalyst.",
+    1
+  ],
+  "main:EmLQGUSnCtDFxhj97m5uL": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Both amylose and amylopectin are polymers built from glucose units.\nComplete hydrolysis cleaves the main-chain and branch glycosidic bonds. No other monosaccharide is needed to form starch, so only glucose remains.",
+    1
+  ],
+  "main:lv2erzhd": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "A 1,2-diol on benzene has adjacent hydroxyl groups, the ortho arrangement.\nThe common name is catechol. The 1,3 isomer is resorcinol and the 1,4 isomer is hydroquinone. Cresol contains a methyl group.",
+    1
+  ],
+  "main:66N4haRBTOcgD7A54JVS7": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Unpolluted rainwater absorbs atmospheric carbon dioxide. Dissolved CO₂ forms a weakly acidic system that releases hydrogen ions.\nFor ordinary textbook atmospheric conditions, a hydrogen ion concentration near 2.5 × 10⁻⁶ mol/L gives −log₁₀(2.5 × 10⁻⁶) ≈ 5.6. Actual rainwater varies with local conditions.",
+    1
+  ],
+  "main:MXpKtbc8O9EkirbAjZFYC": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In the Tishchenko reaction two aldehyde molecules give an ester through hydride transfer. One aldehyde unit is oxidised while the other is reduced.\nThe same disproportionation principle operates in the Cannizzaro reaction, which gives an alcohol and carboxylate under aqueous basic conditions.",
+    1
+  ],
+  "main:jaoe38c1lsfp8dv0": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Oxygen has only two occupied shells and a small atomic radius compared with heavier members of its group.\nIts compact valence shell attracts bonding electrons strongly. Small size together with high electronegativity accounts for the anomalous behaviour.",
+    1
+  ],
+  "main:HttsVGtUjCSAWfSPc3TOM": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "In XeOF₄ the four Xe–F bonds and the Xe=O bond give five bonding directions. One lone pair remains on xenon.\nSix electron domains have octahedral geometry. Removing the lone pair from the description of atomic positions leaves a square pyramid.",
+    1
+  ],
+  "main:hDevLvPE80m1tqOionw2N": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A framework silicate has tetrahedra connected through shared corners in three dimensions. Aluminium can replace some silicon in this network.\nZeolites, ultramarines and feldspars all contain such aluminosilicate frameworks, so every listed example qualifies.",
+    1
+  ],
+  "main:bStxnIbOS1q0TO4EeC1kmki78mh": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "In azide, N₃⁻, the central nitrogen has two bonding directions and no lone pair in the usual resonance structures.\nThese two domains align at 180°. Ozone and dichlorine monoxide have bent structures, and the NO₂ radical is also bent.",
+    1
+  ],
+  "main:9N8KZ1rvROd8fj8T0Z7k9k2k5epzfsj": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Mild oxidation converts the aldehyde end of open-chain glucose to a carboxyl group, leaving the terminal primary alcohol intact.\nThe product is gluconic acid, a monocarboxylic acid. Strong oxidation of both ends would instead yield glucaric acid. A cyclic ester formed by gluconic acid is a lactone.",
+    1
+  ],
+  "main:4Q30089vfywsBtmPfJWEL": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Each mole of H₂O contains one mole of oxygen atoms, so the sample contains 3.6 mol of oxygen atoms.\nMultiply by 16 g/mol to obtain 57.6 g. Using 32 g/mol would count the oxygen twice.",
+    1
+  ],
+  "main:5I58HrrlTA36POLvebu38": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Write the target as Ph–O–CH₂–CH=CH₂. Use phenoxide as the nucleophile and a primary allylic halide as the electrophile.\nPhenoxide displaces bromide from allyl bromide to form the ether. Aryl and vinyl bromides do not undergo ordinary SN2 substitution at the bonded carbon.",
+    1
+  ],
+  "main:O1NB1eDVy3ccMumxEjn3o": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "A six-carbon longest chain gives hexane. A five-carbon chain gives 2-methylpentane and 3-methylpentane.\nA four-carbon chain gives 2,2-dimethylbutane and 2,3-dimethylbutane. Reversing the numbering produces no new structures.\nThe total is 1 + 2 + 2 = 5.",
+    1
+  ],
+  "main:1HOhVDwmvVtIbVYPDAlqN": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "In Williamson synthesis an alkoxide attacks the carbon bearing a leaving group in an alkyl halide.\nA C–O bond forms as the leaving group departs. The attacking species is a nucleophile and one group replaces another, so this is nucleophilic substitution.",
+    1
+  ],
+  "main:1lsg7kbq3": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "BrF₅ has five bonding pairs and one lone pair around bromine. Six domains give an octahedral arrangement of electron pairs.\nOmitting the lone pair leaves a square pyramid. PCl₅ and PF₅ are trigonal bipyramidal, whereas [Ni(CN)₄]²⁻ is square planar.",
+    1
+  ],
+  "main:1l54yqd21": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The amino nitrogen of aniline donates its lone pair to the Lewis acid AlCl₃.\nIn the resulting adduct nitrogen has four bonds and a formal positive charge. Its lone pair is unavailable to activate the ring, so ordinary Friedel–Crafts alkylation fails.",
+    1
+  ],
+  "main:SYfp09gAHw5vszkNGPdPk": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Compare aluminium with the element diagonally above it in the periodic table. The effects of moving up and to the left partly offset each other.\nBe and Al have similar Pauling electronegativities, roughly 1.57 and 1.61. Boron and carbon are higher, while lithium is lower.",
+    1
+  ],
+  "main:Lzi87Uj6o6Wb7hFZ80wfy": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Set h(x) = sin(x abs(x)). Away from zero, differentiating gives h′(x) = 2 abs(x) cos(x²).\nThe difference quotient at zero tends to zero, so h′(0) = 0 and h′ is continuous there.\nFor h′ itself, divide by x and approach zero from each side. The limits are −2 and 2, so h′ is not differentiable at zero.",
+    1
+  ],
+  "main:m6rhys7x": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Use horizontal strips. The boundaries are $x=1/(1+y^2)$ and $x=y^2/2$. Equating them gives $(y^2-1)(y^2+2)=0$, hence $y=\\pm1$.\nThe first curve is farther right between these intersections. By symmetry the area is $2\\int_0^1 (1/(1+y^2)-y^2/2)\\,dy$.\nEvaluating gives $2(\\pi/4-1/6)=\\pi/2-1/3$.",
+    1
+  ],
+  "main:4FLaErEfQ0AINaxRFeSC6": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Since B² = 0, all higher powers of B vanish as well.\nThe binomial expansion of (I + B)⁵⁰ reduces to I + 50B. After subtracting 50B the matrix is I, whose determinant is 1.",
+    1
+  ],
+  "main:OQM4PXErCt1jWgeA0btJQ": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Pair 100 of the linear factors with the quadratic factors. The identity (1 + x)(1 − x + x²) = 1 + x³ leaves (1 + x)(1 + x³)¹⁰⁰.\nThe powers are 3k and 3k + 1 for k from 0 to 100. These two sets are disjoint, so there are 2 × 101 = 202 terms.",
+    1
+  ],
+  "main:eHXNQFjQVSAB78rJieLNS": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Subtract twice the first plane equation from the second to obtain y = −2. Substitution gives x + 2z = 5.\nThe distance of a point on the line to the z-axis is √(x² + 4). It is at least 2, and equality occurs at x = 0, z = 5/2.",
+    1
+  ],
+  "main:wHzq8IoS6uPOKHVnPvDM6": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "At each y, the horizontal interval is y²/4 ≤ x ≤ (y + 4)/2. The endpoints coincide at y = −2 and 4.\nIntegrate the width from −2 to 4. An antiderivative is y²/4 + 2y − y³/12.\nThe upper value is 20/3 and the lower value is −7/3, so the area is 9.",
+    1
+  ],
+  "main:FdYfeOZnGJEKDVqNvYIrB": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Each vertex can connect by a diagonal to n − 3 others. Dividing the count by two avoids counting both ends.\nSet n(n − 3)/2 = 54. Factoring gives (n − 12)(n + 9) = 0. The only positive solution is n = 12.",
+    1
+  ],
+  "main:tJosEAnbFIfg8YK426EH1": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Squaring 1 + ia gives (1 − a²) + 2ia. Thus x = 1 − a² and y = 2a.\nSubstitute a = y/2 into x and rearrange to obtain y² + 4x − 4 = 0.",
+    1
+  ],
+  "main:Dbp0AKS2mVf1WV4veQQSz": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Transposing a product reverses its order. Hence (AB − BA)ᵀ = BᵀAᵀ − AᵀBᵀ.\nUse Aᵀ = A and Bᵀ = −B. This gives −BA + AB, which equals the original matrix. It is symmetric.",
+    1
+  ],
+  "main:7UxHF7PvWM4FFoyLlqS9Y": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The exponent 1012 equals 4 × 253. With only three large powers, even seven extra powers of degree 22 reach just 913.\nFive large powers already exceed 1012. Exactly four factors must therefore supply x²⁵³ and the others must supply 1.\nChoosing the four positions gives C(10,4) = 210.",
+    1
+  ],
+  "main:LM8eGcSPPwA2PMnIv0Wri": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A hot wire heats at an average rate proportional to the mean square of the alternating current through it. Both halves of the cycle contribute.\nThe wire expands with this heating and can be calibrated in rms volts. An ordinary unrectified moving-coil galvanometer averages opposite deflections toward zero.",
+    1
+  ],
+  "main:OXtRxdRdZvOHhldNBlOEa": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "In the Bohr model for the same hydrogen-like atom, the orbital radius is proportional to n². The standing-wave condition is 2πr = nλ.\nConsequently λ is proportional to n. At n = 4 the wavelength is four times its ground-state value.",
+    1
+  ],
+  "main:1l58bbgj4": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Apparent weight is the floor’s normal reaction N. With upward positive, N − mg = ma.\nDownward acceleration makes a negative and reduces N. Constant velocity in either direction leaves N = mg, while upward acceleration raises it.",
+    1
+  ],
+  "main:O6o84a0qeJJkHDTQjavG7": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Electrons are majority carriers in the n region and minority carriers in the p region.\nThe concentration gradient drives diffusion toward the p side. At equilibrium the built-in field produces an opposite drift current, so the net current is zero.",
+    1
+  ],
+  "main:TgWWXsgFCGuQHNcdG6YbH": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The ideal-gas rms speed satisfies v² = 3RT/M, with molar mass M in kg/mol.\nAt about 300 K, M = 3 × 8.314 × 300 / 1930² ≈ 0.00201 kg/mol, or 2.01 g/mol. This identifies H₂.",
+    1
+  ],
+  "main:1ldnx7uwh": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Gravitational potential energy near Earth is mgh, so it peaks at the greatest height.\nAt the top the vertical velocity is zero. The horizontal velocity remains unchanged in the absence of drag and still contributes kinetic energy for an oblique launch.",
+    1
+  ],
+  "main:N0gMeybEllwsID74Eteek": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "For a direct-gap LED, photon energy is approximately the band gap. Use E in eV ≈ 1240 divided by wavelength in nm.\nVisible wavelengths of roughly 400–730 nm correspond to 3.1–1.7 eV. The nearest listed interval is 1.7–3.0 eV.",
+    1
+  ],
+  "main:lv7v3wga": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Rays from a point source at the front focus of an ideal converging lens emerge parallel to the optical axis in the paraxial approximation.\nThe wavefront is perpendicular to these parallel rays. It is therefore a plane.",
+    1
+  ],
+  "main:R3UiIQmyPY4iq5D6lZNkP": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The de Broglie wavelength is h/p. For comparable speeds the much larger mass of a dust particle gives it a much larger momentum.\nIts wavelength is correspondingly tiny, making measurable diffraction much harder than for the other particles.",
+    1
   ]
 }

@@ -1,14 +1,15 @@
 "use client";
 import {useState} from 'react';
 import {ArrowRight,SlidersHorizontal} from 'lucide-react';
+import {dateKey,type Profile} from '../lib/learning';
 import {assigned,topic,topicId,studyTip,reasons,type Topic} from '../lib/review';
 import {queue,readPlan,type SessionPlan} from '../lib/revision';
 import {useSolo} from '../lib/solo';
 import type {TaggedQuestion} from './ChapterTestBuilder';
 
 export type OpenPractice=(items:TaggedQuestion[],title:string,chapter?:boolean,resume?:SessionPlan,review?:boolean)=>void;
-export default function PracticePlan({all,retry,open,full,locked,home,chapters,papers}:{
-  home:boolean;chapters:()=>void;papers:()=>void;
+export default function PracticePlan({profile,all,retry,open,full,locked,home,chapters,papers}:{
+  profile:Profile;home:boolean;chapters:()=>void;papers:()=>void;
   all:Map<string,TaggedQuestion>;retry:string[];open:OpenPractice;full:boolean;locked:boolean;
 }){
   const {log,update,warning}=useSolo();
@@ -20,8 +21,7 @@ export default function PracticePlan({all,retry,open,full,locked,home,chapters,p
   const rows=Object.keys(log.items).flatMap(id=>all.has(id)?[all.get(id)!]:[])
     .sort((a,b)=>log.items[b.id].at-log.items[a.id].at);
   const misses=rows.filter(r=>!log.items[r.id].correct);
-  const today=new Date().toDateString();
-  const done=rows.filter(r=>new Date(log.items[r.id].at).toDateString()===today).length;
+  const done=profile.days.get(dateKey())?.size||0;
   const testMisses=retry.flatMap(id=>all.has(id)?[all.get(id)!]:[]);
   const groups=new Map<string,{t:Topic;misses:TaggedQuestion[]}>();
   for(const row of (misses.length?misses:testMisses)){
@@ -69,7 +69,7 @@ export default function PracticePlan({all,retry,open,full,locked,home,chapters,p
     </div>
     <div className="wt-plan-choices">
       {resume&&<button className={priority?undefined:"cta"} disabled={locked} onClick={()=>open(resume.ids.map(id=>all.get(id)!),resume.title,resume.chapter,resume)}>
-        Continue {resume.title} · Question {resume.index+1} of {resume.ids.length} <ArrowRight size={16}/>
+        Continue {resume.title} · Question {(resume.cursor??resume.index)+1} of {resume.ids.length} <ArrowRight size={16}/>
       </button>}
       <button className={!priority&&!resume?'cta':undefined} onClick={chapters}>Practice by chapter <ArrowRight size={16}/></button>
       {home&&<button onClick={papers}>Take a full paper</button>}

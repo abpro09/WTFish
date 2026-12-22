@@ -11,8 +11,8 @@ import type {TaggedQuestion} from './ChapterTestBuilder';
 import type {OpenPractice} from './PracticePlan';
 
 const icons=[Atom,FlaskConical,Sigma];
-export default function ChapterPractice({entries,items,open,log,seen,locked}:{
-  entries:import("../lib/studyLog").Entry[];items:TaggedQuestion[];open:OpenPractice;log:PracticeLog;seen:Set<string>;locked:boolean;
+export default function ChapterPractice({attempted,entries,items,open,log,seen,locked}:{
+  attempted:Map<string,unknown>;entries:import("../lib/studyLog").Entry[];items:TaggedQuestion[];open:OpenPractice;log:PracticeLog;seen:Set<string>;locked:boolean;
 }){
   const [last]=useState(()=>{
     const p=readPlan();
@@ -73,7 +73,7 @@ export default function ChapterPractice({entries,items,open,log,seen,locked}:{
       {shown.map(chapter=>{
         const rows=visible.get(chapter)!;
         const steps=withSteps.get(chapter)?.length||0;
-        const done=rows.reduce((sum,r)=>sum+Number(!!log.items[r.id]),0);
+        const done=rows.reduce((sum,r)=>sum+Number(attempted.has(r.id)),0);
         const paused=readPlan(rows[0].question,only);
         const resume=paused?.ids.length===rows.length;
         return <button key={chapter} disabled={locked} onClick={()=>{
@@ -82,7 +82,7 @@ export default function ChapterPractice({entries,items,open,log,seen,locked}:{
           open(run.items,title,true,run.resume??(only?{ids:run.items.map(r=>r.id),index:0,title,chapter:true,stepsOnly:true,drafts:{}}:undefined));
         }}>
           <span><strong>{chapter}</strong>
-            <span>{rows.length} PYQs{index&&!only&&(steps?' · '+steps+' with steps':rows.some(r=>Number.isInteger(index[r.id]))?' · External references':' · Answer keys only')}{resume?' · Continue at Q'+(paused!.index+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
+            <span>{rows.length} PYQs{index&&!only&&(steps?' · '+steps+' with steps':rows.some(r=>Number.isInteger(index[r.id]))?' · External references':' · Answer keys only')}{resume?' · Continue at Q'+((paused!.cursor??paused!.index)+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
           </span>
           <ArrowRight size={19}/>{done>0&&<progress aria-label={chapter+" practice progress"} max={rows.length} value={done}/>}
         </button>

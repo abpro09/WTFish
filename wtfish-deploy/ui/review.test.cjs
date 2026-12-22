@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const bundle = require('esbuild').buildSync({
-  stdin:{contents:"export * from './lib/learning';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/learning';export * from './lib/coaching';export * from './lib/archive';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
   write:false,bundle:true,platform:'node',format:'cjs'
 }).outputFiles[0].text;
 const api={};
@@ -250,4 +250,89 @@ test('concept sets are disjoint and all linked IDs and alternative methods resol
   }
   const keys={'nta26:6911211':'C','main:m6rk3fqa':'C','main:m9e5j3sx':'45','main:1lgrhjnmi':'D','main:m9gxgbfa':'D','main:lv9s25lo':'16','main:jaoe38c1lsc3x2ws':'A'};
   for(const id of Object.keys(api.exports.methods))assert.equal(api.exports.outcome(map.get(id),answer(keys[id])),'Correct',id);
+});
+
+const {session,budget,patterns,recovery,planWindow,planFor,defaults,archive,mainUnit,unitNames}=api.exports;
+const records=new Map(Array.from({length:7},(_,i)=>{
+  const id='r'+i;
+  return [id,{id,exam:'JEE Main',chapter:'Optics',question:q(id,'Optics')}];
+}));
+const practice={items:Object.fromEntries(Array.from({length:5},(_,i)=>['r'+i,{at:10+i,correct:i!==2,misses:i===2?2:0}])),
+  confidence:{r4:'Low'},viewed:{r5:1},trials:Object.fromEntries([60,80,100,200,240].map((seconds,i)=>['r'+i,[{seconds}]]))};
+const profile=combined(practice,[],records);
+const groups=api.exports.syllabus(records,profile,'JEE Main');
+
+test('seen previews never count as attempts and low confidence remains a review signal',()=>{
+  assert.equal(profile.known.size,6);
+  assert.equal(profile.latest.size,5);
+  assert.equal(groups[0].unsure,1);
+  assert.equal(groups[0].repeat,1);
+  assert.equal(session(groups[0],profile,1)[0],'r6');
+  assert.equal(session(groups[0],profile,1,true)[0],'r2');
+});
+test('chapter timing needs five measurements, uses a median and respects the available pool',()=>{
+  assert.equal(budget(groups[0],profile,10).n,6);
+  assert.equal(budget(groups[0],profile,60).n,7);
+  assert.equal(budget(groups[0],profile,1).n,1);
+  const under={...groups[0],rows:groups[0].rows.slice(0,4)};
+  assert.equal(budget(under,profile,10).measured,false);
+  assert.equal(budget(under,profile,10).n,3);
+});
+test('exam calendar holds back reviews on rest days, allows coaching and stops on exam day',()=>{
+  const first=20000,iso=d=>new Date(d*day).toISOString().slice(0,10);
+  const plan={...defaults,date:iso(first+6),test:iso(first+2),weekdays:[0,1,2,3,4,5,6].filter(d=>d!==new Date(first*day).getUTCDay())};
+  const schedule=planWindow(first,30,plan,groups,profile,planFor);
+  assert.equal(schedule.length,30);
+  assert.equal(schedule[0].ids.length,0);
+  assert.ok(schedule[1].due.includes('r2'));
+  assert.ok(schedule[1].review);
+  assert.ok(schedule[2].coaching);
+  assert.equal(schedule[2].ids.length,0);
+  assert.ok(schedule.slice(6).every(item=>!item.ids.length));
+  assert.equal(schedule.flatMap(item=>item.due).filter(id=>id==='r2').length,1);
+});
+test('recovery ranks repeat misses, errors and skips without mutating a timed record',()=>{
+  const entry={ids:['r0','r1','r2','r3','r4'],mistakes:['r0','r2'],seen:['r0','r2','r3','r4'],result:{times:{0:42000,2:15000},responses:{3:{review:true}}}};
+  const before=JSON.stringify(entry);
+  assert.equal(recovery(entry,records,profile).map(r=>r.id).join(),'r2,r0,r1,r3');
+  assert.equal(JSON.stringify(entry),before);
+  const perfect={...entry,seen:entry.ids,mistakes:[],result:{times:{2:60000},responses:{}}};
+  assert.equal(recovery(perfect,records,profile)[0].id,'r2');
+});
+test('an archive topic requires five separate responses, regardless of repeat attempts',()=>{
+  const keys=['nta26:6911211','main:1lsgcitu2','main:1lgswd6s1','main:1lgrg43qz','main:1ldsu3cx2'];
+  const rows=new Map(keys.map(id=>[id,{id,exam:'JEE Main',chapter:'Quadratic',question:q(id,'Quadratic')}]));
+  function assess(n){
+    const items=Object.fromEntries(keys.slice(0,n).map((id,i)=>[id,{at:i,correct:false,misses:7}]));
+    return patterns(rows,combined({items},[],rows),'JEE Main');
+  }
+  assert.equal(assess(4).length,0);assert.equal(assess(5)[0].repeats,5);
+});
+test('archive groups and OCR terms resolve, unit map covers all 54 labels, follow-ups have worked steps',()=>{
+  const dir=require('path').resolve(__dirname,'../../out/wtfish'),fs=require('fs');
+  if(!fs.existsSync(dir+'/bank.js'))return;
+  const bank=JSON.parse(fs.readFileSync(dir+'/bank.js','utf8').slice(12,-1));
+  const ids=new Set(bank.map(r=>r.id)),grouped=new Set();
+  for(const [topic,level,flag,keys] of require('./lib/labels.json')){
+    for(const key of keys.split(' ')){
+      const id=key.includes(':')?key:'main:'+key;
+      assert.ok(ids.has(id)&&!grouped.has(id),id);grouped.add(id);
+      assert.equal(archive(id).topic,topic);
+      assert.equal(archive(id).level,['','Easy','Moderate','Hard'][level]);
+    }
+  }
+  assert.equal(grouped.size,15554);
+  assert.equal(new Set(bank.map(mainUnit).filter(Boolean)).size,54);
+  assert.equal(unitNames.length,54);
+  const scans=JSON.parse(fs.readFileSync(dir+'/scan-terms.json','utf8'));
+  assert.equal(Object.keys(scans).length,1413);
+  assert.ok(Object.keys(scans).every(id=>ids.has(id)&&id.startsWith('nta26:')));
+  const worked=JSON.parse(fs.readFileSync(dir+'/worked/index.json','utf8'));
+  assert.ok(cards.filter(c=>c.ids.length).length>=30);
+  for(const card of cards)for(const id of card.ids)assert.ok(Number.isInteger(worked[id]),id);
+});
+test('a previously attempted transfer cannot become a new-question pass through the old drill id',()=>{
+  const c=cards[0],[origin,id]=c.ids;
+  const log={items:{},trials:{[id]:[{ok:false,help:false,seconds:12,at:12}]},drills:{[c.title]:{origin,id,due:day}}};
+  assert.equal(tryRow(log,id,true,false,24,day+1).drills[c.title].state,'Needs further practice');
 });

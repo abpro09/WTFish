@@ -203,3 +203,65 @@ main[data-exam=dark] aside .text-slate-600,main[data-exam=dark] section p[aria-l
  main[data-exam] section[aria-labelledby=question-heading]>div:last-child{position:sticky;bottom:0;background:inherit;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}
  main[data-exam] section[aria-labelledby=question-heading] article :is(input,label){scroll-margin-bottom:210px}
 }
+
+/* Reading and focus */
+.tide-skeleton{width:min(1100px,90vw);display:grid;margin:8vh auto;grid-template-columns:2fr 1fr;gap:20px;color:#bdccdc}
+.tide-skeleton span,.tide-loading:after{content:"";display:block;background:#15283c;border-radius:16px;height:clamp(112px,20vw,290px)}
+.tide-skeleton span:first-child{height:48px;grid-column:1/-1}
+.tide-skeleton p{grid-column:1/-1;line-height:1.6}
+.tide-loading:after{height:10px;width:74%;margin:12px 0;background:#a6c0d5}
+.tide-recovery{padding:18px;background:#e3f6f2;color:#113e42;border:1px solid #a7d9ce;border-radius:15px;margin:16px 0}
+.tide-recovery h3{font-weight:700;font-size:18px}
+.tide-recovery p{margin:8px 0;font-size:14px;line-height:1.55}
+.tide-recovery button,.solo .tide-zoom{background:#115c62;color:#fff;padding:11px 15px;font-weight:600;border-radius:12px;font-size:14px;min-height:44px}
+.tide-label,.tide-tag{display:block;overflow-wrap:anywhere;margin-top:6px;font-size:13px;font-weight:500;text-transform:none;letter-spacing:normal;line-height:1.5}
+.studio .learn-line .tide-context a{display:inline;color:var(--tone);background:none;padding:0;border:0}
+.studio .learn-block small{color:var(--tone);font-size:13px;letter-spacing:.02em}
+.studio .learn-block .learn-today small+ h2,.studio .learn-today h2:not(:first-child){margin-top:8px}
+html[data-study-theme=light] .studio .find-open kbd{background:#d9e7f1;color:#17395a}
+html[data-study-theme=light] .studio .panel small,html[data-study-theme=light] .studio .tide-label{color:#344e68}
+html[data-study-theme=light] .studio .learn-filters .learn-line a{color:#07665a}
+.tide-graph{color:var(--tone);margin:12px 0;max-width:440px}
+.tide-graph svg{width:100%;height:auto}
+.tide-graph figcaption{color:var(--sub);line-height:1.6}
+.tide-finish{display:flex;align-items:center;gap:8px;padding:12px 0;color:inherit;font-weight:600;font-size:14px}
+html[data-study-theme=dark] .solo .tide-finish{color:#85e5d1}
+:is(.studio,.solo,.wt-results,main[data-exam],.saved-page,dialog) :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2c89ed!important;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+:is(.studio,.solo,.wt-results) button:not(:disabled):active{transform:scale(.98)}
+.reef-log textarea,.learn-line>*{max-width:100%}
+.studio .learn-line select{white-space:nowrap;text-overflow:ellipsis}
+.studio .learn-block .learn-heat button:focus-visible{z-index:2}
+.studio .learn-block .learn-heat button{height:28px}
+@media(max-width:620px){
+ .studio .learn-block .learn-heat{gap:3px}
+ .studio .learn-block .learn-heat button{height:26px}
+ .studio .learn-block .learn-row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .studio .learn-block .learn-row label{min-width:min(100%,155px)}
+ .studio .learn-block .learn-row button{white-space:normal}
+ .studio .learn-block input,.studio .learn-block select,.solo input:not([type=checkbox]):not([type=radio]),.solo textarea{font-size:16px}
+ .solo .kit-buttons button,.studio .learn-block .learn-line button,.studio .lab-links a,.solo .revision-flags button{min-height:44px;font-size:13px}
+ .solo .kit-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .solo .kit-buttons :is(a,.appearance,label){grid-column:1/-1}
+ .solo .kit-buttons button{min-width:0;white-space:normal}
+ .studio .learn-block details>summary,.solo .learn-kit>details>summary{min-height:42px;padding-block:8px}
+ .studio .learn-block,.solo .solo-question label{scroll-margin-block:80px 112px}
+ .tide-skeleton{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ .tide-particles{animation:tide-rise 15s ease-in-out infinite alternate}
+ .tide-skeleton span,.tide-loading:after{animation:tide-breathe 1.25s ease-in-out infinite alternate}
+ .tide-finish,.meter[data-celebrate=true] svg:last-child{animation:tide-finish .45s ease-out}
+ .dash,.wt-results,.studio dialog[open],.wt-reminder[open],.chapter-hub,.learn-home{animation:reef-in .18s ease-out}
+ @keyframes tide-rise{to{translate:3px -12px;opacity:.6}}
+ @keyframes tide-breathe{to{opacity:.5}}
+ @keyframes tide-finish{0%{transform:scale(.94);opacity:.45}70%{transform:scale(1.02)}100%{transform:scale(1);opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.flashcards .flash{break-inside:avoid!important}.tide-graph{max-width:280px}}
+.tide-selected{white-space:normal;overflow-wrap:anywhere}
+.tide-skeleton{width:100%;margin:24px 0}
+.studio .unit-map a{color:var(--tone);text-decoration:underline}
+.studio .unit-map{margin-bottom:20px}
+.studio .unit-map summary{margin-bottom:10px}
+.tide-goals{margin:16px 0;padding:16px;background:var(--lift);border-radius:14px}
+.tide-goals progress{width:100%;height:10px;accent-color:#159d86}

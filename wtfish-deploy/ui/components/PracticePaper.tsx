@@ -24,7 +24,7 @@ import {checked,useSolo} from '../lib/solo';
 export default function PracticePaper({title,questions,onBack,all,tests=[],follow,chapter=false,resume,review=false}:{
   all?:Map<string,TaggedQuestion>;tests?:Entry[];follow?:(item:TaggedQuestion,title:string)=>void;title:string;questions:PaperQuestion[];onBack:()=>void;chapter?:boolean;resume?:SessionPlan;review?:boolean;
 }){
-  const [index,go]=useState(resume?.index??0);
+  const [index,go]=useState(resume&&Number.isInteger(resume.cursor)&&resume.cursor!>=0&&resume.cursor!<questions.length?resume.cursor!:resume?.index??0);
   const [responses,set]=useState<Record<number,Draft>>(resume?.drafts??{});
   const [invalid,flag]=useState(false);
   const dialog=useRef<HTMLDialogElement>(null);
@@ -39,6 +39,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
   const record=id?log.items[id]:undefined;
   const [focus,setFocus]=useState(false);
   const [zoom,magnify]=useState('');
+  const live=useRef(responses);live.current=responses;
   const clock=useRef({start:Date.now(),ms:0});
   const assisted=useRef(false);
   const card=id?concept(id):undefined;
@@ -47,15 +48,23 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
   const elapsed=()=>Math.round((clock.current.ms+(clock.current.start?Date.now()-clock.current.start:0))/1000);
   useEffect(()=>{
     assisted.current=!!(id&&log.help?.[id]&&!log.items[id])||!!responses[index]?.hinted;
-    clock.current={start:document.hidden?0:Date.now(),ms:0};
+    const saved=responses[index]?.seconds||0;
+    clock.current={start:document.hidden?0:Date.now(),ms:saved*1000};
     if(id&&!log.viewed?.[id])update(p=>({...p,viewed:{...p.viewed,[id]:1}}));
+    function checkpoint(){
+      if(live.current[index]?.checked)return;
+      const progress={...live.current,[index]:{value:'',...live.current[index],seconds:elapsed(),hinted:assisted.current}};
+      live.current=progress;
+      savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review);
+    }
     function visibility(){
       const t=clock.current;
       if(t.start)t.ms+=Date.now()-t.start;
-      t.start=document.hidden?0:Date.now();
+      t.start=document.hidden?0:Date.now();if(document.hidden)checkpoint();
     }
     document.addEventListener('visibilitychange',visibility);
-    return ()=>document.removeEventListener('visibilitychange',visibility);
+    window.addEventListener('pagehide',checkpoint);
+    return ()=>{document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',checkpoint)};
   },[index,id]);
   const candidates=card&&id&&all&&follow&&(!log.drills?.[card.title]?.id||log.drills[card.title].origin===id)
     ?drillOption(card,id,combined(log,tests,all),all):[];
@@ -84,7 +93,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     return ()=>{tracker.disconnect();observer.disconnect()};
   },[id,submitted]);
   const wrong=status==='Incorrect';
-  const missed=questions.flatMap((_,i)=>responses[i]?.missed?[i]:[]);
+  const missed=questions.flatMap((_,i)=>responses[i]?.missed||responses[i]?.stuck?[i]:[]);
   const completed=Object.values(responses).filter(d=>d.checked).length;
   const last=index===questions.length-1;
   const skipped=questions.findIndex((_,i)=>!responses[i]?.checked&&i!==index);
@@ -94,6 +103,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     (q.answer_format==='single_digit_integer'&&(Number(value)<0||Number(value)>9)));
   useEffect(()=>{
     const el=dialog.current!;
+    const wasFull=!!document.fullscreenElement;
     el.showModal();el.querySelector('h1')?.focus({preventScroll:true});
     // One browser history entry per practice session, never one per swipe.
     if(!history.state?.wtPractice)history.pushState({...history.state,wtPractice:true},'');
@@ -101,21 +111,29 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     window.addEventListener('popstate',pop,{once:true});
     const prev=document.body.style.overflow;
     document.body.style.overflow='hidden';
-    return ()=>{window.removeEventListener('popstate',pop);el.close();document.body.style.overflow=prev};
+    return ()=>{window.removeEventListener('popstate',pop);el.close();if(!wasFull&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.style.overflow=prev};
   },[]);
   useEffect(()=>{
     if(submitted)result.current?.focus({preventScroll:true});
     if(submitted)result.current?.scrollIntoView({block:'nearest'});
   },[submitted]);
   useEffect(()=>{
-    if(!review)warn(savePlan(questions,title,chapter,index,responses,resume?.stepsOnly)===false);
+    warn(savePlan(questions,title,chapter,index,responses,resume?.stepsOnly,review)===false);
   },[index,responses,title,chapter,questions,review,resume?.stepsOnly]);
   function stuck(){
     if(!id||!answer)return;
-    set(prev=>({...prev,[index]:{value:'',checked:true,stuck:true}}));
+    set(prev=>({...prev,[index]:{value:'',checked:true,stuck:true,seconds:elapsed()}}));
     update(prev=>tryRow(mark(prev,id,'Couldn’t start'),id,false,true,elapsed()));
   }
+  function freeze(){
+    if(submitted)return;
+    const seconds=elapsed(),hinted=assisted.current;
+    const progress={...responses,[index]:{...draft,seconds,hinted}};
+    set(progress);
+    savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review);
+  }
   function close(){
+    freeze();
     if(history.state?.wtPractice)history.back();
     else onBack();
   }
@@ -128,7 +146,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
         {transform:'translateX(0)',opacity:1}
       ],{duration:155,easing:'ease-out'});
     }
-    go(next);flag(false);dialog.current?.scrollTo(0,0);
+    freeze();go(next);flag(false);dialog.current?.scrollTo(0,0);
   }
   function beginSwipe(e:React.TouchEvent<HTMLDialogElement>){
     touch.current=null;
@@ -151,20 +169,21 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
   }
   function edit(value:string){
     flag(false);
-    set(prev=>({...prev,[index]:{value,missed:draft.missed,hinted:assisted.current}}));
+    set(prev=>({...prev,[index]:{value,missed:draft.missed,hinted:assisted.current,seconds:elapsed()}}));
   }
   function check(){
     if(!answer||submitted||!value.trim())return;
     if(incomplete||invalidInteger){flag(true);return}
     const saved=value.trim();
     const missed=outcome(q,{saved})==='Incorrect';
-    set(prev=>({...prev,[index]:{value:saved,checked:true,missed}}));
+    const seconds=elapsed(),help=assisted.current;
+    set(prev=>({...prev,[index]:{value:saved,checked:true,missed,seconds,hinted:help}}));
     answerChecked(!!(record||id&&log.flags?.[id]));
     update(prev=>{
       const next=checked(prev,q,saved,Date.now());
       if(!id||next===prev)return next;
       const prior=prev.tasks?.[id]??combined(prev,tests,all||new Map()).tasks[id];
-      const after=tryRow(prior?{...next,tasks:{...next.tasks,[id]:prior}}:next,id,!missed,assisted.current,elapsed());
+      const after=tryRow(prior?{...next,tasks:{...next.tasks,[id]:prior}}:next,id,!missed,help,seconds);
       return after;
     });
   }
@@ -179,6 +198,16 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
       return {...prev,trials:{...prev.trials,[id]:list},items:{...prev.items,[id]:{...old,reason:label}}};
     });
   }
+  const awarded=useRef(false);
+  useEffect(()=>{
+    if(awarded.current||completed!==questions.length||log.plan?.celebrate===false||
+      !['Daily challenge','Weekly challenge','Revision challenge'].includes(title))return;
+    awarded.current=true;
+    const correct=questions.filter((item,i)=>!responses[i].stuck&&outcome(item,{saved:responses[i].value})==='Correct').length;
+    const key=questions[0].bank?.exam+' / '+title;
+    update(l=>({...l,challenges:{...l.challenges,[key]:{at:Date.now(),size:completed,correct}}}));
+  },[completed,title,questions.length]);
+  const celebration=submitted&&log.plan?.celebrate!==false&&completed===questions.length;
   const checkButton=<button className="solo-primary" disabled={!value.trim()} onClick={check}><Check size={17}/> Check answer</button>;
   return createPortal(<dialog className={'solo'+(focus?' fish-focus':'')} ref={dialog} onCancel={e=>{e.preventDefault();if(zoom)magnify('');else close()}}
     onClickCapture={e=>{if(e.target instanceof HTMLImageElement){e.preventDefault();e.stopPropagation();magnify(e.target.src)}}}
@@ -190,6 +219,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     onKeyDown={e=>{
       if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||(e.target as Element).closest('input:not([type=radio]):not([type=checkbox]),textarea,select,form,summary,[contenteditable]'))return;
       if(zoom)return;
+      if(e.key==='Escape'&&focus){e.preventDefault();setFocus(false);return}
       const key=e.key.toLowerCase(),node=dialog.current!;
       if(key==='f'){e.preventDefault();setFocus(v=>!v);return}
       if(key==='b'){e.preventDefault();node.querySelector<HTMLButtonElement>('.solo-heading button')?.click();return}
@@ -201,17 +231,18 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
       }
     }} aria-label="Untimed practice">
     {zoom&&<div className="fish-zoom"><button autoFocus onClick={()=>magnify('')}>Close image</button><img src={zoom} alt="Enlarged question figure"/></div>}
-    <header><div><button onClick={close}><ArrowLeft size={17}/> Back</button>
+    <header inert={zoom?true:undefined}><div><button onClick={close}><ArrowLeft size={17}/> Back</button>
       <b><BookOpen size={17}/> Untimed practice</b><span>{completed} / {questions.length} reviewed</span>
     </div></header>
-    <div className={chapter?'solo-shell chapter-session':'solo-shell'}>
+    <div inert={zoom?true:undefined} className={chapter?'solo-shell chapter-session':'solo-shell'}>
       <main>
         <div className="solo-heading">
           <div><small>{title}</small><h1 tabIndex={-1} aria-live="polite" aria-atomic="true">Question {index+1} of {questions.length}</h1></div>
           <SaveQuestion key={id||index} question={q}/>
         </div>
         <div className="solo-meta">{q.subject}{!chapter&&' · '+q.bank?.chapter}<Source key={id} q={q}/></div>
-        <Kit key={'kit-'+index} q={q} focus={focus} toggle={()=>setFocus(!focus)} submitted={submitted} elapsed={elapsed}/>
+        <Kit key={'kit-'+index} q={q} focus={focus} toggle={()=>setFocus(!focus)} submitted={submitted} elapsed={submitted?()=>draft.seconds||0:elapsed}/>
+        {q.question_value.img_url&&<button className="tide-zoom" onClick={()=>magnify('.'+q.question_value.img_url)}>Enlarge question scan</button>}
         {chapter&&<p className="swipe-tip" >Swipe left for next · Right for previous</p>}
         {!submitted&&record&&!record.correct&&<p className="solo-note">You missed this before. Try it again from scratch.</p>}
         <fieldset disabled={submitted||!answer} className="solo-question">
@@ -224,12 +255,13 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
             {!chapter&&checkButton}
             {id&&!value.trim()&&<button onClick={stuck}>Couldn’t start</button>}
           </div>:<>
-            <div className="solo-result wt-check" data-state={draft.stuck?undefined:status} role="status" tabIndex={-1} ref={result}>
+            <div className="solo-result wt-check" data-celebrate={celebration} data-state={draft.stuck?undefined:status} role="status" tabIndex={-1} ref={result}>
               {draft.stuck?<b>Unanswered · {keyLabel(q)} {answerText(q)}</b>:<>
               <b>{status} · Your answer {value} · {keyLabel(q)} {answerText(q)}</b>
               <p>{feedback(q,{saved:value})}</p>
               {!wrong&&!!record?.misses&&<p>You corrected an earlier practice mistake.</p>}</>}
             </div>
+            {celebration&&<div role="status" className="tide-finish"><Check size={18}/> All {completed} reviewed · {missed.length} to revisit</div>}
             {id&&<RevisionFlags id={id}/>}
             {card&&<section className="proof">
               <strong>Prove it tomorrow · {card.title}</strong>
@@ -238,7 +270,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
               {(wrong||draft.stuck)&&candidates.length>0&&<button onClick={transfer}>Try a different question now →</button>}
               {log.drills?.[card.title]?.id&&log.drills[card.title].id!==id&&<p>Check Revision for your follow-up.</p>}
             </section>}
-            <WorkedSolution key={index} question={q} expanded/>
+
             {!draft.stuck&&wrong&&id&&<div className="wt-reflect">
               <div className="wt-tabs" role="group" aria-label="Reason for this mistake"><b>What went wrong?</b>
                 {(Object.keys(reasons) as Reason[]).map(r=><button key={r} aria-pressed={record?.reason===r} onClick={()=>reflect(r)}>{r}</button>)}
@@ -246,6 +278,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
               {record?.reason&&<p>{reasons[record.reason]}</p>}
             </div>}
 
+            <WorkedSolution key={index} question={q} expanded/>
           </>}
         {warning&&<p role="alert">{warning}</p>}
         {saveWarning&&<p role="alert">Couldn’t save your place on this device.</p>}

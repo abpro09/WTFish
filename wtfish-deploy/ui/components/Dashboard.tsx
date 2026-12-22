@@ -49,6 +49,8 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
   const {log,update,warning}=useSolo();
   const prefs=useRef<HTMLDialogElement>(null);
   const pending=readPlan();
+  const review=readPlan(undefined,false,true);
+  const reviewReady=review&&review.ids.every(id=>all.has(id))?review:undefined;
   const resume=pending&&pending.ids.every(id=>all.has(id))?pending:undefined;
   const [exam,choose]=useState(()=>history.state?.homeExam??(resume?all.get(resume.ids[0])!.exam:'JEE Main'));
   useEffect(()=>{if(!history.state?.homeExam&&log.plan?.exam)choose(log.plan.exam)},[log.plan?.exam]);
@@ -73,11 +75,11 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
         <div className="sea-copy">
           <div className="sea-tag"><BookOpen size={16}/> JEE Main &amp; Advanced</div>
           <h1>{log.name?'Hi, '+log.name:'Study room'}</h1>
-          {paused?<p><b>{paused.title}</b> <br/>Question {paused.index+1} of {paused.ids.length} · Untimed practice</p>:
+          {paused?<p><b>{paused.title}</b> <br/>Question {(paused.cursor??paused.index)+1} of {paused.ids.length} · Untimed practice</p>:
             <p>{format(all.size)} questions across {papers} paper sets. <br/>Free practice and mock tests. No login required.</p>}
           <div className="sea-actions">
-            {paused&&<button className="start" aria-label={'Continue '+paused.title+' · Question '+(paused.index+1)+' of '+paused.ids.length} onClick={()=>open(paused.ids.map(id=>all.get(id)!),paused.title,paused.chapter,paused)}>Continue practice <ArrowRight size={17}/></button>}
-            <button className={paused?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
+            {paused&&<button className="start" aria-label={'Continue '+paused.title+' · Question '+((paused.cursor??paused.index)+1)+' of '+paused.ids.length} onClick={()=>open(paused.ids.map(id=>all.get(id)!),paused.title,paused.chapter,paused)}>Continue practice <ArrowRight size={17}/></button>}
+            <button className={paused||profile.latest.size?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
             {!paused&&<button className="more" onClick={()=>go(3,true)}>Take a full paper</button>}
           </div>
         </div>
@@ -85,7 +87,7 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
       <section className="daily-card" aria-label="Daily practice goal">
         <div className="daily-top"><h2><Target size={18}/>Daily goal</h2><button title="Personalise" aria-label="Personalise" onClick={()=>{setEdit(true);prefs.current?.showModal()}}><Settings2 size={18}/></button></div>
         <div className="daily-centre">
-          <div className="meter" role="progressbar" aria-label="Questions checked today" aria-valuemax={log.goal} aria-valuenow={Math.min(done,log.goal)}>
+          <div className="meter" data-celebrate={reached&&log.plan?.celebrate!==false} role="progressbar" aria-label="Questions checked today" aria-valuemax={log.goal} aria-valuenow={Math.min(done,log.goal)}>
             <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="100" strokeDasharray={Math.min(100,100*done/log.goal)+' 100'}/></svg>
             {reached?<Check size={32}/>:<strong>{Math.round(done/log.goal*100)}%</strong>}
           </div>
@@ -113,7 +115,8 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
       </form>}
     </dialog>
     {warning&&<p role="alert">{warning}</p>}
-    {(revision.ids.length>0||wrong.length>0||paused)&&<div className="dash-retry">
+    {(revision.ids.length>0||wrong.length>0||paused||reviewReady)&&<div className="dash-retry">
+      {reviewReady&&<button disabled={locked} onClick={()=>open(reviewReady.ids.map(id=>all.get(id)!),reviewReady.title,false,reviewReady,true)}>Resume review · {reviewReady.title}</button>}
       {revision.ids.length>0&&<button disabled={locked} onClick={()=>open(revision.ids.map(id=>all.get(id)!),'Revision',false,undefined,true)}><RotateCcw size={16}/> Retry {revision.label} <ChevronRight size={15}/></button>}
       {wrong.length>0&&<button disabled={locked} onClick={()=>open(wrong,'Test mistakes · Untimed',false,undefined,true)}><RotateCcw size={16}/> Practise test mistakes ({wrong.length})</button>}
       {paused&&<button onClick={()=>go(3,true)}><FileText size={16}/>Take a full paper</button>}

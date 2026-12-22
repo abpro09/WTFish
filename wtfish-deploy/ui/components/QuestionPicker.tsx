@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
-import {levels,unitOf,syllabusUrl,textFor,cue} from '../lib/catalogue';
+import {archive,tagLine} from '../lib/archive';
+import {mainUnit,unitNames,levels,unitOf,syllabusUrl,textFor,cue} from '../lib/catalogue';
 import {Share} from './StudyKit';
 import {combined,concept,pref,remember,cards} from '../lib/learning';
 import {useSolo} from '../lib/solo';
@@ -42,7 +43,21 @@ export default function QuestionPicker({
   const [month,setMonth]=useState('');
   const [topic,setTopic]=useState('');
   const [grade,gradeBy]=useState('');
-  const [unit,filterUnit]=useState('');
+  const [unit,filterUnit]=useState(()=>{const value=new URLSearchParams(location.hash.split('?')[1]).get('unit')||'';return unitNames.includes(value)?value:''});
+  const [sourceLevel,chooseLevel]=useState('');
+  const [detail,chooseDetail]=useState('');
+  const [scanTerms,loadScans]=useState<Record<string,string>>();
+  const [failScan,scanError]=useState(false);
+  const [request,reloadScans]=useState(0);
+  useEffect(()=>{
+    const cancel=new AbortController();
+    scanError(false);
+    fetch('./scan-terms.json',{signal:cancel.signal}).then(r=>{
+      if(!r.ok)throw Error();
+      return r.json();
+    }).then(loadScans).catch(()=>{if(!cancel.signal.aborted)scanError(true)});
+    return ()=>cancel.abort();
+  },[request]);
   const [level,rate]=useState('');
   const [subtopic,focus]=useState('');
   const [years,addYears]=useState<string[]>([]);
@@ -90,7 +105,8 @@ export default function QuestionPicker({
   const [withSteps,enable]=useState(false);
   const {coverage:steps,failed,reload}=useSolutionIndex();
   const current = useMemo(()=>new Set(items.map((r) => r.id)),[items]);
-  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem,concept(r.id)?.title,textFor(r.question)].join(' ').toLowerCase()),[items]);
+  const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem,concept(r.id)?.title,archive(r.id)?.topic,textFor(r.question)].join(' ').toLowerCase()),[items]);
+  const sourceTopics=useMemo(()=>[...new Set(items.map(r=>archive(r.id)?.topic).filter(Boolean))].sort(),[items]);
   const keywords=useMemo(()=>items.map(r=>cue(r)),[items]);
   const facets=useMemo(()=>Array.from(new Set(keywords.filter(Boolean))).sort(),[keywords]);
   const units=useMemo(()=>items.map(unitOf),[items]);
@@ -107,13 +123,15 @@ export default function QuestionPicker({
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   function apply(d:any={}){
     search(d.query||'');choose(d.subject||'');select(d.exam||'');changeYear(d.year||'');view(d.scope||'');
-    gradeBy(d.grade||'');filterUnit(d.unit||'');rate(d.level||'');focus(d.subtopic||'');addYears(d.years||[]);setChapters(d.chapters||[]);enable(!!d.withSteps);setMonth(d.month||'');setShift(d.shift||'');setKind(d.kind||'');setTopic(d.topic||'');go(0);
+    chooseLevel(d.sourceLevel||'');chooseDetail(d.detail||'');gradeBy(d.grade||'');filterUnit(d.unit||'');rate(d.level||'');focus(d.subtopic||'');addYears(d.years||[]);setChapters(d.chapters||[]);enable(!!d.withSteps);setMonth(d.month||'');setShift(d.shift||'');setKind(d.kind||'');setTopic(d.topic||'');go(0);
   }
-  const activeFilters=[...chapters,...years,grade,unit,level,subtopic,month,shift,topic,kind,subject,year,scope,exam,withSteps?'With solutions':''].filter(Boolean);
+  const activeFilters=[...chapters,...years,grade,unit,sourceLevel&&'Archive '+sourceLevel,detail,level,subtopic,month,shift,topic,kind,subject,year,scope,exam,withSteps?'With solutions':''].filter(Boolean);
   const matches = items.filter(
     (r,pos) =>
       (!grade||units[pos]?.grade.includes(grade.slice(-2)))&&
-      (!unit||(r.exam==='JEE Main'&&(unit==='Main 2027 unit'?!!units[pos]:!units[pos])))&&
+      (!unit||(r.exam==='JEE Main'&&(unit==='Main 2027 unit'?!!units[pos]:unit==='Main unmapped'?!units[pos]:unit==='Archive flagged'?archive(r.id)?.legacy:mainUnit(r)===unit)))&&
+      (!sourceLevel||(archive(r.id)?.level||'Unrated')===sourceLevel)&&
+      (!detail||(archive(r.id)?.topic||'Unclassified')===detail)&&
       (!level||(log.levels?.[r.id]||'Unrated')===level)&&
       (!subtopic||keywords[pos]===subtopic)&&
       (!chapters.length||chapters.includes(r.chapter))&&
@@ -146,7 +164,7 @@ export default function QuestionPicker({
           : scope === "Attempted"
             ? (onlyPractice?!!practiced[r.id]:seen.has(r.id))
             : (onlyPractice?!practiced[r.id]:!seen.has(r.id)))) &&
-      terms.every(q=>searchable[pos].includes(q)),
+      terms.every(q=>searchable[pos].includes(q)||!!scanTerms?.[r.id]?.includes(q)),
   );
   const filteredBatch=matches.filter(r=>practiceAnswer(r.question)).slice(0,Math.max(0,Math.min(100,Math.floor(Number(limit)||0))));
   function solve(first:TaggedQuestion){
@@ -265,15 +283,17 @@ export default function QuestionPicker({
             <select aria-label="Exam shift" value={shift} onChange={e=>{setShift(e.target.value);go(0)}}><option value="">All shifts</option><option>Shift 1</option><option>Shift 2</option></select>
             <select aria-label="Curated concept" value={topic} onChange={e=>{setTopic(e.target.value);go(0)}}><option value="">Curated concepts</option>{cards.filter(c=>c.ids.length).map(c=><option key={c.title}>{c.title}</option>)}</select>
             <select value={grade} aria-label="School class" onChange={e=>{gradeBy(e.target.value);go(0)}}><option value="">All classes</option><option>Class 11</option><option>Class 12</option></select>
-            <select value={unit} aria-label="Syllabus mapping" onChange={e=>{filterUnit(e.target.value);go(0)}}><option value="">All syllabi</option><option>Main 2027 unit</option><option>Main unmapped</option></select>
+            <select value={unit} aria-label="Syllabus mapping" onChange={e=>{filterUnit(e.target.value);go(0)}}><option value="">All syllabi</option><option>Main 2027 unit</option><option>Main unmapped</option><option>Archive flagged</option>{unitNames.map(v=><option key={v}>{v}</option>)}</select>
+            <select aria-label="Archive difficulty" value={sourceLevel} onChange={e=>{chooseLevel(e.target.value);go(0)}}><option value="">Archive difficulty</option>{levels.concat('Unrated').map(v=><option key={v}>{v}</option>)}</select>
+            <select aria-label="Archive subtopic" value={detail} onChange={e=>{chooseDetail(e.target.value);go(0)}}><option value="">All archive subtopics</option><option>Unclassified</option>{sourceTopics.map(v=><option key={v}>{v}</option>)}</select>
             <select value={level} aria-label="Personal difficulty" onChange={e=>{rate(e.target.value);go(0)}}><option value="">My difficulty</option>{levels.concat('Unrated').map(v=><option key={v}>{v}</option>)}</select>
             <select value={subtopic} aria-label="Topic keyword" onChange={e=>{focus(e.target.value);go(0)}}><option value="">All topic keywords</option>{facets.map(v=><option key={v}>{v}</option>)}</select>
             <select value="" aria-label="Include another year" onChange={e=>{if(e.target.value)addYears([...years,e.target.value]);go(0)}}><option value="">Include another year</option>{filters[2].options.filter(v=>v!==year&&!years.includes(v)).map(v=><option key={v}>{v}</option>)}</select>
             {years.map(v=><button key={v} onClick={()=>{addYears(years.filter(y=>y!==v));go(0)}}>{v} ×</button>)}
-            <p>Class and <a href={syllabusUrl} target="_blank" rel="noreferrer">2027 Main units ↗</a> use broad chapter tags. Check individual syllabus details. Topic keywords use text where available. Rate difficulty after checking an answer.</p>
+            <p className="tide-context">Class and <a href={syllabusUrl} target="_blank" rel="noreferrer">2027 Main units ↗</a> use broad chapter tags. Check individual syllabus details. Archive flags are historical and may differ from the current syllabus. Archive topics and difficulty come from ExamGoal. Suggested matches use similar stems from the same paper. Your own ratings stay separate. Scan search uses OCR and can miss words or symbols.</p>
             <input placeholder="Name this search" aria-label="Search name" maxLength={36} value={preset} onChange={e=>setPreset(e.target.value)}/>
             <button disabled={!preset.trim()} onClick={()=>{
-              const name=preset.trim(),next=[{name,grade,unit,level,subtopic,years,query,subject,exam,year,scope,chapters,withSteps,kind,month,shift,topic},...presets.filter(d=>d.name!==name)].slice(0,15);
+              const name=preset.trim(),next=[{name,sourceLevel,detail,grade,unit,level,subtopic,years,query,subject,exam,year,scope,chapters,withSteps,kind,month,shift,topic},...presets.filter(d=>d.name!==name)].slice(0,15);
               store(next);remember('presets',JSON.stringify(next));setPreset('');
             }}>Save search</button>
             {presets.map(d=><span key={d.name}><button onClick={()=>apply(d)}>{d.name}</button><button aria-label={'Delete '+d.name} onClick={()=>{
@@ -281,7 +301,8 @@ export default function QuestionPicker({
             }}>×</button></span>)}
           </div>
         </details>
-        {!!(activeFilters.length||query)&&<div className="learn-line">{activeFilters.join(' · ')}<button onClick={()=>apply()}>Clear filters</button></div>}
+        {failScan?<p role="alert">Scan search unavailable. <button onClick={()=>reloadScans(n=>n+1)}>Retry scan search</button></p>:query&&!scanTerms&&<p role="status">Adding scanned questions…</p>}
+        {!!(activeFilters.length||query)&&<div className="learn-line tide-selected">{activeFilters.join(' · ')}<button onClick={()=>apply()}>Clear filters</button></div>}
         <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['External references','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
         {failed?<p role="status">Solution list unavailable. <button type="button" onClick={reload}>Retry solution list</button></p>:
           (withSteps||scope==='External references')&&!steps&&<p role="status">Finding questions with solutions…</p>}
@@ -308,6 +329,7 @@ export default function QuestionPicker({
                 {r.question.subject} · {r.chapter}
                 {r.suggested ? " (suggested)" : ""}
                 {unitOf(r)&&' · Class '+unitOf(r)!.grade+(r.exam==='JEE Main'?' · Unit '+unitOf(r)!.unit:'')}
+                {archive(r.id)&&<span className="tide-label">{tagLine(r.id)}</span>}
                 {log.levels?.[r.id]&&' · Rated '+log.levels[r.id]}
               </small>
               {!onlyPractice&&<button

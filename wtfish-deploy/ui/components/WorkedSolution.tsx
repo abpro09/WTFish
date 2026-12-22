@@ -4,6 +4,7 @@ import type {PaperQuestion,PracticeAnswer} from '../lib/mockExam';
 import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
 import {guide} from '../lib/presentation';
 import {pref} from '../lib/learning';
+import {tagLine} from '../lib/archive';
 import {methods} from '../lib/methods';
 import Formula from './Formula';
 
@@ -124,13 +125,14 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   return <div className="worked" ref={box}>
     {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?(external?'Hide reference':'Hide solution'):(external?'View reference':'View solution')} <span aria-hidden="true">{open?'−':'+'}</span></button>}
     {open&&<div className="worked-content" aria-live="polite">
+      {tagLine(id)&&<p className="tide-tag">{tagLine(id)}</p>}
       {entry?<><Explanation entry={remaining?[entry[0],parts.slice(0,shown).join('\n'),entry[2],entry[3]]:entry}/>
         {remaining&&<div className="kit-buttons"><button onClick={()=>reveal(shown+1)}>Next step · {shown}/{parts.length}</button><button onClick={()=>reveal(parts.length)}>Show all steps</button></div>}
         {!remaining&&method&&<details className="method"><summary>WTFish · Another approach and answer check</summary>
           <p>{method[0]}</p><b>Quick method</b><p>{method[1]}</p><b>Check your reasoning</b><p>{method[2]}</p></details>}
         {!remaining&&lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}
 
-      </>:status==='failed'?<><div>Couldn’t load the solution.</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div>Loading steps…</div>}
+      </>:status==='failed'?<><div>Couldn’t load the solution.</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div className="tide-loading" role="status">Loading steps…</div>}
     </div>}
   </div>;
 }

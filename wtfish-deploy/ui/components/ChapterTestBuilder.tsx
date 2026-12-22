@@ -4,6 +4,7 @@ import {ScoreHistory} from './Projection';
 import {marks} from '../lib/projection';
 import {Learning,LabLinks} from './Learning';
 import Dashboard from './Dashboard';
+import {combined} from '../lib/learning';
 import ChapterPractice from './ChapterPractice';
 import SiteNav from './SiteNav';
 import PracticePaper from './PracticePaper';
@@ -35,7 +36,7 @@ import {
   readLog,
   checkpoint,
   key,
-  due,
+
   type Session,
   type Log,
 } from "@/lib/studyLog";
@@ -195,7 +196,8 @@ export default function ChapterTestBuilder({
     .sort()
     .reverse();
 
-  const { seen } = useMemo(() => due(log.history), [log.history]);
+  const combinedLog = useMemo(() => combined(solo,log.history,all), [solo,log.history,all]);
+  const seen=combinedLog.known;
   const available = items.filter(
     (r) =>
       r.exam === exam &&
@@ -236,14 +238,14 @@ export default function ChapterTestBuilder({
   }
   const { history, active } = log;
   const local = history.filter((r) => !r.path);
-  const answers = local.reduce((sum, r) => sum + r.correct + r.incorrect, 0);
+  const answers=combinedLog.latest.size;
   const accuracy = answers
     ? Math.round(
-        (100 * local.reduce((sum, r) => sum + r.correct, 0)) / answers,
+        (100 * [...combinedLog.latest.values()].filter(r=>r.ok).length) / answers,
       ) + "%"
     : "—";
   const analysis = useMemo(() => progress(log.history, all), [log.history, all]);
-  const retry = analysis.chapters.flatMap(c => c.wrong);
+  const retry = analysis.chapters.flatMap(c => c.wrong).filter(id=>!combinedLog.latest.get(id)?.ok);
   const previousMisses = useMemo(() => {
     if (!session) return new Set<string>();
     const current = log.history.findIndex(e => e.id === session.id);
@@ -318,6 +320,12 @@ export default function ChapterTestBuilder({
         title={session.title}
         resume={session.attempt}
         reviewTools={{
+          profile:combinedLog,
+          recover:ids=>{
+            if(!entry||active||!ready)return;
+            play(undefined);
+            openPractice(ids.map(id=>all.get(id)!),"Recovery · "+entry.title,false,undefined,true);
+          },
           bank:all, freshResult:!session.attempt?.submitted, entry, previousMisses,
           practice:practiseChapter, retry:retryMisses, warning,
           reflect:(id,reason)=>{
@@ -382,7 +390,7 @@ export default function ChapterTestBuilder({
               <b>{local.length}</b>Tests
             </div>
             <div>
-              <b>{seen.size}</b>Attempted
+              <b>{answers}</b>Attempted
             </div>
             <div>
               <b>{accuracy}</b>Accuracy
@@ -429,7 +437,7 @@ export default function ChapterTestBuilder({
         )}
         {(tab>=7||tab===2)&&<LabLinks tab={tab}/>}
         {tab===2&&ready&&<ScoreHistory entries={history} bank={all} papers={()=>switchTab(3,true)}/>}
-        {tab===2&&<PracticePlan all={all} retry={retry} full={tab===2}
+        {tab===2&&<PracticePlan profile={combinedLog} all={all} retry={retry} full={tab===2}
           home={false} locked={!ready||!!active} open={openPractice}
           chapters={()=>switchTab(4)} papers={()=>switchTab(3,true)}/>}
         {practice&&<PracticePaper key={practice.items[0].id} tests={history} all={all} follow={(row,label)=>openPractice([row],label,false,undefined,true)} questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={()=>setPractice(undefined)}/>}
@@ -473,7 +481,7 @@ export default function ChapterTestBuilder({
           </section>
         )}
         {tab>=7 ? <Learning all={all} history={history} open={openPractice} locked={!ready||!!active} tab={tab} start={start}/> : tab === 3 ? (
-          <PaperDesk completeOnly={completeOnly} showAll={()=>{window.history.replaceState(window.history.state,"","#/paper-archive");fullPapers(false)}} openPractice={openPractice}
+          <PaperDesk attempted={combinedLog.latest} completeOnly={completeOnly} showAll={()=>{window.history.replaceState(window.history.state,"","#/paper-archive");fullPapers(false)}} openPractice={openPractice}
             items={items}
             update={update}
             start={start}
@@ -481,7 +489,7 @@ export default function ChapterTestBuilder({
             seen={seen}
           />
         ) : tab===4 ? (
-          <ChapterPractice entries={history} items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
+          <ChapterPractice attempted={combinedLog.latest} entries={history} items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
         ) : tab===5 ? (
           <Dashboard historyEntries={history} items={items} all={all} retry={retry} go={switchTab} open={openPractice} locked={!ready||!!active}/>
         ) : tab === 1 ? (
@@ -497,7 +505,7 @@ export default function ChapterTestBuilder({
               <div>
                 <h2>Review mistakes</h2>
                 <p>
-                  {retry.length} questions to retry · A correct answer clears
+                  {retry.length} open test mistakes · A correct answer clears
                   each one.
                 </p>
               </div>
@@ -635,7 +643,7 @@ export default function ChapterTestBuilder({
                   <div className="gridlist">
                     {visible.map((name) => {
                       const rows = eligible.filter((r) => r.chapter === name),
-                        done = rows.filter((r) => seen.has(r.id)).length;
+                        done = rows.filter((r) => combinedLog.latest.has(r.id)).length;
                       const selected = picked.includes(name);
                       const recommended = selected && focusChapter && focusChapter.chapter===name &&
                         focusChapter.exam===exam && focusChapter.subject===subject;

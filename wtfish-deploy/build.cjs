@@ -15,7 +15,7 @@ function verifyTarget(dir, prefix='') {
   for(const item of fs.readdirSync(dir,{withFileTypes:true})) {
     const relative = prefix + item.name;
     if(item.isDirectory()) verifyTarget(path.join(dir,item.name),relative+'/');
-    else check(item.isFile() && (Object.hasOwn(manifest,relative) || worked.outputs.has(relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
+    else check(item.isFile() && (relative==='scan-terms.json' || Object.hasOwn(manifest,relative) || worked.outputs.has(relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
   }
 }
 function build() {
@@ -78,6 +78,13 @@ function build() {
     else if(name==='CREDITS.txt') write(name,bytes.toString().replace('No worked explanations are included.','Selected questions have separately loaded worked explanations from the same v007 archive or original WTFish notes. Archived explanations are study aids and have not all been independently verified.')+'\n\n'+fs.readFileSync(path.join(__dirname,'main-data/credits.txt'),'utf8'));
     else write(name,bytes);
   }
+  const terms=require('./main-data/scan-terms.json');
+  const scans=new Set(bank.filter(r=>r.id.startsWith('nta26:')).map(r=>r.id));
+  for(const [id,value] of Object.entries(terms)){
+    check(scans.delete(id)&&/^[a-z ]+$/.test(value),'Invalid scan search terms '+id);
+  }
+  check(!scans.size,'Missing scan search terms');
+  write('scan-terms.json',JSON.stringify(terms));
   worked.publish(bank,write);
   check(images===8018 && known.size===images,'Image count mismatch.');
   // The verified static client pins the base edition size in its startup check.

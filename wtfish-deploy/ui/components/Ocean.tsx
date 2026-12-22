@@ -27,7 +27,7 @@ export default function Ocean(){
     <g fill="none" stroke="#baffee" opacity=".32">
       {Array.from({length:40},(_,i)=><path key={i} d={'M'+(128+i*73%420)+' '+(i*19%35-4)+'q14 -5 36 -1t'+(i%6*9)+' 0'} strokeWidth={.35+i%4*.54}/>)}
     </g>
-    <g fill="#b4fff9">{Array.from({length:96},(_,i)=><circle key={i} cx={i*113%540} cy={i*i*3%281} r={.4+i%4*.27} opacity={.14+i%6*.075}/>)}</g>
+    <g className="tide-particles" fill="#b4fff9">{Array.from({length:96},(_,i)=><circle key={i} cx={i*113%540} cy={i*i*3%281} r={.4+i%4*.27} opacity={.14+i%6*.075}/>)}</g>
     <use href="#rock" fill="#0b5369" transform="translate(0 -16)" opacity=".49"/>
     <g fill="#064057">
       <use href="#rock"/>

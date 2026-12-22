@@ -80,3 +80,13 @@ node --test --test-concurrency=1 ../discovery.test.cjs ../main-update.test.cjs
 npm test
 node bank-audit.cjs
 ```
+
+### Question index, study calendar and recovery
+
+The source of difficulty and subtopic is the existing ExamGoal archive. The compact groups in `lib/labels.json` store a topic, difficulty code (1 easy, 2 moderate, 3 hard), historical exclusion flag and space-delimited IDs. Unprefixed IDs are exact Main archive records. Prefixed 2026 scan and Advanced IDs are suggested matches. They require the same paper, subject, a normalised stem similarity of at least 80% using twice the longest common subsequence over the combined lengths, an 18-point lead over the runner-up and a unique match. These labels do not set answers or qualify a question for concept transfer. The 1,413 scan keyword sets in `../main-data/scan-terms.json` are OCR search aids loaded by the bank. The original question remains the reading copy. The preview and release must both serve the generated file.
+
+The Main map covers all 54 broad Paper 1 units from the [2027 syllabus](https://jeemain.nta.nic.in/document/syllabus-2027/). Its counts are chapter associations with topic overrides for measuring instruments, kinetic theory and organic purification. Older archive flags and subject groupings do not verify individual syllabus eligibility. Review ambiguous items against the current bulletin.
+
+Five distinct responses are needed before flagging a low-accuracy topic. With at least five usable times between 10 and 900 seconds, the chapter session uses the middle observation with a 60–360 second limit. Otherwise the default is 180 seconds. The calendar carries pending reviews over rest days, avoids duplicate scheduled review IDs, and stops at the exam date. Exact-test recovery uses up to five graded records, prioritising repeat misses and then time within each category. If all responses are correct and unflagged, it offers recall of the longest attempts.
+
+The optional cursor field remembers a checked item while the older index still points to unfinished work. The separate review key is `wtfish.resume.v1.review`. Rough work is stored as strokes under `wtfish.pad.v1.<id>`. The practice log can also store confidence, challenge summaries and the particular question that earned a transfer pass. Shared links contain none of these details. A later guess flag revokes credit on that question. The personal records and drawings depend on browser storage. They cannot follow the student across devices automatically.

@@ -1,5 +1,6 @@
 import type {PaperQuestion} from './mockExam';
 import type {TaggedQuestion as Row} from '../components/ChapterTestBuilder';
+import {archive} from './archive';
 import {concept} from './learning';
 
 // Broad chapter links to Paper 1 of the 2027 Main syllabus. A unit link
@@ -43,7 +44,16 @@ add('Mathematics','12',{
   9:'Differential Equations',11:'3D Geometry|Three-Dimensional Geometry',12:'Vector Algebra',14:'Inverse Trigonometric Functions'
 });
 add('Mathematics','11 / 12',{1:'Functions|Sets and Relations|Sets, Relations and Functions',7:'Limits Continuity and Differentiability|Limits, Continuity and Differentiability',13:'Probability'});
-export function unitOf(r:Row){return units.get(r.question.subject+'|'+r.chapter)}
+export function unitOf(r:Row){
+  const t=archive(r.id)?.topic;
+  if(r.question.subject==='Physics'){
+    if(t==='Kinetic theory of gases and gas laws'||t==='Kinetic theory of gases')return {unit:9,grade:'11'};
+    if(t==='Vernier calipers'||t==='Screw gauge')return {unit:20,grade:'11 / 12'};
+    if(t==='Transistors')return undefined;
+  }
+  if(r.question.subject==='Chemistry'&&t==='Purification of organic compounds')return {unit:13,grade:'11'};
+  return units.get(r.question.subject+'|'+r.chapter);
+}
 export const levels=['Easy','Moderate','Hard'];
 export function textFor(q:PaperQuestion){
   return [q.question_value.text,...Object.values(q.options||{}).map(o=>typeof o==='string'?o:o.text)].join(' ');
@@ -69,3 +79,17 @@ export function breakdown<T>(rows:T[],label:(r:T)=>string){
   for(const r of rows){const name=label(r);counts.set(name,(counts.get(name)||0)+1)}
   return [...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
 }
+
+// Short navigation labels for the 54 Paper 1 units. Each level is counted
+// within its subject. A unit match is a revision aid, never a prediction.
+export const mainUnits:Record<string,string[]>={
+  Physics:['Measurements','Motion','Force and friction','Work and energy','Rotation','Gravitation','Solids and liquids','Thermodynamics','Kinetic theory','Oscillations and waves','Electrostatics','Current electricity','Magnetism','Induction and AC','Electromagnetic waves','Optics','Light and matter','Atoms and nuclei','Electronics','Experimental skills'],
+  Chemistry:['Moles and stoichiometry','Atomic structure','Chemical bonding','Thermodynamics','Solutions','Equilibrium','Redox and cells','Kinetics','Periodicity','p block','d and f blocks','Coordination compounds','Organic purification and analysis','Organic fundamentals','Hydrocarbons','Halogen derivatives','Oxygen derivatives','Nitrogen derivatives','Biomolecules','Practical chemistry'],
+  Mathematics:['Sets and functions','Complex numbers and quadratics','Matrices and determinants','Counting','Binomial theorem','Sequences and series','Limits and derivatives','Integration','Differential equations','Coordinate geometry','Geometry in space','Vectors','Statistics and probability','Trigonometry']
+};
+export function mainUnit(r:Row){
+  if(r.exam!=='JEE Main')return '';
+  const n=unitOf(r)?.unit,s=r.question.subject;
+  return n?s+' · '+n+' · '+mainUnits[s][n-1]:'';
+}
+export const unitNames=Object.entries(mainUnits).flatMap(([s,units])=>units.map((name,i)=>s+' · '+(i+1)+' · '+name));

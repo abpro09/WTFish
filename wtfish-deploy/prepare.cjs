@@ -21,7 +21,7 @@ function preview(dir) {
     if(loc!=='/' && key.endsWith('.html') && outputs.has(key))
       return res.writeHead(308,{Location:(key==='index.html'?'/':loc.slice(0,-5))+url.search}).end();
     if(outputs.has(key+'.html')) key+='.html';
-    if(!Object.hasOwn(files,key) && !outputs.has(key) && !images.has(key) && !worked.outputs.has(key))return res.writeHead(404).end('Not found');
+    if(key!=='scan-terms.json' && !Object.hasOwn(files,key) && !outputs.has(key) && !images.has(key) && !worked.outputs.has(key))return res.writeHead(404).end('Not found');
     const filename=path.join(dir,key);
     for(const h of cfg.headers[0].headers)res.setHeader(h.key,h.value);
     res.setHeader('Content-Type',mime[key.split('.').pop()]||'application/octet-stream');

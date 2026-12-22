@@ -1,3 +1,4 @@
+import {RoughWork} from './RoughWork';
 import {useState,useRef,useEffect} from 'react';
 import {BookOpen,Timer,PenLine,Maximize2,Minimize2} from 'lucide-react';
 import {useSolo} from '../lib/solo';
@@ -31,24 +32,6 @@ export function Share({ids,minutes=0}:{ids:string[];minutes?:number}){
     {link&&link!=='Copied'&&<input readOnly aria-label="Copy link" value={link} onFocus={e=>e.target.select()}/>}</span>;
 }
 
-function Board(){
-  const pad=useRef<HTMLCanvasElement>(null);
-  return <div className="fish-pad"><canvas width="1200" height="640" ref={pad} aria-label="Temporary rough work"
-    onPointerDown={e=>{
-      const el=e.currentTarget;el.setPointerCapture(e.pointerId);
-      const box=el.getBoundingClientRect(),p=el.getContext('2d')!;
-      p.lineWidth=3;p.lineCap='round';p.strokeStyle='#123963';p.beginPath();
-      p.moveTo((e.clientX-box.left)*1200/box.width,(e.clientY-box.top)*640/box.height);
-    }}
-    onPointerMove={e=>{
-      const el=e.currentTarget;if(!el.hasPointerCapture(e.pointerId))return;
-      const box=el.getBoundingClientRect(),p=el.getContext('2d')!;
-      p.lineTo((e.clientX-box.left)*1200/box.width,(e.clientY-box.top)*640/box.height);p.stroke();
-    }}/>
-    <button onClick={()=>pad.current?.getContext('2d')?.clearRect(0,0,1200,640)}>Clear canvas</button>
-    <small>Temporary. Cleared when you change questions.</small>
-  </div>
-}
 export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:boolean;toggle:()=>void;elapsed:()=>number;submitted:boolean}){
   const {log,update,warning}=useSolo();
   const id=q.bank?.id;
@@ -66,15 +49,27 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
     tick(elapsed());
     if(!submitted){const handle=setInterval(()=>tick(elapsed()),1000);return ()=>clearInterval(handle)}
   },[timer,submitted]);
+  const [full,screen]=useState(!!document.fullscreenElement);
+  useEffect(()=>{
+    const sync=()=>screen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange',sync);
+    return ()=>document.removeEventListener('fullscreenchange',sync);
+  },[]);
   const [message,notify]=useState('');
   if(!id)return null;
   return <div className="learn-kit">
     <div className="kit-buttons">
       <button aria-label="Show timer" aria-pressed={timer} onClick={()=>{remember('timer',timer?'off':'on');time(!timer)}}><Timer size={15}/>{timer?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Timer'}</button>
       <button onClick={toggle} aria-pressed={focus}>{focus?<Minimize2 size={15}/>:<Maximize2 size={15}/>}Focus</button>
+      {document.fullscreenEnabled&&<button aria-pressed={full} onClick={async()=>{
+        try{
+          if(document.fullscreenElement)await document.exitFullscreen();
+          else await document.documentElement.requestFullscreen();
+        }catch{notify('Full screen unavailable. Use Focus to hide the sidebar.')}
+      }}>{full?'Exit full screen':'Full screen'}</button>}
       <button aria-expanded={canvas} onClick={()=>draw(!canvas)}><PenLine size={15}/>Rough work</button>
     </div>
-    {canvas&&<Board/>}
+    {canvas&&<RoughWork id={id}/>}
     <details ref={box}>
       <summary><BookOpen size={15}/>Notes, revision &amp; reading tools</summary>
       <label>Private note<textarea value={log.notes?.[id]||''} maxLength={1500} onChange={e=>{

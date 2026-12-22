@@ -142,3 +142,19 @@ test('a full chapter keeps unique questions, prioritises unseen PYQs and preserv
   assert.equal(readPlan(optics.question),undefined);
   assert.equal(readPlan(questions[0]).index,241);
 });
+test('review drafts retain their own timer, assistance and cursor without replacing chapter work',t=>{
+  const store=new Map();
+  global.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+  t.after(()=>delete global.localStorage);
+  const questions=[prism,{bank:{id:'second'}}];
+  savePlan(questions,'Optics',true,0,{0:{value:'12'}});
+  const drafts={0:{value:'45',checked:true,seconds:18,hinted:true},1:{value:'2'}};
+  savePlan(questions,'Recovery',false,0,drafts,false,true);
+  assert.equal(readPlan().drafts[0].value,'12');
+  assert.equal(readPlan(undefined,false,true).cursor,0);
+  assert.deepEqual(readPlan(undefined,false,true).drafts,drafts);
+  drafts[1].checked=true;
+  savePlan(questions,'Recovery',false,1,drafts,false,true);
+  assert.equal(readPlan(undefined,false,true),undefined);
+  assert.equal(readPlan().title,'Optics');
+});

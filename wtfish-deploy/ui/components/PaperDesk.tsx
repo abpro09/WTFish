@@ -13,7 +13,7 @@ export function PaperDesk({
   update,
   start,
   locked,
-  seen,
+  attempted,seen,
 }: {
   items: TaggedQuestion[];
   completeOnly:boolean;showAll:()=>void;
@@ -21,7 +21,7 @@ export function PaperDesk({
   update: (rows: TaggedQuestion[]) => void;
   start: (ids: string[], title: string, minutes: number) => void;
   locked: boolean;
-  seen: Set<string>;
+  attempted:Map<string,unknown>;seen: Set<string>;
 }) {
   const [exam, setExam] = useState("All exams"),
     [year, setYear] = useState("All years"),
@@ -233,7 +233,7 @@ export function PaperDesk({
                 {title}
                 <p>
                   {rows.length} questions {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>practiceAnswer(r.question)).length} keyed ·{" "}
-                  {rows.filter((r) => seen.has(r.id)).length} attempted
+                  {rows.filter((r) => attempted.has(r.id)).length} attempted
                 </p>
               </label>
               <PaperExceptions title={title} rows={rows}/>

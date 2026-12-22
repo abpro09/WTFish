@@ -1,5 +1,8 @@
 "use client";
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {recovery} from '../lib/coaching';
+import type {Profile} from '../lib/learning';
+import type {TaggedQuestion} from './ChapterTestBuilder';
 import {ArrowRight, ChevronDown, Crosshair, RotateCcw, X} from 'lucide-react';
 import type {PaperQuestion} from '../lib/mockExam';
 import type {Attempt,Entry} from '../lib/studyLog';
@@ -13,7 +16,9 @@ import SaveQuestion from './SaveQuestion';
 import './review.css';
 
 export type ReviewTools={
-  bank:Map<string,SourceRow>;
+  bank:Map<string,TaggedQuestion>;
+  profile:Profile;
+  recover:(ids:string[])=>void;
   freshResult:boolean;
   entry?:Entry;
   practice:(t:Topic)=>void;
@@ -62,9 +67,9 @@ export function ChapterProgress({chapters,corrected,practice,retry,locked}:{
   })).filter(item=>item.count).sort((a,b)=>b.count-a.count);
   const repeated=open.reduce((n,c)=>n+c.repeated,0);
   return <section className="panel wt-history">
-    <h2>Chapters to revisit</h2>
+    <h2>Chapters to revisit · Test history</h2>
     <p>{open.length} with mistakes · {repeated} repeat {repeated===1?'miss':'misses'} · {corrected} corrected on retry</p>
-    <p>Each question counts once, using its latest graded answer. Skips leave earlier mistakes open.</p>
+    <p>Each question counts once, using its latest graded test answer. Skips leave earlier mistakes open.</p>
     {!!tags.length&&<div className="wt-pattern">
       <b>Your tags on outstanding mistakes</b>
       <p>{tags.map(t=>t.reason+' ('+t.count+')').join(' · ')}</p>
@@ -105,6 +110,8 @@ export function MistakeReview({questions,attempt,tools}:{
   const [opened, setOpened]=useState<Set<number>>(()=>new Set());
   const [jump,setJump]=useState<number>();
   const list=useRef<HTMLDivElement>(null);
+  const revisit=tools?.entry?recovery(tools.entry,tools.bank,tools.profile):[];
+  const slips=rows.filter(r=>r.state==='Incorrect'&&['Misread','Careless slip','Calculation'].includes(tools?.entry?.reasons?.[r.id]||''));
   const mistakes=rows.filter(r=>r.state==='Incorrect');
   const correct=rows.filter(r=>r.state==='Correct').length;
   const repeat=mistakes.filter(r=>tools?.previousMisses.has(r.id)).length;
@@ -133,6 +140,13 @@ export function MistakeReview({questions,attempt,tools}:{
   },[jump]);
   return <section className="wt-review">
     {tools?.freshResult && focus && <Reminder chapter={focus} practice={tools.practice} review={()=>review(focus)}/>}
+    {tools&&revisit.length>0&&<div className="tide-recovery">
+      <h3>{revisit[0].type===4?'Recall check':'Your recovery session'}</h3>
+      <p>{revisit[0].type===4?'All graded responses were correct. Revisit the longest attempts without a timer.':'Try these untimed. Repeat misses come first, then other mistakes, skips and flagged answers.'} Your original score stays fixed.</p>
+      <p>{revisit.map(r=>'Q'+(r.i+1)+' · '+['Repeat miss','Incorrect','Skipped','Marked','Correct'][r.type]).join('  /  ')}</p>
+      {!!slips.length&&<p>Potentially avoidable based on your tags · {slips.map(r=>'Q'+(r.i+1)).join(', ')}. Read the final line and check units before saving.</p>}
+      <button className="wt-main" onClick={()=>tools.recover(revisit.map(r=>r.id))}>Start {revisit[0].type===4?'recall':'recovery'} · {revisit.length} PYQ{revisit.length===1?'':'s'}</button>
+    </div>}
     <div className="wt-title"><h2>Mistake analysis</h2>
       <strong>{percent(correct,mistakes.length)} accuracy</strong></div>
     <p className="wt-muted">{correct} correct out of {correct+mistakes.length} graded attempts. {mistakes.length>0?

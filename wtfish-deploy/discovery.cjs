@@ -111,7 +111,7 @@ function home(template,summary) {
   const opening=`<section class="wt-opening"><img src="/fish.svg" alt="" width="42" height="42">
 <h1>Free JEE Main and Advanced PYQs and mock tests</h1>
 <p>${summary} Choose a chapter, practise a previous paper or take a timed computer-based test. Review answers and track progress in this browser.</p>
-<p role="status">Opening the WTFish study room…</p><noscript>Enable JavaScript for interactive practice. The guides below work without it.</noscript></section>`;
+<div class="tide-skeleton" role="status"><span></span><span></span><span></span><p>Opening the WTFish study room…</p></div><noscript>Enable JavaScript for interactive practice. The guides below work without it.</noscript></section>`;
   const html=template.replace(/<meta name="description"[^>]*>\s*/, '')
     .replace(/<title>[^<]+<\/title>/,()=>head(routes[0])+'\n<style>'+footerCSS+'</style>')
     .replace('defer src="./bank.js','defer fetchpriority="high" src="./bank.js')

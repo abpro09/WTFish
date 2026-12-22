@@ -7,6 +7,7 @@ import type {PaperQuestion} from '../lib/mockExam';
 import type {TaggedQuestion as Row} from './ChapterTestBuilder';
 import {Share} from './StudyKit';
 import {marks} from '../lib/projection';
+import {archive} from '../lib/archive';
 import {breakdown} from '../lib/catalogue';
 
 export function Achievement({heading,details}:{heading:string;details:string}){
@@ -75,7 +76,8 @@ export function TestPlots({questions,attempt}:{questions:PaperQuestion[];attempt
     <select aria-label="Question timing detail" value={pick} onChange={e=>set(+e.target.value)}>{points.map(p=><option key={p.i} value={p.i}>Q{p.i+1} · {p.q.subject}</option>)}</select>
     <p aria-live="polite">{active.status} · {Math.round(active.ms/1000)}s · {active.q.bank?.chapter}</p>
     {!!rated.length&&<><h3>Correct / attempted by topic</h3>
-      {by(q=>concept(q.bank?.id||'')?.title||q.bank?.chapter||'Unassigned')}
+      {by(q=>concept(q.bank?.id||'')?.title||archive(q.bank?.id||'')?.topic||q.bank?.chapter||'Unassigned')}
+      <h3>By archive difficulty</h3>{by(q=>archive(q.bank?.id||'')?.level||'Unrated')}
       <h3>By personal difficulty</h3>{by(q=>log.levels?.[q.bank?.id||'']||'Unrated')}
       <p>Uses your current ratings. Set these while reviewing a question.</p></>}
   </section>
