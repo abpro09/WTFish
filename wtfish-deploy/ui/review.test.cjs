@@ -336,3 +336,66 @@ test('a previously attempted transfer cannot become a new-question pass through 
   const log={items:{},trials:{[id]:[{ok:false,help:false,seconds:12,at:12}]},drills:{[c.title]:{origin,id,due:day}}};
   assert.equal(tryRow(log,id,true,false,24,day+1).drills[c.title].state,'Needs further practice');
 });
+
+test('every Main unit has recall prompts, unique saved titles and practice with steps',()=>{
+  const {mainUnits}=api.exports;
+  const dir=require('path').resolve(__dirname,'../../out/wtfish'),fs=require('fs');
+  const units=new Map(unitNames.map(n=>[n,0]));
+  assert.equal(new Set(cards.map(c=>c.title)).size,cards.length);
+  for(const c of cards){
+    const k=c.subject+' · '+c.unit+' · '+mainUnits[c.subject][c.unit-1];
+    assert.ok(units.has(k),c.title);
+    assert.ok(c.formula&&c.hint&&c.trap);
+    units.set(k,units.get(k)+1);
+  }
+  for(const [name,n] of units)assert.ok(n>=2,name);
+  if(!fs.existsSync(dir+'/bank.js'))return;
+  const worked=JSON.parse(fs.readFileSync(dir+'/worked/index.json','utf8'));
+  const bank=JSON.parse(fs.readFileSync(dir+'/bank.js','utf8').slice(12,-1));
+  const usable=new Set(bank.filter(r=>Number.isInteger(worked[r.id])).map(mainUnit));
+  for(const name of units.keys())assert.ok(usable.has(name),name);
+});
+test('recall self-ratings use calendar days, cap the interval and cannot farm progress',()=>{
+  const {rateRecall}=api.exports;
+  const first=rateRecall(undefined,100,false);
+  assert.equal(first.due,101);
+  assert.equal(rateRecall(first,100,true).due,101);
+  let r=rateRecall(first,101,true);
+  assert.equal(r.due,104);
+  assert.equal(rateRecall(r,102,true).due,104);
+  for(const n of [7,14,30,30]){
+    const d=r.due;r=rateRecall(r,d,true);assert.equal(r.due,d+n);
+  }
+  assert.equal(rateRecall(r,r.last,false).due,r.last+1);
+  assert.equal(rateRecall(r,r.last,true),r);
+});
+test('suggested recap units agree with at least four exact Main archive tags',()=>{
+  const dir=require('path').resolve(__dirname,'../../out/wtfish'),fs=require('fs');
+  if(!fs.existsSync(dir+'/bank.js'))return;
+  const bank=JSON.parse(fs.readFileSync(dir+'/bank.js','utf8').slice(12,-1));
+  const evidence=new Map();
+  for(const r of bank){
+    const a=archive(r.id),unit=api.exports.unitOf(r)?.unit;
+    if(!unit||!a||a.matched||r.exam!=='JEE Main')continue;
+    const key=r.question.subject+' / '+a.topic;
+    if(!evidence.has(key))evidence.set(key,[]);
+    evidence.get(key).push(unit);
+  }
+  for(const [k,n] of Object.entries(require('./lib/recapTopics.json'))){
+    const data=evidence.get(k);assert.ok(data?.length>=4&&data.every(u=>u===n),k);
+  }
+});
+test('six early online sets have worked reasoning or a visible review note for every entry',()=>{
+  const dir=require('path').resolve(__dirname,'../../out/wtfish'),fs=require('fs');
+  if(!fs.existsSync(dir+'/bank.js'))return;
+  const bank=JSON.parse(fs.readFileSync(dir+'/bank.js','utf8').slice(12,-1));
+  const worked=JSON.parse(fs.readFileSync(dir+'/worked/index.json','utf8'));
+  const concerns=require('./lib/concerns.json');
+  const papers=new Set();
+  for(const r of bank.filter(x=>/^JEE Main 201[45] \(Online\)/.test(x.paper))){
+    papers.add(r.paper);
+    assert.ok(Number.isInteger(worked[r.id])||concerns[r.id],r.id);
+    if(concerns[r.id])assert.equal(worked[r.id],undefined);
+  }
+  assert.equal(papers.size,6);
+});

@@ -3,11 +3,19 @@ import {useEffect,useRef,useState} from 'react';
 import type {PaperQuestion,PracticeAnswer} from '../lib/mockExam';
 import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
 import {guide} from '../lib/presentation';
-import {pref} from '../lib/learning';
-import {tagLine} from '../lib/archive';
+import {pref,cards} from '../lib/learning';
+import {unitOf,mainUnits} from '../lib/catalogue';
+import {archive,tagLine} from '../lib/archive';
+import recapTopics from '../lib/recapTopics.json';
 import {methods} from '../lib/methods';
 import Formula from './Formula';
 
+const flaggedSources:Record<string,string>={
+  "main:PQV2yMlJ2TbDIQQWh4fyf": "jee-main/jee-main-2014-online-19th-april-morning-slot/PQV2yMlJ2TbDIQQWh4fyf",
+  "main:DIb0AoNlc7wKky6xR3x70": "jee-main/jee-main-2014-online-19th-april-morning-slot/DIb0AoNlc7wKky6xR3x70",
+  "main:VJOnv0JPPoQrewLT0FtpW": "jee-main/jee-main-2014-online-9th-april-morning-slot/VJOnv0JPPoQrewLT0FtpW",
+  "main:CoMpcdiTb8lbOfkqTcoh9": "jee-main/jee-main-2014-online-9th-april-morning-slot/CoMpcdiTb8lbOfkqTcoh9"
+};
 type Entry=[PracticeAnswer,string,number,string[]?,string?,string?];
 export const hasSteps=(bucket?:number)=>typeof bucket==='number'&&Number.isInteger(bucket)&&bucket>=0&&bucket<64;
 export const hasReference=(bucket?:number)=>typeof bucket==='number'&&Number.isInteger(bucket)&&bucket>=64&&bucket<128;
@@ -66,6 +74,29 @@ export function useSolutionIndex(){
 export default function WorkedSolution({question,expanded=false}:{question:PaperQuestion;expanded?:boolean}){
   return <SolutionPanel key={question.bank?.id||question.qid} question={question} expanded={expanded}/>;
 }
+function Recap({question,id}:{question:PaperQuestion;id:string}){
+  const subject=question.subject;
+  const section=unitOf({question,chapter:question.bank?.chapter||'',id});
+  const topic=archive(id)?.topic;
+  // Recap suggestions never change bank tags, scoring or unseen-question matching.
+  const suggested=topic&&question.bank?.chapter?.startsWith('Mixed')?(recapTopics as Record<string,number>)[subject+' / '+topic]:undefined;
+  const [unit,select]=useState(section?.unit||suggested||0);
+  if(!subject)return null;
+  const name=mainUnits[subject][unit-1];
+  const prompts=cards.filter(c=>c.subject===subject&&c.unit===unit);
+  const params=new URLSearchParams({unit:subject+' · '+unit+' · '+name,steps:'1'});
+  return <details className="method deck-recap">
+    <summary>Unit recap{unit?' · '+name:''}</summary>
+    <p>These are broader revision prompts. The question itself has an external solution only.</p>
+    {suggested&&unit===suggested&&<small>Suggested from the archive topic. Check the fit below.</small>}
+    <select aria-label="Recap unit" value={unit} onChange={e=>select(+e.target.value)}>
+      <option value={0}>Choose a {subject} unit</option>
+      {mainUnits[subject].map((u,i)=><option key={u} value={i+1}>{i+1} · {u}</option>)}
+    </select>
+    {prompts.map(c=><details key={c.title}><summary>{c.title}</summary><p>{c.formula}</p><p>{c.trap}</p></details>)}
+    {!!unit&&<a className="worked-source" target="_blank" rel="noopener noreferrer" href={'#/pyqs?'+params}>Main PYQs with steps in this unit ↗</a>}
+  </details>;
+}
 function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expanded?:boolean}){
   // The archived steps are bound to the frozen key. Grading may also accept
   // documented alternatives from the final answer key.
@@ -87,7 +118,7 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
     window.addEventListener('fish-guide',changed);
     return ()=>window.removeEventListener('fish-guide',changed);
   },[expanded]);
-  const parts=entry?.[1]&&guided&&!entry[3]?.length&&!entry[4]?entry[1].split(/\n+/).filter(Boolean):[];
+  const parts=entry?.[1]&&guided&&!entry[3]?.length&&(!entry[4]||entry[2]===1)?entry[1].split(/\n+/).filter(Boolean):[];
   const progressive=parts.length>1&&parts.every(s=>!(s.split('$').length%2===0)&&!s.includes('\\begin{')&&!s.includes('$$')&&!s.includes('[FIG_')&&!s.includes('\\[')&&!s.includes('\\('));
   const remaining=progressive&&shown<parts.length;
 
@@ -121,13 +152,16 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
     if(!expanded&&open&&entry)box.current?.scrollIntoView({block:'nearest'});
   },[open,entry]);
   if(!id||!practiceAnswer(question))return null;
-  if(lesson.review)return <div className="worked"><div className="worked-content" role="note"><h4>Flagged for review</h4><Formula>{lesson.review}</Formula></div></div>;
+  if(lesson.review)return <div className="worked"><div className="worked-content" role="note"><h4>Flagged for review</h4><Formula>{lesson.review}</Formula>
+    <p>The recorded key remains in the score. Check the wording before relying on this result.</p>
+    {flaggedSources[id]&&<a className="worked-source" href={'https://questions.examside.com/past-years/year-wise/jee/'+flaggedSources[id]} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer">Compare external source ↗</a>}</div></div>;
   return <div className="worked" ref={box}>
     {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?(external?'Hide reference':'Hide solution'):(external?'View reference':'View solution')} <span aria-hidden="true">{open?'−':'+'}</span></button>}
     {open&&<div className="worked-content" aria-live="polite">
       {tagLine(id)&&<p className="tide-tag">{tagLine(id)}</p>}
       {entry?<><Explanation entry={remaining?[entry[0],parts.slice(0,shown).join('\n'),entry[2],entry[3]]:entry}/>
         {remaining&&<div className="kit-buttons"><button onClick={()=>reveal(shown+1)}>Next step · {shown}/{parts.length}</button><button onClick={()=>reveal(parts.length)}>Show all steps</button></div>}
+        {external&&<Recap question={question} id={id}/>}
         {!remaining&&method&&<details className="method"><summary>WTFish · Another approach and answer check</summary>
           <p>{method[0]}</p><b>Quick method</b><p>{method[1]}</p><b>Check your reasoning</b><p>{method[2]}</p></details>}
         {!remaining&&lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}

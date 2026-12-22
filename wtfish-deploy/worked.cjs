@@ -69,16 +69,24 @@ function publish(bank,write){
        typeof text!=='string'||text.length<40||text.length>7000||/https?:|<img|<script|\[FIG_/i.test(text))
       throw Error('Review authored solution '+id);
     const previous=coverage[id];
+    const reference=previous>=parts?refs[previous-parts][id]:null;
     if(previous>=parts){
       delete refs[previous-parts][id];
       refCount--;
     }
     const bucket=Object.hasOwn(index,id)?index[id]:n++%parts;
     coverage[id]=index[id]=bucket;
-    files[bucket][id]=entry;
+    files[bucket][id]=reference?.[4]&&reference[5]==='aligned'?[...entry,[],reference[4],reference[5]]:entry;
   }
   for(const id of Object.keys(require('./ui/lib/concerns.json'))){
-    if(!byId.has(id)||Object.hasOwn(coverage,id))throw Error('Review disputed item '+id);
+    if(!byId.has(id)||Object.hasOwn(index,id))throw Error('Review disputed item '+id);
+    // A local discrepancy note supersedes a reference. Do not include it in
+    // worked-only practice or count it as an unresolved external reference.
+    if(Object.hasOwn(coverage,id)){
+      const slot=coverage[id]-parts;
+      if(!refs[slot]?.[id])throw Error('Review reference '+id);
+      delete refs[slot][id];delete coverage[id];refCount--;
+    }
   }
   write('worked/coverage.json',JSON.stringify(coverage));
   refs.forEach((content,i)=>write('worked/'+(parts+i)+'.json',JSON.stringify(content)));

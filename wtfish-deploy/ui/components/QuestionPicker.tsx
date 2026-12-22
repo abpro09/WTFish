@@ -102,9 +102,19 @@ export default function QuestionPicker({
       note("Your selection is temporary in this browser.");
     }
   }, []);
-  const [withSteps,enable]=useState(false);
+  const [withSteps,enable]=useState(()=>params.get('steps')==='1');
   const {coverage:steps,failed,reload}=useSolutionIndex();
   const current = useMemo(()=>new Set(items.map((r) => r.id)),[items]);
+  const totals=useMemo(()=>{
+    if(!steps)return;
+    const result={worked:0,external:0,flagged:0};
+    for(const item of items){
+      if(hasSteps(steps[item.id]))result.worked++;
+      else if(hasReference(steps[item.id]))result.external++;
+      else if(guide(item.question).review)result.flagged++;
+    }
+    return result;
+  },[steps,items]);
   const searchable=useMemo(()=>items.map(r=>[r.paper,r.chapter,r.id,r.question.source,guide(r.question).stem,concept(r.id)?.title,archive(r.id)?.topic,textFor(r.question)].join(' ').toLowerCase()),[items]);
   const sourceTopics=useMemo(()=>[...new Set(items.map(r=>archive(r.id)?.topic).filter(Boolean))].sort(),[items]);
   const keywords=useMemo(()=>items.map(r=>cue(r)),[items]);
@@ -239,6 +249,15 @@ export default function QuestionPicker({
           <button disabled={locked} onClick={()=>shared.minutes?start(shared.ids,'Shared challenge',shared.minutes):openPractice(shared.ids.map(id=>map.get(id)!),'Shared practice')}>{shared.minutes?'Preview challenge':'Open shared questions'}</button>
         </div>:<p role="alert">This shared set is invalid or unavailable.</p>)}
         <p className="bank-guide">Solve at your own pace. Check your answer for feedback and available steps.</p>
+        {totals&&<details className="learn-block deck-coverage">
+          <summary>Solution coverage · {totals.worked.toLocaleString('en-IN')} with steps</summary>
+          <p>Choose a collection to replace the current filters. Worked material includes archive explanations and original examples. Prompt cards and links alone do not count as worked solutions.</p>
+          <div className="learn-line">
+            <button onClick={()=>apply({withSteps:true})}>{totals.worked.toLocaleString('en-IN')} worked</button>
+            <button onClick={()=>apply({scope:'External references'})}>{totals.external.toLocaleString('en-IN')} external only</button>
+            <button onClick={()=>apply({scope:'Flagged for review'})}>{totals.flagged} flagged for review</button>
+          </div>
+        </details>}
         <label className="search">
           <Search size={18} />
           <input

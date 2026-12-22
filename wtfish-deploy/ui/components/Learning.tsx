@@ -1,5 +1,5 @@
 import {useMemo,useState} from 'react';
-import RecallFigure from './RecallFigure';
+import RecallDeck from './RecallDeck';
 import {CalendarDays,NotebookPen,FlaskConical,ChartNoAxesCombined,ArrowRight} from 'lucide-react';
 import {cards,combined,defaults,dateKey,dateLabel,day,planFor,syllabus,concept,drillOption,schedule,type Plan} from '../lib/learning';
 import {useSolo} from '../lib/solo';
@@ -37,11 +37,11 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   const [shown,more]=useState(100);
   const [sort,order]=useState('Due first');
   const [fromDate,from]=useState('');
-  const [pinnedOnly,setPinned]=useState(false);
+
   const [filter,choose]=useState('');
   const [subject,select]=useState('Physics');
   const [picked,pick]=useState<string[]>([]);
-  const [flash,show]=useState(0);
+
   function save(patch:Partial<Plan>){update(l=>({...l,plan:{...(l.plan||defaults),...patch}}))}
   const days=until(plan.date);
   const take=(ids:string[],title:string,review=false)=>open(ids.flatMap(id=>all.has(id)?[all.get(id)!]:[]),title,false,undefined,review||/revision|notebook|due for/i.test(title));
@@ -55,6 +55,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   const goal=plan.target?' · Target '+plan.target+' marks':'';
   const planLine=plan.exam+(days===null?'':days<0?' · Update your exam date':days===0?' · Exam today':' · '+days+' days left')+goal;
   const daily=planFor(groups,plan,today);
+  const dueCards=cards.filter(c=>(log.recall?.[c.title]?.due??Infinity)<=today);
   const reminders=(log.reminders||[]).filter(t=>!t.done).sort((a,b)=>a.date.localeCompare(b.date));
   const target=plan.weekdays.length*log.goal;
   const [other,customise]=useState(false);
@@ -120,6 +121,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
           <button className="learn-go" disabled={locked||!options.length||(!dueProof&&other&&(!Number.isInteger(+manual)||+manual<1||+manual>360))} onClick={()=>dueProof?prove(dueProof):take(options,name||'Today')}>{dueProof?'Prove it today':'Practise '+options.length+' PYQs'}<ArrowRight size={16}/></button>
         </div>
       </section>
+      {dueCards.length>0&&<div className="learn-line"><a href={'#/formulas?'+new URLSearchParams({due:dueCards[0].subject})}>Review due cards · {dueCards[0].subject} ({dueCards.filter(c=>c.subject===dueCards[0].subject).length}) →</a></div>}
       {plan.celebrate&&<details className="learn-filters"><summary>Practice challenges</summary>
         <div className="learn-line">
           {!!sprint.length&&<button disabled={locked} onClick={()=>take(challenge(3,today),'Daily challenge')}>Daily mix · {Math.min(3,sprint.length)}</button>}
@@ -131,7 +133,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     </div>;
   }
   const exam=<label>Exam<select value={plan.exam} onChange={e=>save({exam:e.target.value})}><option>JEE Main</option><option>JEE Advanced</option></select></label>;
-  const tabs=<div className="learn-line">{subjects.map(s=><button key={s} aria-pressed={subject===s} onClick={()=>{select(s);show(0)}}>{s}</button>)}</div>;
+  const tabs=<div className="learn-line">{subjects.map(s=><button key={s} aria-pressed={subject===s} onClick={()=>{select(s)}}>{s}</button>)}</div>;
   if(tab===8){
     const week=planWindow(today,horizon,plan,groups,p,planFor);
     const studyDays=week.slice(0,7).filter(t=>t.active||t.mock).length;
@@ -214,24 +216,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     </section>;
   }
   if(tab===10){
-    const recommended=cards.filter(c=>c.ids.some(id=>p.latest.get(id)?.ok===false||p.due.includes(id)));
-    const list=cards.filter(c=>c.subject===subject&&(!pinnedOnly||log.pinned?.includes(c.title))&&[c.title,c.formula,c.trap].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
-    const pins=log.pinned||[];
-    return <section className="learn-block flashcards">
-      <h2>Quick recall</h2><p>Try to answer each prompt before opening the card. Links use hand-matched questions.</p>
-      {!!recommended.length&&<div className="learn-line no-print"><b>From your mistakes</b>{recommended.map(c=><button key={c.title} onClick={()=>{find('');setPinned(false);select(c.subject);show(cards.filter(v=>v.subject===c.subject).indexOf(c))}}>{c.title}</button>)}</div>}
-      {tabs}<div className="learn-line no-print"><input type="search" aria-label="Find a formula" placeholder="Find a formula" value={search} onChange={e=>{find(e.target.value);show(0)}}/><button aria-pressed={pinnedOnly} onClick={()=>{setPinned(!pinnedOnly);show(0)}}>Saved only</button><button disabled={list.length<2} onClick={()=>show((flash+1+Math.floor(Math.random()*(list.length-1)))%list.length)}>Random card</button><button onClick={()=>print()}>Print sheet</button></div>
-      {!list.length&&<p>{search?'No matching cards in this subject.':'No saved cards for this subject yet.'}</p>}
-      {[...list.slice(flash),...list.slice(0,flash)].map((c,i)=><article className="flash" key={c.title+flash}>
-        <small>{c.title}{pins.includes(c.title)?' · Saved':''}</small><h3>{c.hint}</h3>
-        <details><summary>Reveal answer</summary><p>{c.formula}</p><RecallFigure title={c.title}/><p>{c.trap}</p></details>
-        <div className="print-only">{c.formula} {c.trap}<RecallFigure title={c.title}/></div>
-        <div className="learn-line no-print"><button onClick={()=>update(l=>({...l,pinned:pins.includes(c.title)?pins.filter(x=>x!==c.title):[...pins,c.title]}))}>{pins.includes(c.title)?'Unpin':'Pin card'}</button>
-        {!!c.ids.length&&<button disabled={locked} onClick={()=>take(c.ids,c.title)}>Practise {c.ids.length} related PYQs</button>}</div>
-      </article>)}
-      {log.formulas&&<p className="print-only">{log.formulas}</p>}
-      <label className="no-print">My formula notebook<textarea rows={5} value={log.formulas||''} maxLength={10000} onChange={e=>{const value=e.target.value;update(l=>({...l,formulas:value}))}}/></label>{warning&&<p role="alert">{warning}</p>}
-    </section>;
+    return <RecallDeck profile={p} all={all} take={take} locked={!!locked}/>;
   }
 
   const areas=groups.filter(g=>g.done>=5&&g.accuracy<.6).sort((a,b)=>a.accuracy-b.accuracy);

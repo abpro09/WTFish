@@ -265,3 +265,39 @@ html[data-study-theme=dark] .solo .tide-finish{color:#85e5d1}
 .studio .unit-map summary{margin-bottom:10px}
 .tide-goals{margin:16px 0;padding:16px;background:var(--lift);border-radius:14px}
 .tide-goals progress{width:100%;height:10px;accent-color:#159d86}
+
+/* Recall deck */
+.deck-overview{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.deck-overview progress{display:block;width:100%;height:7px;accent-color:var(--tone)}
+.deck-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.deck-tools :is(input,select){flex:1 1 170px;width:100%}
+.deck-tools button{min-height:44px}
+.studio .flash .deck-unit{color:var(--sub);font-size:12px;font-weight:500}
+.studio .flash .deck-formula{font-size:16px;line-height:1.6;color:var(--ink)}
+.flash .deck-trap{border-left:2px solid var(--tone);padding-left:12px;margin:12px 0}
+.flash .learn-line{margin-bottom:0}
+.studio .flash .learn-line a{color:var(--tone)}
+.flash details[open] summary{margin-bottom:12px}
+.flash details summary{padding:10px 0}
+.flash details{padding:0}
+.flash h3{margin:8px 0}
+.flash .deck-due{color:var(--tone)}
+.deck-prompt{display:flex;gap:8px;flex-wrap:wrap}
+.deck-prompt summary{cursor:pointer}
+.deck-prompt .learn-line{max-height:190px;overflow:auto;padding:4px}
+@media(max-width:560px){.deck-tools input,.deck-tools select{flex-basis:100%}.deck-tools button{flex-grow:1}.flashcards .flash{padding:14px}}
+@media print{.flashcards .flash{break-inside:avoid!important;border:1px solid #bdc9cf!important;margin:8px 0!important;padding:10px!important}.flashcards .deck-formula{font-size:12pt!important}.flashcards .print-only{white-space:pre-line}.flashcards .deck-trap{border-left:0;padding-left:0}}
+.deck-recap select{display:block;max-width:100%;padding:10px 8px;border:1px solid currentColor;border-radius:8px;background:#fff;color:#11483f;margin:10px 0}
+.deck-recap summary{min-height:36px;line-height:1.45;padding:8px 0}
+.deck-recap details{border-top:1px solid #719d9944}
+html[data-study-theme=dark] .solo .deck-recap{background:#142c36;color:#e2f8f6;border-color:#31575b}
+html[data-study-theme=dark] .solo .deck-recap :is(summary,p){color:#e2f8f6}
+.deck-path{list-style:none;margin:14px 0;padding:0;max-width:380px;line-height:1.55;text-align:center}
+.deck-path li:nth-child(odd){background:var(--surface);border:1px solid var(--edge);border-radius:9px;padding:10px 6px;color:var(--ink);font-weight:600}
+.deck-path li:nth-child(even){padding:7px 2px;color:var(--tone);font-size:12px}
+.studio .deck-coverage p{margin:8px 0;line-height:1.55;font-size:13px;color:var(--sub)}
+.studio .deck-coverage .learn-line{margin:8px 0 0}
+.deck-coverage>summary{cursor:pointer;font-weight:600;line-height:1.5}
+@media print{.deck-path li:nth-child(odd){border-color:#a9b3b7}}
+.studio details.deck-coverage{padding:10px 14px;margin:10px 0}
+.studio details.deck-coverage>summary{min-height:24px}

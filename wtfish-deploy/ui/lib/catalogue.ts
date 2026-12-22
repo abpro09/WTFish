@@ -44,7 +44,7 @@ add('Mathematics','12',{
   9:'Differential Equations',11:'3D Geometry|Three-Dimensional Geometry',12:'Vector Algebra',14:'Inverse Trigonometric Functions'
 });
 add('Mathematics','11 / 12',{1:'Functions|Sets and Relations|Sets, Relations and Functions',7:'Limits Continuity and Differentiability|Limits, Continuity and Differentiability',13:'Probability'});
-export function unitOf(r:Row){
+export function unitOf(r:{id:string;chapter:string;question:PaperQuestion}){
   const t=archive(r.id)?.topic;
   if(r.question.subject==='Physics'){
     if(t==='Kinetic theory of gases and gas laws'||t==='Kinetic theory of gases')return {unit:9,grade:'11'};
