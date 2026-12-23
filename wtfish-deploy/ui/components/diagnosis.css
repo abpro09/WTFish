@@ -1,0 +1,188 @@
+.diagnosis,
+.structured,
+.issue {
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.diagnosis {
+  padding: 12px 15px;
+  border-inline-start: 3px solid #18bca0;
+  background: rgba(35, 174, 161, 0.08);
+  border-radius: 12px;
+  margin-block: 10px;
+}
+.diagnosis h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 3px 0;
+}
+.diagnosis small {
+  font-weight: 650;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+:is(.diagnosis, .structured, .issue) :is(p, details, .wt-tabs) {
+  margin-block: 8px;
+}
+:is(.diagnosis, .structured, .issue) summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding-block: 6px;
+}
+:is(.diagnosis, .structured, .issue, .evidence) button,
+.before-check select,
+.diagnosis select,
+.issue select,
+.issue textarea {
+  border: 1px solid #8398a9;
+  border-radius: 9px;
+  min-height: 36px;
+  padding: 5px 9px;
+  max-width: 100%;
+  color: inherit;
+  background: transparent;
+  white-space: normal;
+}
+:is(.diagnosis, .structured) .wt-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+:is(.diagnosis, .structured) .wt-tabs button[aria-pressed='true'] {
+  background: #60e1c3;
+  color: #062b2a;
+}
+.structured ol {
+  list-style: decimal;
+  padding-inline-start: 22px;
+}
+.structured li {
+  margin-block: 7px;
+}
+.before-check {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.issue {
+  margin-block: 12px;
+}
+.issue textarea {
+  display: block;
+  width: 100%;
+}
+:is(.diagnosis, .before-check, .issue, .evidence) option {
+  color: CanvasText;
+  background: Canvas;
+}
+.solo[open] {
+  scroll-padding-block: 76px calc(105px + env(safe-area-inset-bottom));
+}
+.solo .solo-question {
+  margin-block: 10px;
+  min-inline-size: 0;
+}
+.solo .solo-question fieldset {
+  margin-top: 12px;
+}
+.solo .solo-question img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+.solo .solo-heading {
+  margin-bottom: 6px;
+}
+.solo .worked-content {
+  min-height: 80px;
+}
+:is(.solo, .wt-answer, .structured, .worked-steps) span:has(> .katex),
+.katex-display {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding: 3px 0;
+}
+.solo :focus-visible,
+.wt-answer :focus-visible,
+.evidence :focus-visible {
+  outline: 3px solid #199eac;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .solo .swipe-tip {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  dialog.solo .solo-bottom,
+  dialog.solo header,
+  main[data-exam] section[aria-labelledby='question-heading'] > div:last-child {
+    position: static;
+  }
+}
+@media (max-width: 480px) {
+  .solo .solo-bottom {
+    gap: 5px;
+  }
+  .solo .solo-bottom button {
+    min-height: 44px;
+    padding-inline: 9px;
+  }
+  .diagnosis {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solo *,
+  .studio * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.evidence {
+  max-width: 100%;
+  min-width: 0;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.evidence .learn-line label,
+.evidence input,
+.evidence select {
+  min-width: 0;
+  max-width: 100%;
+}
+.evidence .learn-row {
+  flex-wrap: wrap;
+}
+.evidence summary {
+  cursor: pointer;
+  padding-block: 8px;
+}
+dialog.solo progress {
+  accent-color: #19af9d;
+}
+.solo .solo-question :is(input, label),
+.solo .diagnosis,
+.solo .issue {
+  scroll-margin-block: 16px 90px;
+}
+dialog.solo:has(input[inputmode='decimal']:focus) .solo-bottom {
+  position: static;
+}
+@media (max-width: 490px) {
+  .solo .before-check {
+    font-size: 13px;
+  }
+  .solo input[inputmode='decimal'] {
+    font-size: 16px;
+  }
+}

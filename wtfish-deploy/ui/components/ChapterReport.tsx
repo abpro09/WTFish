@@ -25,7 +25,7 @@ export function ChapterReport({groups,shown,history,index,locked,run}:{groups:Ma
     <summary>Chapter report · {name}</summary>
     {p&&<>
       <select aria-label="Report chapter" value={name} onChange={e=>pick(e.target.value)}>{shown.map(c=><option key={c}>{c}</option>)}</select>
-      <p>{rows.length} selected PYQs · {done.length} attempted ({Math.round(done.length*100/rows.length)}%) · {done.length?Math.round(100*(done.length-misses.length)/done.length)+'% accuracy':'No attempts yet'}{index?' · '+rows.filter(r=>hasSteps(index[r.id])).length+' with steps':''}</p>
+      <p>{rows.length} selected PYQ{rows.length===1?'':'s'} · {done.length} attempted ({Math.round(done.length*100/rows.length)}%) · {done.length?Math.round(100*(done.length-misses.length)/done.length)+'% accuracy':'No attempts yet'}{index?' · '+rows.filter(r=>hasSteps(index[r.id])).length+' with steps':''}</p>
       {rows[0].exam==='JEE Main'?<p><a href={syllabusUrl} target="_blank" rel="noreferrer">2027 Main units ↗</a> · {distribution.map(([name,n])=>name+' ('+n+')').join(' · ')}</p>:lesson&&<p>Class {lesson.grade}</p>}
       <button disabled={locked} onClick={()=>run((pool.length?pool:rows).slice(0,5),name)}>{misses.length?'Retry recent mistakes':pool.length?'Practise unattempted questions':'Review chapter'} · {Math.min(5,pool.length||rows.length)}</button>
       {misses.slice(0,3).map(r=><p key={r.id}>{r.paper} · Q{r.question.question_number} · {p.latest.get(r.id)?.misses} missed attempts</p>)}

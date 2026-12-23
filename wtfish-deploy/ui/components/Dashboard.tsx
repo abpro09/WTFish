@@ -76,11 +76,12 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
           <div className="sea-tag"><BookOpen size={16}/> JEE Main &amp; Advanced</div>
           <h1>{log.name?'Hi, '+log.name:'Study room'}</h1>
           {paused?<p><b>{paused.title}</b> <br/>Question {(paused.cursor??paused.index)+1} of {paused.ids.length} · Untimed practice</p>:
-            <p>{format(all.size)} questions across {papers} paper sets. <br/>Free practice and mock tests. No login required.</p>}
+            <p>{format(all.size)} questions across {papers} paper sets. <br/>Understand your mistakes and revisit weak concepts. Free, with no login.</p>}
           <div className="sea-actions">
             {paused&&<button className="start" aria-label={'Continue '+paused.title+' · Question '+((paused.cursor??paused.index)+1)+' of '+paused.ids.length} onClick={()=>open(paused.ids.map(id=>all.get(id)!),paused.title,paused.chapter,paused)}>Continue practice <ArrowRight size={17}/></button>}
             <button className={paused||profile.latest.size?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
-            {!paused&&<button className="more" onClick={()=>go(3,true)}>Take a full paper</button>}
+            {(wrong.length>0||revision.ids.length>0)&&<button className="more" onClick={()=>go(7)}>Fix my mistakes</button>}
+            <button className="more" onClick={()=>go(3,true)}>Take a mock test</button>
           </div>
         </div>
       </section>
@@ -91,11 +92,11 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
             <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="100" strokeDasharray={Math.min(100,100*done/log.goal)+' 100'}/></svg>
             {reached?<Check size={32}/>:<strong>{Math.round(done/log.goal*100)}%</strong>}
           </div>
-          <div><b>{done} <span>/ {log.goal} PYQs</span></b><p>{reached?'Daily goal reached':done?'Checked today':rows.length?'Start today’s practice':'Start your first question'}</p></div>
+          <div><b>{done} <span>/ {log.goal} PYQ{log.goal===1?'':'s'}</span></b><p>{reached?'Daily goal reached':done?'Checked today':rows.length?'Start today’s practice':'Start your first question'}</p></div>
         </div>
         <div className="daily-numbers">
           <div><b>{format(profile.latest.size)}</b>Attempted</div>
-          <div><b>{profile.latest.size?Math.round(100*right/profile.latest.size)+'%':'—'}</b>Accuracy</div>
+          <div><b>{profile.latest.size?Math.round(100*right/profile.latest.size)+'%':'—'}</b>Latest-answer accuracy</div>
           <div><b>{format(profile.due.length)}</b>Due now</div>
         </div>
       </section>

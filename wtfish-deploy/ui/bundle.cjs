@@ -60,5 +60,5 @@ esbuild.build({
   }
   fs.writeFileSync(path.join(client,'index.html'),html);
   manifest['index.html'][1]=hash(html);
-  fs.writeFileSync(path.join(deploy,'files.json'),'{'+Object.entries(manifest).map(([k,v])=>JSON.stringify(k)+':['+v.map(x=>JSON.stringify(x)).join(',\n')+']').join(',\n')+'}');
+  fs.writeFileSync(path.join(deploy,'files.json'),JSON.stringify(manifest,null,2)+'\n');
 }).catch(e=>{console.error(e);process.exitCode=1;});

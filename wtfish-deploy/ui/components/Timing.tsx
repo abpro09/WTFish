@@ -40,7 +40,7 @@ export function Timing({attempt,questions,minutes}:{attempt:Attempt;questions:Pa
   const budget=minutes*60000/questions.length;
   const rows=questions.map((q,i)=>{
     const time=times[i]||0,state=outcome(q,attempt.responses[i]);
-    const label=state==='Correct'?(time>budget?'Correct · over pace':'Correct · within pace'):
+    const label=!time?'No recorded time':state==='Skipped'&&time>budget?'Skipped · over pace':state==='Correct'?(time>budget?'Correct · over pace':'Correct · within pace'):
       state==='Incorrect'&&time<budget*.35?'Incorrect · quick attempt':
       state==='Incorrect'&&time>budget?'Incorrect · over pace':state;
     return {time,state,label,subject:getSubject(q),i};

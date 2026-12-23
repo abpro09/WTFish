@@ -10,7 +10,7 @@ export function dateKey(at=Date.now()){
   return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/day;
 }
 export function dateLabel(d:number){
-  return new Date(d*day).toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'UTC'});
+  return new Date(d*day).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 }
 // Hand matched against the question stems. Only these IDs participate in transfer checks.
 type RecallRow=[string,string,string,string,string,string,number];
@@ -144,9 +144,11 @@ const recallRows:RecallRow[]=[
   ["Mathematics", "Variance under scaling", "Which changes affect the spread of a distribution?", "If Y = aX + b, then Var(Y) = a² Var(X). Standard deviation changes by the absolute value of a.", "For variance 4 and Y = 3 − 2X, the new variance is 16. The shift by 3 changes the mean only.", "", 13],
   ["Mathematics", "Inverse trigonometric ranges", "Can an inverse sine undo sine at every angle?", "The principal value of arcsin lies in [−π/2,π/2]. Reduce to an angle in that interval with the same sine.", "arcsin(sin(5π/6)) = π/6. Arccos instead uses [0,π].", "", 14],
   ["Physics", "Self-inductance", "How quickly does the current change?", "For constant inductance the induced emf is −L dI/dt. Use the change in current divided by elapsed time for the average emf.", "A change of 4 A in 0.2 s with L = 5 mH gives an emf magnitude of 0.10 V. Convert millihenries to henries first.", "83k075So4TBkW6BiTsIdr lv9s25n4 lvb295dx", 14],
-  ["Chemistry", "Dissociation and particle count", "How many independent ions form per formula unit?", "If a fraction α of the formula units dissociates into ν particles each, the ideal particle factor is i = 1 + α(ν − 1).", "For CaCl₂ at 50% dissociation, i = 2. Real ion interactions can also change the apparent factor.", "PTdAXVBQXWBplAWwMPuDX m6qrqq03 m9e5jayt", 5]
+  ["Chemistry", "Dissociation and particle count", "How many independent ions form per formula unit?", "If a fraction α of the formula units dissociates into ν particles each, the ideal particle factor is i = 1 + α(ν − 1).", "For CaCl₂ at 50% dissociation, i = 2. Real ion interactions can also change the apparent factor.", "PTdAXVBQXWBplAWwMPuDX m6qrqq03 m9e5jayt", 5],
+  ['Chemistry','Hydrocarbon combustion','Which atoms enter each product?','CₓHᵧ needs x + y/4 moles of O₂ per mole for complete combustion. For an alkane y = 2x + 2, giving (3x + 1)/2.','Water contains two H atoms. Distinguish oxygen atoms from O₂ molecules.','nta26:69112173 lgZ0ZnOGvoPshY5c2Oqdb lsapf7l1 1ldsch1gp',1],
+  ['Mathematics','Complex division','Which conjugate makes the denominator real?','For real a and b, (a + bi)(a − bi) = a² + b². Multiply both numerator and nonzero denominator by the conjugate, then compare real and imaginary parts.','Check for excluded denominator zeros. A purely imaginary number has zero real part.','nta26:6911212 luxwe3b8 lv3ve9bf',2]
 ];
-export const cards=recallRows.map(([subject,title,hint,formula,trap,keys,unit])=>({subject,title,hint,formula,trap,unit,ids:keys?keys.split(' ').map(id=>'main:'+id):[]}));
+export const cards=recallRows.map(([subject,title,hint,formula,trap,keys,unit])=>({subject,title,hint,formula,trap,unit,ids:keys?keys.split(' ').map(id=>id.includes(':')?id:'main:'+id):[]}));
 export type CardReview={due:number;step:number;last:number;remembered:boolean};
 // Self-ratings are independent of PYQ performance and delayed concept tests.
 export function rateRecall(old:CardReview|undefined,today:number,remembered:boolean):CardReview{
@@ -166,6 +168,8 @@ export type Task={stage:number; due:number; first:number; status:string; hits:nu
 export type Plan={exam:string;date:string;minutes:number;target:number;weekdays:number[];weak:string[];done:string[];test:string;tests:string;celebrate:boolean};
 export const defaults:Plan={exam:'JEE Main',date:'',minutes:15,target:0,weekdays:[1,2,3,4,5,6,0],weak:[],done:[],test:'',tests:'',celebrate:true};
 export type Learning={
+  priorReasons?:Record<string,string[]>;
+  journal?:import('./evidence').Journal;
   recall?:Record<string,CardReview>;
   challenges?:Record<string,{at:number;size:number;correct:number}>;
   confidence?:Record<string,string>;
@@ -215,11 +219,13 @@ export function combined(log:PracticeLog,history:Entry[],all:Map<string,Row>){
   for(const [d,entry] of Object.entries(log.days||{}))entry.ids.forEach(id=>activity(id,+d));
   for(const [id,r] of Object.entries(log.items)){
     const trial=log.trials?.[id]?.at(-1);
-    latest.set(id,{at:r.at,ok:r.correct,misses:r.misses,reason:r.reason,seconds:trial?.seconds,uncertain:!!log.flags?.[id]||trial?.help||log.confidence?.[id]==='Low'});
+    latest.set(id,{at:r.at,ok:r.correct,misses:r.misses,reason:r.reason,seconds:trial?.seconds,uncertain:!!log.flags?.[id]||trial?.help||log.journal?.byId[id]?.at(-1)?.confidence==='Low'||log.confidence?.[id]==='Low'});
     known.add(id);activity(id,dateKey(r.at));
   }
+  const used=new Set<string>()
   for(const r of history){
-    if(r.path)continue;
+    if(r.path||(r.id&&used.has(r.id)))continue;
+    used.add(r.id)
     r.ids?.forEach(id=>known.add(id));
     const wrong=new Set(r.mistakes);
     const positions=new Map(r.ids?.map((id,i)=>[id,i]));
@@ -234,7 +240,7 @@ export function combined(log:PracticeLog,history:Entry[],all:Map<string,Row>){
       activity(id,dateKey(r.at));
       const prior=latest.get(id), missed=wrong.has(id);
       const misses=(prior?.misses||0)+Number(missed);
-      if(!prior||prior.at<r.at)latest.set(id,{at:r.at,ok:!missed,reason:r.reasons?.[id],misses,seconds:(r.result?.times?.[positions.get(id)??-1]||0)/1000,uncertain:!!r.result?.responses[positions.get(id)??-1]?.review});
+      if(!prior||prior.at<r.at)latest.set(id,{at:r.at,ok:!missed,reason:r.reasons?.[id],misses,seconds:(r.result?.times?.[positions.get(id)??-1]||0)/1000,uncertain:!!r.result?.responses[positions.get(id)??-1]?.review||!!r.result?.responses[positions.get(id)??-1]?.guessed});
       else prior.misses=misses;
     }
   }
@@ -290,8 +296,25 @@ export function planFor(groups:ReturnType<typeof syllabus>,plan:Plan,when:number
   return groups.slice().sort((a,b)=>score(b)-score(a))[0];
 }
 export function drillOption(c:typeof cards[number],origin:string,profile:Profile,all:Map<string,Row>,exclude:string[]=[]){
-  return c.ids.filter(id=>id!==origin&&!profile.known.has(id)&&!exclude.includes(id)&&
-    all.has(id)&&!!practiceAnswer(all.get(id)!.question));
+  const source=all.get(origin)?.question
+  const stems=new Set<string>()
+  const identity=(q:Row['question'])=>q.question_value?.img_url||q.question_value?.text?.replace(/\s+/g,'')
+  for(const id of c.ids)if(profile.known.has(id)||id===origin){
+    const q=all.get(id)?.question
+    if(q&&identity(q))stems.add(identity(q)!)
+  }
+  const rank=(id:string)=>{
+    const q=all.get(id)!.question
+    return Number(q.bank?.chapter===source?.bank?.chapter)+Number(q.practice_answer?.kind===source?.practice_answer?.kind)
+  }
+  return c.ids.filter(id=>{
+    const q=all.get(id)?.question
+    if(!q||id===origin||profile.known.has(id)||exclude.includes(id)||!practiceAnswer(q)||q.bank?.exam!==source?.bank?.exam)return false
+    const key=identity(q)
+    if(key&&stems.has(key))return false
+    if(key)stems.add(key)
+    return true
+  }).sort((a,b)=>rank(b)-rank(a))
 }
 export const options=['Dark','Light','System'] as const;
 export function pref(key:string,fallback:string){try{return localStorage.getItem('wtfish.'+key)||fallback}catch{return fallback}}

@@ -1,3 +1,4 @@
+import {Report} from './Diagnosis'
 import {RoughWork} from './RoughWork';
 import {useState,useRef,useEffect} from 'react';
 import {BookOpen,Timer,PenLine,Maximize2,Minimize2} from 'lucide-react';
@@ -67,7 +68,7 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
           else await document.documentElement.requestFullscreen();
         }catch{notify('Full screen unavailable. Use Focus to hide the sidebar.')}
       }}>{full?'Exit full screen':'Full screen'}</button>}
-      <button aria-expanded={canvas} onClick={()=>draw(!canvas)}><PenLine size={15}/>Rough work</button>
+      <button data-rough aria-expanded={canvas} onClick={()=>draw(!canvas)}><PenLine size={15}/>Rough work</button>
     </div>
     {canvas&&<RoughWork id={id}/>}
     <details ref={box}>
@@ -82,11 +83,12 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
         <Share ids={[id]}/>
         {!id.startsWith('pyq:')&&<a href={'https://github.com/abpro09/WTFish/issues/new?title='+encodeURIComponent('Check question '+id)} rel="noreferrer" target="_blank">Report on GitHub ↗</a>}
       </div>
+      <Report q={q}/>
       {message&&<p role="status">{message}</p>}
       <div className="kit-buttons"><Appearance/><label>Text size<select value={size} onChange={e=>{scale(+e.target.value);remember('size',e.target.value)}}>
         {[16,17,19,21,24].map(n=><option key={n} value={n}>{n}px</option>)}</select></label></div>
       <label className="step-choice"><input type="checkbox" checked={guided} onChange={e=>{steps(e.target.checked);remember('guided',e.target.checked?'on':'off');dispatchEvent(new Event('fish-guide'))}}/> Reveal worked steps one at a time where available</label>
-      <p>1–4 select options · Enter checks · B bookmarks · H shows a hint when available · F toggles focus · ← → navigate.</p>
+      <p>1–4 select options · Enter checks · B bookmarks · R toggles rough work · H shows a hint when available · F toggles focus · ← → navigate.</p>
     </details>
   </div>
 }

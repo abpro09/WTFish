@@ -1,4 +1,6 @@
 "use client";
+import {Structured} from './Diagnosis'
+import {lessonFor} from '../lib/diagnosis'
 import {useEffect,useRef,useState} from 'react';
 import type {PaperQuestion,PracticeAnswer} from '../lib/mockExam';
 import {formatAnswer,practiceAnswer} from '../lib/practiceAnswer';
@@ -30,7 +32,7 @@ export function Explanation({entry}:{entry:Entry}){
   const pdf='https://image-static.collegedunia.com/public/questions/jee-main/2026/1793083504_jee-main-2026-paper-1-b-e-b-tech-jan-28-shift-1-question-paper-with-solutions-pdf-solutions.pdf';
   const shuffled=match==='reordered'||match==='stem';
   return <>
-    <h4>{text?'Worked solution':route?'External reference':'Archived scan'}</h4>
+    <h4>{text?'Worked solution':route?'External reference':original?'WTFish':'Archived scan'}</h4>
     {text?<div className="worked-steps">{text.split(/(\[FIG_\d+\])/g).map((part,i)=>
       i%2===0?<Formula key={i}>{part}</Formula>:<Scan key={i} steps number={(i+1)/2} url={images[(i-1)/2]}/>)}</div>:
       images.map((url,i)=><Scan key={i} url={url} number={i+1} steps={false}/>)}
@@ -46,7 +48,12 @@ export function Explanation({entry}:{entry:Entry}){
 type Coverage=Record<string,number>;
 let index:Promise<Coverage>|undefined;
 const listeners=new Set<(value:Coverage)=>void>();
-async function file(name:string){
+const inflight=new Map<string,Promise<any>>()
+function file(name:string){
+ if(!inflight.has(name))inflight.set(name,loadFile(name).finally(()=>inflight.delete(name)))
+ return inflight.get(name)!
+}
+async function loadFile(name:string){
   const response=await fetch('./worked/'+name+'.json',{cache:'no-cache'});
   if(!response.ok)throw Error('Could not load steps');
   return response.json();
@@ -107,19 +114,19 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   const [entry,set]=useState<Entry>();
   const [status,change]=useState<'ready'|'busy'|'failed'>('ready');
   const [open,toggle]=useState(expanded);
-  const lesson=guide(question);
+  const lesson=guide(question),note=lessonFor(question);
   const method=id&&Object.hasOwn(methods,id)?methods[id]:undefined;
   const [retry,refresh]=useState(0);
-  const [guided,guideSteps]=useState(()=>expanded&&pref('guided','off')==='on');
+  const [guided,guideSteps]=useState(()=>pref('guided','off')==='on');
   const [shown,reveal]=useState(1);
   useEffect(()=>{
-    if(!expanded)return;
+    if(!id)return;
     const changed=()=>guideSteps(pref('guided','off')==='on');
     window.addEventListener('fish-guide',changed);
     return ()=>window.removeEventListener('fish-guide',changed);
   },[expanded]);
   const parts=entry?.[1]&&guided&&!entry[3]?.length&&(!entry[4]||entry[2]===1)?entry[1].split(/\n+/).filter(Boolean):[];
-  const progressive=parts.length>1&&parts.every(s=>!(s.split('$').length%2===0)&&!s.includes('\\begin{')&&!s.includes('$$')&&!s.includes('[FIG_')&&!s.includes('\\[')&&!s.includes('\\('));
+  const progressive=(!note||note.enhance)&&parts.length>1&&parts.every(s=>!(s.split('$').length%2===0)&&!s.includes('\\begin{')&&!s.includes('$$')&&!s.includes('[FIG_')&&!s.includes('\\[')&&!s.includes('\\('));
   const remaining=progressive&&shown<parts.length;
 
   useEffect(()=>{
@@ -159,14 +166,17 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
     {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?(external?'Hide reference':'Hide solution'):(external?'View reference':'View solution')} <span aria-hidden="true">{open?'−':'+'}</span></button>}
     {open&&<div className="worked-content" aria-live="polite">
       {tagLine(id)&&<p className="tide-tag">{tagLine(id)}</p>}
-      {entry?<><Explanation entry={remaining?[entry[0],parts.slice(0,shown).join('\n'),entry[2],entry[3]]:entry}/>
+      {note&&<Structured q={question}/>}
+      {entry?<><details open={!note} className="source-solution"><summary>{note?.enhance?'Original worked solution':note?'Source and attribution':'Explanation and source'}</summary>
+      <Explanation entry={note&&!note.enhance?[entry[0],'',entry[2],entry[3],entry[4],entry[5]]:remaining?[entry[0],parts.slice(0,shown).join('\n'),entry[2],entry[3]]:entry}/>
         {remaining&&<div className="kit-buttons"><button onClick={()=>reveal(shown+1)}>Next step · {shown}/{parts.length}</button><button onClick={()=>reveal(parts.length)}>Show all steps</button></div>}
-        {external&&<Recap question={question} id={id}/>}
+        </details>
+        {external&&!note&&<Recap question={question} id={id}/>}
         {!remaining&&method&&<details className="method"><summary>WTFish · Another approach and answer check</summary>
           <p>{method[0]}</p><b>Quick method</b><p>{method[1]}</p><b>Check your reasoning</b><p>{method[2]}</p></details>}
         {!remaining&&lesson.mistake&&<div className="common-mistake"><b>Common mistake</b><br/>{lesson.mistake}</div>}
 
-      </>:status==='failed'?<><div>Couldn’t load the solution.</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div className="tide-loading" role="status">Loading steps…</div>}
+      </>:status==='failed'?<><div>{note?'Couldn’t load the archive source.':'Couldn’t load the solution.'}</div><button onClick={()=>refresh(n=>n+1)}>Try again</button></>:<div className="tide-loading" role="status">Loading steps…</div>}
     </div>}
   </div>;
 }

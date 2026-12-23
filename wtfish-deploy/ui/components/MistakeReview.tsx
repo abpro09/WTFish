@@ -1,5 +1,9 @@
 "use client";
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {Diagnosis,Report} from './Diagnosis'
+import {marksLost} from '../lib/evidence'
+import {advancedScore} from '../lib/advanced'
+import {concept,drillOption} from '../lib/learning'
 import {recovery} from '../lib/coaching';
 import type {Profile} from '../lib/learning';
 import type {TaggedQuestion} from './ChapterTestBuilder';
@@ -23,7 +27,7 @@ export type ReviewTools={
   entry?:Entry;
   practice:(t:Topic)=>void;
   retry:(ids:string[],title:string)=>void;
-  reflect:(id:string,reason?:Reason)=>void;
+  reflect:(id:string,reason?:Reason,decision?:string,detail?:string)=>void;
   previousMisses:Set<string>;
   warning?:string;
 };
@@ -56,8 +60,8 @@ function Reminder({chapter,practice,review}:{chapter:Chapter;practice:(t:Topic)=
   </dialog>
 }
 
-export function ChapterProgress({chapters,corrected,practice,retry,locked}:{
-  chapters:Chapter[];corrected:number;practice:(t:Topic)=>void;retry:(ids:string[],title:string)=>void;locked:boolean;
+export function ChapterProgress({unresolved,chapters,corrected,practice,retry,locked}:{
+  unresolved:Set<string>;chapters:Chapter[];corrected:number;practice:(t:Topic)=>void;retry:(ids:string[],title:string)=>void;locked:boolean;
 }){
   const [expanded,expand]=useState(false);
   const [remind,setRemind]=useState(()=>{try{return localStorage.getItem(reminderKey)!=='off'}catch{return true}});
@@ -67,27 +71,27 @@ export function ChapterProgress({chapters,corrected,practice,retry,locked}:{
   })).filter(item=>item.count).sort((a,b)=>b.count-a.count);
   const repeated=open.reduce((n,c)=>n+c.repeated,0);
   return <section className="panel wt-history">
-    <h2>Chapters to revisit · Test history</h2>
-    <p>{open.length} with mistakes · {repeated} repeat {repeated===1?'miss':'misses'} · {corrected} corrected on retry</p>
-    <p>Each question counts once, using its latest graded test answer. Skips leave earlier mistakes open.</p>
+    <h2>Original test performance by chapter</h2>
+    <p>{open.length} with historical test mistakes · {repeated} repeat {repeated===1?'miss':'misses'} · {corrected} corrected in a later test</p>
+    <p>Each question uses its latest graded test answer. Practice corrections remove retries here and leave test scores intact.</p>
     {!!tags.length&&<div className="wt-pattern">
-      <b>Your tags on outstanding mistakes</b>
+      <b>Tags on historical test mistakes</b>
       <p>{tags.map(t=>t.reason+' ('+t.count+')').join(' · ')}</p>
       <p>{reasons[tags[0].reason]}</p>
     </div>}
     {!open.length&&<p>{chapters.length?'No outstanding mistakes. Try unseen questions to check what you remember.':'Finish a test to see your chapter breakdown here.'}</p>}
     {open.slice(0,expanded?open.length:4).map((c,i)=>{
-      const reason=leadingCause(c);
+      const reason=leadingCause(c), remaining=c.wrong.filter(id=>unresolved.has(id));
       return <article key={topicId(c)}>
         <div>
-          <small>{i===0?'REVIEW FIRST · ':''}{c.exam} · {c.subject}</small>
+          <small>{remaining.length?'':'Corrected in practice · '}{c.exam} · {c.subject}</small>
           <h3>{titleOf(c)}{c.suggested?' (suggested)':''}</h3>
           <p>{c.wrong.length} wrong out of {c.correct+c.wrong.length} · {percent(c.correct,c.wrong.length)} accuracy{c.repeated?' · '+c.repeated+' missed more than once':''}</p>
           {reason&&<p>Most common tag · {reason} ({c.causes[reason]})</p>}
-          <p>{studyTip(c)}</p>
+          {!!remaining.length&&<p>{studyTip(c)}</p>}
         </div>
         <div className="wt-actions">
-          <button disabled={locked} onClick={()=>retry(c.wrong,titleOf(c))}><RotateCcw size={14}/> Retry {Math.min(c.wrong.length,30)}</button>
+          {!!remaining.length&&<button disabled={locked} onClick={()=>retry(remaining,titleOf(c))}><RotateCcw size={14}/> Retry {Math.min(remaining.length,30)}</button>}
           {assigned(c)&&<button disabled={locked} onClick={()=>practice(c)}>Go to chapter <ArrowRight size={15}/></button>}
         </div>
       </article>
@@ -111,6 +115,9 @@ export function MistakeReview({questions,attempt,tools}:{
   const [jump,setJump]=useState<number>();
   const list=useRef<HTMLDivElement>(null);
   const revisit=tools?.entry?recovery(tools.entry,tools.bank,tools.profile):[];
+  const adv=tools?.entry?.advanced||advancedScore(questions,attempt.responses)
+  const points=rows.map(r=>marksLost(r.q,r.state,adv?.points[r.i]))
+  const penalty=points.reduce((n,r)=>n+(r?.penalty||0),0),positive=points.reduce((n,r)=>n+(r?.missed||0),0)
   const slips=rows.filter(r=>r.state==='Incorrect'&&['Misread','Careless slip','Calculation'].includes(tools?.entry?.reasons?.[r.id]||''));
   const mistakes=rows.filter(r=>r.state==='Incorrect');
   const correct=rows.filter(r=>r.state==='Correct').length;
@@ -149,9 +156,8 @@ export function MistakeReview({questions,attempt,tools}:{
     </div>}
     <div className="wt-title"><h2>Mistake analysis</h2>
       <strong>{percent(correct,mistakes.length)} accuracy</strong></div>
-    <p className="wt-muted">{correct} correct out of {correct+mistakes.length} graded attempts. {mistakes.length>0?
-      'Incorrect answers cost '+mistakes.length+(mistakes.length===1?' mark.':' marks.'):'No incorrect answers.'}
-      {repeat>0?' '+repeat+' previously missed.':''}</p>
+    <p className="wt-muted">{correct} correct out of {correct+mistakes.length} graded attempts · {repeat} previously missed · {rows.filter(r=>r.response?.guessed&&r.response.saved).length} recorded guesses · {mistakes.filter(r=>r.response?.confidence==='High').length} high-confidence errors.</p>
+    <p className="wt-muted">{adv?'Section scoring':'Practice scoring'} · {penalty} negative marks · {positive} missed positive marks including skips · Hypothetical gain if all were fully correct +{penalty+positive}.</p>
     {unsaved.length>0 && <p className="wt-unsaved">{unsaved.length} unsaved {unsaved.length===1?'change':'changes'} · Only saved answers counted.</p>}
     <div className="wt-formats">
       {types.map(k=>{
@@ -200,7 +206,7 @@ export function MistakeReview({questions,attempt,tools}:{
       {visible.map(({i,id,q,t,state,response,suggested})=>{
         const key=practiceAnswer(q), saved=response?.saved;
         const wrong=state==='Incorrect';
-        const reason=tagged[id];
+        const reason=tagged[id],card=concept(id),similar=card&&tools&&drillOption(card,id,tools.profile,tools.bank)[0];
         return <details key={i} data-question={i} data-state={state} className="wt-answer"
           onToggle={event=>{
             const show=event.currentTarget.open;
@@ -221,13 +227,14 @@ export function MistakeReview({questions,attempt,tools}:{
           {opened.has(i)&&<div className="wt-body">
             <p className="wt-advice">{feedback(q,response)}</p>
             {saved!==undefined && response?.draft!==undefined && saved!==response.draft.trim()&&<p className="wt-unsaved">Unsaved change · {response.draft||'blank'}</p>}
-            {wrong&&tools&&<div className="wt-reflect">
-              <div className="wt-tabs" role="group" aria-label={'Reason for mistake on question '+(i+1)}>
-                <b>What went wrong?</b>
-                {(Object.keys(reasons) as Reason[]).map(r=><button key={r} aria-pressed={reason===r} onClick={()=>tools.reflect(id,reason===r?undefined:r)}>{r}</button>)}
-              </div>
-              {reason&&<p role="status">{reasons[reason]}</p>}
+            {points[i]&&<p>{points[i]!.earned} / {points[i]!.full} marks · +{points[i]!.full} correct · {points[i]!.wrong} wrong · 0 skipped {points[i]!.partial?' · Proper subsets earn one per correct choice without extras.':''}</p>}
+            {wrong&&tools&&<Diagnosis q={q} value={saved||''} reason={reason} decision={tools.entry?.reflections?.[id]?.decision} detail={tools.entry?.reflections?.[id]?.detail}
+              onReason={(r,d,s)=>tools.reflect(id,r,d,s)}/>}
+            {tools&&key&&<div className="wt-tabs">
+             <button onClick={()=>tools.recover([id])}>Retry in practice</button>
+             {similar&&<button onClick={()=>tools.recover([similar])}>Try a similar question</button>}
             </div>}
+            <Report q={q}/>
             <p className="wt-muted">{q.source}</p>
             <fieldset disabled><ExamQuestion revealAnswer question={q} value={saved||''} onChange={()=>{}}/></fieldset>
             {key&&q.bank?.id&&<RevisionFlags id={q.bank.id}/>}

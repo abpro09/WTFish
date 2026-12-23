@@ -58,7 +58,7 @@ export default function PracticePlan({profile,all,retry,open,full,locked,home,ch
       <div>
         <h2>{priority?'Revisit '+label:focus&&assigned(focus)?'Keep going with '+label:'Practise at your own pace'}</h2>
         <p>{priority?priority.t.exam+' · '+priority.t.subject+' · '+priority.misses.length+(focusCount?' of '+focusCount:'')+' missed in '+(misses.length?'untimed practice':'timed tests')+'.':
-          'Choose a chapter once. Swipe through PYQs and check your answers as you go.'}</p>
+          'Choose a chapter once. Check your answers as you go.'}</p>
         {full&&focus&&assigned(focus)&&<p>{reason?reasons[reason]:studyTip(focus)}</p>}
       </div>
       <div className="wt-goal">

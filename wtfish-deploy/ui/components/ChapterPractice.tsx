@@ -42,7 +42,7 @@ export default function ChapterPractice({attempted,entries,items,open,log,seen,l
   },[chapters,index]);
   const visible=only?withSteps:chapters;
   const match=query.trim().toLowerCase().split(/\s+/);
-  const shown=Array.from(visible.keys()).filter(c=>match.every(q=>c.toLowerCase().includes(q)))
+  const shown=Array.from(visible.keys()).filter(c=>match.every((q:string)=>c.toLowerCase().includes(q)))
     .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
   return <section className="chapter-hub" aria-label="Chapter practice">
     <div className="chapter-tools">
@@ -82,7 +82,7 @@ export default function ChapterPractice({attempted,entries,items,open,log,seen,l
           open(run.items,title,true,run.resume??(only?{ids:run.items.map(r=>r.id),index:0,title,chapter:true,stepsOnly:true,drafts:{}}:undefined));
         }}>
           <span><strong>{chapter}</strong>
-            <span>{rows.length} PYQs{index&&!only&&(steps?' · '+steps+' with steps':rows.some(r=>Number.isInteger(index[r.id]))?' · External references':' · Answer keys only')}{resume?' · Continue at Q'+((paused!.cursor??paused!.index)+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
+            <span>{rows.length} PYQ{rows.length===1?'':'s'}{index&&!only&&(steps?' · '+steps+' with steps':rows.some(r=>Number.isInteger(index[r.id]))?' · External references':' · Answer keys only')}{resume?' · Continue at Q'+((paused!.cursor??paused!.index)+1):done===rows.length?' · Practise again':done?' · '+done+' checked':''}</span>
           </span>
           <ArrowRight size={19}/>{done>0&&<progress aria-label={chapter+" practice progress"} max={rows.length} value={done}/>}
         </button>

@@ -5,6 +5,7 @@ import { Check, ChevronDown, ChevronLeft, Clock, LayoutGrid, UserRound } from "l
 import { useEffect, useRef, useState } from "react";
 
 import ExamQuestion from "@/components/ExamQuestion";
+import {Confidence} from './Diagnosis'
 import {advancedScore,rule} from '../lib/advanced';
 import {Timing,useTiming} from './Timing';
 import {Compare} from './Reports';
@@ -133,7 +134,7 @@ export default function MockExam({
       }
       const saved = { ...current, invalid: false, responses: {
         ...current.responses,
-        [current.index]: { draft: value, saved: value || undefined, review },
+        [current.index]: { ...response,draft: value, saved: value || undefined, review },
       } };
       const next = questionOrder[Math.min(questionOrder.indexOf(current.index) + 1, questionOrder.length - 1)];
       return goTo(saved, next);
@@ -272,6 +273,7 @@ export default function MockExam({
               }))}
             />
             </fieldset>
+            <Confidence value={response?.confidence} change={confidence=>update(current=>({...current,responses:{...current.responses,[current.index]:{...current.responses[current.index],confidence,guessed:confidence==='Guess'}}}))}/>
           </article>
           <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 p-3 sm:px-4">
             <button type="button" className={`${neutral} inline-flex items-center gap-1`} disabled={previous === undefined} onClick={() => navigate(previous)}>
@@ -378,6 +380,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
         <div className="wt-return">
           {onBack ? <button type="button" className={neutral} onClick={onBack}>← Back</button> : <Link href="/paper-archive" className={neutral}>Back to papers</Link>}<p className="text-sm font-semibold text-blue-800">{title}</p></div>
         <h1 className="mt-2 text-3xl font-bold">Test results</h1>
+        {tools?.entry?.score!==undefined&&<p>Original practice score · {tools.entry.score}/{tools.entry.maxScore}</p>}
         <p className="mt-2 text-sm text-slate-600">{attempt.submitted === "timeout" ? "Time expired. Your saved responses were submitted automatically." : "Your saved responses have been submitted."}</p>
         {adv&&<section className="advanced-score">
           <h2>JEE Advanced · Section marking</h2><b>{adv.score} / {adv.max}</b>

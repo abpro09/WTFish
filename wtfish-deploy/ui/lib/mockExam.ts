@@ -96,6 +96,7 @@ export function isCorrectResponse(question: PaperQuestion, response: string) {
 
 export type ResponseState = {
   draft?: string;
+  confidence?:string; guessed?:boolean;
   saved?: string;
   review?: boolean;
 };

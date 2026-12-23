@@ -62,7 +62,15 @@ function publish(bank,write){
     }
   }
   // Reuse existing worked buckets so older indexes can still resolve them.
-  for(const [id,entry] of Object.entries(require('./worked/solutions.json'))){
+  const authored={...require('./worked/solutions.json')};
+  for(const [id,note] of Object.entries(require('./ui/lib/lessons.json'))){
+    const key=typeof note.key==='number'?{kind:'number',value:note.key}:{kind:'option',value:[note.key]};
+    if(note.status!=='checked'||!isDeepStrictEqual(key,byId.get(id)?.practice_answer))throw Error('Lesson key '+id);
+    if(note.enhance)continue;
+    if(authored[id]||Object.hasOwn(index,id))throw Error('Existing worked entry '+id);
+    authored[id]=[key,note.steps.join('\n'),1];
+  }
+  for(const [id,entry] of Object.entries(authored)){
     const [key,text,original]=entry;
     const q=byId.get(id);
     if(!q||!key||!isDeepStrictEqual(q.practice_answer,key)||entry.length!==3||original!==1||

@@ -13,7 +13,7 @@ body:has(.studio,.saved-page){background:#090f1b}
   border-bottom:1px solid var(--line);box-shadow:none;
 font-size:14px;font-weight:500
 }
-.wt-nav:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2) -1px;background:#090f1b;z-index:-1;border-bottom:1px solid #202c3b;pointer-events:none}
+.wt-nav:before{content:"";position:absolute;inset:0 0 -1px;background:#090f1b;box-shadow:0 0 0 100vmax #090f1b;clip-path:inset(0 -100vmax);z-index:-1;border-bottom:1px solid #202c3b;pointer-events:none}
 :is(.studio,.saved-page) .wt-nav .brand{display:flex;gap:7px;align-items:center;font-weight:800;color:#f4fbff;font-size:23px;letter-spacing:-1px;margin:0 auto 0 0}
 .wt-nav .brand svg{color:var(--mint)}
 .nav-wide{display:flex;align-items:center;gap:4px;margin-right:auto}
@@ -314,4 +314,16 @@ body:has(#app .studio) .wt-guides{max-width:1160px;padding:22px 0 36px;width:92%
  .studio .paper-layout .row>label{flex:1 0 100%}
  .studio .paper-layout .row>button{flex:1 1 auto;font-size:13px;justify-content:center}
  .studio .paper-layout .row>button:last-child{background:var(--mint);color:#062332}
+}
+
+/* Media queries alone miss text magnification on desktop. Allow the link row
+   to shrink and wrap while keeping search, bookmarks and menu reachable. */
+:is(.studio,.saved-page) .wt-nav .nav-wide{min-width:0;flex-wrap:wrap;justify-content:center}
+:is(.studio,.saved-page) .wt-nav{container:study-nav / inline-size}
+@container study-nav (max-width:990px){
+  :is(.studio,.saved-page) .wt-nav .find-open :is(kbd,span){display:none}
+  :is(.studio,.saved-page) .wt-nav .find-open{padding:0;width:40px;flex-shrink:0}
+}
+@container study-nav (max-width:830px){
+  .wt-nav .nav-wide{display:none}
 }

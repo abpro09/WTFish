@@ -232,7 +232,7 @@ export function PaperDesk({
                 />
                 {title}
                 <p>
-                  {rows.length} questions {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>practiceAnswer(r.question)).length} keyed ·{" "}
+                  {rows.length} question{rows.length===1?'':'s'} {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>practiceAnswer(r.question)).length} keyed ·{" "}
                   {rows.filter((r) => attempted.has(r.id)).length} attempted
                 </p>
               </label>
@@ -267,7 +267,7 @@ export function PaperDesk({
             {chosen.length
               ? chosen.length + " selected sets"
               : "All matching sets"}{" "}
-            · {pool.length} PYQs
+            · {pool.length} PYQ{pool.length===1?'':'s'}
           </p>
           <label>
             <input

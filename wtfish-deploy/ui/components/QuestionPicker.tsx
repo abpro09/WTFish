@@ -244,7 +244,7 @@ export default function QuestionPicker({
     <div className={onlyPractice?"wt-browse":"layout"}>
       <section>
         {params.has('set')&&(shared?<div className="learn-block">
-          <h2>Shared {shared.minutes?'challenge':'practice'} · {shared.ids.length} PYQs</h2>
+          <h2>Shared {shared.minutes?'challenge':'practice'} · {shared.ids.length} PYQ{shared.ids.length===1?'':'s'}</h2>
           <p>{shared.minutes?shared.minutes+' minutes · ':''}Your answers and scores stay private.</p>
           <button disabled={locked} onClick={()=>shared.minutes?start(shared.ids,'Shared challenge',shared.minutes):openPractice(shared.ids.map(id=>map.get(id)!),'Shared practice')}>{shared.minutes?'Preview challenge':'Open shared questions'}</button>
         </div>:<p role="alert">This shared set is invalid or unavailable.</p>)}

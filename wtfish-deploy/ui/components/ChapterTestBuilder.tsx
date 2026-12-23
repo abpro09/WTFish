@@ -1,5 +1,7 @@
 "use client";
 import type {SessionPlan} from '../lib/revision';
+import {Backup} from './Backup'
+import {calendar,countText} from '../lib/format';
 import {ScoreHistory} from './Projection';
 import {marks} from '../lib/projection';
 import {Learning,LabLinks} from './Learning';
@@ -166,6 +168,18 @@ export default function ChapterTestBuilder({
       live = false;
     };
   }, [bank, initialTab]);
+  useEffect(()=>{
+    function refresh(e:StorageEvent){
+      if(e.key!==key||warning)return
+      if(session){warn('Another tab changed test progress. Reload before continuing.');return}
+      try{
+        const next=readLog(e.newValue)
+        version.current=e.newValue;setLog(next)
+      }catch{warn('Could not read updated test history. Back up this browser before restoring.')}
+    }
+    window.addEventListener('storage',refresh)
+    return ()=>window.removeEventListener('storage',refresh)
+  },[session,warning])
   function save(next: Log) {
     setLog(next);
     if (warning) return;
@@ -328,12 +342,12 @@ export default function ChapterTestBuilder({
           },
           bank:all, freshResult:!session.attempt?.submitted, entry, previousMisses,
           practice:practiseChapter, retry:retryMisses, warning,
-          reflect:(id,reason)=>{
+          reflect:(id,reason,decision,detail)=>{
             if(!entry)return;
             const reasons={...entry.reasons};
             if(reason)reasons[id]=reason;
             else delete reasons[id];
-            save({...log,history:log.history.map(e=>e===entry?{...e,reasons}:e)});
+            save({...log,history:log.history.map(e=>e===entry?{...e,reasons,reflections:{...e.reflections,[id]:{decision,detail}}}:e)});
           },
         }}
         onKeep={() => {
@@ -393,7 +407,7 @@ export default function ChapterTestBuilder({
               <b>{answers}</b>Attempted
             </div>
             <div>
-              <b>{accuracy}</b>Accuracy
+              <b>{accuracy}</b>Latest-answer accuracy
             </div>
           </div>}
         </section>}
@@ -450,7 +464,7 @@ export default function ChapterTestBuilder({
                 <div>
                   <h3>{p.title}</h3>
                   <p>
-                    {p.ids.length} questions · {p.minutes} minutes
+                    {countText(p.ids.length)} · {countText(p.minutes,'minute')}
                   </p>
                 </div>
                 <button
@@ -505,11 +519,10 @@ export default function ChapterTestBuilder({
               <div>
                 <h2>Review mistakes</h2>
                 <p>
-                  {retry.length} open test mistakes · A correct answer clears
-                  each one.
+                  {retry.length} unresolved test mistakes · {analysis.chapters.reduce((n,c)=>n+c.wrong.length,0)-retry.length} corrected in practice · {combinedLog.pending.length} scheduled for revision
                 </p>
               </div>
-              <button
+              {!!retry.length&&<button
                 className="cta"
                 disabled={!retry.length || !!active}
                 onClick={() =>
@@ -521,10 +534,11 @@ export default function ChapterTestBuilder({
                 }
               >
                 <RotateCcw size={16} /> Retry {Math.min(30, retry.length)}
-              </button>
+              </button>}
             </div>
-            <ChapterProgress chapters={analysis.chapters} corrected={analysis.corrected}
+            <ChapterProgress unresolved={new Set(retry)} chapters={analysis.chapters} corrected={analysis.corrected}
               practice={practiseChapter} retry={retryMisses} locked={!!active||!ready}/>
+            <Backup/>
             <div className="bar"><h2>Session history</h2>
             {!!local.length && <button onClick={()=>{
               const data=JSON.stringify({version:1,history:local,papers:log.papers||[]},null,2);
@@ -546,7 +560,7 @@ export default function ChapterTestBuilder({
                   <h3>{r.title}</h3>
                   {r.advanced&&<p>Advanced section marks · {r.advanced.score} / {r.advanced.max}</p>}
                   <p>
-                    {new Date(r.at).toLocaleString()} ·{" "}
+                    {calendar(r.at,true)} ·{" "}
                     {r.path
                       ? "Earlier manual entry"
                       : "WTFish · " + marks(r).score + " / " + marks(r).max + " marks"}
@@ -636,7 +650,7 @@ export default function ChapterTestBuilder({
                   </div>
                   {valid && !active && (
                     <button className="cta mobile-start" onClick={build}>
-                      Preview {count} questions · {time} min{" "}
+                      Preview {countText(count)} · {time} min{" "}
                       <ArrowRight size={16} />
                     </button>
                   )}
@@ -814,7 +828,7 @@ export default function ChapterTestBuilder({
                   {active
                     ? "Test in progress"
                     : valid
-                      ? "Preview " + count + " questions"
+                      ? "Preview " + countText(count)
                       : availableCount
                         ? "Check limits"
                         : "Pick a chapter"}{" "}

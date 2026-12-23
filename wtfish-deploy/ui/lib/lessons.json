@@ -1,0 +1,841 @@
+{
+  "nta26:69112173": {
+    "key": 17,
+    "concept": "Hydrocarbon combustion",
+    "ask": "Sum of C and H atoms in one alkane molecule",
+    "formula": "An acyclic alkane has n carbons and 2n + 2 hydrogens. To burn one mole completely, count one O₂ per C and one O₂ per four H atoms.",
+    "steps": [
+      "Balance C and H first. The products are $n\\,\\mathrm{CO_2}$ and $(n+1)\\,\\mathrm{H_2O}$.",
+      "They contain $2n+(n+1)=3n+1$ oxygen atoms per molecule of fuel, so $\\frac{3n+1}{2}=8$.",
+      "Multiply by 2. Then $3n+1=16$, $3n=15$ and $n=5$.",
+      "The alkane is $\\mathrm{C_5H_{12}}$. Count both elements to obtain $5+12=17$."
+    ],
+    "check": "C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O. Both sides have 5 C, 12 H and 16 O atoms.",
+    "tip": "Before submitting a numerical answer, check exactly which quantity the question asks you to report.",
+    "rules": [
+      {
+        "id": "intermediate-1",
+        "match": 5,
+        "type": "intermediate",
+        "reason": "Misread",
+        "title": "You may have stopped one step early.",
+        "why": "5 is the number of carbon atoms. The question asks for the combined number of carbon and hydrogen atoms.",
+        "fix": "For n = 5, the alkane is C₅H₁₂. Add both atom counts to obtain 5 + 12 = 17."
+      },
+      {
+        "id": "component-2",
+        "match": 12,
+        "type": "component",
+        "reason": "Misread",
+        "title": "You may have counted only hydrogen.",
+        "why": "12 is the hydrogen count in C₅H₁₂. The five carbon atoms also count.",
+        "fix": "Add both subscripts, 5 + 12 = 17."
+      },
+      {
+        "id": "given-3",
+        "match": 8,
+        "type": "given",
+        "reason": "Misread",
+        "title": "You may have reported the oxygen requirement.",
+        "why": "8 mol of O₂ is given for the reaction. It measures oxygen consumed, while the question asks about atoms in the fuel.",
+        "fix": "Solve (3n + 1)/2 = 8, then add n and 2n + 2."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked",
+    "stem": "One mole of an alkane (x) requires 8 mole oxygen for complete combustion. Sum of number of carbon and hydrogen atoms in the alkane (x) is ______.",
+    "given": "One mole of alkane consumes eight moles of oxygen.",
+    "hints": [
+      "Think about complete combustion of a saturated, open-chain hydrocarbon.",
+      "Write the fuel as CₙH₂ₙ₊₂. The products are carbon dioxide and water.",
+      "Balance carbon, then hydrogen. How many oxygen atoms are in the products?",
+      "Eight O₂ supply 16 oxygen atoms, so 3n + 1 = 16. Remember to count both elements."
+    ],
+    "quick": "For an alkane, total atoms = 3n + 2. Complete combustion needs 3n + 1 oxygen atoms. The requested sum is therefore 2 × 8 + 1 = 17.",
+    "basics": "A subscript counts atoms in a molecule. A coefficient counts molecules or moles. Each carbon forms one CO₂, and two hydrogens form one H₂O. Each O₂ provides two oxygen atoms.",
+    "calculation": [
+      "$2n+2=2(5)+2=12$ hydrogen atoms.",
+      "$n+(2n+2)=3n+2=15+2=17$ atoms."
+    ]
+  },
+  "nta26:6911212": {
+    "key": "D",
+    "concept": "Complex division",
+    "ask": "10(x − 3y)",
+    "formula": "Multiply by the conjugate to make each denominator real. Equal complex numbers have equal real parts and equal imaginary coefficients.",
+    "steps": [
+      "$50\\cdot 2x/(1+3i)=100x(1-3i)/10=10x(1-3i)$.",
+      "$-50y/(1-2i)=-50y(1+2i)/5=-10y(1+2i)$.",
+      "Collect terms. $10x-10y=31$ and $-30x-20y=17$.",
+      "Eliminate x by adding three times the first equation to the second. Then $-50y=110$, so $y=-2.2$ and $x=3.1+y=0.9$.",
+      "$10(x-3y)=10(0.9+6.6)=75$ (D)."
+    ],
+    "check": "9 + 22 = 31 and −27 + 44 = 17. Both coefficients match.",
+    "tip": "Write the target expression beside the two equations before solving.",
+    "rules": [
+      {
+        "id": "component-1",
+        "match": "B",
+        "type": "component",
+        "reason": "Misread",
+        "title": "You may have used only the real part.",
+        "why": "31 represents 10(x−y), obtained by comparing the real parts. The question asks for 10(x−3y).",
+        "fix": "Use both equations, 10x − 10y = 31 and −30x − 20y = 17. They give x = 0.9 and y = −2.2. Then 10(0.9 + 6.6) = 75."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked",
+    "enhance": true,
+    "stem": "Let $x$ and $y$ be real numbers such that $50\\left(\\frac{2x}{1+3i}-\\frac{y}{1-2i}\\right)=31+17i$, $i=\\sqrt{-1}$. Then the value of $10(x-3y)$ is",
+    "choices": {
+      "A": "20",
+      "B": "31",
+      "C": "35",
+      "D": "75"
+    },
+    "hints": [
+      "Compare the real and imaginary parts separately.",
+      "Use (a + bi)(a − bi) = a² + b².",
+      "Multiply the first fraction by (1 − 3i)/(1 − 3i) and the second by (1 + 2i)/(1 + 2i).",
+      "The real part gives 10(x − y) = 31. You still need the imaginary part."
+    ],
+    "quick": "Take 11/5 times the real equation plus 2/5 times the imaginary one. This gives 10x − 30y = (341 + 34)/5 = 75.",
+    "basics": "The real numbers x and y are ordinary coefficients. The number i satisfies i² = −1, so a conjugate product cancels both imaginary cross terms. Equality requires matching both coordinates of the complex plane.",
+    "calculation": [
+      "$10x-10y=31$",
+      "$-30x-20y=17$",
+      "Multiply the first equation by 3. $30x-30y=93$.",
+      "Add the second equation. $-50y=110$, hence $y=-2.2$.",
+      "Substitute back. $10x+22=31$, so $10x=9$ and $x=0.9$.",
+      "$10(x-3y)=10(0.9+6.6)=75$."
+    ]
+  },
+  "main:lsapf7l1": {
+    "key": 14,
+    "concept": "Hydrocarbon combustion",
+    "ask": "Total atoms",
+    "formula": "At equal temperature and pressure, gas volume ratios give mole ratios.",
+    "steps": [
+      "Per 10 mL of fuel, 40 mL of CO₂ gives 4 carbon atoms per molecule.",
+      "50 mL of water vapour corresponds to 5 H₂O per fuel molecule, hence 10 H atoms.",
+      "The sum is 4 + 10 = 14."
+    ],
+    "check": "C₄H₁₀ gives 4CO₂ + 5H₂O.",
+    "tip": "Each water molecule contributes two H atoms.",
+    "rules": [
+      {
+        "id": "coefficient-1",
+        "match": 9,
+        "type": "coefficient",
+        "reason": "Calculation",
+        "title": "Did you count water molecules?",
+        "why": "4 + 5 counts product molecules.",
+        "fix": "Double the water count, then add 4."
+      },
+      {
+        "id": "component-2",
+        "match": 4,
+        "type": "component",
+        "reason": "Misread",
+        "title": "This is the carbon count.",
+        "why": "40/10 gives C only.",
+        "fix": "Include the 10 H atoms too."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked",
+    "enhance": true
+  },
+  "main:lgZ0ZnOGvoPshY5c2Oqdb": {
+    "key": "B",
+    "concept": "Hydrocarbon combustion",
+    "ask": "Name of the alkane",
+    "formula": "Gas volumes at the same temperature and pressure follow molar ratios.",
+    "steps": [
+      "25/5 gives 5 mol O₂ per mole of fuel.",
+      "For CₙH₂ₙ₊₂, solve (3n + 1)/2 = 5. Thus n = 3 and the alkane is propane (B)."
+    ],
+    "check": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O.",
+    "tip": "Branching does not change the oxygen requirement.",
+    "rules": [
+      {
+        "id": "formula-1",
+        "match": "A",
+        "type": "formula",
+        "reason": "Formula",
+        "title": "Check ethane’s oxygen demand.",
+        "why": "C₂H₆ needs 3.5 mol oxygen per mole.",
+        "fix": "The ratio must be five."
+      },
+      {
+        "id": "formula-2",
+        "match": "C",
+        "type": "formula",
+        "reason": "Formula",
+        "title": "Check the four-carbon formula.",
+        "why": "Both butane isomers have formula C₄H₁₀ and require 6.5 mol O₂ per mole.",
+        "fix": "The given ratio is five, so use three carbons."
+      },
+      {
+        "id": "formula-3",
+        "match": "D",
+        "type": "formula",
+        "reason": "Formula",
+        "title": "Check the four-carbon formula.",
+        "why": "Both butane isomers have formula C₄H₁₀ and require 6.5 mol O₂ per mole.",
+        "fix": "The given ratio is five, so use three carbons."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked",
+    "enhance": true
+  },
+  "main:luxwe3b8": {
+    "key": "B",
+    "concept": "Complex division",
+    "ask": "Maximum distance from 6 + 8i",
+    "formula": "The real part vanishes when the real numerator after rationalisation is zero.",
+    "steps": [
+      "Put z = x + iy. Multiplying by the conjugate of z + 2i gives real numerator x² + y² − 4.",
+      "Thus |z| = 2, excluding −2i. The point 6 + 8i has modulus 10.",
+      "The opposite radial point gives maximum distance 10 + 2 = 12 (B)."
+    ],
+    "check": "z = −1.2 − 1.6i has modulus 2 and is allowed.",
+    "tip": "Check which extremum is requested and whether its point is allowed.",
+    "rules": [
+      {
+        "id": "extremum-1",
+        "match": "A",
+        "type": "extremum",
+        "reason": "Misread",
+        "title": "8 is the minimum distance.",
+        "why": "The near edge gives 10 − 2.",
+        "fix": "Use the far edge, 10 + 2."
+      },
+      {
+        "id": "component-2",
+        "match": "C",
+        "type": "component",
+        "reason": "Calculation",
+        "title": "10 is the distance to the centre.",
+        "why": "The circle has radius 2.",
+        "fix": "Include the radius for maximum distance."
+      },
+      {
+        "id": "domain-3",
+        "match": "D",
+        "type": "domain",
+        "reason": "Concept",
+        "title": "The locus is bounded.",
+        "why": "The excluded denominator zero does not make the distance unbounded.",
+        "fix": "Use |z| = 2 and the triangle inequality."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked",
+    "enhance": true
+  },
+  "main:lv3ve9bf": {
+    "key": "B",
+    "concept": "Complex division",
+    "ask": "Sum of all allowed angles",
+    "formula": "A purely imaginary quotient has zero real part.",
+    "steps": [
+      "With c = cos θ, multiply by 1 + 2ic. The real part is (1 − 2c²)/(1 + 4c²).",
+      "Thus cos² θ = 1/2. In units of π/4 the solutions are −3, −1, 1, 3, 5, 7.",
+      "Their sum is 12π/4 = 3π (B)."
+    ],
+    "check": "The imaginary part 3c/(1 + 4c²) never vanishes at these roots.",
+    "tip": "Use the entire stated interval.",
+    "rules": [
+      {
+        "id": "domain-1",
+        "match": "A",
+        "type": "domain",
+        "reason": "Misread",
+        "title": "4π is the sum over positive angles.",
+        "why": "The interval starts at −π.",
+        "fix": "Include −3π/4 and −π/4 to subtract π."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked",
+    "enhance": true
+  },
+  "main:luxwe02b": {
+    "key": 150,
+    "concept": "Vector addition",
+    "ask": "Angle between A and B in degrees",
+    "formula": "For R = A + B perpendicular to A, B = R − A is the hypotenuse.",
+    "steps": [
+      "R/B = 1/2 in magnitude, so the angle between B and −A is 30°.",
+      "The angle with A is its supplement, 180° − 30° = 150°."
+    ],
+    "check": "Take A = (√3, 0), B = (−√3, 1). Their sum is (0, 1), perpendicular to A and half as long as B.",
+    "tip": "Check the direction of each arrow.",
+    "rules": [
+      {
+        "id": "sign-1",
+        "match": 30,
+        "type": "sign",
+        "reason": "Concept",
+        "title": "You may have reversed A.",
+        "why": "30° is the angle with −A.",
+        "fix": "The dot product A·B = −|A|² must be negative."
+      },
+      {
+        "id": "component-2",
+        "match": 60,
+        "type": "component",
+        "reason": "Concept",
+        "title": "60° is the angle with the resultant.",
+        "why": "R·B = |R|², so cos ∠(R,B) = 1/2.",
+        "fix": "Add the right angle between R and A."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1lgyftz9l": {
+    "key": 16,
+    "concept": "Angular momentum",
+    "ask": "Divisor x in 24/x hours",
+    "formula": "With no external torque, angular momentum is conserved. For similar mass distributions I is proportional to MR².",
+    "steps": [
+      "The volume ratio is 1/64, so the radius ratio is 1/4.",
+      "The inertia ratio is 1/16. Since Iω is unchanged and ω = 2π/T, the period ratio is also 1/16.",
+      "The new period is 24/16 hours. Hence x = 16."
+    ],
+    "check": "A spin rate 16 times larger cancels the 16-fold fall in inertia.",
+    "tip": "Convert volume to radius before using moment of inertia.",
+    "rules": [
+      {
+        "id": "power-1",
+        "match": 4,
+        "type": "power",
+        "reason": "Formula",
+        "title": "4 is the radius reduction factor.",
+        "why": "Moment of inertia depends on radius squared.",
+        "fix": "Square 4 to find the change in period."
+      },
+      {
+        "id": "intermediate-2",
+        "match": 1.5,
+        "type": "intermediate",
+        "reason": "Misread",
+        "title": "You found the period in hours.",
+        "why": "1.5 h is 24/16 h.",
+        "fix": "Report the divisor x."
+      },
+      {
+        "id": "power-3",
+        "match": 64,
+        "type": "power",
+        "reason": "Concept",
+        "title": "64 is the volume factor.",
+        "why": "Volume scales as radius cubed.",
+        "fix": "Use the square of the cube root instead."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1kth5w3sg": {
+    "key": 3,
+    "concept": "Parallel resistance",
+    "ask": "Resistance across a diameter in ohms",
+    "formula": "Bending a uniform wire without stretching preserves its total resistance.",
+    "steps": [
+      "The four sides together have resistance 4 × 3 = 12 Ω.",
+      "A diameter splits the loop into two equal 6 Ω paths. Both connect the same terminals.",
+      "Their conductances add. 1/R = 1/6 + 1/6, giving R = 3 Ω."
+    ],
+    "check": "The equivalent resistance is smaller than either 6 Ω branch.",
+    "tip": "Trace both paths between the terminals.",
+    "rules": [
+      {
+        "id": "component-1",
+        "match": 6,
+        "type": "component",
+        "reason": "Concept",
+        "title": "6 Ω is a single semicircle.",
+        "why": "Current can also flow around the other half.",
+        "fix": "Combine the equal branches in parallel."
+      },
+      {
+        "id": "intermediate-2",
+        "match": 12,
+        "type": "intermediate",
+        "reason": "Concept",
+        "title": "12 Ω is the full wire.",
+        "why": "The terminals split the wire.",
+        "fix": "Halve the resistance for each path and then halve again."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1kruajm92": {
+    "key": 96,
+    "concept": "Digit permutations",
+    "ask": "Number of integers greater than 10,000",
+    "formula": "Five digits are required, with no repeats and no leading zero.",
+    "steps": [
+      "The first digit has four choices, 2, 4, 6 or 8.",
+      "The remaining digits can be arranged in 4! ways, including zero.",
+      "Thus 4 × 24 = 96."
+    ],
+    "check": "Of 5! permutations, 4! start with zero. 120 − 24 = 96.",
+    "tip": "Apply leading-digit constraints before permuting.",
+    "rules": [
+      {
+        "id": "domain-1",
+        "match": 120,
+        "type": "domain",
+        "reason": "Concept",
+        "title": "5! includes leading zeros.",
+        "why": "A leading zero makes a four-digit number.",
+        "fix": "Remove the 24 invalid orders."
+      },
+      {
+        "id": "coefficient-2",
+        "match": 24,
+        "type": "coefficient",
+        "reason": "Calculation",
+        "title": "24 fixes the first digit.",
+        "why": "The other four digits give 4! arrangements.",
+        "fix": "Multiply by the four possible first digits."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2026-p1:43": {
+    "key": 206,
+    "concept": "Bounded distributions",
+    "ask": "Number of allocations",
+    "formula": "Each person's blue count is fixed by their red count, since everyone receives six pens.",
+    "steps": [
+      "Let the four red counts sum to 10 with each between 0 and 6. The blue counts then sum to 24 − 10 = 14.",
+      "Ignoring the upper bound gives $\\binom{13}{3}=286$ by stars and bars.",
+      "If a particular person gets at least seven reds, subtract seven and distribute three. There are $\\binom{6}{3}=20$ cases per person. Two people cannot both exceed six.",
+      "Subtract 4 × 20 from 286 to get 206."
+    ],
+    "check": "For two people the counts by total are 1,2,…,7,…,2,1. Pairing totals that add to 10 gives 3 + 8 + 15 + 24 + 35 + 36 + 35 + 24 + 15 + 8 + 3 = 206.",
+    "tip": "Convert the per-person total to a bound on each colour.",
+    "rules": [
+      {
+        "id": "domain-1",
+        "match": 286,
+        "type": "domain",
+        "reason": "Concept",
+        "title": "The unrestricted count includes impossible allocations.",
+        "why": "Seven red pens would require a negative blue count.",
+        "fix": "Remove 20 cases for each of four people."
+      },
+      {
+        "id": "component-2",
+        "match": 80,
+        "type": "component",
+        "reason": "Misread",
+        "title": "80 is the number excluded.",
+        "why": "These allocations break the upper bound.",
+        "fix": "Subtract them from 286."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2022-p2:39": {
+    "key": 5,
+    "concept": "Inverse functions",
+    "ask": "Floor of the sum of integrals",
+    "formula": "For increasing f, areas under f and its inverse over corresponding intervals add to b f(b) − a f(a).",
+    "steps": [
+      "Here $f(x)=\\log_2(x^3+1)$ increases on [1,2] and its inverse is $\\sqrt[3]{2^x-1}$.",
+      "The endpoints are f(1) = 1 and f(2) = log₂9. The sum is 2 log₂9 − 1 = log₂(81/2).",
+      "32 < 81/2 < 64, so the required floor is 5."
+    ],
+    "check": "Substituting y = f(x) in the inverse integral gives ∫x f′(x) dx. Adding ∫f(x) dx gives the integral of (xf(x))′.",
+    "tip": "Include the lower endpoint product.",
+    "rules": [
+      {
+        "id": "constant-1",
+        "match": 6,
+        "type": "constant",
+        "reason": "Calculation",
+        "title": "The upper endpoint alone gives floor 6.",
+        "why": "2 log₂9 is between 6 and 7.",
+        "fix": "Subtract the lower product 1 × 1 before taking the floor."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2022-p2:40": {
+    "key": 1,
+    "concept": "Logarithmic substitution",
+    "ask": "Product of positive roots",
+    "formula": "Since x > 0 set t = log₅ x. Taking logs multiplies the exponent by t.",
+    "steps": [
+      "$16t^4-68t^2+16=0$, hence $(4t^2-1)(t^2-4)=0$.",
+      "Thus t = ±1/2 or ±2. The four x values are √5, 1/√5, 25 and 1/25.",
+      "Each reciprocal pair has product 1. Therefore the full product is 1."
+    ],
+    "check": "Both t² = 1/4 and t² = 4 give 16t⁴ − 68t² = −16.",
+    "tip": "A positive x can have a negative logarithm.",
+    "rules": [
+      {
+        "id": "quantity-1",
+        "match": 4,
+        "type": "quantity",
+        "reason": "Misread",
+        "title": "4 is the number of solutions.",
+        "why": "The question asks for a product.",
+        "fix": "Pair opposite logarithms to get reciprocal x values."
+      },
+      {
+        "id": "intermediate-2",
+        "match": 0,
+        "type": "intermediate",
+        "reason": "Misread",
+        "title": "0 is the sum of logarithms.",
+        "why": "This is the logarithm of the product.",
+        "fix": "Exponentiate to get 5⁰."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2022-p2:41": {
+    "key": 5,
+    "concept": "Taylor expansions",
+    "ask": "6β",
+    "formula": "The denominator is asymptotic to x³, so keep all cubic contributions.",
+    "steps": [
+      "Near zero, $e^{x^3}=1+x^3+o(x^3)$ and $(1-x^3)^{1/3}=1-x^3/3+o(x^3)$.",
+      "The last term is $(-x^2/2+o(x^2))\\sin x=-x^3/2+o(x^3)$.",
+      "After division by x³ the limit is β = 1 + 1/3 − 1/2 = 5/6, giving 6β = 5."
+    ],
+    "check": "The cubic contributions after scaling are 6, 2 and −3. Their sum is 5.",
+    "tip": "Retain products of small factors whose orders sum to three.",
+    "rules": [
+      {
+        "id": "missing-term-1",
+        "match": 8,
+        "type": "missing-term",
+        "reason": "Calculation",
+        "title": "8 comes from the first two terms alone.",
+        "why": "The square-root factor is of order two and sine of order one.",
+        "fix": "Include −3 after scaling."
+      },
+      {
+        "id": "sign-2",
+        "match": 11,
+        "type": "sign",
+        "reason": "Calculation",
+        "title": "Check the square-root sign.",
+        "why": "A positive 1/2 contribution would give 6 + 2 + 3.",
+        "fix": "√(1 − x²) is below 1 for small nonzero x, giving −3."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2021-p1:55": {
+    "key": 4,
+    "concept": "Absolute values",
+    "ask": "Number of real roots",
+    "formula": "Split at |x| = 1 and check each branch against its own domain.",
+    "steps": [
+      "For |x| ≥ 1 the equation reduces to x² − x − 3 = 0. Both (1 ± √13)/2 satisfy this condition.",
+      "For |x| < 1 the equation becomes 7x² + x − 5 = 0. Both (−1 ± √141)/14 lie inside (−1,1).",
+      "There are four distinct real roots."
+    ],
+    "check": "The original expression is positive at ±1, negative at 0 and negative at both infinities. Each of the four intervals contains a root.",
+    "tip": "One quadratic covers only one sign of the absolute value.",
+    "rules": [
+      {
+        "id": "branch-1",
+        "match": 2,
+        "type": "branch",
+        "reason": "Concept",
+        "title": "Two roots fit a single branch.",
+        "why": "The sign changes at both −1 and 1.",
+        "fix": "Solve each quadratic and retain roots in its domain."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2021-p1:56": {
+    "key": 2,
+    "concept": "Triangle cotangents",
+    "ask": "(cot A + cot C)/cot B",
+    "formula": "For opposite side a, cot A = (b² + c² − a²)/(4Δ) by the cosine rule and area formula.",
+    "steps": [
+      "Here a² = 9, b² = 16 and c² = 23.",
+      "The common denominator cancels. The numerators for A, B and C are 30, 16 and 2 respectively.",
+      "(30 + 2)/16 = 2."
+    ],
+    "check": "a² + c² = 2b², so the numerator sum 2b² is twice the denominator numerator b².",
+    "tip": "Label sides by opposite angles.",
+    "rules": [
+      {
+        "id": "reciprocal-1",
+        "match": 0.5,
+        "type": "reciprocal",
+        "reason": "Misread",
+        "title": "This is the reciprocal ratio.",
+        "why": "16/32 divides cot B by the sum.",
+        "fix": "Use (30 + 2)/16 instead."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:vfoYhaEB8cRR1jbMIojgy2xukf3ntk5c": {
+    "key": 25,
+    "concept": "Molar concentration",
+    "ask": "Coefficient of 10⁻³ mol/L",
+    "formula": "Divide molecules by Avogadro’s constant, then divide the moles in the actual sample by solution volume in litres.",
+    "steps": [
+      "Using $N_A=6.023\\times10^{23}$ per mole, 10 g contains 0.1 mol.",
+      "The 5 g sample contains 0.05 mol. In 2 L, the molarity is 0.025 mol/L.",
+      "$0.025=25\\times10^{-3}$, so enter 25."
+    ],
+    "check": "The molar mass is 100 g/mol. At 2.5 g/L this gives 0.025 mol/L.",
+    "tip": "Read the scale printed after the blank.",
+    "rules": [
+      {
+        "id": "unit-1",
+        "match": 0.025,
+        "type": "unit",
+        "reason": "Misread",
+        "title": "This is the molarity in mol/L.",
+        "why": "The blank already includes a factor of 10⁻³.",
+        "fix": "Express 0.025 M as 25 × 10⁻³ M."
+      },
+      {
+        "id": "coefficient-2",
+        "match": 50,
+        "type": "coefficient",
+        "reason": "Calculation",
+        "title": "50 would fit the full 10 g in 2 L.",
+        "why": "The solution uses 5 g.",
+        "fix": "Halve the amount before dividing by volume."
+      },
+      {
+        "id": "quantity-3",
+        "match": 100,
+        "type": "quantity",
+        "reason": "Misread",
+        "title": "100 is the molar mass in g/mol.",
+        "why": "Molar mass is an intermediate quantity.",
+        "fix": "Divide 5 g by 100 g/mol, then by 2 L and rescale."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1ktedymra": {
+    "key": 2,
+    "concept": "Denticity",
+    "ask": "Donor sites per ligand L",
+    "formula": "Octahedral coordination requires six donor sites. AgCl precipitation measures free chloride here.",
+    "steps": [
+      "One chloride is outside the sphere and the other two are coordinated.",
+      "Two identical L ligands must occupy the remaining 6 − 2 = 4 sites.",
+      "Each occupies 4/2 = 2 sites and is bidentate."
+    ],
+    "check": "[MCl₂L₂]Cl gives one free chloride and 2 + 2 × 2 = 6 donor sites.",
+    "tip": "Distinguish total vacancies from sites per ligand.",
+    "rules": [
+      {
+        "id": "coefficient-1",
+        "match": 4,
+        "type": "coefficient",
+        "reason": "Misread",
+        "title": "Four sites belong to both ligands.",
+        "why": "Two L ligands share those four sites.",
+        "fix": "Divide by two."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1ktjz7rfm": {
+    "key": 0,
+    "concept": "Molecular orbitals",
+    "ask": "Unpaired electrons of peroxide",
+    "formula": "O₂²⁻ has two more electrons than neutral O₂.",
+    "steps": [
+      "Neutral oxygen has one electron in each of two degenerate π* orbitals.",
+      "Each extra electron pairs with one of these. All occupied orbitals are now doubly occupied.",
+      "The unpaired electron count is 0."
+    ],
+    "check": "Peroxide has 14 valence electrons, isoelectronic with closed-shell F₂.",
+    "tip": "Apply the ionic charge before counting spins.",
+    "rules": [
+      {
+        "id": "charge-1",
+        "match": 2,
+        "type": "charge",
+        "reason": "Concept",
+        "title": "Two unpaired electrons describe neutral O₂.",
+        "why": "The ion has two additional electrons.",
+        "fix": "Pair both π* electrons."
+      },
+      {
+        "id": "charge-2",
+        "match": 1,
+        "type": "charge",
+        "reason": "Concept",
+        "title": "One unpaired electron fits superoxide.",
+        "why": "The charge shown is −2.",
+        "fix": "Add the second electron to complete the pair."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1krz3371p": {
+    "key": 0,
+    "concept": "Bond order",
+    "ask": "Numerator x of the bond-order difference",
+    "formula": "Bond order is half the excess of bonding over antibonding electrons.",
+    "steps": [
+      "CO has 6 + 8 = 14 electrons. NO⁺ has 7 + 8 − 1 = 14 electrons.",
+      "Both have eight bonding and two antibonding valence electrons, giving bond order (8 − 2)/2 = 3.",
+      "The difference is zero, so x/2 = 0 and x = 0."
+    ],
+    "check": "Both species have ten valence electrons like N₂.",
+    "tip": "Subtract one electron for a singly positive ion.",
+    "rules": [
+      {
+        "id": "charge-1",
+        "match": 1,
+        "type": "charge",
+        "reason": "Concept",
+        "title": "Neutral NO would give a half-unit difference.",
+        "why": "The ion is NO⁺, which lacks the extra antibonding electron.",
+        "fix": "Count 14 electrons for both species."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:1ktftfbwi": {
+    "key": 2,
+    "concept": "Optical isomerism",
+    "ask": "Optical isomers of tris(oxalato)chromate(III)",
+    "formula": "Three symmetric bidentate oxalates occupy all six octahedral positions.",
+    "steps": [
+      "Each oxalate bridges adjacent positions. The three chelate rings form a propeller.",
+      "The rings can wind with right-handed Δ or left-handed Λ helicity. These are non-superimposable mirror images.",
+      "There is one enantiomeric pair, so there are 2 optical isomers."
+    ],
+    "check": "All three ligands are identical. Relabelling their positions does not generate another geometrical arrangement.",
+    "tip": "Count individual enantiomers when asked for isomers.",
+    "rules": [
+      {
+        "id": "quantity-1",
+        "match": 1,
+        "type": "quantity",
+        "reason": "Misread",
+        "title": "There is one pair.",
+        "why": "A pair contains two distinct mirror forms.",
+        "fix": "Count Δ and Λ separately."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "main:EvOEJJTwU1Bs8d7Wl5jgy2xukfjj8zhk": {
+    "key": 6,
+    "concept": "Denticity",
+    "ask": "Coordination sites of EDTA⁴⁻",
+    "formula": "Count donor atoms in the usual chelating arrangement.",
+    "steps": [
+      "Each of the four carboxylate arms supplies one oxygen donor to the central metal.",
+      "The two amine nitrogen atoms each supply another donor site.",
+      "The total is 4 + 2 = 6."
+    ],
+    "check": "The usual hexadentate complex fills an octahedral coordination sphere.",
+    "tip": "Charge and denticity are separate quantities.",
+    "rules": [
+      {
+        "id": "component-1",
+        "match": 4,
+        "type": "component",
+        "reason": "Concept",
+        "title": "Four counts the carboxylate arms.",
+        "why": "The amine lone pairs also coordinate.",
+        "fix": "Include both nitrogen donors."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2019-p2:49": {
+    "key": 0.5,
+    "concept": "Integral substitution",
+    "ask": "Definite integral",
+    "formula": "Factor out powers of cos θ and put t = √tan θ.",
+    "steps": [
+      "The integrand becomes $3\\sec^2\\theta/(1+\\sqrt{\\tan\\theta})^5$. With $\\sec^2\\theta\\,d\\theta=2t\\,dt$ the bounds are 0 and infinity.",
+      "The integral becomes $6\\int_0^\\infty t(1+t)^{-5}\\,dt$. Put u = 1 + t.",
+      "Integrating gives $6[-1/(3u^3)+1/(4u^4)]_1^\\infty=6(1/3-1/4)=1/2$."
+    ],
+    "check": "The integrand is nonnegative and the transformed tail decays as t⁻⁴. Thus the endpoint at infinity contributes zero.",
+    "tip": "Transform the differential along with the limits.",
+    "rules": [
+      {
+        "id": "sign-1",
+        "match": -0.5,
+        "type": "sign",
+        "reason": "Calculation",
+        "title": "The sign cannot be negative.",
+        "why": "The original integrand is nonnegative.",
+        "fix": "Subtract the value at 1 from the zero upper limit."
+      },
+      {
+        "id": "coefficient-2",
+        "match": 0.25,
+        "type": "coefficient",
+        "reason": "Calculation",
+        "title": "Check the differential factor.",
+        "why": "Omitting the factor two in d(t²) halves the integral.",
+        "fix": "Use d(t²) = 2t dt."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  },
+  "advanced-2018-p2:43": {
+    "key": 2,
+    "concept": "Integral substitution",
+    "ask": "Definite integral",
+    "formula": "On [0, 1/2], all fourth roots are positive. Combine the two square roots before substituting.",
+    "steps": [
+      "The denominator is $\\sqrt{1+x}\\,(1-x)^{3/2}$.",
+      "Set $u=\\sqrt{(1+x)/(1-x)}$. Differentiation gives $du=dx/(\\sqrt{1+x}\\,(1-x)^{3/2})$.",
+      "The limits are 1 and √3. Thus the value is (1 + √3)(√3 − 1) = 2."
+    ],
+    "check": "Squaring u gives u² = (1 + x)/(1 − x), so 2u du/dx = 2/(1 − x)² as required.",
+    "tip": "Evaluate the lower bound after substitution.",
+    "rules": [
+      {
+        "id": "sign-1",
+        "match": -2,
+        "type": "sign",
+        "reason": "Calculation",
+        "title": "The limits may have been reversed.",
+        "why": "The positive integrand gives a positive area.",
+        "fix": "Use √3 minus 1."
+      }
+    ],
+    "source": "WTFish · Original derivation, bank stem and key",
+    "status": "checked"
+  }
+}

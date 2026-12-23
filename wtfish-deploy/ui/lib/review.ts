@@ -57,21 +57,21 @@ export function feedback(q:PaperQuestion,r?:ResponseState) {
     const picked=saved.split(',');
     const extra=picked.filter(c=>!key.value.includes(c));
     const missed=key.value.filter(c=>!picked.includes(c));
-    return [extra.length?'Selected incorrectly — '+extra.join(', ')+'.':'',
+    return [q.multiple?'Correct selections — '+(picked.filter(c=>key.value.includes(c)).join(', ')||'none')+'.':'',extra.length?'Selected incorrectly — '+extra.join(', ')+'.':'',
       missed.length?'Missed — '+missed.join(', ')+'.':'',
-      q.multiple?'Check every choice separately. The full set must match.':'Compare the two choices and identify which condition rules yours out.'].filter(Boolean).join(' ');
+      q.multiple?'Check every choice separately. The full set must match.':''].filter(Boolean).join(' ');
   }
   if(key.kind==='number' && isCompleteNumber(saved)){
     const n=Number(saved);
-    if(n===-key.value) return 'The magnitude matches, but the sign is reversed. Check your sign convention.';
+    if(n===-key.value) return 'The magnitude matches, but the sign is reversed.';
     if(n && key.value && Math.sign(n)===Math.sign(key.value)){
       const power=Math.log10(Math.abs(n))-Math.log10(Math.abs(key.value));
       if(Math.abs(power)>=0.999999 && Math.abs(power-Math.round(power))<1e-9)
-        return 'Your answer is 10^'+Math.abs(Math.round(power))+' times '+(power>0?'larger':'smaller')+' than the key. Check units and decimal placement.';
+        return 'The magnitude is 10^'+Math.abs(Math.round(power))+' times '+(power>0?'larger':'smaller')+' than the key.';
     }
-    return 'Your value is '+(n>key.value?'above':'below')+' the key. Recheck the substitution, units and requested rounding.';
+    return '';
   }
-  if(key.kind==='range')return 'Your value falls outside the accepted interval of '+formatAnswer(key)+'. Check the required precision before rounding.';
+  if(key.kind==='range')return 'Your value falls outside the accepted interval of '+formatAnswer(key)+'.';
   return 'Compare your answer with each accepted alternative. Matching any one is sufficient.';
 }
 

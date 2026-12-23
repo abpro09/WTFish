@@ -23,7 +23,7 @@ export function QuestionStatus({q,coverage,reveal=false}:{q:PaperQuestion;covera
 }
 
 export function PaperExceptions({title,rows}:{title:string;rows:{question:PaperQuestion}[]}){
-  const excluded:Notice[]=Object.hasOwn(omitted,title)?(omitted as Record<string,Notice[]>)[title]:[];
+  const excluded:Notice[]=Object.hasOwn(omitted,title)?(omitted as unknown as Record<string,Notice[]>)[title]:[];
   const retained=rows.flatMap(({question:q})=>specialStatus(q)?[[specialStatus(q)!,q.subject+' · '+q.bank?.id]]:[]);
   const all=[...excluded,...retained];
   if(!all.length)return null;

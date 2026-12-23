@@ -22,6 +22,8 @@ export type Session = {
   attempt?: Attempt;
 };
 export type Entry = {
+  evidenceVersion?:2;
+  reflections?:Record<string,{decision?:string;detail?:string}>;
   id: string;
   title: string;
   at: number;
@@ -112,10 +114,10 @@ export function checkpoint(
     }
   });
   return {
-    papers: log.papers,
+    ...log,active:undefined,
     history: [
       {
-        id: s.id,
+        evidenceVersion:2,id: s.id,
         title: s.title,
         at: now,
         ids: s.ids,

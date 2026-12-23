@@ -20,7 +20,12 @@ function readSaved(): SavedQuestion[] {
 
 export function changeSaved(question: PaperQuestion, tag: string | null) {
   if (!question.bank) return;
-  const saved = readSaved();
+  const raw=localStorage.getItem(key)
+  const saved=readSaved()
+  if(raw!==null){
+    const original=JSON.parse(raw)
+    if(!Array.isArray(original)||original.length!==saved.length)throw Error('Export damaged bookmarks before editing')
+  }
   const index = saved.findIndex((entry) => entry.question.bank?.id === question.bank?.id);
   if (tag === null) {
     if (index !== -1) saved.splice(index, 1);

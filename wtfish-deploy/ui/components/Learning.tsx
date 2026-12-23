@@ -1,4 +1,9 @@
-import {useMemo,useState} from 'react';
+import ExamQuestion from './ExamQuestion'
+import {Evidence} from './Evidence'
+import {calendar,countText,be,localDate} from '../lib/format';
+import {historical,events,groupById,mastery} from '../lib/evidence';
+import {answerText} from '../lib/practiceAnswer';
+import {useMemo,useState,useEffect} from 'react';
 import RecallDeck from './RecallDeck';
 import {CalendarDays,NotebookPen,FlaskConical,ChartNoAxesCombined,ArrowRight} from 'lucide-react';
 import {cards,combined,defaults,dateKey,dateLabel,day,planFor,syllabus,concept,drillOption,schedule,type Plan} from '../lib/learning';
@@ -28,7 +33,14 @@ const weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   const {log,update,warning}=useSolo();
   const plan=homeExam?{...(log.plan||defaults),exam:homeExam}:log.plan||defaults;
-  const p=useMemo(()=>combined(log,history,all),[log,history,all]);
+  const [minute,refresh]=useState(0)
+  useEffect(()=>{
+    const tick=()=>refresh(n=>n+1)
+    const timer=setInterval(tick,60000)
+    document.addEventListener('visibilitychange',tick)
+    return ()=>{clearInterval(timer);document.removeEventListener('visibilitychange',tick)}
+  },[])
+  const p=useMemo(()=>combined(log,history,all),[log,history,all,minute]);
   const groups=useMemo(()=>syllabus(all,p,plan.exam),[all,p,plan.exam]);
   const today=dateKey();
   const [custom,time]=useState<number>();
@@ -40,6 +52,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
 
   const [filter,choose]=useState('');
   const [subject,select]=useState('Physics');
+  const [revealed,reveal]=useState('')
   const [picked,pick]=useState<string[]>([]);
 
   function save(patch:Partial<Plan>){update(l=>({...l,plan:{...(l.plan||defaults),...patch}}))}
@@ -80,8 +93,11 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   }
   const dueProof=transfers.sort((a,b)=>a.when-b.when).find(d=>plan.exam==='JEE Main'&&d.when<=Date.now()&&d.id&&d.state!=='Passed delayed revision');
   const available=other?Math.max(1,Math.min(360,+manual||0)):minutes;
-  const count=Math.max(1,Math.min(120,Math.floor(available/3)));
+  const times=checks.map(([,a])=>a.seconds||0).filter(v=>v>=10&&v<=900).sort((a,b)=>a-b)
+  const estimate=times.length<5?180:Math.min(360,Math.max(60,times[Math.floor(times.length/2)]))
+  const count=Math.max(1,Math.min(120,Math.floor(available*60/estimate)));
   const due=p.due.filter(id=>all.get(id)?.exam===plan.exam);
+  const urgent=checks.filter(([id,a])=>!a.ok&&(a.misses>1||log.journal?.byId[id]?.at(-1)?.confidence==='High')).sort((a,b)=>b[1].misses-a[1].misses).map(([id])=>id).slice(0,count)
   const reviews=p.pending.filter(id=>all.get(id)?.exam===plan.exam);
   const weak=evidence.filter(g=>g.accuracy<.6);
   const pace=daily?budget(daily,p,available):undefined;
@@ -93,32 +109,32 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   const streak=p.streak+' day'+(p.streak===1?'':'s')+' in a row';
   const lastWeek=[...Array(7)].reduce((sum,_,i)=>sum+(p.days.get(today-i)?.size||0),0);
   if(tab===5){
-    const name=dueProof?dueProof.card.title:due.length?'Due for revision':revisit?focus.name:daily?.chapter;
-    const options=dueProof?[dueProof.id]:due.length?due.slice(0,count):revisit?focus.wrong.slice(0,count):direct;
-    const reason=dueProof?'Test the same idea on a different question without a hint.':due.length?due.length+' questions are ready for another attempt.':
+    const name=dueProof?dueProof.card.title:due.length?'Due for revision':urgent.length?'Fix recent mistakes':revisit?focus.name:daily?.chapter;
+    const options=dueProof?[dueProof.id]:due.length?due.slice(0,count):urgent.length?urgent:revisit?focus.wrong.slice(0,count):direct;
+    const reason=dueProof?'Test the same idea on a different question without a hint.':due.length?countText(due.length)+' '+be(due.length)+' ready for another attempt.':urgent.length?'You missed these repeatedly or rated your confidence high. Try them again without help.':
       revisit?focus.subject+' · '+focus.right+' of '+focus.ids.length+' correct on this topic. Start with the misses.':
       daily&&plan.weak.includes(daily.label)?'You marked this chapter for extra practice.':
       daily&&daily.state==='Needs attention'?daily.right+' of '+daily.done+' correct. Revisit this chapter.':
-      daily?.repeat?daily.repeat+' questions missed more than once. Rebuild the method before checking the solution.':
+      daily?.repeat?countText(daily.repeat)+' missed more than once. Rebuild the method before checking the solution.':
       near?'Final week · Revisit previous mistakes before new material.':
       gap?'Your last test out of 300 was '+gap+' marks below your target. Start with earlier misses.':
       daily?.unsure?daily.unsure+' answers marked for review or with low confidence or help. Check retention.':
-      daily?.subject+' · '+daily?.rows.length+' archived questions. New questions come first.';
+      daily?.subject+' · '+countText(daily?.rows.length||0,'archived question')+'. New questions come first.';
     const sprint=groups.flatMap(g=>g.rows.filter(r=>!p.known.has(r.id)).slice(0,1));
     const challenge=(amount:number,offset:number)=>Array.from({length:Math.min(amount,sprint.length)},(_,i)=>sprint[(offset+i)%sprint.length].id);
     return <div className="learn-home">
       <LabLinks tab={tab}/>
       <section className="learn-block learn-today">
         <div><small>Today · {planLine}</small><h2>{name}</h2><p>{reason}</p>
-          {!dueProof&&!due.length&&!revisit&&pace?.measured&&<p>Timed for your pace · median {Math.round(pace.pace)} seconds per question in this chapter, capped at 1–6 minutes.</p>}
+          {!dueProof&&!due.length&&!urgent.length&&!revisit&&pace?.measured&&<p>Timed for your pace · median {Math.round(pace.pace)} seconds per question in this chapter, capped at 1–6 minutes.</p>}
           {!!checks.length&&<p><a href="#/insights">{latest}/{checks.length} correct on your most recent distinct PYQs</a>{weak.length>0?' · Revisit '+weak[0].name:''}</p>}
           {reminders[0]&&<p><a href="#/planner">{reminders[0].title} · {reminders[0].date}</a></p>}
-          <p>{streak} · {lastWeek} in 7 days · {due.length} due in {plan.exam}{plan.test&&plan.tests&&until(plan.test)!>=0?' · '+plan.tests+' on '+plan.test:''}</p></div>
+          <p>{streak} · {lastWeek} in 7 days · {due.length} due in {plan.exam}{plan.test&&plan.tests&&until(plan.test)!>=0?' · '+plan.tests+' on '+dateLabel(Date.parse(plan.test)/day):''}</p></div>
         <div>
           {!dueProof&&<label>Available time <select value={other?'custom':minutes} onChange={e=>{customise(e.target.value==='custom');if(e.target.value!=='custom')time(+e.target.value)}}>
             {[...new Set([5,10,15,30,60,plan.minutes])].sort((a,b)=>a-b).map(v=><option key={v} value={v}>{v} min</option>)}<option value="custom">Custom</option></select></label>}
           {!dueProof&&other&&<label>Minutes <input type="number" min="1" max="360" value={manual} onChange={e=>adjust(e.target.value)}/></label>}
-          <button className="learn-go" disabled={locked||!options.length||(!dueProof&&other&&(!Number.isInteger(+manual)||+manual<1||+manual>360))} onClick={()=>dueProof?prove(dueProof):take(options,name||'Today')}>{dueProof?'Prove it today':'Practise '+options.length+' PYQs'}<ArrowRight size={16}/></button>
+          <button className="learn-go" disabled={locked||!options.length||(!dueProof&&other&&(!Number.isInteger(+manual)||+manual<1||+manual>360))} onClick={()=>dueProof?prove(dueProof):take(options,name||'Today')}>{dueProof?'Prove it today':'Practise '+countText(options.length,'PYQ')}<ArrowRight size={16}/></button>
         </div>
       </section>
       {dueCards.length>0&&<div className="learn-line"><a href={'#/formulas?'+new URLSearchParams({due:dueCards[0].subject})}>Review due cards · {dueCards[0].subject} ({dueCards.filter(c=>c.subject===dueCards[0].subject).length}) →</a></div>}
@@ -164,17 +180,22 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
         {delta<=0?delta===0?'Exam day':'Plan complete':coaching?plan.tests||'Coaching test':mock?
           <a href="#/paper-archive?full=1">Mock day · Choose a paper →</a>:!active?'Rest day':
           ids.length?<button disabled={locked} onClick={()=>take(ids,scheduled.length?'Revision':g.chapter)}>
-            {scheduled.length?'Scheduled revision':(review?'Revisit ':'Practise ')+g.chapter} · {ids.length} PYQs</button>:'No eligible PYQs'}
+            {scheduled.length?'Scheduled revision':(review?'Revisit ':'Practise ')+g.chapter} · {countText(ids.length,'PYQ')}</button>:'No eligible PYQs'}
       </div>)}
     {warning&&<p role="alert">{warning}</p>}
   </section>;
   }
   if(tab===7){
-    const options=Array.from(new Set([...p.pending,...Object.keys(log.notes||{}).filter(id=>log.notes?.[id]),...Object.keys(log.important||{}).filter(id=>log.important?.[id]),...Object.keys(log.flags||{}),...Array.from(p.latest.keys()).filter(id=>p.latest.get(id)!.misses)])).filter(id=>all.has(id));
+    const recorded=groupById(events(log,history,all));
+    const options=Array.from(new Set([...p.pending,...Object.keys(log.trials||{}).filter(id=>log.trials![id].some(t=>t.reason)),...Array.from(recorded).filter(([,list])=>list.some(t=>t.stuck||!t.ok||t.confidence==='Guess')).map(([id])=>id),...Object.keys(log.notes||{}).filter(id=>log.notes?.[id]),...Object.keys(log.important||{}).filter(id=>log.important?.[id]),...Object.keys(log.flags||{}),...Array.from(p.latest.keys()).filter(id=>p.latest.get(id)!.misses)])).filter(id=>all.has(id));
     const visible=options.filter(id=>{
       const v=p.latest.get(id);
       return (!fromDate||dateKey(p.tasks[id]?.last||v?.at||0)===Date.parse(fromDate)/day)
-        &&(!filter||(filter==='Important'?log.important?.[id]:filter==='Due'?p.due.includes(id):filter==='Repeated'?(v?.misses||0)>1:filter==='Guessed'?log.flags?.[id]==='Guessed':v?.reason===filter))
+        &&(!filter||(filter==='Important'?log.important?.[id]:filter==='Due'?p.due.includes(id):filter==='Repeated'?(v?.misses||0)>1:filter==='Guessed'?log.flags?.[id]==='Guessed':filter==='Unresolved'?v?.ok===false||log.flags?.[id]==='Couldn’t start':
+          filter==='Corrected'?v?.ok&&!!v.misses:filter==='Due today'?p.tasks[id]&&localDate(p.tasks[id].due)===localDate(Date.now()):
+          filter==='Overdue'?p.tasks[id]?.due<Date.now():filter==='High-confidence mistake'?recorded.get(id)?.some(t=>!t.ok&&t.confidence==='High'):
+          filter==='Guessed correctly'?recorded.get(id)?.some(t=>t.ok&&(t.reportedGuess||t.confidence==='Guess'))||(v?.ok&&log.flags?.[id]==='Guessed'):
+          filter==='Could not start'&&(log.flags?.[id]==='Couldn’t start'||recorded.get(id)?.some(t=>t.stuck))?true:historical(log,history,id,filter)))
         &&[id,all.get(id)!.chapter,all.get(id)!.question.subject,log.notes?.[id]].join(' ').toLowerCase().includes(search.toLowerCase());
     });
     if(sort==='Latest first')visible.sort((a,b)=>(p.tasks[b]?.last||p.latest.get(b)?.at||0)-(p.tasks[a]?.last||p.latest.get(a)?.at||0));
@@ -183,30 +204,42 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     return <section className="learn-block revision-book">
       <h2>Prove it tomorrow</h2><p>Try a different PYQ on the same idea after 24 hours. We currently match {cards.filter(c=>c.ids.length).length} hand-picked concepts. A retry alone cannot pass the new-question check.</p>
       {transfers.map(d=><div className="learn-row" key={d.card.title}><div><b>{d.card.title}</b><p>{d.state}</p></div>
-        {d.state!=='Passed delayed revision'&&(d.id?d.when>Date.now()?<span>Due {new Date(d.when).toLocaleString('en-IN')}</span>:<button disabled={locked} onClick={()=>prove(d)}>Try the follow-up</button>:<span>No fresh match available</span>)}</div>)}
+        {d.state!=='Passed delayed revision'&&(d.id?d.when>Date.now()?<span>Due {calendar(d.when,true)}</span>:<button disabled={locked} onClick={()=>prove(d)}>Try the follow-up</button>:<span>No fresh match available</span>)}</div>)}
       <h2>Mistake notebook · {p.due.length} due</h2>
       <p>Timed and practice mistakes appear together. Reviews after 1, 3, 7, 14 and 30 days advance only after a correct, unaided attempt on or after the due date.</p>
       <div className="learn-line no-print">
         <input aria-label="Find a mistake" placeholder="Chapter, ID or note" value={search} onChange={e=>{find(e.target.value);pick([])}}/>
         <select aria-label="Revision order" value={sort} onChange={e=>order(e.target.value)}><option>Due first</option><option>Latest first</option><option>Chapter</option></select>
         <label>Last review <input type="date" value={fromDate} onChange={e=>{from(e.target.value);pick([])}}/></label>
-        <select aria-label="Mistake filter"  value={filter} onChange={e=>{choose(e.target.value);pick([])}}><option value="">All reasons</option>{['Important','Due','Repeated','Guessed',...Object.keys(reasons)].map(s=><option key={s}>{s}</option>)}</select>
-        <button disabled={locked||!selection.length} onClick={()=>take(selection,'Notebook')}>Retry {selection.length}</button>
-        <button disabled={locked||!selection.length} onClick={()=>start?.(selection,'Notebook test',Math.min(180,selection.length*3))}>Test {selection.length}</button>
+        <select aria-label="Mistake filter"  value={filter} onChange={e=>{choose(e.target.value);pick([])}}><option value="">All reasons</option>{['Unresolved','Corrected','Important','Due','Due today','Overdue','Repeated','Guessed','Guessed correctly','High-confidence mistake',...Object.keys(reasons)].map(s=><option key={s}>{s}</option>)}</select>
+        <button disabled={locked||!selection.length} onClick={()=>take(selection,'Notebook')}>{selection.length?'Retry '+selection.length:'Retry'}</button>
+        <button disabled={locked||!selection.length} onClick={()=>start?.(selection,'Notebook test',Math.min(180,selection.length*3))}>{selection.length?'Test '+selection.length:'Test'}</button>
         <Share key={selection.join()} ids={selection}/><button disabled={!visible.length} onClick={()=>print()}>Print</button>
       </div>
       {!visible.length&&<p>No matching entries. Mistakes and questions you mark for review will appear here.</p>}
       <p>Showing {Math.min(shown,visible.length)} of {visible.length}. Select up to 100 questions. With no selection, practice and tests use the first 100.</p>
       {visible.slice(0,shown).map(id=>{
         const r=all.get(id)!,v=p.latest.get(id),task=p.tasks[id];
+        const list=recorded.get(id)||[],error=list.find(t=>!t.ok&&!t.stuck),card=concept(id)
+        const pass=card&&log.drills?.[card.title]?.passedBy
+        const transfer=!!pass&&pass!==id&&!!p.latest.get(pass)?.ok&&!p.latest.get(pass)?.uncertain&&!!error&&p.latest.get(pass)!.at>error.at
         return <div className={'learn-row'+(picked.length&&!picked.includes(id)?' no-print':'')} key={id}>
           <label><input type="checkbox" disabled={picked.length>=100&&!picked.includes(id)} checked={picked.includes(id)} onChange={()=>pick(picked.includes(id)?picked.filter(k=>k!==id):[...picked,id])}/> {r.chapter}
-            <p>{r.paper} · {id}</p><p>{v?.misses||0} misses · {v?.reason||log.flags?.[id]||task?.status||'Note'} {task?' · Due '+new Date(task.due).toLocaleDateString('en-IN'):''}</p>
+            <p>{r.paper} · {id}</p><p>{countText(v?.misses||0,'miss','misses')} · {v?.reason||log.flags?.[id]||task?.status||'Note'} {task?' · Due '+calendar(task.due,true):''}</p>
             {log.notes?.[id]&&<p>{log.notes[id]}</p>}</label>
           <details className="reef-log"><summary>History and notes</summary>
-            <p>Up to 12 tracked practice attempts, newest first. Older attempts may have only a summary.</p>
-            {(log.trials?.[id]||[]).slice().reverse().map((t,j)=><p key={j}>{new Date(t.at).toLocaleString('en-IN')} · {t.ok?'Correct':'Needs practice'}{t.help?' · Assisted':''} · {t.seconds}s {t.reason||''}</p>)}
-            {history.filter(t=>t.mistakes?.includes(id)).map(t=><p key={t.id}>{new Date(t.at).toLocaleDateString('en-IN')} · {t.title} · {t.reasons?.[id]||'Missed'}</p>)}
+            <button disabled={locked} onClick={()=>reveal(revealed===id?'':id)}>{revealed===id?'Hide question':'Original question'}</button>
+            {revealed===id&&!locked&&<fieldset disabled><ExamQuestion question={r.question} value={error?.value||''} onChange={()=>{}} revealAnswer/></fieldset>}
+            <p>{mastery(list,p.due.includes(id),transfer)} · Key {answerText(r.question)} · {countText(list.filter(t=>t.retry).length,'recorded retry','recorded retries')}</p>
+            {error&&<p>First recorded error · {error.value}</p>}
+            {card&&<p>{card.title} · {card.formula}</p>}
+            {log.priorReasons?.[id]?.length&&<p>Previous reasons · {log.priorReasons[id].join(', ')}</p>}
+            {log.levels?.[id]&&<p>Difficulty · {log.levels[id]}</p>}
+            {log.confidence?.[id]&&<p>Retrospective confidence · {log.confidence[id]}</p>}
+            {list.slice().reverse().map((t,j)=><p key={j}>{calendar(t.at,true)} · {t.mode} · {t.stuck?'Couldn’t start':t.value+(t.ok?' ✓ Correct':' × Incorrect')}{t.hints?' · Hints '+t.hints:''}{t.exposed?' · Solution viewed':''}{t.reportedGuess?' · Guess reported afterwards':''}{t.confidence?' · '+t.confidence:''}{t.suggestion?' · Suggested '+t.suggestion:''}{t.reason?' · Confirmed '+t.reason:''}{t.detail?' · '+t.detail:''}{t.decision?' · '+t.decision:''}</p>)}
+            <p>Older records may have only a summary.</p>
+            {(log.trials?.[id]||[]).filter(t=>!list.some(r=>r.at===t.at)).slice().reverse().map((t,j)=><p key={j}>{calendar(t.at,true)} · {t.ok?'Correct':'Needs practice'}{t.help?' · Assisted':''} · {t.seconds}s {t.reason||''}</p>)}
+            {history.filter(t=>t.mistakes?.includes(id)&&!list.some(r=>r.test===t.id)).map(t=><p key={t.id}>{calendar(t.at)} · {t.title} · {t.reasons?.[id]||'Missed'}</p>)}
             <label>Private note<textarea maxLength={1500} value={log.notes?.[id]||''} onChange={e=>{const value=e.target.value;update(l=>({...l,notes:{...l.notes,[id]:value}}))}}/></label>
             <button aria-pressed={!!log.important?.[id]} onClick={()=>update(l=>({...l,important:{...l.important,[id]:!l.important?.[id]}}))}>Important</button>
           </details>
@@ -231,11 +264,12 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   }
   const studied=Array.from(p.latest.entries()).filter(([id])=>all.has(id));
   return <section className="learn-block">
+    <Evidence {...{log,history,all,p,locked,take}}/>
     <h2>Activity · 12 weeks</h2>
     <p>Each day counts distinct questions checked or submitted. Older practice records retain only the latest check.</p>
     <div className="learn-heat">{Array.from({length:84},(_,i)=>{
       const d=today-83+i,n=p.days.get(d)?.size||0;
-      const title=dateLabel(d)+' · '+n+' questions';
+      const title=dateLabel(d)+' · '+countText(n);
       return <button key={d} title={title} aria-label={title} onClick={()=>find(title)} data-level={n>15?3:n>5?2:n?1:0}/>;
     })}</div>
     <p aria-live="polite">{search||'Choose a day for the exact count. Brighter squares mean more activity.'}</p>
@@ -244,13 +278,13 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     {plan.celebrate&&<p className="badges">{[studied.length&&'First Dive',p.longest>=7&&'Deep Diver · 7 days',target>0&&lastWeek>=target&&'Weekly goal reached',p.pending.some(id=>p.tasks[id].stage>0)&&'Delayed recall',evidence.some(g=>g.accuracy>=.85)&&'Accuracy Hunter',checks.length===10&&latest>=9&&'Steady hand · 9+ of 10',Object.values(log.drills||{}).some(d=>d.state==='Passed delayed revision')&&'Master of the Deep'].filter(Boolean).join(' · ')||'Check your first answer to earn First Dive.'}</p>}
     {plan.celebrate&&<div className="tide-goals">
       <h3>Weekly goal</h3>
-      {target?<><progress value={Math.min(target,lastWeek)} max={target} aria-label="Weekly practice target"/><p>{lastWeek} / {target} questions · Last seven days</p></>:<p>Select study days in Planner to set a weekly goal.</p>}
+      {target?<><progress value={Math.min(target,lastWeek)} max={target} aria-label="Weekly practice target"/><p>{lastWeek} / {countText(target)} · Last seven days</p></>:<p>Select study days in Planner to set a weekly goal.</p>}
       {milestones.map(([name,t])=><p key={name}>✓ {name} · {dateLabel(dateKey(t.at))} · {t.correct} of {t.size} correct</p>)}
     </div>}
     {!!targeted.length&&<><h2>Weak chapter test</h2><p>Under 60% accuracy on at least five distinct questions. Start with repeat misses in {areas.slice(0,3).map(g=>g.chapter).join(', ')}.</p>
-      <button disabled={locked} onClick={()=>start?.(targeted,'Weak chapter test',targeted.length*3)}>Preview {targeted.length} PYQs · {targeted.length*3} min</button></>}
+      <button disabled={locked} onClick={()=>start?.(targeted,'Weak chapter test',targeted.length*3)}>Preview {countText(targeted.length,'PYQ')} · {targeted.length*3} min</button></>}
     <h2>Revision progress</h2>
-    <p>{reviews.filter(id=>p.tasks[id].stage>0).length} of {reviews.length} scheduled questions have a delayed pass in {plan.exam}. {due.length} are due now.</p>
+    <p>{reviews.filter(id=>p.tasks[id].stage>0).length} of {reviews.length} scheduled questions have a delayed pass in {plan.exam}. {due.length} {be(due.length)} due now.</p>
     <div className="learn-line"><a href="#/revision">Open revision</a></div>
     <h2>Concepts and topics · {plan.exam}</h2>
     <p>Latest response on at least five distinct PYQs. Below 60% suggests review. At least 85% is strong. Archive labels are approximate.</p>
@@ -265,7 +299,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     <h2>Subject accuracy</h2>
     {subjects.map(s=>{
       const rs=studied.filter(([id])=>all.get(id)?.question.subject===s);
-      return <div key={s} className="learn-row"><b>{s}</b>{rs.length?pc(rs.filter(([,r])=>r.ok).length/rs.length)+' · '+rs.length+' questions':'No attempts'}</div>;
+      return <div key={s} className="learn-row"><b>{s}</b>{rs.length?pc(rs.filter(([,r])=>r.ok).length/rs.length)+' · '+countText(rs.length):'No attempts'}</div>;
     })}
     <h2>Chapter map</h2>
     <p>Latest graded answer per PYQ. With five or more attempts, below 50% needs attention, 50–69% is developing, 70–84% is on track and 85% or more is strong. Includes suggested tags.</p>

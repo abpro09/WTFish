@@ -103,7 +103,7 @@ export function ScoreHistory({entries,bank,papers}:{entries:Entry[];bank:Bank;pa
       <p className="fc-context">Recent comparable tests · newest first · Select a score to see its estimate.</p>
       <div className="fc-tests">
         {list.map(r=><button key={r.id} type="button" aria-pressed={r.id===row?.id} onClick={()=>select(r.id)} title={r.title}>
-          <span>{new Date(r.at).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</span>
+          <span>{new Date(r.at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</span>
           <strong>{r.score}/{r.max}</strong>
           <progress max={300} value={Math.max(0,r.scaled)} aria-label={r.title}/>
         </button>)}
