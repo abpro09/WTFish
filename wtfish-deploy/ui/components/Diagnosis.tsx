@@ -48,7 +48,7 @@ export function Diagnosis({ q, value, reason, decision, detail, onReason }: Prop
             <summary>How to fix it</summary>
             <p>{hit.fix}</p>
             <b>Remember</b>
-            <p>{lesson?.tip}</p>
+            <p>{hit.tip || lesson?.tip}</p>
           </details>
           <div className="wt-tabs">
             <b>Was this your mistake?</b>
@@ -83,6 +83,30 @@ export function Diagnosis({ q, value, reason, decision, detail, onReason }: Prop
               ? 'Did you check each option separately?'
               : 'Was it the method, the calculation or the wording?'}
         </p>
+      )}
+      {lesson?.options && (
+        <details>
+          <summary>Check each choice</summary>
+          {Object.entries(lesson.options).map(([k, why]) => {
+            const wanted = String(lesson.key).split(',').includes(k),
+              picked = value.split(',').includes(k);
+            return (
+              <p key={k}>
+                <b>
+                  {k} ·{' '}
+                  {picked
+                    ? wanted
+                      ? 'Correct selection'
+                      : 'Extra selection'
+                    : wanted
+                      ? 'Missed'
+                      : 'Correctly left out'}
+                </b>{' '}
+                · <Formula>{why}</Formula>
+              </p>
+            );
+          })}
+        </details>
       )}
       <div className="wt-tabs" role="group" aria-label="Reason for this mistake">
         {(Object.keys(reasons) as Reason[]).map((r) => (
@@ -156,12 +180,16 @@ export function Structured({ q }: { q: PaperQuestion }) {
         </div>
       )}
       {mode === 'Quick solution' ? (
-        <p>{note.quick}</p>
+        <p>
+          <Formula>{note.quick!}</Formula>
+        </p>
       ) : (
         <>
           {mode === 'Explain from basics' && <p>{note.basics}</p>}
           {note.given && <p>{note.given}</p>}
-          <p>{note.formula}</p>
+          <p>
+            <Formula>{note.formula}</Formula>
+          </p>
           <ol>
             {note.steps.map((step, i) => (
               <li key={i}>
@@ -183,6 +211,19 @@ export function Structured({ q }: { q: PaperQuestion }) {
       )}
       <details>
         <summary>Check the answer</summary>
+        {note.options &&
+          Object.entries(note.options).map(([k, v]) => (
+            <p key={k}>
+              <b>{k} </b>
+              <Formula>{v}</Formula>
+            </p>
+          ))}
+        {note.alternative && (
+          <p>
+            <b>Another method </b>
+            <Formula>{note.alternative}</Formula>
+          </p>
+        )}
         <p>{note.check}</p>
         <p>{note.tip}</p>
         <small>{note.source}</small>
@@ -198,7 +239,7 @@ export function Report({ q }: { q: PaperQuestion }) {
     exam: q.bank?.exam,
     year: q.bank?.year,
     source: q.source,
-    contentVersion: '2026-12-23.1',
+    contentVersion: '2026-12-28.1',
     kind,
     comment,
   };

@@ -4,6 +4,7 @@ import type { Reason } from './review';
 import type { Profile } from './learning';
 import type { PaperQuestion } from './mockExam';
 import { scoringKey } from './mockExam';
+import { diagnosis } from './diagnosis';
 import { rule } from './advanced';
 import { localDate } from './format';
 
@@ -20,6 +21,7 @@ export type Check = {
   independent?: boolean;
   first?: boolean;
   stuck?: boolean;
+  neededStart?:boolean;
   reason?: Reason;
   detail?: string;
   decision?: string;
@@ -86,6 +88,8 @@ export function events(log: PracticeLog, history: Entry[], bank: Bank) {
       )
         return;
       const points = e.advanced?.points[i];
+      const suggestion = misses.has(id) ? diagnosis(q, r.saved) : undefined;
+      const exposed = e.recentSolutions?.includes(id) === true;
       rows.push({
         id,
         test: e.id,
@@ -97,7 +101,13 @@ export function events(log: PracticeLog, history: Entry[], bank: Bank) {
           e.evidenceVersion === 2 &&
           !log.trials?.[id]?.some((t) => t.at < e.at) &&
           !(log.items[id]?.at < e.at),
-        independent: e.evidenceVersion === 2 ? !r.guessed : undefined,
+        independent:
+          e.evidenceVersion === 2 ? !r.guessed && r.confidence !== 'Guess' && !exposed : undefined,
+        exposed,
+        suggestion: suggestion?.reason,
+        ruleId: suggestion?.id,
+        decision: e.reflections?.[id]?.decision,
+        detail: e.reflections?.[id]?.detail,
         reason: e.reasons?.[id],
         confidence: r.guessed ? 'Guess' : r.confidence,
         seconds: e.result?.times?.[i] === undefined ? undefined : e.result.times[i] / 1000,
@@ -105,9 +115,14 @@ export function events(log: PracticeLog, history: Entry[], bank: Bank) {
       });
     });
   }
+  const firstSeen = new Set<string>();
   const lastSeen = new Map<string, number>();
   for (const t of rows.sort((a, b) => a.at - b.at)) {
     const earlier = lastSeen.get(t.id);
+    if (!t.stuck) {
+      if (firstSeen.has(t.id)) t.first = false;
+      firstSeen.add(t.id);
+    }
     if (earlier !== undefined && t.mode === 'Test' && t.at - earlier < 86400000) t.independent = false;
     lastSeen.set(t.id, t.at);
   }
@@ -164,6 +179,26 @@ export function mastery(list: EventRow[], due: boolean, transfer = false) {
   if (t.due) return 'Correct on delayed review';
   return 'Solved independently';
 }
+// Transfer is durable evidence, independent of the next scheduled drill.
+// Only a new, independently solved item in this reviewed family qualifies.
+export function transferred(id: string, peers: string[], recorded: Map<string, EventRow[]>) {
+  const origin = recorded.get(id) || [];
+  if (!origin.length) return false;
+  const start = origin[0].at;
+  const latestSetback = Math.max(
+    start,
+    ...peers.flatMap((k) =>
+      (recorded.get(k) || []).filter((t) => !t.ok || !t.independent || t.reportedGuess).map((t) => t.at),
+    ),
+  );
+  return peers.some(
+    (k) =>
+      k !== id &&
+      recorded
+        .get(k)
+        ?.some((t) => t.first && t.independent && t.ok && !t.reportedGuess && t.at > latestSetback),
+  );
+}
 export function historical(log: PracticeLog, history: Entry[], id: string, reason: string) {
   return (
     log.priorReasons?.[id]?.includes(reason) ||
@@ -185,6 +220,42 @@ export function marksLost(q: PaperQuestion, state: string, advancedPoints?: numb
     penalty: Math.max(0, -earned),
     missed: scheme.full - Math.max(0, earned),
     gain: scheme.full - earned,
+  };
+}
+export function confidenceGroups(rows: EventRow[]) {
+  return (
+    [
+      ['High', false, 'Possible misconception'],
+      ['High', true, 'Confident and correct'],
+      ['Low', false, 'Revisit the method'],
+      ['Low', true, 'Reinforce correct work'],
+    ] as const
+  ).map(([level, ok, label]) => {
+    const pool = rows.filter((t) => !t.stuck && t.confidence === level && t.ok === ok);
+    return {
+      level,
+      ok,
+      label,
+      n: pool.length,
+      ids: [...new Set(pool.map((t) => t.id).reverse())].slice(0, 5),
+    };
+  });
+}
+export function recentReason(rows: EventRow[]) {
+  const window = rows.filter((t) => !t.stuck).slice(-20);
+  const byReason = new Map<Reason, string[]>();
+  for (const t of window) {
+    if (t.ok || !t.reason) continue;
+    if (!byReason.has(t.reason)) byReason.set(t.reason, []);
+    byReason.get(t.reason)!.push(t.id);
+  }
+  const top = [...byReason].sort((a, b) => b[1].length - a[1].length)[0];
+  if (!top || top[1].length < 2) return;
+  return {
+    reason: top[0],
+    count: top[1].length,
+    sample: window.length,
+    ids: [...new Set(top[1].reverse())].slice(0, 5),
   };
 }
 export function reviewState(drafts: Record<number, { checked?: boolean; retrying?: boolean }>) {

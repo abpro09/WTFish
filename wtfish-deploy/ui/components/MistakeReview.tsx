@@ -234,6 +234,7 @@ export function MistakeReview({questions,attempt,tools}:{
              <button onClick={()=>tools.recover([id])}>Retry in practice</button>
              {similar&&<button onClick={()=>tools.recover([similar])}>Try a similar question</button>}
             </div>}
+            {card&&<details><summary>Formula · {card.title}</summary><p>{card.formula}</p><p>{card.trap}</p><a target="_blank" rel="noopener" href={'#/formulas?'+new URLSearchParams({card:card.title})}>Open related PYQs in a new tab ↗</a></details>}
             <Report q={q}/>
             <p className="wt-muted">{q.source}</p>
             <fieldset disabled><ExamQuestion revealAnswer question={q} value={saved||''} onChange={()=>{}}/></fieldset>

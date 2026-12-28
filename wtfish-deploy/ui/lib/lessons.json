@@ -144,7 +144,15 @@
     ],
     "source": "WTFish · Original derivation, bank stem and key",
     "status": "checked",
-    "enhance": true
+    "enhance": true,
+    "hints": [
+      "Use products to count atoms in one fuel molecule.",
+      "Track carbon in CO₂ and hydrogen in H₂O.",
+      "Divide both product volumes by the fuel volume.",
+      "Each of the five waters supplies two hydrogen atoms."
+    ],
+    "quick": "40/10 + 2(50/10) = 14 atoms.",
+    "basics": "Each carbon ends up in one carbon dioxide molecule. Hydrogen travels in pairs into water. At equal temperature and pressure, the same volume of each gas contains the same number of molecules."
   },
   "main:lgZ0ZnOGvoPshY5c2Oqdb": {
     "key": "B",
@@ -188,7 +196,15 @@
     ],
     "source": "WTFish · Original derivation, bank stem and key",
     "status": "checked",
-    "enhance": true
+    "enhance": true,
+    "hints": [
+      "Use complete combustion of an alkane.",
+      "Balance the fuel to give n CO₂ and n + 1 waters.",
+      "Find the volume of oxygen per volume of fuel.",
+      "Set 3n + 1 equal to twice the oxygen ratio."
+    ],
+    "quick": "25/5 = 5 gives n = (10 − 1)/3 = 3. Choose propane (B).",
+    "basics": "The carbon count determines the hydrogen count in an open-chain saturated hydrocarbon. Each O₂ supplies two atoms, so halve the product oxygen count to get its coefficient."
   },
   "main:luxwe3b8": {
     "key": "B",
@@ -233,7 +249,15 @@
     ],
     "source": "WTFish · Original derivation, bank stem and key",
     "status": "checked",
-    "enhance": true
+    "enhance": true,
+    "hints": [
+      "Interpret the quotient as a locus in the complex plane.",
+      "A purely imaginary value has no real part.",
+      "Multiply top and bottom by the conjugate of z + 2i.",
+      "The allowed points lie on a circle of radius 2 with one point removed."
+    ],
+    "quick": "The farthest allowed point is opposite 6 + 8i on the radius-2 circle. Distance 10 + 2 = 12 (B).",
+    "basics": "Multiplication by the denominator’s conjugate leaves a positive real denominator except at the excluded pole. A modulus of a difference measures the distance between the two corresponding points."
   },
   "main:lv3ve9bf": {
     "key": "B",
@@ -260,7 +284,15 @@
     ],
     "source": "WTFish · Original derivation, bank stem and key",
     "status": "checked",
-    "enhance": true
+    "enhance": true,
+    "hints": [
+      "Reduce the quotient to a real-part condition.",
+      "Use the conjugate of the denominator.",
+      "Replace cos θ by c and expand (1 + ic)(1 + 2ic).",
+      "Solve 1 − 2c² = 0 throughout the given interval."
+    ],
+    "quick": "The four roots symmetric about zero cancel. The remaining 5π/4 + 7π/4 give 3π (B).",
+    "basics": "In expanding the product, i² contributes a negative real term. Both signs of the cosine are possible. A principal inverse-cosine value alone misses other quadrants and periods."
   },
   "main:luxwe02b": {
     "key": 150,
@@ -294,7 +326,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Draw the right triangle of vector addition.",
+      "Write B as the sum of −A and R.",
+      "Take the ratio of the opposite side R to hypotenuse B.",
+      "The triangle angle measured from −A is 30°."
+    ],
+    "quick": "B makes arcsin(1/2) with −A. Its angle with A is 150°.",
+    "basics": "Translate the arrows without rotating them. In the right triangle the horizontal leg points against A, because B must cancel the component of A along its own direction."
   },
   "main:1lgyftz9l": {
     "key": 16,
@@ -338,7 +378,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Use rotational dynamics with constant angular momentum.",
+      "For the same mass distribution shape, I scales as R².",
+      "Take the cube root of the volume ratio.",
+      "The new inertia is one sixteenth of the original."
+    ],
+    "quick": "T scales as I and hence as V to the power 2/3. T′ = 24/16 hours, so x = 16.",
+    "basics": "The period is the time for one revolution. A smaller radius draws mass towards the axis, so the same angular momentum requires a higher angular speed and a shorter period."
   },
   "main:1kth5w3sg": {
     "key": 3,
@@ -373,7 +421,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Identify the two routes between opposite terminals.",
+      "Resistances add along each uninterrupted path.",
+      "Find the resistance of the wire before bending it.",
+      "Each half of the loop has resistance 6 Ω."
+    ],
+    "quick": "Two equal branches each carry half the current. R = (12/2)/2 = 3 Ω.",
+    "basics": "A uniform wire has resistance proportional to length. Current can split at the first terminal and rejoin at the other. The branches therefore have the same voltage."
   },
   "main:1kruajm92": {
     "key": 96,
@@ -408,7 +464,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Count five-digit arrangements without repetition.",
+      "A leading zero shortens the number.",
+      "Choose the first digit from the nonzero digits.",
+      "Each valid first choice leaves 4! arrangements."
+    ],
+    "quick": "Subtract the permutations beginning with zero. 5! − 4! = 96.",
+    "basics": "A permutation is an ordered arrangement. The digit zero is permitted inside the number. Once the first position is filled, all remaining positions follow the usual multiplication rule."
   },
   "advanced-2026-p1:43": {
     "key": 206,
@@ -444,7 +508,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Count bounded distributions using one colour.",
+      "The other colour fills the remaining places for each person.",
+      "Write four nonnegative red counts summing to ten.",
+      "Subtract cases with at least seven reds for one named person. Two such people are impossible."
+    ],
+    "quick": "Stars and bars with one exclusion per person gives 286 − 4 × 20 = 206.",
+    "basics": "Three dividers split a row of ten identical pens into four labelled shares. Adjacent dividers allow an empty share. The six-pen limit is enforced by removing the shares that exceed it."
   },
   "advanced-2022-p2:39": {
     "key": 5,
@@ -470,7 +542,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Recognise the second integrand as an inverse function.",
+      "Add the two areas using the boundary products.",
+      "Find the endpoint images of 1 and 2.",
+      "Compare 81/2 with neighbouring integer powers of two."
+    ],
+    "quick": "The endpoint difference is log₂(81/2). It lies between 5 and 6, giving floor 5.",
+    "basics": "An increasing function and its inverse exchange coordinates. Their areas fill the region between two endpoint rectangles. Taking the floor means keeping the greatest integer no larger than that area."
   },
   "advanced-2022-p2:40": {
     "key": 1,
@@ -505,7 +585,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Reduce a variable exponent to an algebraic equation.",
+      "Use t = log₅ x for positive x.",
+      "Take base-five logs and group powers of t².",
+      "The squared roots for t are 1/4 and 4."
+    ],
+    "quick": "The four exponents occur in opposite pairs. Their sum is zero, so the product is 5⁰ = 1.",
+    "basics": "Positive x allows both positive and negative logarithms. The two choices of sign for each nonzero square root give reciprocal values of x, all of which must be counted."
   },
   "advanced-2022-p2:41": {
     "key": 5,
@@ -540,7 +628,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Look for the first surviving order of x.",
+      "Use sin x divided by x tending to one.",
+      "Expand both terms involving x³ through first order in x³.",
+      "The square-root difference times sin x contributes −x³/2."
+    ],
+    "quick": "Keep the cubic coefficients. 6(1 + 1/3 − 1/2) = 5.",
+    "basics": "The constant terms cancel. Because the denominator behaves like x³, smaller terms vanish after division. A second-order difference multiplied by a first-order sine still contributes at order three."
   },
   "advanced-2021-p1:55": {
     "key": 4,
@@ -566,7 +662,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Split at the zeros of the expression inside the modulus.",
+      "Use opposite signs inside and outside the interval from −1 to 1.",
+      "Solve the branch for x² ≥ 1 first.",
+      "The inner branch gives 7x² + x − 5 = 0."
+    ],
+    "quick": "There is a sign change on each side of zero inside the interval and one beyond each endpoint. The two quadratics allow at most four roots, so there are four.",
+    "basics": "Absolute value takes the nonnegative magnitude. The sign of x² − 1 determines which quadratic is valid. Check every root against the interval used to derive it."
   },
   "advanced-2021-p1:56": {
     "key": 2,
@@ -592,7 +696,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Express cotangents through the squared sides.",
+      "Combine the cosine rule with twice the area divided by the product of adjacent sides.",
+      "Cancel the common area factor in the ratio.",
+      "The two numerators on top add to 2b²."
+    ],
+    "quick": "Since a² + c² = 2b², the ratio simplifies to 2b²/b² = 2.",
+    "basics": "Cotangent is cosine divided by sine. The area formula supplies sine without recovering the angles. This gives the same area denominator for all three vertices."
   },
   "main:vfoYhaEB8cRR1jbMIojgy2xukf3ntk5c": {
     "key": 25,
@@ -636,7 +748,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Convert a particle count to concentration.",
+      "Molarity is moles of solute per litre of solution.",
+      "Divide the given molecule count by the Avogadro constant.",
+      "The smaller sample contains 0.05 mol before dilution."
+    ],
+    "quick": "0.05 mol in 2 L gives 0.025 mol/L, or 25 units of 10⁻³ mol/L.",
+    "basics": "One mole contains the Avogadro number of molecules. For a pure substance, halving its mass halves its mole count. Read the requested power of ten after calculating the concentration."
   },
   "main:1ktedymra": {
     "key": 2,
@@ -662,7 +782,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Distinguish free ions from coordinated ligands.",
+      "Each coordinated chloride uses one site.",
+      "Use the AgCl yield to count chloride outside the complex.",
+      "Two L ligands share four sites equally."
+    ],
+    "quick": "Two bound chlorides leave 6 − 2 sites. Each L supplies 4/2 = 2 donors.",
+    "basics": "The coordination number counts individual donor atoms. Denticity counts the atoms supplied by just one ligand. A counter-ion outside the brackets does not occupy a coordination site."
   },
   "main:1ktjz7rfm": {
     "key": 0,
@@ -697,7 +825,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Compare the neutral molecule and the peroxide ion.",
+      "Fill the two equal-energy antibonding π orbitals.",
+      "Start with two singly occupied orbitals in O₂.",
+      "The first added electron pairs one of the two singles. Place the second electron next."
+    ],
+    "quick": "Two extra electrons pair both singles of O₂. Peroxide has zero unpaired electrons.",
+    "basics": "Degenerate orbitals fill singly before pairing. A negative charge adds an electron. The distinction between superoxide and peroxide is one additional electron in the antibonding set."
   },
   "main:1krz3371p": {
     "key": 0,
@@ -723,7 +859,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Compare electron counts before drawing orbital diagrams.",
+      "Subtract one electron for a positive charge.",
+      "Add the atomic numbers for each species and adjust for charge.",
+      "The two molecules are isoelectronic and have the same valence occupation."
+    ],
+    "quick": "Both have bond order 3. Thus x = 2(3 − 3) = 0.",
+    "basics": "A bonding electron stabilises a bond while an antibonding electron offsets that contribution. Two net bonding electrons correspond to one unit of bond order."
   },
   "main:1ktftfbwi": {
     "key": 2,
@@ -749,7 +893,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Consider the handedness of three chelate rings.",
+      "Each oxalate joins two adjacent positions of an octahedron.",
+      "Trace the twist of the three rings along the threefold axis.",
+      "Reflect the propeller arrangement and test whether a rotation can restore it."
+    ],
+    "quick": "One left-handed and one right-handed arrangement give two optical isomers.",
+    "basics": "Optical isomers are non-superimposable mirror images. Rotating the entire octahedron leaves the twist unchanged. Reflection reverses it."
   },
   "main:EvOEJJTwU1Bs8d7Wl5jgy2xukfjj8zhk": {
     "key": 6,
@@ -775,7 +927,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Count coordinating atoms in the conventional EDTA chelate.",
+      "Each carboxylate arm binds through one oxygen.",
+      "Count the four arms before looking at the backbone.",
+      "Include the lone-pair donors in the two amine groups."
+    ],
+    "quick": "Four oxygen donors and two nitrogen donors give denticity 6.",
+    "basics": "A single chelating ligand can attach to the same metal at several sites. Count atoms actually attached in the usual complex. Formal negative charge alone does not count the donor sites."
   },
   "advanced-2019-p2:49": {
     "key": 0.5,
@@ -810,7 +970,15 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Look for a substitution using the ratio of sine and cosine.",
+      "Factor √cos θ out of the bracket before raising to the fifth power.",
+      "Let t² = tan θ and differentiate.",
+      "The transformed integrand is 6t/(1 + t)⁵ on the positive half-line."
+    ],
+    "quick": "With u = 1 + √tan θ, integrate 6(u⁻⁴ − u⁻⁵) from 1 to infinity. The result is 6(1/3 − 1/4) = 1/2.",
+    "basics": "The numerator removes one of the five square-root factors, leaving the secant squared needed for the derivative of tangent. Treat the upper endpoint as a limit."
   },
   "advanced-2018-p2:43": {
     "key": 2,
@@ -836,6 +1004,1368 @@
       }
     ],
     "source": "WTFish · Original derivation, bank stem and key",
-    "status": "checked"
+    "status": "checked",
+    "hints": [
+      "Simplify the fractional powers on the given domain.",
+      "Look for the derivative of a square root of a ratio.",
+      "Set u² = (1 + x)/(1 − x) and differentiate both sides.",
+      "The transformed bounds are 1 and √3."
+    ],
+    "quick": "The integral reduces to (1 + √3)(√3 − 1) = 2.",
+    "basics": "Both factors stay positive on the interval, so the principal fourth root can be taken term by term. The derivative of the square-root ratio absorbs the entire variable denominator."
+  },
+  "advanced-2025-p1:22": {
+    "key": "A,B",
+    "concept": "Lanthanide magnetism",
+    "ask": "Pairs with both ions diamagnetic",
+    "formula": "Use the ground-state electronic configuration of each isolated ion. A closed shell has no unpaired electrons.",
+    "steps": [
+      "La and Ce have atomic numbers 57 and 58. La³⁺ and Ce⁴⁺ each have 54 electrons, the closed xenon shell.",
+      "Yb and Lu have atomic numbers 70 and 71. Yb²⁺ and Lu³⁺ each have 68 electrons, filling 4f¹⁴ beyond xenon.",
+      "The two ions in C each have 55 electrons. In D the counts are 67 and 69. Every odd count leaves at least one unpaired electron. Choose A and B."
+    ],
+    "check": "The two accepted pairs have empty and full 4f shells respectively. In D, Yb³⁺ has one 4f hole.",
+    "tip": "Check both partners and subtract the ion charge before filling orbitals.",
+    "quick": "A is [Xe] and B is [Xe]4f¹⁴. Both partners in C and D have odd electron counts. Select A, B.",
+    "basics": "Two electrons in the same orbital have opposing spins. An even count permits pairing but does not guarantee it. Here the accepted counts correspond to complete subshells.",
+    "hints": [
+      "Compare electronic configurations.",
+      "Look for complete pairing in both members.",
+      "Subtract each positive charge from the atomic number.",
+      "Use 54 electrons as the closed xenon core and count up to a filled 4f subshell."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2025-p1:22-1",
+        "match": "A",
+        "reason": "Concept",
+        "type": "A filled f shell can also be diamagnetic",
+        "title": "A filled f shell can also be diamagnetic",
+        "why": "The xenon pair is valid. An empty f shell is only one way to pair every electron.",
+        "fix": "Count 14 electrons beyond xenon for each ion in B."
+      },
+      {
+        "id": "advanced-2025-p1:22-2",
+        "match": "B",
+        "reason": "Concept",
+        "type": "Check the xenon core",
+        "title": "Check the xenon core",
+        "why": "Both ions in B have a filled f shell. The ions in A also have no unpaired electron.",
+        "fix": "57 − 3 and 58 − 4 both give 54."
+      }
+    ],
+    "options": {
+      "A": "La³⁺ and Ce⁴⁺ both reduce to xenon.",
+      "B": "Yb²⁺ and Lu³⁺ both have paired 4f¹⁴ electrons.",
+      "C": "La²⁺ and Ce³⁺ each have an odd count of 55.",
+      "D": "Yb³⁺ and Lu²⁺ each have an odd number of electrons."
+    }
+  },
+  "advanced-2025-p2:22": {
+    "key": "B,D",
+    "concept": "Phosphorus oxoacids",
+    "ask": "Acids with a direct P–H bond",
+    "formula": "Separate hydrogens bound to oxygen from those attached directly to phosphorus in the usual structures.",
+    "steps": [
+      "H₃PO₄ has structure O=P(OH)₃. Condensing two molecules gives (HO)₂P(O)–O–P(O)(OH)₂ in H₄P₂O₇. All H atoms in both are on oxygen.",
+      "H₃PO₃ is HP(O)(OH)₂ with one direct hydrogen. H₃PO₂ is H₂P(O)OH with two.",
+      "Only B and D have a P–H bond."
+    ],
+    "check": "Count oxygens and hydrogens in each structure. The four P–H counts in order are 0, 1, 0 and 2.",
+    "tip": "Circle each O–H group before counting direct P–H bonds.",
+    "quick": "For the two mononuclear reduced acids, 3 − 2 = 1 and 3 − 1 = 2 hydrogens remain on P. Select B and D.",
+    "basics": "A molecular formula gives totals. A structural formula shows neighbours. A hydrogen attached through oxygen cannot count as a direct hydrogen on phosphorus.",
+    "hints": [
+      "Use structures of phosphorus oxoacids.",
+      "Separate acidic hydroxyl hydrogens from directly bound hydrogen.",
+      "Draw orthophosphoric acid and its condensation product.",
+      "For H₃PO₃, two hydrogens are part of hydroxyl groups."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2025-p2:22-1",
+        "match": "B",
+        "reason": "Concept",
+        "type": "Check the acid with fewer oxygens",
+        "title": "Check the acid with fewer oxygens",
+        "why": "One P–H in phosphorous acid is correct. Hypophosphorous acid also has direct hydrogen.",
+        "fix": "Draw H₂P(O)OH and count both P–H bonds."
+      },
+      {
+        "id": "advanced-2025-p2:22-2",
+        "match": "D",
+        "reason": "Concept",
+        "type": "One direct bond is enough",
+        "title": "One direct bond is enough",
+        "why": "The acid with two P–H bonds qualifies. So does an acid with one.",
+        "fix": "In H₃PO₃ two OH groups leave one H on phosphorus."
+      }
+    ],
+    "options": {
+      "A": "H₃PO₄ has three O–H bonds and no P–H.",
+      "B": "H₃PO₃ has one P–H and two O–H bonds.",
+      "C": "Pyrophosphoric acid has an oxygen bridge and four hydroxyls.",
+      "D": "H₃PO₂ has two P–H bonds."
+    }
+  },
+  "advanced-2024-p2:24": {
+    "key": "B,D",
+    "concept": "Peroxide linkages",
+    "ask": "Compounds with an O–O single bond",
+    "formula": "For these neutral oxoacids, assign +1 to H. An ordinary oxygen contributes −2 and a peroxide oxygen contributes −1.",
+    "steps": [
+      "With ordinary oxygen alone the required sulfur oxidation sums for A, B, C and D would be 12, 14, 8 and 8.",
+      "The sulfur maximum is +6 per atom. B and D exceed the respective maxima by two, consistent with one peroxide pair each.",
+      "B contains an S–O–O–S bridge and D has S–O–O–H. A has an S–O–S bridge and C has no peroxide group. Choose B, D."
+    ],
+    "check": "For B the sum is 2 + 12 − 12 − 2 = 0. For D it is 2 + 6 − 6 − 2 = 0.",
+    "tip": "A bridge through one oxygen is different from a link between two oxygens.",
+    "quick": "Ordinary oxide accounting would require sulfur above +6 in B and D. In each structure one O–O linkage restores +6.",
+    "basics": "An O–O bond shares electrons equally. The two peroxide oxygens are less negative than two isolated oxide oxygens. Check the actual connectivity as well as the oxidation numbers.",
+    "hints": [
+      "Look for a peroxide group.",
+      "Start by treating all oxygens as −2.",
+      "Compute the sulfur oxidation sum required for each formula.",
+      "For two sulfur atoms the maximum sum is +12. Test the one-sulfur case separately."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2024-p2:24-1",
+        "match": "B",
+        "reason": "Concept",
+        "type": "A terminal peroxide also qualifies",
+        "title": "A terminal peroxide also qualifies",
+        "why": "Your choice includes the peroxide bridge between sulfur centres. A peroxide group can also end in H.",
+        "fix": "Check the S–O–O–H group in D."
+      },
+      {
+        "id": "advanced-2024-p2:24-2",
+        "match": "D",
+        "reason": "Concept",
+        "type": "Check the oxygen bridge",
+        "title": "Check the oxygen bridge",
+        "why": "You identified the terminal peroxide. B also needs an O–O group to balance the oxidation states.",
+        "fix": "Two S at +6 and two H at +1 need a total oxygen charge of −14."
+      }
+    ],
+    "options": {
+      "A": "Disulfuric acid has an S–O–S bridge.",
+      "B": "Peroxydisulfuric acid contains S–O–O–S.",
+      "C": "Disulfurous acid has no O–O linkage.",
+      "D": "Peroxymonosulfuric acid contains S–O–O–H."
+    }
+  },
+  "advanced-2020-p1:48": {
+    "key": "A,B,D",
+    "concept": "Integral bounds",
+    "ask": "True inequalities on the unit interval",
+    "formula": "On [0,1] the alternating Taylor bounds give cos x ≥ 1 − x²/2 and sin x ≥ x − x³/6. Also cos x ≤ 1.",
+    "steps": [
+      "Multiply the cosine bound by x and integrate. The result is at least 1/2 − 1/8 = 3/8, proving A.",
+      "For B the sine bound gives 1/3 − 1/30 = 3/10. For D it gives 1/4 − 1/36 = 2/9.",
+      "In C, x² cos x ≤ x² so the integral is at most 1/3, strictly less than 1/2. Choose A, B and D."
+    ],
+    "check": "Integration by parts gives approximately 0.3818, 0.3012, 0.2391 and 0.2232 respectively. Each lies on the predicted side of its bound.",
+    "tip": "Use a lower bound to prove a minimum and an upper bound to disprove one.",
+    "quick": "Integrate x(1 − x²/2), x(x − x³/6) and x²(x − x³/6) to get the proposed lower bounds exactly. The x² cosine integral cannot exceed 1/3. Select A, B, D.",
+    "basics": "If one graph lies above another throughout an interval its integral is at least as large. Multiplication by a nonnegative power of x preserves that order. Alternating terms decrease in magnitude on this interval.",
+    "hints": [
+      "Compare the integrands with polynomials.",
+      "Use two terms of each alternating expansion as a lower bound.",
+      "Multiply each bound by the indicated nonnegative power of x.",
+      "For x² sin x the resulting polynomial is x³ − x⁵/6. For cosine also try the upper bound 1."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2020-p1:48-1",
+        "match": "A,B",
+        "reason": "Calculation",
+        "type": "Check the extra power of x",
+        "title": "Check the extra power of x",
+        "why": "The same sine bound used in B works with a second factor of x.",
+        "fix": "Integrate x³ − x⁵/6 to get 1/4 − 1/36 = 2/9."
+      },
+      {
+        "id": "advanced-2020-p1:48-2",
+        "match": "A,B,C,D",
+        "reason": "Concept",
+        "type": "Test the proposed minimum against a maximum",
+        "title": "Test the proposed minimum against a maximum",
+        "why": "C asks for at least 1/2 but its integrand never exceeds x².",
+        "fix": "The integral of x² on this interval is only 1/3."
+      }
+    ],
+    "options": {
+      "A": "Integrating x − x³/2 gives the stated minimum 3/8.",
+      "B": "Integrating x² − x⁴/6 gives 3/10.",
+      "C": "Even the upper bound 1/3 is too small.",
+      "D": "Integrating x³ − x⁵/6 gives 2/9."
+    }
+  },
+  "advanced-2019-p1:29": {
+    "key": "A,C,D",
+    "concept": "Carbohydrate reactions",
+    "ask": "True statements about sugars",
+    "formula": "Distinguish cleavage of a glycosidic bond, oxidation of an aldehyde and formation of a cyclic hemiacetal.",
+    "steps": [
+      "A monosaccharide cannot split by hydrolysis into simpler carbohydrate units, so A holds. Sucrose does hydrolyse to dextrorotatory glucose and laevorotatory fructose, proving C.",
+      "Bromine water converts the aldehyde end of open-chain glucose to a carboxyl group. The product is gluconic acid. Glutamic acid would require nitrogen.",
+      "Closing glucose to a six-membered ring creates two configurations at C1. They are α and β anomers. Select A, C and D."
+    ],
+    "check": "Glucose and bromine water supply no nitrogen. Atom balance alone eliminates the proposed amino acid in B.",
+    "tip": "Check the reaction type and the new functional group before relying on a similar-sounding name.",
+    "quick": "Exclude B by nitrogen balance. A follows from the definition, C from sucrose hydrolysis and D from the two configurations at C1. Choose A, C, D.",
+    "basics": "Hydrolysis uses water to break a bond between sugar units. Within one glucose molecule an OH group can instead add to its own carbonyl. The resulting hemiacetal has a new stereocentre.",
+    "hints": [
+      "Separate the reaction types.",
+      "Check which claims require hydrolysis and which require oxidation.",
+      "Compare the elements in the reactants with those in the proposed acid.",
+      "The aldehyde carbon becomes the anomeric carbon on cyclisation."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2019-p1:29-1",
+        "match": "A,B,C,D",
+        "reason": "Concept",
+        "type": "Glutamic and gluconic acids differ",
+        "title": "Glutamic and gluconic acids differ",
+        "why": "Glutamic acid contains nitrogen. Neither glucose nor the reagent supplies it.",
+        "fix": "Oxidise the aldehyde to COOH to form gluconic acid."
+      },
+      {
+        "id": "advanced-2019-p1:29-2",
+        "match": "C,D",
+        "reason": "Concept",
+        "type": "Check the definition of a monosaccharide",
+        "title": "Check the definition of a monosaccharide",
+        "why": "The final two statements are true. A single sugar unit also meets the condition in A.",
+        "fix": "Hydrolysis cannot yield simpler sugars from a monosaccharide."
+      }
+    ],
+    "options": {
+      "A": "A monosaccharide is a single carbohydrate unit.",
+      "B": "Bromine water gives gluconic acid.",
+      "C": "Glucose rotates light to the right and fructose to the left.",
+      "D": "The two glucopyranose forms differ at C1."
+    }
+  },
+  "main:lv5gt1ps": {
+    "key": 748,
+    "concept": "Resistance thermometry",
+    "ask": "Absolute temperature in kelvin",
+    "formula": "Assume a linear relation between resistance and Celsius temperature over the stated range. Calibrate its slope using both known points.",
+    "steps": [
+      "A rise of 100 °C gives 10.2 − 10 = 0.2 Ω, so the slope is 0.002 Ω per °C.",
+      "The unknown reading is 0.95 Ω above the ice point. Divide 0.95 by 0.002 to obtain 475 °C.",
+      "Convert the temperature to 475 + 273.15 = 748.15 K. The nearest whole kelvin is 748 K."
+    ],
+    "check": "Substitution gives 10 + 475 × 0.002 = 10.95 Ω. The linear model is an extrapolation beyond the calibration points.",
+    "tip": "Add the offset only to the final temperature, never to a temperature difference.",
+    "quick": "The resistance rise is 4.75 times the calibration rise. T = 4.75 × 100 + 273.15 ≈ 748 K.",
+    "basics": "A calibration uses a known change in the reading per degree. Celsius and kelvin steps have equal size, but their zero points differ. Keep a change separate from the absolute reading.",
+    "hints": [
+      "Use the wire as a linear thermometer.",
+      "Divide the change in resistance by the change in temperature.",
+      "Subtract the resistance at 0 °C from each of the other readings.",
+      "The unknown rise is 0.95/0.20 times the calibration rise. Check the required scale."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:lv5gt1ps-1",
+        "match": 475,
+        "reason": "Misread",
+        "type": "Temperature still in Celsius",
+        "title": "Temperature still in Celsius",
+        "why": "475 is the Celsius result from the resistance ratio. The requested scale is kelvin.",
+        "fix": "Add 273.15 and round once to the nearest kelvin."
+      },
+      {
+        "id": "main:lv5gt1ps-2",
+        "match": 4.75,
+        "reason": "Calculation",
+        "type": "The ratio still needs a scale",
+        "title": "The ratio still needs a scale",
+        "why": "4.75 compares the resistance changes. Each calibration interval represents 100 degrees.",
+        "fix": "Multiply by 100 before converting Celsius to kelvin."
+      }
+    ]
+  },
+  "main:1l54x17ph": {
+    "key": 5,
+    "concept": "Series resonance",
+    "ask": "Coefficient of 10² Hz",
+    "formula": "For current in phase with source voltage, the series reactance vanishes. Hence ωL = 1/(ωC) and f = 1/(2π√(LC)).",
+    "steps": [
+      "Convert L = 0.5 × 10⁻³ H and C = 200 × 10⁻⁶ F. Their product is 10⁻⁷ s².",
+      "Its square root is about 3.1623 × 10⁻⁴ s. Thus ω ≈ 3162.3 rad/s and f ≈ 503.29 Hz.",
+      "Divide by 100 to give 5.0329. The required nearest integer coefficient is 5."
+    ],
+    "check": "At this frequency both reactance magnitudes are approximately 1.581 Ω. The real resistance affects the current magnitude.",
+    "tip": "Use SI units and convert rad/s to Hz before scaling the answer.",
+    "quick": "LC = 10⁻⁷ s² gives f ≈ 503 Hz. Enter 5 in units of 100 Hz.",
+    "basics": "The inductor and capacitor contribute opposite phase shifts. At resonance their voltage contributions cancel. The source then sees only the series resistance.",
+    "hints": [
+      "Identify the condition for a resistive series impedance.",
+      "Set inductive and capacitive reactance equal.",
+      "Convert milli to 10⁻³ and micro to 10⁻⁶ before multiplying.",
+      "LC is 10⁻⁷ s². Find the angular frequency and divide by 2π."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1l54x17ph-1",
+        "match": 503,
+        "reason": "Misread",
+        "type": "Frequency still in hertz",
+        "title": "Frequency still in hertz",
+        "why": "503 is the approximate frequency in Hz. The input asks for a coefficient of 100 Hz.",
+        "fix": "Divide the unrounded frequency by 100 and round once."
+      },
+      {
+        "id": "main:1l54x17ph-2",
+        "match": 32,
+        "reason": "Formula",
+        "type": "Angular frequency needs conversion",
+        "title": "Angular frequency needs conversion",
+        "why": "3162 rad/s divided by 100 rounds to 32. Angular frequency counts radians per second.",
+        "fix": "Divide by 2π for cycles per second before using the given power of ten."
+      }
+    ]
+  },
+  "advanced-2022-p2:2": {
+    "key": 2,
+    "concept": "Nuclear decay bookkeeping",
+    "ask": "Number of alpha particles divided by number of beta-minus particles",
+    "formula": "Each α emission reduces the mass number by 4 and atomic number by 2. Each β⁻ emission increases the daughter atomic number by 1.",
+    "steps": [
+      "The mass number drops by 230 − 214 = 16. This requires 16/4 = 4 alpha emissions.",
+      "These take the atomic number from 90 to 82. Reaching 84 needs two beta-minus emissions.",
+      "The requested ratio is 4/2 = 2."
+    ],
+    "check": "The emitted particles carry charge 4 × 2 − 2 = 6 in proton units. The daughter has 84, giving 90 altogether.",
+    "tip": "Use mass number first and write the ratio in the requested order.",
+    "quick": "Four alphas account for 16 mass units. Two β⁻ restore the charge to 84. The ratio is 2.",
+    "basics": "Mass number counts protons plus neutrons. In beta-minus decay a neutron becomes a proton while the electron leaves. The daughter therefore moves up one atomic number without changing its mass number.",
+    "hints": [
+      "Balance nuclear mass and charge.",
+      "Only alpha emission changes mass number in this chain.",
+      "Divide the loss of mass number by four.",
+      "After the alpha emissions the intermediate charge number is 82."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2022-p2:2-1",
+        "match": 4,
+        "reason": "Misread",
+        "type": "Alpha count only",
+        "title": "Alpha count only",
+        "why": "Four is the number of alpha emissions. The question asks for a ratio.",
+        "fix": "Use the remaining two units of atomic number to count β⁻ emissions and divide."
+      },
+      {
+        "id": "advanced-2022-p2:2-2",
+        "match": 0.5,
+        "reason": "Misread",
+        "type": "Ratio in reverse order",
+        "title": "Ratio in reverse order",
+        "why": "Two beta-minus emissions divided by four alpha emissions gives 0.5.",
+        "fix": "Place the alpha count in the numerator."
+      }
+    ]
+  },
+  "main:anTz96GHNUDdELsewo1kmkrt6h4": {
+    "key": 5,
+    "concept": "Relative velocity",
+    "ask": "Speed of the river in m/s",
+    "formula": "The swimmer’s ground velocity is the vector sum of velocity relative to water and river velocity.",
+    "steps": [
+      "Choose the positive axis along the flow. Directly opposite means zero net displacement along this axis at constant speeds.",
+      "The swimmer’s component along the current is 10 cos 120° = −5 m/s.",
+      "Solve x − 5 = 0. The current speed is 5 m/s."
+    ],
+    "check": "The remaining transverse component is 5√3 m/s and the downstream component is zero.",
+    "tip": "Project onto the direction of the current before taking a magnitude.",
+    "quick": "The upstream speed is 10 cos 60° = 5 m/s. The flow must cancel it exactly.",
+    "basics": "A swimmer may point upstream yet travel straight across relative to the bank. Only the component along the river must cancel. The transverse component carries the swimmer across.",
+    "hints": [
+      "Use vector addition of velocities.",
+      "Set the net along-river component to zero.",
+      "Resolve the 10 m/s speed along the current using cosine.",
+      "The projection contains cos 120° = −1/2. Add the flow velocity before solving."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:anTz96GHNUDdELsewo1kmkrt6h4-1",
+        "match": -5,
+        "reason": "Calculation",
+        "type": "Signed component instead of speed",
+        "title": "Signed component instead of speed",
+        "why": "−5 m/s describes the swimmer’s projection along the flow.",
+        "fix": "The river cancels this projection. Its speed is positive."
+      },
+      {
+        "id": "main:anTz96GHNUDdELsewo1kmkrt6h4-2",
+        "match": 9,
+        "reason": "Concept",
+        "type": "Check the projection axis",
+        "title": "Check the projection axis",
+        "why": "10 sin 120° rounds to 9. It measures the crossing component.",
+        "fix": "Use cosine of the angle with the flow to find the upstream component."
+      }
+    ]
+  },
+  "main:1l57qq3yq": {
+    "key": 114,
+    "concept": "Hydrogen-like spectra",
+    "ask": "Wavelength in units of 10⁻¹⁰ m",
+    "formula": "For one electron bound to nuclear charge Z, Eₙ = −13.6Z²/n² eV. The absorbed photon supplies the positive energy difference.",
+    "steps": [
+      "Li²⁺ has one electron and Z = 3. The excitation costs 13.6 × 9 × (1 − 1/9) = 108.8 eV.",
+      "Using hc = 1242 eV nm yields λ = 1242/108.8 nm ≈ 11.4154 nm.",
+      "One nm equals ten units of 10⁻¹⁰ m. Thus x ≈ 114.154 and the nearest integer is 114."
+    ],
+    "check": "The first and third energy levels are −122.4 and −13.6 eV. Their difference times 11.4154 nm is approximately 1242 eV nm.",
+    "tip": "Use the nuclear charge in the energy formula and write the wavelength unit before rounding.",
+    "quick": "The gap is 8 × 13.6 eV. The scaled wavelength is 10 × 1242/108.8 ≈ 114.",
+    "basics": "Removing two electrons from lithium leaves one orbiting its three-proton nucleus. A higher orbit has less negative energy. Light of wavelength λ carries photon energy hc/λ.",
+    "hints": [
+      "Use the one-electron energy levels.",
+      "Subtract the initial energy from the final energy.",
+      "Set Z = 3 and use n = 1 and 3.",
+      "The gap equals 8 × 13.6 eV. The supplied hc returns a wavelength in nm."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1l57qq3yq-1",
+        "match": 11,
+        "reason": "Calculation",
+        "type": "Nanometres need rescaling",
+        "title": "Nanometres need rescaling",
+        "why": "The wavelength rounded in nanometres is 11. The answer unit is ten times smaller.",
+        "fix": "Multiply the unrounded result in nm by ten before rounding."
+      },
+      {
+        "id": "main:1l57qq3yq-2",
+        "match": 109,
+        "reason": "Misread",
+        "type": "Energy gap instead of wavelength",
+        "title": "Energy gap instead of wavelength",
+        "why": "108.8 eV rounds to 109. This is the photon energy.",
+        "fix": "Divide hc by the energy and convert the resulting length."
+      }
+    ]
+  },
+  "advanced-2024-p2:8": {
+    "key": 3,
+    "concept": "Error propagation",
+    "ask": "Maximum percentage error in cone volume",
+    "formula": "For small measurement errors in a product of powers, add the absolute fractional errors weighted by their powers.",
+    "steps": [
+      "Use diameter d so that V = πd²h/12. The least count used as the error bound is 2 mm = 0.2 cm.",
+      "Both fractional bounds are 0.2/20 = 0.01. The diameter enters twice and height once.",
+      "The first-order maximum percentage error is 100 × (2 × 0.01 + 0.01) = 3%."
+    ],
+    "check": "Increasing both lengths by 1% gives a factor 1.01³ = 1.030301, consistent with the first-order result.",
+    "tip": "The power multiplies a relative error. Using radius halves both the diameter and its absolute error.",
+    "quick": "Both readings have 1% uncertainty. Volume has total degree three, giving 3% to first order.",
+    "basics": "The radius enters the base area twice. A small fractional increase affects both factors. For the largest first-order change, both measurement errors act in the same direction.",
+    "hints": [
+      "Use first-order propagation of maximum errors.",
+      "Write volume in terms of diameter and height.",
+      "Express the least count and both lengths in millimetres.",
+      "Each reading has a relative error bound of 1%. Check the exponent of the diameter."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2024-p2:8-1",
+        "match": 2,
+        "reason": "Formula",
+        "type": "Diameter contributes twice",
+        "title": "Diameter contributes twice",
+        "why": "Adding the two 1% readings once each gives 2%. That treats the area as linear in diameter.",
+        "fix": "Multiply the diameter term by two and then add the height term."
+      },
+      {
+        "id": "advanced-2024-p2:8-2",
+        "match": 1,
+        "reason": "Misread",
+        "type": "One measurement only",
+        "title": "One measurement only",
+        "why": "1% is the relative error of one length. Volume depends on three length factors.",
+        "fix": "Use 2Δd/d + Δh/h."
+      },
+      {
+        "id": "advanced-2024-p2:8-3",
+        "match": 30,
+        "reason": "Calculation",
+        "type": "Millimetres and centimetres",
+        "title": "Millimetres and centimetres",
+        "why": "Treating 2 mm as 2 cm gives a tenfold larger error.",
+        "fix": "Use 2 mm over 200 mm for each reading."
+      }
+    ]
+  },
+  "main:1ldtzxyz7": {
+    "key": 5,
+    "concept": "Parallel-axis theorem",
+    "ask": "Numerator of the moment-of-inertia ratio",
+    "formula": "For an axis parallel to a centre-of-mass axis a distance R away, add MR². The disc’s central axis here is a diameter.",
+    "steps": [
+      "For a uniform disc the moment about a diameter is MR²/4 by the perpendicular-axis theorem. Its tangent value is (1/4 + 1)4R² = 5R².",
+      "The solid sphere has central moment 2MR²/5. Its tangent value is (2/5 + 1)5R² = 7R².",
+      "The ratio is 5/7. Thus x = 5."
+    ],
+    "check": "Both tangent values exceed their respective central values by exactly MR² and the common radius cancels.",
+    "tip": "Check whether a disc axis is in the plane before choosing the central moment.",
+    "quick": "The tangent moments in units of kg R² are 4 × 5/4 and 5 × 7/5. Their ratio gives x = 5.",
+    "basics": "A tangent is offset from the centre by one radius. The axis perpendicular to the disc has twice the moment of a diameter. Choose a parallel central axis first, then translate it.",
+    "hints": [
+      "Use the parallel-axis theorem.",
+      "Choose the diameter parallel to the disc tangent.",
+      "Halve the disc moment about the normal to get its diameter moment.",
+      "The sphere’s tangent moment is 7MR²/5. Insert each mass separately."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1ldtzxyz7-1",
+        "match": 6,
+        "reason": "Formula",
+        "type": "Check the disc axis",
+        "title": "Check the disc axis",
+        "why": "Using MR²/2 before shifting gives 6R² for the disc. That starting moment belongs to the normal axis.",
+        "fix": "Use MR²/4 about an in-plane diameter then add MR²."
+      },
+      {
+        "id": "main:1ldtzxyz7-2",
+        "match": 7,
+        "reason": "Misread",
+        "type": "Sphere factor reported",
+        "title": "Sphere factor reported",
+        "why": "7 multiplies R² in the sphere’s inertia. That is the denominator here.",
+        "fix": "Use the disc’s tangent moment in the numerator."
+      }
+    ]
+  },
+  "advanced-2018-p1:43": {
+    "key": 8,
+    "concept": "Reciprocal logarithms",
+    "ask": "Value of the product",
+    "formula": "For positive x and b different from 1, 1/log_b x = log_x b. Thus x raised to that reciprocal is b.",
+    "steps": [
+      "Let a = log₂ 9. Then (a²) raised to 1/log₂ a is (a raised to logₐ 2)² = 2² = 4.",
+      "The square root of 7 raised to 1/log₄ 7 is the square root of 4, which is 2.",
+      "Multiply 4 by 2 to obtain 8."
+    ],
+    "check": "Taking log₂ of the product gives 2 log₂ a/log₂ a + (log₂ 7)/(2 log₄ 7) = 2 + 1 = 3.",
+    "tip": "Keep the outer square and square root when switching logarithm bases.",
+    "quick": "The reciprocal exponents replace a by 2 and 7 by 4. This leaves 2²√4 = 8.",
+    "basics": "A logarithm tells you the exponent needed to reach its argument from its base. Reversing the base and argument takes the reciprocal. Both arguments here exceed one.",
+    "hints": [
+      "Look for reciprocal logarithms.",
+      "Use the change of base formula.",
+      "Name the inner log₂ 9 by a and write 1/log₂ a as logₐ 2.",
+      "The first factor reduces to 2². Keep the square root on the other factor."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2018-p1:43-1",
+        "match": 4,
+        "reason": "Misread",
+        "type": "First factor only",
+        "title": "First factor only",
+        "why": "4 is the value of the first factor before multiplication.",
+        "fix": "The radical in the other factor becomes √4."
+      },
+      {
+        "id": "advanced-2018-p1:43-2",
+        "match": 16,
+        "reason": "Formula",
+        "type": "Square root lost",
+        "title": "Square root lost",
+        "why": "Multiplying 4 by 4 ignores the half power in √7.",
+        "fix": "Carry the half power through the change of base."
+      }
+    ]
+  },
+  "advanced-2019-p1:53": {
+    "key": 4,
+    "concept": "Symmetry of definite integrals",
+    "ask": "Value of 27I²",
+    "formula": "Reflect x to −x. The two reciprocal logistic factors add to one because sin is odd, while cos 2x is even.",
+    "steps": [
+      "Pair the two halves of the integral. This gives I = (2/π) times the integral of 1/(2 − cos 2x) from 0 to π/4.",
+      "Use t = tan x. Then dx = dt/(1 + t²) and 2 − cos 2x = (1 + 3t²)/(1 + t²).",
+      "The integral becomes arctan(√3)/√3 = π/(3√3), giving I = 2/(3√3). Hence 27I² = 4."
+    ],
+    "check": "The paired integrand decreases from 1 to 1/2 on a length π/4. Thus I lies between 1/4 and 1/2, consistent with 2/(3√3).",
+    "tip": "When adding the positive and negative halves integrate once over the positive half.",
+    "quick": "Reflection removes the exponential. The tangent substitution gives I = 2 arctan(√3)/(π√3) = 2/(3√3). Therefore 27I² = 4.",
+    "basics": "A symmetric interval allows every positive argument to be paired with its negative. With u = exp(sin x), the paired factors become 1/(1 + u) and u/(1 + u).",
+    "hints": [
+      "Exploit reflection about the origin.",
+      "Add the integrands at x and −x.",
+      "Use t = tan x on the interval from 0 to π/4.",
+      "The remaining integral is over 0 to 1 with integrand 1/(1 + 3t²)."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2019-p1:53-1",
+        "match": 16,
+        "reason": "Calculation",
+        "type": "Check the factor from reflection",
+        "title": "Check the factor from reflection",
+        "why": "Counting both halves again doubles I and multiplies 27I² by four.",
+        "fix": "Integrate the paired expression from 0 to π/4 only."
+      },
+      {
+        "id": "advanced-2019-p1:53-2",
+        "match": 1,
+        "reason": "Calculation",
+        "type": "Check the normalisation",
+        "title": "Check the normalisation",
+        "why": "Halving the correctly paired integral divides its squared value by four.",
+        "fix": "Retain the factor 2/π on the positive half."
+      }
+    ]
+  },
+  "advanced-2017-p1:44": {
+    "key": 2,
+    "concept": "Circle intercepts",
+    "ask": "Number of parameter values giving three distinct points",
+    "formula": "The centre is (−1, −2) and the squared radius is p + 5. The centre is one unit from the y-axis and two from the x-axis.",
+    "steps": [
+      "One tangent and one secant give three points. The radius must equal the larger distance, 2, so p = −1.",
+      "Two secants can also give three distinct points if the origin is on the circle. Substitution gives p = 0.",
+      "At radius 1 only one axis is reached. All remaining radii give zero, two or four distinct points. There are two values."
+    ],
+    "check": "At p = −1 the x-intercept is a double root and the y-intercepts are distinct. At p = 0 the intercepts are (0,0), (−2,0) and (0,−4).",
+    "tip": "Count a shared intercept only once.",
+    "quick": "The circle either touches the farther axis or passes through the origin. These give p = −1 and 0, so the count is 2.",
+    "basics": "A line can miss, touch or cut a circle. The two coordinate axes meet only at the origin. That is the only possible overlap when combining their lists of intersection points.",
+    "hints": [
+      "Count distinct axis intercepts.",
+      "Complete the squares to locate the centre.",
+      "Compare the radius to each distance from the centre to an axis.",
+      "Also check whether two secants can share one intersection."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2017-p1:44-1",
+        "match": 1,
+        "reason": "Concept",
+        "type": "Check for a shared intercept",
+        "title": "Check for a shared intercept",
+        "why": "One tangent and one secant give one case. Two secants may share the origin.",
+        "fix": "Set x and y to zero together and check the remaining intercepts."
+      },
+      {
+        "id": "advanced-2017-p1:44-2",
+        "match": 0,
+        "reason": "Misread",
+        "type": "A parameter value is only one case",
+        "title": "A parameter value is only one case",
+        "why": "Zero works because the circle contains the origin. The question asks for a count.",
+        "fix": "Include the case of tangency to the more distant axis."
+      }
+    ]
+  },
+  "advanced-2017-p1:48": {
+    "key": 6,
+    "concept": "Right triangles in progression",
+    "ask": "Smallest side",
+    "formula": "Write the increasing sides as a − d, a, a + d, where d is positive. The largest side is the hypotenuse.",
+    "steps": [
+      "Pythagoras gives (a − d)² + a² = (a + d)². Expanding leaves a² = 4ad so a = 4d.",
+      "The sides are 3d, 4d and 5d. The area is 3d × 4d/2 = 6d² = 24.",
+      "Take d = 2 because lengths are positive. The smallest side is 3d = 6."
+    ],
+    "check": "The sides 6, 8, 10 satisfy 36 + 64 = 100, have equal gaps and enclose area 24.",
+    "tip": "Only the two legs form the perpendicular pair for the area.",
+    "quick": "A right triangle in arithmetic progression has ratio 3:4:5. The basic area 6 must scale by 4, so lengths double and the smallest side is 6.",
+    "basics": "An arithmetic progression has equal gaps. Choosing the middle term as the reference makes the two outer squares differ by 4ad. Scaling every side by d scales area by d squared.",
+    "hints": [
+      "Combine equal side differences with Pythagoras.",
+      "Use a − d, a and a + d.",
+      "Equate the square of the middle side to the difference of the outer squares.",
+      "The ratio is 3:4:5. Determine its scale from the area."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2017-p1:48-1",
+        "match": 2,
+        "reason": "Misread",
+        "type": "Scale factor reported",
+        "title": "Scale factor reported",
+        "why": "2 is the common difference between the sides.",
+        "fix": "Multiply by three for the shortest length."
+      },
+      {
+        "id": "advanced-2017-p1:48-2",
+        "match": 8,
+        "reason": "Misread",
+        "type": "Middle side reported",
+        "title": "Middle side reported",
+        "why": "8 is the longer perpendicular leg.",
+        "fix": "The smaller leg is one common difference shorter."
+      },
+      {
+        "id": "advanced-2017-p1:48-3",
+        "match": -6,
+        "reason": "Concept",
+        "type": "Negative length",
+        "title": "Negative length",
+        "why": "Solving a squared scale equation gives two algebraic signs. A side length must be positive.",
+        "fix": "Use d greater than zero in 6d² = 24."
+      }
+    ]
+  },
+  "advanced-2018-p1:44": {
+    "key": 625,
+    "concept": "Divisibility and counting",
+    "ask": "Number of five-digit multiples of four",
+    "formula": "A decimal number is divisible by four precisely when its last two digits form a multiple of four, since 100 is divisible by four.",
+    "steps": [
+      "The units digit must be 2 or 4. With units 2 the tens digit must be odd, giving 12, 32 and 52.",
+      "With units 4 the tens digit must be even, giving 24 and 44. Repetition makes 44 legal.",
+      "There are five endings. Each of the first three places has five choices. Thus 5 × 5³ = 625."
+    ],
+    "check": "Among multiples from 12 to 52 only 12, 24, 32, 44 and 52 use just the allowed digits.",
+    "tip": "Apply the divisibility condition to the final pair before counting free positions.",
+    "quick": "Five endings times 125 prefixes gives 625.",
+    "basics": "The value of a tens digit contributes twice its value modulo four. An odd tens digit needs a units digit congruent to two, while an even tens digit needs a multiple of four.",
+    "hints": [
+      "Use a divisibility test.",
+      "All digits before the last two contribute multiples of 100.",
+      "Separate the final digit cases 2 and 4.",
+      "A final 2 requires an odd tens digit. A final 4 permits a repeated digit."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2018-p1:44-1",
+        "match": 500,
+        "reason": "Misread",
+        "type": "Check repeated digits",
+        "title": "Check repeated digits",
+        "why": "Four endings times 125 gives 500. The ending 44 is allowed as repetition is permitted.",
+        "fix": "Include 12, 24, 32, 44 and 52."
+      },
+      {
+        "id": "advanced-2018-p1:44-2",
+        "match": 125,
+        "reason": "Calculation",
+        "type": "Prefixes only",
+        "title": "Prefixes only",
+        "why": "125 counts the arrangements of the first three positions for a single ending.",
+        "fix": "Multiply by the number of possible final pairs."
+      }
+    ]
+  },
+  "main:1lsg56yjt": {
+    "key": 29,
+    "concept": "Frequency distributions",
+    "ask": "Population variance",
+    "formula": "For a frequency distribution use the weighted mean of the squares minus the square of the weighted mean.",
+    "steps": [
+      "Total frequency = 3 + 2 + 3 + 2 + 6 + 3 + 3 = 22. The weighted sum is 2 + 15 + 12 + 60 + 36 + 51 = 176, giving mean 8.",
+      "The weighted sum of squares is 2 + 75 + 72 + 600 + 432 + 867 = 2048.",
+      "Divide by 22 and subtract 64 to get 320/11 ≈ 29.09. The nearest integer is 29."
+    ],
+    "check": "The weighted squared deviations from 8 are 192, 98, 27, 8, 24, 48 and 243. They sum to 640. Dividing by 22 gives the same variance.",
+    "tip": "Use the sum of frequencies as the denominator and round only at the end.",
+    "quick": "Mean 8 gives a squared deviation sum of 640. The variance 640/22 rounds to 29.",
+    "basics": "A frequency says how many copies of a value occur. Variance is the average squared distance from the mean. Each squared distance must be counted with the same frequency as its original value.",
+    "hints": [
+      "Find the population variance.",
+      "Use the second moment minus the square of the first.",
+      "Sum the frequencies and the products of each frequency with its value.",
+      "The mean is 8. Weight each squared distance from 8."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1lsg56yjt-1",
+        "match": 8,
+        "reason": "Misread",
+        "type": "Mean reported",
+        "title": "Mean reported",
+        "why": "8 is the centre of the distribution. The question asks for spread.",
+        "fix": "Average the squared deviations from 8."
+      },
+      {
+        "id": "main:1lsg56yjt-2",
+        "match": 640,
+        "reason": "Calculation",
+        "type": "Sum before averaging",
+        "title": "Sum before averaging",
+        "why": "640 is the weighted sum of squared deviations.",
+        "fix": "Divide by all 22 observations."
+      },
+      {
+        "id": "main:1lsg56yjt-3",
+        "match": 30,
+        "reason": "Formula",
+        "type": "Check the denominator",
+        "title": "Check the denominator",
+        "why": "Using 21 gives about 30.48, which rounds to 30. That uses the sample correction.",
+        "fix": "Use the full frequency 22 for this population variance."
+      }
+    ]
+  },
+  "main:1krq6tmqs": {
+    "key": 3,
+    "concept": "Semicarbazone formation",
+    "ask": "Nitrogen atoms in the acetone derivative",
+    "formula": "A ketone condenses with the terminal hydrazine group of semicarbazide with loss of water.",
+    "steps": [
+      "Write acetone as (CH₃)₂C=O and semicarbazide as H₂N–NH–C(O)–NH₂.",
+      "The carbonyl oxygen and two hydrogens leave as water. The product is (CH₃)₂C=N–NH–C(O)–NH₂.",
+      "Count the imine nitrogen, the neighbouring NH and the amide NH₂. There are three nitrogen atoms."
+    ],
+    "check": "Acetone and the eliminated water contain no nitrogen. All three nitrogen atoms supplied by semicarbazide remain.",
+    "tip": "Follow atoms through condensation before counting functional groups.",
+    "quick": "Semicarbazide contributes three N atoms. Only water leaves, so the product retains three.",
+    "basics": "Condensation joins two molecules while releasing a small molecule. The attacking nitrogen becomes part of a double bond to the original carbonyl carbon. The rest of the reagent stays attached.",
+    "hints": [
+      "Identify the carbonyl condensation reagent.",
+      "Water is the small molecule eliminated.",
+      "Write H₂N–NH–C(O)–NH₂ next to acetone.",
+      "Track the terminal nitrogen into the C=N bond and include the amide end."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1krq6tmqs-1",
+        "match": 2,
+        "reason": "Concept",
+        "type": "Check the amide end",
+        "title": "Check the amide end",
+        "why": "Two adjacent nitrogen atoms account for the hydrazine portion only.",
+        "fix": "Include the nitrogen of the terminal carboxamide group."
+      }
+    ]
+  },
+  "main:lv2erjb4": {
+    "key": 18,
+    "concept": "Sigma and pi bonds",
+    "ask": "Total bond count in 2-oxohex-4-ynoic acid",
+    "formula": "Each bonded pair contributes one sigma bond. A double bond adds one pi bond and a triple bond adds two.",
+    "steps": [
+      "Number from the acid carbon. The chain is HO–C(=O)–C(=O)–CH₂–C≡C–CH₃.",
+      "Count five C–C connections, three C–O connections, five C–H bonds and one O–H bond. That gives 14 sigma bonds.",
+      "Two carbonyls and the triple bond give 1 + 1 + 2 = 4 pi bonds. The total is 18."
+    ],
+    "check": "For C₆H₆O₃ the valence sum is 6 × 4 + 6 + 3 × 2 = 36. Each bond uses two valences.",
+    "tip": "Include the acid O–H and both pi components of the triple bond.",
+    "quick": "From C₆H₆O₃ the half-valence sum is (24 + 6 + 6)/2 = 18.",
+    "basics": "A multiple bond still joins only one pair of atoms. Count the connections first and add the extra bonding overlap separately. The acid carbon is position one.",
+    "hints": [
+      "Draw the chain using the acid carbon as C1.",
+      "Count single connections before adding pi bonds.",
+      "Place a carbonyl at C2 and triple bond between C4 and C5.",
+      "There are two carbonyls. Each contributes one pi bond."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:lv2erjb4-1",
+        "match": 14,
+        "reason": "Misread",
+        "type": "Sigma count only",
+        "title": "Sigma count only",
+        "why": "14 is the number of connected atom pairs in the molecule.",
+        "fix": "Add the two carbonyl pi bonds and two alkyne pi bonds."
+      },
+      {
+        "id": "main:lv2erjb4-2",
+        "match": 17,
+        "reason": "Calculation",
+        "type": "One bond is missing",
+        "title": "One bond is missing",
+        "why": "The triple bond contains two pi bonds and the acid also has an O–H bond. Omitting one bond gives 17.",
+        "fix": "Check the valence sum of C₆H₆O₃ and halve it."
+      }
+    ]
+  },
+  "main:jaoe38c1lsfpmwq9": {
+    "key": 22,
+    "concept": "Sigma and pi bonds",
+    "ask": "Total bond count in 2-formylhex-4-enoic acid",
+    "formula": "A formyl substituent adds a carbon, oxygen and hydrogen. Each double bond has one sigma and one pi component.",
+    "steps": [
+      "The structure is HO–C(=O)–CH(CHO)–CH₂–CH=CH–CH₃. The formula is C₇H₁₀O₃.",
+      "The connected acyclic skeleton with all hydrogens has 20 atoms. It has 19 sigma connections.",
+      "Count two C=O groups and one C=C group, giving three pi bonds. The sum is 19 + 3 = 22."
+    ],
+    "check": "Half the ordinary valence sum gives (7 × 4 + 10 + 3 × 2)/2 = 22.",
+    "tip": "Count the branch carbon as well as the six carbons of the parent chain.",
+    "quick": "The molecule is an open tree of 20 atoms with three double bonds. Hence 19 + 3 = 22.",
+    "basics": "The formyl group is attached by its carbon and retains one hydrogen. A connected chain with branches but no ring has one fewer atom-to-atom connection than atoms. Each double bond supplies another bond.",
+    "hints": [
+      "Translate the substituent name first.",
+      "Treat each connected pair as one sigma bond.",
+      "Include the formyl carbon in addition to the six chain carbons.",
+      "The molecule has two carbonyl groups and one alkene."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:jaoe38c1lsfpmwq9-1",
+        "match": 19,
+        "reason": "Misread",
+        "type": "Sigma count only",
+        "title": "Sigma count only",
+        "why": "The 20 atoms have 19 sigma connections. The question includes pi bonds.",
+        "fix": "Add a pi bond for each of the three double bonds."
+      },
+      {
+        "id": "main:jaoe38c1lsfpmwq9-2",
+        "match": 3,
+        "reason": "Misread",
+        "type": "Pi count only",
+        "title": "Pi count only",
+        "why": "Three counts the double bonds, each of which supplies one pi bond.",
+        "fix": "Add all sigma connections including the bonds to hydrogen."
+      }
+    ]
+  },
+  "main:1l5c79hgt": {
+    "key": 0,
+    "concept": "Oxidation states",
+    "ask": "Difference in chromium oxidation states",
+    "formula": "In each oxoanion oxygen has oxidation number −2. The sum of oxidation numbers equals the ion charge.",
+    "steps": [
+      "For chromate CrO₄²⁻, write x − 8 = −2 to obtain x = +6.",
+      "For dichromate Cr₂O₇²⁻, write 2y − 14 = −2 to obtain y = +6.",
+      "Subtract the values per chromium atom. The difference is zero."
+    ],
+    "check": "Two chromate ions plus two protons yield one dichromate ion and water. The equation balances without electron transfer.",
+    "tip": "Divide a total oxidation sum by the number of equivalent metal atoms.",
+    "quick": "Both oxoanions have Cr(VI), giving difference 0.",
+    "basics": "Oxidation number is a bookkeeping value for an atom. The total for the pair in dichromate is shared by two equivalent chromium atoms. The charge belongs to the entire ion.",
+    "hints": [
+      "Balance oxidation numbers against the ionic charge.",
+      "Take oxygen as −2.",
+      "Write separate equations for chromate and dichromate.",
+      "The chromium contribution in dichromate totals +12. Count its chromium atoms."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1l5c79hgt-1",
+        "match": 6,
+        "reason": "Misread",
+        "type": "Check the comparison per atom",
+        "title": "Check the comparison per atom",
+        "why": "Six is the chromium oxidation number in chromate. Comparing the two-metal total with a single atom also gives six.",
+        "fix": "Divide the dichromate contribution by two before subtracting."
+      },
+      {
+        "id": "main:1l5c79hgt-2",
+        "match": 12,
+        "reason": "Calculation",
+        "type": "Combined chromium contribution",
+        "title": "Combined chromium contribution",
+        "why": "+12 balances seven oxygens and the charge in dichromate.",
+        "fix": "Calculate the per-atom value and then the difference."
+      }
+    ]
+  },
+  "main:1lh333die": {
+    "key": 4,
+    "concept": "Hydrogen bonding in ice",
+    "ask": "Neighbours per molecule in ordinary ice",
+    "formula": "In an ideal ordinary ice lattice, water molecules occupy a tetrahedral hydrogen-bond network.",
+    "steps": [
+      "Each molecule donates a hydrogen bond through each of its two O–H groups.",
+      "The two lone-pair directions on oxygen accept hydrogen bonds from two other water molecules.",
+      "There are two donating and two accepting contacts with different neighbours, giving four."
+    ],
+    "check": "A tetrahedral arrangement has four vertices. Counting each shared bond once in a large crystal gives two bonds per molecule on average, distinct from neighbour count.",
+    "tip": "For neighbours, count both donated and accepted contacts before any sharing adjustment.",
+    "quick": "The tetrahedral coordination of ordinary ice gives 2 donors + 2 acceptors = 4 neighbours.",
+    "basics": "A hydrogen attached to oxygen can interact with another oxygen’s lone pair. The same molecule can provide hydrogens to some neighbours and receive contacts from others.",
+    "hints": [
+      "Consider the open lattice of ordinary ice.",
+      "Count both donation and acceptance.",
+      "Start with the two hydrogen atoms available to donate contacts.",
+      "Oxygen also has two lone-pair directions for accepting contacts."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1lh333die-1",
+        "match": 2,
+        "reason": "Concept",
+        "type": "Donation alone is incomplete",
+        "title": "Donation alone is incomplete",
+        "why": "Two counts the O–H donors or the shared-bond average. The question asks for distinct neighbours.",
+        "fix": "Add the contacts accepted through the two lone pairs."
+      }
+    ]
+  },
+  "main:1krt6ll97": {
+    "key": 6,
+    "concept": "Alkene isomerism",
+    "ask": "Acyclic pentenes including geometric isomers",
+    "formula": "Enumerate distinct carbon skeletons and double-bond positions. An alkene admits E and Z forms only when both double-bond carbons have unlike substituents.",
+    "steps": [
+      "The straight chain gives pent-1-ene and pent-2-ene. Only pent-2-ene gives two geometric forms, making three straight-chain entries.",
+      "Branching gives 2-methylbut-1-ene, 3-methylbut-1-ene and 2-methylbut-2-ene.",
+      "The first two have terminal CH₂ and the third has two identical methyl groups on one alkene carbon. None splits further. The total is 3 + 3 = 6."
+    ],
+    "check": "There are five different connectivities and only one extra geometric configuration. The neopentane skeleton cannot accommodate a double bond at its four-connected centre.",
+    "tip": "Test substituent identity at both ends of every double bond.",
+    "quick": "Five constitutional isomers plus one extra form of pent-2-ene give six.",
+    "basics": "Moving a double bond changes connectivity unless the two positions are equivalent by reversing the chain. Restricted rotation can then create additional arrangements of the same connectivity.",
+    "hints": [
+      "Start with open-chain carbon skeletons.",
+      "Remove positions related by chain reversal.",
+      "List terminal and internal alkenes separately.",
+      "Only pent-2-ene has different substituents at both ends of its double bond."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1krt6ll97-1",
+        "match": 5,
+        "reason": "Misread",
+        "type": "Connectivity count only",
+        "title": "Connectivity count only",
+        "why": "Five counts constitutional isomers. The wording explicitly includes geometric forms.",
+        "fix": "Replace the single pent-2-ene entry by its E and Z forms."
+      },
+      {
+        "id": "main:1krt6ll97-2",
+        "match": 3,
+        "reason": "Concept",
+        "type": "Check the branched skeleton",
+        "title": "Check the branched skeleton",
+        "why": "Three straight-chain forms are possible, but the molecule may also have a methyl branch.",
+        "fix": "Enumerate the three inequivalent methylbutenes."
+      }
+    ]
+  },
+  "main:1l6gspr6x": {
+    "key": 6,
+    "concept": "Photochemical addition",
+    "ask": "Hydrogen count after chlorine addition to benzene",
+    "formula": "In sunlight the intended reaction is addition of chlorine across the ring to form hexachlorocyclohexane.",
+    "steps": [
+      "Start with C₆H₆. Each of the six ring carbons carries one hydrogen.",
+      "Three molecules of Cl₂ add to give C₆H₆Cl₆. No hydrogen leaves in this addition.",
+      "The product contains six hydrogen atoms."
+    ],
+    "check": "Each carbon in the saturated ring has two C–C bonds, one C–H bond and one C–Cl bond.",
+    "tip": "Check the reaction conditions before deciding between addition and substitution.",
+    "quick": "Photochemical addition retains all six hydrogens of C₆H₆.",
+    "basics": "Addition attaches atoms as multiple-bond character is lost. In electrophilic substitution a hydrogen is replaced. The illumination here signals the addition product.",
+    "hints": [
+      "Check the role of sunlight.",
+      "Distinguish ring addition from aromatic substitution.",
+      "Begin with one hydrogen attached to each ring carbon.",
+      "Add three chlorine molecules without eliminating HCl."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1l6gspr6x-1",
+        "match": 5,
+        "reason": "Concept",
+        "type": "Monosubstitution product",
+        "title": "Monosubstitution product",
+        "why": "Five hydrogens would remain in chlorobenzene from replacement of one ring hydrogen.",
+        "fix": "Apply the photochemical addition conditions and retain every C–H bond."
+      },
+      {
+        "id": "main:1l6gspr6x-2",
+        "match": 0,
+        "reason": "Concept",
+        "type": "Check whether hydrogen leaves",
+        "title": "Check whether hydrogen leaves",
+        "why": "Replacing every hydrogen gives a different chlorinated compound.",
+        "fix": "Add Cl₂ to benzene without removing hydrogen atoms."
+      }
+    ]
+  },
+  "main:1l6ny7i46": {
+    "key": 3,
+    "concept": "Thermodynamic state functions",
+    "ask": "Count of state variables",
+    "formula": "A state variable depends only on the equilibrium state. Transfer quantities can vary between paths that share identical endpoints.",
+    "steps": [
+      "Internal energy U and volume V are state functions.",
+      "Enthalpy H = U + pV is built from state variables, so it is a state function as well.",
+      "Heat q depends on how the transition occurs. Count U, V and H to obtain three."
+    ],
+    "check": "On returning to the initial state, changes in U, V and H vanish. Net heat can be nonzero in a work-producing cycle.",
+    "tip": "Distinguish energy stored in a state from energy transferred along a process.",
+    "quick": "Exclude path-dependent heat. The other three quantities depend only on state.",
+    "basics": "A state function can be assigned to a system at rest in equilibrium. Heat describes an exchange during a process. Different processes can transfer different amounts of heat between the same endpoints.",
+    "hints": [
+      "Use the path-independence test.",
+      "Ask which changes must vanish on a closed cycle.",
+      "Express enthalpy using internal energy, pressure and volume.",
+      "Heat depends on the path even for endpoints with the same internal energy difference."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1l6ny7i46-1",
+        "match": 4,
+        "reason": "Concept",
+        "type": "Heat depends on the process",
+        "title": "Heat depends on the process",
+        "why": "Including all four treats heat as a stored state property.",
+        "fix": "Compare two paths with different work and the same internal energy change. The heat transferred changes."
+      },
+      {
+        "id": "main:1l6ny7i46-2",
+        "match": 2,
+        "reason": "Formula",
+        "type": "Check enthalpy",
+        "title": "Check enthalpy",
+        "why": "U and V both qualify. Enthalpy can also be expressed using state properties.",
+        "fix": "Use H = U + pV and count it with U and V."
+      }
+    ]
+  },
+  "main:1lh29honw": {
+    "key": 9,
+    "concept": "Substitution and symmetry",
+    "ask": "Brominated derivatives of ethane",
+    "formula": "Under repeated substitution each of the two equivalent carbon atoms can carry zero to three bromine atoms.",
+    "steps": [
+      "Let a and b count substitutions on the two carbons. Choose 0 ≤ a ≤ b ≤ 3 to avoid counting a reversed structure twice.",
+      "For a = 0, exclude unchanged ethane and allow b = 1, 2 or 3. For a = 1, allow b = 1, 2 or 3.",
+      "For a = 2 there are two possibilities and for a = 3 just one. This gives 3 + 3 + 2 + 1 = 9."
+    ],
+    "check": "By total bromines from one to six, the counts are 1, 2, 2, 2, 1, 1. No carbon has four different substituents.",
+    "tip": "Count a reversed chain once and remove the unsubstituted starting compound.",
+    "quick": "Four substitution counts taken two at a time with repetition give ten unordered pairs. Remove (0,0) to leave nine.",
+    "basics": "The two ends of ethane are indistinguishable. A carbon with one bromine still has two identical hydrogens, and one with two bromines has two equal bromines. There are no extra stereoisomers.",
+    "hints": [
+      "Enumerate substitutions on two equivalent sites.",
+      "Each carbon can accept at most three bromines.",
+      "Use ordered counts a ≤ b to eliminate mirror listings of the chain.",
+      "Include all degrees of substitution from one through six and exclude the starting material."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1lh29honw-1",
+        "match": 10,
+        "reason": "Misread",
+        "type": "Starting molecule included",
+        "title": "Starting molecule included",
+        "why": "Ten unordered pairs include (0,0), which contains no bromine.",
+        "fix": "Exclude unchanged ethane."
+      },
+      {
+        "id": "main:1lh29honw-2",
+        "match": 15,
+        "reason": "Concept",
+        "type": "Equivalent ends counted twice",
+        "title": "Equivalent ends counted twice",
+        "why": "Four choices at each end minus the parent gives 15 labelled arrangements.",
+        "fix": "Merge (a,b) and (b,a) whenever the counts differ."
+      }
+    ]
+  },
+  "main:1ldsdynag": {
+    "key": 4,
+    "concept": "Acidic oxides",
+    "ask": "Number of acidic oxides in the list",
+    "formula": "An acidic oxide reacts with a base to give a salt. Neutral oxides do not follow this acid–base pattern.",
+    "steps": [
+      "N₂O₃ and NO₂ form acidic products with water. Cl₂O₇ is the anhydride of perchloric acid and SO₂ produces an acidic solution.",
+      "N₂O, CO and NO are neutral oxides under this classification. CaO and Na₂O are basic.",
+      "The acidic entries are N₂O₃, NO₂, Cl₂O₇ and SO₂. There are four."
+    ],
+    "check": "The four acidic, three neutral and two basic entries account for all nine species. NO₂ forms both nitrite and nitrate with aqueous alkali.",
+    "tip": "Classify each nitrogen oxide separately before counting.",
+    "quick": "Remove three neutral and two basic oxides from the nine listed. Four acidic oxides remain.",
+    "basics": "A nonmetal oxide may give an acid when hydrated, but this is not universal. Oxides of the same element can differ substantially with oxidation state.",
+    "hints": [
+      "Group the oxides by acid–base behaviour.",
+      "Look for a salt-forming reaction with alkali.",
+      "Separate the two strongly basic metal oxides.",
+      "N₂O, CO and NO belong to the neutral group."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "main:1ldsdynag-1",
+        "match": 7,
+        "reason": "Concept",
+        "type": "Neutral nonmetal oxides included",
+        "title": "Neutral nonmetal oxides included",
+        "why": "Excluding the two metal oxides leaves seven. Three of these are neutral.",
+        "fix": "Remove N₂O, CO and NO before counting."
+      },
+      {
+        "id": "main:1ldsdynag-2",
+        "match": 3,
+        "reason": "Concept",
+        "type": "Check the behaviour of nitrogen dioxide",
+        "title": "Check the behaviour of nitrogen dioxide",
+        "why": "Three acid anhydrides are easy to recognise. NO₂ also reacts with alkali even though it gives two salts.",
+        "fix": "Use 2NO₂ + 2NaOH → NaNO₂ + NaNO₃ + H₂O."
+      }
+    ]
+  },
+  "advanced-2018-p2:5": {
+    "key": "A,C",
+    "concept": "Nuclear decay bookkeeping",
+    "ask": "Counts of alpha and beta-minus emissions",
+    "formula": "Conserve mass number and charge. Each α removes four nucleons and two units of charge. A β⁻ emission raises the daughter atomic number by one.",
+    "steps": [
+      "The mass difference is 232 − 212 = 20. That requires 20/4 = 5 alpha emissions, giving A.",
+      "The remaining charge number after alpha accounting is 90 − 2 × 5 = 80.",
+      "Two beta-minus emissions raise this to 82, giving C. Select A and C."
+    ],
+    "check": "Recombine the daughter and emissions. The mass number is 212 + 20 = 232 and the charge number is 82 + 10 − 2 = 90.",
+    "tip": "Write the sign of the emitted particle separately from the change in the daughter.",
+    "quick": "Mass loss gives five α particles. The net charge loss of eight requires two β⁻ particles. Choose A and C.",
+    "basics": "A nucleus loses two protons and two neutrons in each alpha emission. A beta-minus decay converts a neutron into a proton. It does not change the mass number.",
+    "hints": [
+      "Balance nucleon number first.",
+      "Only alpha emissions contribute to the mass deficit.",
+      "Divide 232 − 212 by four.",
+      "Use the intermediate atomic number 80 and compare it with lead."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2018-p2:5-1",
+        "match": "A",
+        "reason": "Misread",
+        "type": "Only the alpha count selected",
+        "title": "Only the alpha count selected",
+        "why": "Five alphas balance mass but leave the charge number at 80.",
+        "fix": "Also select the beta count that raises it to 82."
+      },
+      {
+        "id": "advanced-2018-p2:5-2",
+        "match": "C",
+        "reason": "Misread",
+        "type": "Only the beta count selected",
+        "title": "Only the beta count selected",
+        "why": "Two beta emissions account for the charge correction. They cannot remove twenty nucleons.",
+        "fix": "Include the five alpha emissions required by mass balance."
+      },
+      {
+        "id": "advanced-2018-p2:5-3",
+        "match": "A,D",
+        "reason": "Calculation",
+        "type": "Check the residual charge change",
+        "title": "Check the residual charge change",
+        "why": "Five alphas reduce the charge number to 80. Four beta-minus emissions would give 84.",
+        "fix": "Use 82 − 80 for the number of beta-minus emissions."
+      }
+    ],
+    "options": {
+      "A": "Five alphas remove exactly 20 nucleons.",
+      "B": "Six alphas would remove 24 nucleons.",
+      "C": "Two beta-minus emissions restore the charge number from 80 to 82.",
+      "D": "Four would give charge number 84."
+    }
+  },
+  "advanced-2023-p1:14": {
+    "key": "A",
+    "concept": "Nuclear decay bookkeeping",
+    "ask": "Match each transformation with emitted particles",
+    "formula": "Each row loses four nucleons, requiring one alpha particle. After subtracting two from the initial Z, each β⁻ raises Z by one and each β⁺ lowers it by one.",
+    "steps": [
+      "P goes from 92 to 90 after alpha accounting. Reaching 91 needs one β⁻, so P pairs with 4.",
+      "Q goes from 82 to 80 and must return to 82. Two β⁻ give Q–3.",
+      "R goes from 81 to 79 and needs three β⁻ to reach 82, giving R–2.",
+      "S goes from 91 to 89 and needs one β⁺ to reach 88, giving S–1. This is option A."
+    ],
+    "check": "The four net changes in Z are −1, 0, +1 and −3, exactly the differences in the printed nuclides.",
+    "tip": "Use the particle charge to check that the daughter and all emitted particles sum to the parent charge.",
+    "quick": "Subtract the alpha effect first. The four remaining charge shifts are +1, +2, +3 and −1. Therefore P–4, Q–3, R–2, S–1 (A).",
+    "basics": "Mass number is the upper nuclide index. Charge number is the lower one. A negative electron leaving the nucleus increases the daughter charge by one, while emission of a positron has the opposite effect.",
+    "hints": [
+      "Compare the changes in nucleon number across rows.",
+      "Separate the alpha contribution before balancing charge.",
+      "Subtract two from each parent charge number.",
+      "In P the remaining charge must increase by one. Determine which beta sign produces that change."
+    ],
+    "status": "checked",
+    "source": "Original WTFish derivation · checked against the archived question and key, 28 Dec 2026",
+    "rules": [
+      {
+        "id": "advanced-2023-p1:14-1",
+        "match": "B",
+        "reason": "Calculation",
+        "type": "Recheck Q and S",
+        "title": "Recheck Q and S",
+        "why": "P and R match. Q has no net charge change and S loses three units, not four.",
+        "fix": "Q needs two β⁻ after its alpha. S needs one β⁺. Use Q–3 and S–1."
+      },
+      {
+        "id": "advanced-2023-p1:14-2",
+        "match": "C",
+        "reason": "Concept",
+        "type": "Check both beta signs",
+        "title": "Check both beta signs",
+        "why": "Only Q matches. In P the charge number must rise after the alpha step, while in S it must fall.",
+        "fix": "P requires one β⁻ and R requires three. S requires one β⁺. Use P–4, R–2 and S–1."
+      },
+      {
+        "id": "advanced-2023-p1:14-3",
+        "match": "D",
+        "reason": "Calculation",
+        "type": "Check the residual changes row by row",
+        "title": "Check the residual changes row by row",
+        "why": "Each transformation has the same mass decrease but a different change in charge. All four pairings differ from the balance.",
+        "fix": "After one alpha the needed charge changes are +1, +2, +3 and −1. Use 4, 3, 2 and 1 respectively."
+      }
+    ]
   }
 }

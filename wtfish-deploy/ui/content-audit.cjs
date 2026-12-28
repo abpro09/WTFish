@@ -68,18 +68,76 @@ function audit() {
     if (!bank.has(id) || ((coverage[id] != null || index[id] != null) && !seen.has(id)))
       report(id, 'orphan');
   }
-  let rules = 0;
+  const mod = {};
+  require('node:vm').runInNewContext(
+    require('esbuild').buildSync({
+      stdin: {
+        contents:
+          "export * from './lib/diagnosis'; export * from './lib/mockExam'; export {cards} from './lib/learning'",
+        resolveDir: __dirname,
+      },
+      platform: 'node',
+      bundle: true,
+      format: 'cjs',
+      write: false,
+    }).outputFiles[0].text,
+    { module: mod },
+  );
+  const { diagnosis, scoringKey, matchesAnswer, cards } = mod.exports;
+  const mappings = cards.flatMap((c) => c.ids);
+  const comparison = {},
+    compared = new Set(),
+    families = new Set();
+  let rules = 0,
+    comparisons = 0;
+  for (const card of cards) {
+    if (card.ids.length > 0 && card.ids.length < 3) report(card.title, 'insufficient follow-ups');
+    for (const id of card.ids) {
+      if (families.has(id) || bank.get(id)?.subject !== card.subject || !seen.get(id)?.[1] || flags[id])
+        report(id, 'invalid follow-up');
+      families.add(id);
+    }
+  }
   for (const [id, q] of bank) {
     const e = seen.get(id),
       n = notes[id],
       status = classify(q, e, n, flags[id]);
     counts[status] = (counts[status] || 0) + 1;
     if (['conflicting', 'missing', 'incomplete'].includes(status)) report(id, status);
+    const key = scoringKey(q);
+    if (key?.kind === 'option') {
+      if (key.value.some((k) => !q.options?.[k])) report(id, 'unknown keyed option');
+      if (key.value.length === 1 && !q.multiple) {
+        for (const v of Object.keys(q.options || {})) {
+          const hit = diagnosis(q, v);
+          if (!hit?.id.startsWith('comparison-')) continue;
+          if (matchesAnswer(key, v) || flags[id]) report(id, 'ineligible comparison');
+          if (!compared.has(id)) comparison[hit.type] = (comparison[hit.type] || 0) + 1;
+          compared.add(id);
+          comparisons++;
+        }
+      }
+    }
     if (n) {
+      if (
+        n.basics &&
+        (!n.quick ||
+          n.quick === n.basics ||
+          n.steps.includes(n.quick) ||
+          n.hints?.length !== 4 ||
+          new Set(n.hints).size !== 4)
+      )
+        report(id, 'incomplete explanation modes');
+      if (
+        n.options &&
+        (!equal(Object.keys(n.options).sort(), Object.keys(q.options || {}).sort()) ||
+          Object.values(n.options).some((v) => !v.trim()))
+      )
+        report(id, 'incomplete option reasoning');
       const expected =
         typeof n.key === 'number'
           ? { kind: 'number', value: n.key }
-          : { kind: 'option', value: [n.key] };
+          : { kind: 'option', value: n.key.split(',') };
       if (
         !equal(expected, published[id]?.answer || q.practice_answer) ||
         !n.source ||
@@ -95,11 +153,15 @@ function audit() {
         values = new Set();
       for (const r of n.rules) {
         if (
+          !r.id ||
+          !r.reason ||
+          !r.type ||
+          diagnosis(q, String(r.match))?.id !== r.id ||
           ids.has(r.id) ||
           values.has(r.match) ||
           r.match === n.key ||
           typeof r.match !== typeof n.key ||
-          (typeof r.match === 'string' && !q.options[r.match]) ||
+          (typeof r.match === 'string' && r.match.split(',').some((k) => !q.options[k])) ||
           !r.fix ||
           !r.why ||
           !r.title
@@ -112,7 +174,19 @@ function audit() {
     }
     try {
       if (
-        [e?.[1], n?.stem, ...(n?.steps || []), ...(n?.calculation || [])]
+        [
+          e?.[1],
+          n?.stem,
+          n?.formula,
+          n?.quick,
+          n?.basics,
+          n?.check,
+          n?.alternative,
+          ...(n?.hints || []),
+          ...Object.values(n?.options || {}),
+          ...(n?.steps || []),
+          ...(n?.calculation || []),
+        ]
           .filter(Boolean)
           .some((t) => !markup(t))
       )
@@ -137,6 +211,11 @@ function audit() {
       total: bank.size,
       counts,
       rules,
+      comparison,
+      comparisons,
+      cards: cards.length,
+      groups: cards.filter((c) => c.ids.length).length,
+      links: mappings.length,
       queue: queue.length,
       issues: issues.length,
       fatal: fatal.length,
@@ -144,7 +223,10 @@ function audit() {
     }),
   );
   if (process.argv[2])
-    fs.writeFileSync(process.argv[2], JSON.stringify({ counts, issues, queue }, null, 2));
+    fs.writeFileSync(
+      process.argv[2],
+      JSON.stringify({ counts, comparison, comparisons, rules, issues, queue }, null, 2),
+    );
   if (fatal.length || rows.length !== bank.size) {
     console.error(fatal.slice(0, 10));
     process.exitCode = 1;

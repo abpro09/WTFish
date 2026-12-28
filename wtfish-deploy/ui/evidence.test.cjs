@@ -4,6 +4,7 @@ const a = {};
 const contents = [
   'mockExam',
   'learning',
+  'coaching',
   'diagnosis',
   'evidence',
   'studyLog',
@@ -278,4 +279,230 @@ test('key and journal survive more than twelve checks', () => {
 });
 test('foreign journal version is not overwritten', () => {
   assert.throws(() => x.readPractice(JSON.stringify({ ...log, journal: { version: 99, byId: {} } })));
+});
+
+const logical = {
+  question_value: { text: 'Assertion (A) and Reason (R)' },
+  options: {
+    A: 'A is false but R is true',
+    B: 'Both A and R are true but R is NOT the correct explanation of A',
+    C: 'Both (A) and (R) are true and (R) is the correct explanation of (A)',
+    D: 'A is true but R is false',
+  },
+  practice_answer: { kind: 'option', value: ['C'] },
+};
+test('causation differs even if both claims hold', () => {
+  const h = x.diagnosis(logical, 'B');
+  assert.match(h.title, /explain/);
+  assert.match(h.why, /reason explains/);
+  eq(x.diagnosis(logical, 'C'), undefined);
+});
+test('false assertion and false reason are separate comparisons', () => {
+  eq(x.diagnosis(logical, 'A').title, 'Check Assertion');
+  eq(x.diagnosis(logical, 'D').title, 'Check Reason');
+});
+test('ambiguous, alternative or incomplete choices cannot trigger a comparison', () => {
+  eq(x.diagnosis({ ...logical, options: { ...logical.options, D: logical.options.C } }, 'A'), undefined);
+  eq(x.diagnosis({ ...logical, options: { ...logical.options, D: '[figure]' } }, 'A'), undefined);
+  eq(
+    x.diagnosis(
+      { ...logical, practice_answer: { kind: 'any_of', value: [logical.practice_answer] } },
+      'D',
+    ),
+    undefined,
+  );
+  eq(x.diagnosis({ ...logical, practice_answer: { kind: 'bonus' } }, 'A'), undefined);
+});
+test('independent statements use truth values without a causal inference', () => {
+  const item = {
+    ...logical,
+    question_value: { text: 'Statement I and Statement II' },
+    options: {
+      A: 'Both Statement I and Statement II are true',
+      B: 'Both Statement I and Statement II are false',
+      C: 'Statement I is incorrect but Statement II is correct',
+      D: 'Statement I is correct but Statement II is incorrect',
+    },
+  };
+  eq(x.diagnosis(item, 'B').title, 'Check Statement II');
+  assert.doesNotMatch(x.diagnosis(item, 'D').fix, /explains/);
+});
+test('column feedback distinguishes changed rows and preserved rows', () => {
+  const item = {
+    ...logical,
+    question_value: { text: 'Match List I with List II' },
+    options: {
+      A: 'A-I, B-II, C-III, D-IV',
+      B: 'A-II, B-III, C-IV, D-I',
+      C: 'A-II, B-I, C-III, D-IV',
+      D: 'A-III, B-IV, C-I, D-II',
+    },
+  };
+  const r = x.diagnosis(item, 'A');
+  assert.match(r.why, /A–I → A–II/);
+  assert.match(r.fix, /Keep C–III, D–IV/);
+  eq(x.diagnosis({ ...item, options: { ...item.options, D: 'A-I, B-I, C-I, D-II' } }, 'A'), undefined);
+});
+test('published multi-answer lessons handle shuffled answers and proper subsets', () => {
+  const id = 'advanced-2020-p1:48';
+  eq(hit(id, 'D,B,A'), undefined);
+  eq(hit(id, 'A,B').id, hit(id, 'B,A').id);
+  eq(x.advancedScore([q(id)], { 0: { saved: 'A,B' } }).score, 2);
+  assert.equal(Object.keys(x.lessonFor(q(id)).options).length, 4);
+});
+test('numerical integration checks all four inequality decisions independently', () => {
+  const n = 50000;
+  const integrals = [0, 0, 0, 0];
+  for (let i = 0; i < n; i++) {
+    const t = (i + 0.5) / n;
+    [t * Math.cos(t), t * Math.sin(t), t * t * Math.cos(t), t * t * Math.sin(t)].forEach(
+      (v, k) => (integrals[k] += v / n),
+    );
+  }
+  eq(
+    integrals
+      .map((v, i) => (v >= [3 / 8, 3 / 10, 1 / 2, 2 / 9][i] ? 'ABCD'[i] : ''))
+      .filter(Boolean)
+      .join(','),
+    x.lessonFor(q('advanced-2020-p1:48')).key,
+  );
+});
+test('unit and angle comparisons are restricted to their specific questions', () => {
+  assert.match(hit('main:lv5gt1ps', '475.0').title, /Celsius/);
+  eq(hit(chem, '475'), undefined);
+  eq(correct('main:lv5gt1ps', String(Math.round(273.15 + (100 * 0.95) / 0.2))), true);
+  eq(
+    correct('main:1l54x17ph', String(Math.round(1 / (200 * Math.PI * Math.sqrt(0.0005 * 0.0002))))),
+    true,
+  );
+  eq(correct('main:1l57qq3yq', String(Math.round((10 * 1242) / (13.6 * 8)))), true);
+});
+test('new integer answers by enumeration and weighted deviations', () => {
+  let n = 0;
+  for (let i = 11111; i <= 55555; i++) if (i % 4 === 0 && /^[1-5]+$/.test(String(i))) n++;
+  eq(x.lessonFor(q('advanced-2018-p1:44')).key, n);
+  const data = [0, 1, 5, 6, 10, 12, 17].flatMap((v, i) => Array([3, 2, 3, 2, 6, 3, 3][i]).fill(v));
+  const mean = data.reduce((a, b) => a + b) / data.length;
+  eq(
+    x.lessonFor(q('main:1lsg56yjt')).key,
+    Math.round(data.reduce((s, a) => s + (a - mean) ** 2, 0) / data.length),
+  );
+});
+test('verified lesson modes are distinct with four progressive hints', () => {
+  for (const n of Object.values(require('./lib/lessons.json'))) {
+    eq(new Set(n.hints).size, 4);
+    assert.ok(n.basics && n.quick && n.basics !== n.quick && n.steps.length >= 2);
+    if (String(n.key).includes(',')) eq(Object.keys(n.options).length, 4);
+  }
+});
+test('transfer survives scheduling changes and is reversible', () => {
+  const peers = ['one', 'two', 'three'];
+  const rows = new Map([
+    ['one', [t, retry]],
+    ['two', [{ ...delayed, at: 3, first: true }]],
+  ]);
+  eq(x.transferred('one', peers, rows), true);
+  rows.set('three', [{ ...t, at: 4 }]);
+  eq(x.transferred('one', peers, rows), false);
+  rows.set('three', [{ ...delayed, at: 4, first: false }]);
+  rows.set('two', [{ ...delayed, at: 3, first: true, reportedGuess: true }]);
+  eq(x.transferred('one', peers, rows), false);
+});
+test('a later solution view cannot change earlier test exposure', () => {
+  const test = x.checkpoint(
+    { history: [] },
+    { id: 'T', title: 'Test', ids: [chem], minutes: 3 },
+    [q(chem)],
+    { responses: { 0: { saved: '17' } }, submitted: 'manual' },
+    1000,
+    { [chem]: 400 },
+  );
+  const e = x.events({ ...log, solutions: { [chem]: 5000 } }, test.history, bank)[0];
+  eq(e.exposed, true);
+  eq(e.independent, false);
+  eq(test.history[0].score, 4);
+});
+test('confidence matrix excludes unrated, medium and unable-to-start events', () => {
+  const cells = x.confidenceGroups([
+    t,
+    retry,
+    { ...t, confidence: 'Low' },
+    { ...t, confidence: 'Medium' },
+    { ...t, confidence: undefined },
+    { ...t, stuck: true },
+  ]);
+  eq(cells.map((g) => g.n).join(','), '1,1,1,0');
+});
+test('recommendations need repeated confirmed reasons and deduplicate the action', () => {
+  const a = { ...t, reason: 'Formula' };
+  eq(x.recentReason([a]), undefined);
+  const trend = x.recentReason([a, { ...a, at: 2 }, retry]);
+  eq(trend.count, 2);
+  eq(trend.ids.length, 1);
+  eq(trend.sample, 3);
+});
+test('a daily mix respects scope, time, priority and pending reviews', () => {
+  const rows = ['due', 'recent', 'strong', 'repeated', 'unseen', 'other'].map((id) => ({ id }));
+  const groups = [
+    { subject: 'Physics', label: 'P', rows: rows.slice(0, 5) },
+    { subject: 'Chemistry', label: 'C', rows: rows.slice(5) },
+  ];
+  const p = {
+    due: ['due'],
+    tasks: { due: { due: 1 }, recent: { due: 500 } },
+    known: new Set(['due', 'recent', 'strong', 'repeated']),
+    latest: new Map([
+      ['due', { ok: true }],
+      ['recent', { ok: true }],
+      ['strong', { ok: false, misses: 1 }],
+      ['repeated', { ok: false, misses: 2 }],
+    ]),
+  };
+  const mix = (n) => x.dailyMix(groups, p, x.defaults, n, 20, new Set(['strong']), 'Physics', 'P');
+  eq(mix(5).ids.join(','), 'due');
+  eq(mix(30).ids.join(','), 'due,repeated,strong,unseen');
+  eq(x.dailyMix(groups, p, x.defaults, 10, 20, new Set(), 'Chemistry').ids.join(','), 'other');
+});
+test('mixed practice uses real median pace and balances new items', () => {
+  const p = { due: [], tasks: {}, known: new Set(), latest: new Map() };
+  const groups = ['Chemistry', 'Physics', 'Mathematics'].map((subject) => ({
+    subject,
+    label: subject,
+    rows: [0, 1, 2, 3].map((i) => ({ id: subject + i })),
+  }));
+  const result = x.dailyMix(groups, p, x.defaults, 10, 1, new Set());
+  eq(new Set(result.ids.map((id) => id.slice(0, -1))).size, 3);
+  [20, 40, 80, 100, 200, 300].forEach((seconds, i) =>
+    p.latest.set(groups.flatMap((g) => g.rows)[i].id, { ok: true, seconds }),
+  );
+  eq(x.dailyMix(groups, p, x.defaults, 10, 1, new Set()).pace, 90);
+});
+test('salvage keeps unrelated notes, settings and valid attempts without writing', () => {
+  const practice = 'wtfish.practice.v1',
+    raw = JSON.stringify({
+      version: 2,
+      records: {
+        [practice]: JSON.stringify({
+          ...log,
+          future: 7,
+          notes: { ok: 'safe', bad: null },
+          journal: { version: 2, byId: { good: [t], bad: [t, t] } },
+        }),
+        'wtfish.pad.v1.broken': '[',
+        'wtfish.theme': 'Dark',
+      },
+    });
+  assert.throws(() => x.validate(raw));
+  const result = x.salvage(raw);
+  const recovered = x.readPractice(result.backup.records[practice]);
+  eq(recovered.future, 7);
+  eq(recovered.notes.ok, 'safe');
+  eq(recovered.notes.bad, undefined);
+  eq(recovered.journal.byId.good.length, 1);
+  eq(result.rejected.length, 3);
+  eq(result.backup.records['wtfish.theme'], 'Dark');
+  assert.throws(() => x.validate(raw));
+});
+test('future backup versions are not silently repaired', () => {
+  assert.throws(() => x.salvage('{"version":3,"records":{"wtfish.theme":"Dark"}}'));
 });

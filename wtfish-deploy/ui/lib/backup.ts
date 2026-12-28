@@ -123,3 +123,99 @@ export function restore(s: Storage, raw: string) {
   }
   return written.length;
 }
+
+// Produce a separate, validated copy. No browser writes. Preserve the original
+// file for recovery of rejected records, including unsupported future schemas.
+export function salvage(raw: string) {
+  const b = JSON.parse(raw, safe);
+  check(b?.version === 2 && object(b.records));
+  const records: Records = {},
+    rejected: string[] = [];
+  const accepts = (k: string, v: string) => {
+    try {
+      validate(JSON.stringify({ version: 2, records: { [k]: v } }));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  for (const [k, v] of Object.entries(b.records)) {
+    if (typeof v !== 'string' || !k.startsWith('wtfish.')) {
+      rejected.push(k);
+      continue;
+    }
+    if (accepts(k, v)) {
+      records[k] = v;
+      continue;
+    }
+    try {
+      const row = JSON.parse(v, safe);
+      if (k === key && Array.isArray(row.history)) {
+        const ids = new Set<string>();
+        row.history = row.history.filter((e: any, i: number) => {
+          if (accepts(k, JSON.stringify({ history: [e] })) && !ids.has(e.id)) {
+            ids.add(e.id);
+            return true;
+          }
+          rejected.push(k + '.history[' + i + ']');
+          return false;
+        });
+        if (row.active && !accepts(k, JSON.stringify({ history: [], active: row.active }))) {
+          rejected.push(k + '.active');
+          delete row.active;
+        }
+        if (Array.isArray(row.papers))
+          row.papers = row.papers.filter((p: any, i: number) => {
+            if (accepts(k, JSON.stringify({ history: [], papers: [p] }))) return true;
+            rejected.push(k + '.papers[' + i + ']');
+            return false;
+          });
+      } else if (k === practice && object(row.items)) {
+        const base = { items: {}, name: row.name, goal: row.goal };
+        const filter = (entries: Records, path: string, wrap: (piece: Records) => object) => {
+          check(object(entries));
+          for (const [id, item] of Object.entries(entries)) {
+            if (accepts(k, JSON.stringify({ ...base, ...wrap({ [id]: item }) }))) continue;
+            rejected.push(path + '.' + id);
+            delete entries[id];
+          }
+        };
+        for (const field of [
+          'items',
+          'notes',
+          'levels',
+          'flags',
+          'confidence',
+          'tasks',
+          'trials',
+          'days',
+        ]) {
+          if (row[field] !== undefined)
+            filter(row[field], k + '.' + field, (piece) => ({ [field]: piece }));
+        }
+        if (row.journal !== undefined) {
+          check(row.journal?.version === 2);
+          filter(row.journal.byId, k + '.journal.byId', (piece) => ({
+            journal: { version: 2, byId: piece },
+          }));
+        }
+      } else if (k === saved && Array.isArray(row)) {
+        const kept = row.filter((item: any, i: number) => {
+          if (accepts(k, JSON.stringify([item]))) return true;
+          rejected.push(k + '[' + i + ']');
+          return false;
+        });
+        if (kept.length) records[k] = JSON.stringify(kept);
+        continue;
+      } else throw Error();
+      const recovered = JSON.stringify(row);
+      check(accepts(k, recovered));
+      records[k] = recovered;
+    } catch {
+      rejected.push(k);
+    }
+  }
+  const backup = { version: 2, records };
+  validate(JSON.stringify(backup));
+  return { backup, rejected };
+}

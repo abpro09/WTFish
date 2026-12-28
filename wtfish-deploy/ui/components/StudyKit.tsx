@@ -88,7 +88,7 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
       <div className="kit-buttons"><Appearance/><label>Text size<select value={size} onChange={e=>{scale(+e.target.value);remember('size',e.target.value)}}>
         {[16,17,19,21,24].map(n=><option key={n} value={n}>{n}px</option>)}</select></label></div>
       <label className="step-choice"><input type="checkbox" checked={guided} onChange={e=>{steps(e.target.checked);remember('guided',e.target.checked?'on':'off');dispatchEvent(new Event('fish-guide'))}}/> Reveal worked steps one at a time where available</label>
-      <p>1–4 select options · Enter checks · B bookmarks · R toggles rough work · H shows a hint when available · F toggles focus · ← → navigate.</p>
+      <p>1–4 select options · Enter checks · B bookmarks · R toggles rough work · Esc closes an overlay · H shows a hint when available · F toggles focus · ← → navigate.</p>
     </details>
   </div>
 }

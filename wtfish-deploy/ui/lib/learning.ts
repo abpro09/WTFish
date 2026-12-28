@@ -1,3 +1,4 @@
+import {archive} from './archive';
 import type {PracticeLog} from './solo';
 import type {Entry} from './studyLog';
 import type {TaggedQuestion as Row} from '../components/ChapterTestBuilder';
@@ -69,7 +70,7 @@ const recallRows:RecallRow[]=[
   ["Chemistry", "Chromium and copper", "Which neutral atoms break the simplest filling order?", "Ground-state Cr is [Ar] 3d⁵ 4s¹ and Cu is [Ar] 3d¹⁰ 4s¹. For their common cations remove the 4s electron before 3d.", "Count electrons again after ionisation. Cu²⁺ has nine d electrons.", "",11],
   ["Physics", "RC charging", "What is the natural time scale of this circuit?", "An initially uncharged capacitor connected through R to an ideal supply V has q = CV(1 − e^(−t/RC)) and I = (V/R)e^(−t/RC).", "At t = RC the charge has reached about 63% of its final value. The current has fallen to about 37%.", "",12],
   ["Mathematics", "Integration by parts", "Does differentiation make one factor simpler?", "∫u dv = uv − ∫v du. For a definite integral evaluate the product at both endpoints and keep the same limits in the remaining integral.", "Differentiate the result to catch a lost minus sign.", "",8],
-  ["Physics", "Percentage errors", "What happens to uncertainty when quantities are raised to powers?", "For Q = AᵐBⁿ, a small worst-case fractional error is about abs(m)ΔA/A + abs(n)ΔB/B for positive inputs.", "If g ∝ L/T², errors of 1% in L and 2% in T can give 5% in g. The negative power does not cancel an uncertainty.", "", 1],
+  ["Physics", "Percentage errors", "What happens to uncertainty when quantities are raised to powers?", "For Q = AᵐBⁿ, a small worst-case fractional error is about abs(m)ΔA/A + abs(n)ΔB/B for positive inputs.", "If g ∝ L/T², errors of 1% in L and 2% in T can give 5% in g. The negative power does not cancel an uncertainty.", "cFgnWxkJueEBysJRpp1kmlwtmsr aDfRRaQHiCzjB0ysBY1kmhphl8i 1lh01bfcp", 1],
   ["Physics", "Static friction", "When can you use μₛN as the friction force?", "Static friction adjusts up to a maximum μₛN. Draw the free-body diagram and find the friction required for no slip first.", "With N = 20 N and μₛ = 0.4, a horizontal pull of 3 N needs only 3 N of friction. The maximum is 8 N.", "", 3],
   ["Physics", "Banked roads", "Which force supplies the inward acceleration on a frictionless bank?", "Resolve the normal. N cos θ = mg and N sin θ = mv²/r, so tan θ = v²/(rg).", "For v = 10 m/s, r = 20 m and g = 10 m/s², tan θ = 0.5. Centripetal force describes the net radial force.", "", 3],
   ["Physics", "Work and speed", "Which work equals the change in kinetic energy?", "Add work by all forces. Wnet = ½m(v² − u²). The signed area under a force versus displacement graph gives work along that axis.", "A 2 kg cart going from 3 to 5 m/s gains 16 J. Squaring the speed difference would give the wrong result.", "", 4],
@@ -85,7 +86,7 @@ const recallRows:RecallRow[]=[
   ["Physics", "Cells and terminal voltage", "How does internal resistance change the reading?", "For discharge V = ε − Ir. For a charging current into the positive terminal V = ε + Ir.", "A 12 V cell with r = 0.5 Ω supplying 2 A has terminal voltage 11 V.", "", 12],
   ["Physics", "Field around a wire", "How does distance enter the field of a long straight conductor?", "In vacuum, B = μ₀I/(2πr). The right-hand grip rule sets the direction.", "At 0.10 m from a 1 A wire, B ≈ 2 μT. Doubling the distance halves the field.", "", 13],
   ["Physics", "Faraday induction", "Which angle enters the flux through a coil?", "For uniform B and a flat loop, Φ = BA cos θ with θ measured from the surface normal. Average emf = −NΔΦ/Δt.", "For 100 turns and a 0.002 Wb decrease per turn in 0.1 s, the emf magnitude is 2 V. Lenz’s law sets its direction.", "", 14],
-  ["Physics", "Series resonance", "Why can large inductor and capacitor voltages coexist with a small supply voltage?", "Z = √[R² + (ωL − 1/(ωC))²]. At resonance ω = 1/√(LC) and Z = R.", "The reactive voltages are opposed. Add them as phasors before combining with the resistor voltage.", "", 14],
+  ["Physics", "Series resonance", "Why can large inductor and capacitor voltages coexist with a small supply voltage?", "Z = √[R² + (ωL − 1/(ωC))²]. At resonance ω = 1/√(LC) and Z = R.", "The reactive voltages are opposed. Add them as phasors before combining with the resistor voltage.", "1l6dyqydu lsbl8966 lv5gst30 1l54x17ph", 14],
   ["Physics", "Fields in a plane wave", "How are electric field, magnetic field and travel direction related?", "In vacuum E₀/B₀ = c. The fields are perpendicular and in phase. E × B points along the propagation direction.", "For E₀ = 300 V/m, B₀ ≈ 1 μT. Compare peak with peak or rms with rms.", "", 15],
   ["Physics", "Electromagnetic spectrum", "Which radiation has greater photon energy?", "Increasing frequency runs from radio through microwaves, infrared, visible, ultraviolet and X-rays to gamma rays in the conventional sequence. In vacuum λν = c.", "An ultraviolet photon at 300 nm has twice the energy of a red photon at 600 nm. Intensity also depends on photon flux.", "", 15],
   ["Physics", "Mirror sign convention", "Where does a concave mirror give an erect image?", "With light incident from the left, 1/f = 1/v + 1/u and magnification is −v/u. For a concave mirror f is negative.", "With u = −10 cm and f = −15 cm, v = +30 cm and magnification is +3. The virtual image lies behind the mirror.", "", 16],
@@ -146,7 +147,10 @@ const recallRows:RecallRow[]=[
   ["Physics", "Self-inductance", "How quickly does the current change?", "For constant inductance the induced emf is −L dI/dt. Use the change in current divided by elapsed time for the average emf.", "A change of 4 A in 0.2 s with L = 5 mH gives an emf magnitude of 0.10 V. Convert millihenries to henries first.", "83k075So4TBkW6BiTsIdr lv9s25n4 lvb295dx", 14],
   ["Chemistry", "Dissociation and particle count", "How many independent ions form per formula unit?", "If a fraction α of the formula units dissociates into ν particles each, the ideal particle factor is i = 1 + α(ν − 1).", "For CaCl₂ at 50% dissociation, i = 2. Real ion interactions can also change the apparent factor.", "PTdAXVBQXWBplAWwMPuDX m6qrqq03 m9e5jayt", 5],
   ['Chemistry','Hydrocarbon combustion','Which atoms enter each product?','CₓHᵧ needs x + y/4 moles of O₂ per mole for complete combustion. For an alkane y = 2x + 2, giving (3x + 1)/2.','Water contains two H atoms. Distinguish oxygen atoms from O₂ molecules.','nta26:69112173 lgZ0ZnOGvoPshY5c2Oqdb lsapf7l1 1ldsch1gp',1],
-  ['Mathematics','Complex division','Which conjugate makes the denominator real?','For real a and b, (a + bi)(a − bi) = a² + b². Multiply both numerator and nonzero denominator by the conjugate, then compare real and imaginary parts.','Check for excluded denominator zeros. A purely imaginary number has zero real part.','nta26:6911212 luxwe3b8 lv3ve9bf',2]
+  ['Mathematics','Complex division','Which conjugate makes the denominator real?','For real a and b, (a + bi)(a − bi) = a² + b². Multiply both numerator and nonzero denominator by the conjugate, then compare real and imaginary parts.','Check for excluded denominator zeros. A purely imaginary number has zero real part.','nta26:6911212 luxwe3b8 lv3ve9bf',2],
+  ['Physics','Nuclear decay bookkeeping','Which emitted particle changes the mass number?','Each α reduces A by 4 and Z by 2. Each β⁻ increases Z by 1, and each β⁺ decreases Z by 1. A is the nucleon count and Z the proton count.','Balance mass numbers first. An emitted electron increases the daughter charge number.','advanced-2022-p2:2 advanced-2018-p2:5 advanced-2023-p1:14',18],
+  ['Chemistry','Ligand denticity','How many donor atoms of one ligand bind the same metal?','Denticity counts simultaneous donor sites per ligand. For equivalent ligands, subtract sites occupied by other donors from the coordination number and divide by the number of these ligands.','Exclude counter-ions. A ligand can have several possible donor atoms without using all of them together.','1kticxdxx 1ktedymra EvOEJJTwU1Bs8d7Wl5jgy2xukfjj8zhk',12],
+  ['Chemistry','Counting sigma and pi bonds','How many single connections does the complete structure have?','Each bonded pair contributes one σ bond. A double bond adds one π bond and a triple adds two. In an acyclic connected molecule with N atoms including hydrogen, σ = N − 1.','Check the total against half the valence sum for ordinary neutral structures.','m6qrrniw lv2erjb4 jaoe38c1lsfpmwq9',14],
 ];
 export const cards=recallRows.map(([subject,title,hint,formula,trap,keys,unit])=>({subject,title,hint,formula,trap,unit,ids:keys?keys.split(' ').map(id=>id.includes(':')?id:'main:'+id):[]}));
 export type CardReview={due:number;step:number;last:number;remembered:boolean};
@@ -194,7 +198,7 @@ export function tryRow(log:PracticeLog,id:string,correct:boolean,help:boolean,se
   if(c){
     const d=drills[c.title];
     if(d?.id===id){
-      const pass=correct&&!help&&!log.trials?.[id]?.length;
+      const pass=correct&&!help&&d.origin!==id&&!log.trials?.[id]?.length&&!log.journal?.byId[id]?.length;
       const delayed=pass&&now>=d.due;
       drills[c.title]={...d,state:!pass?'Needs further practice':delayed?'Passed delayed revision':'Correct on a new question',passedBy:pass?id:undefined,id:delayed?'':d.next||'',next:undefined};
     }else if(!correct){
@@ -298,14 +302,20 @@ export function planFor(groups:ReturnType<typeof syllabus>,plan:Plan,when:number
 export function drillOption(c:typeof cards[number],origin:string,profile:Profile,all:Map<string,Row>,exclude:string[]=[]){
   const source=all.get(origin)?.question
   const stems=new Set<string>()
-  const identity=(q:Row['question'])=>q.question_value?.img_url||q.question_value?.text?.replace(/\s+/g,'')
+  const identity=(q:Row['question'])=>{
+    const v=q.question_value, text=v?.text?.toLowerCase().replace(/[\s$]+/g,'');
+    if(!text||text.includes('[fig')||v.img_url)return v?.img_url||text;
+    // Long word problems which differ only by substituted numbers are poor transfer checks.
+    return text.length>65?text.replace(/\d+(?:\.\d+)?/g,'#'):text
+  }
   for(const id of c.ids)if(profile.known.has(id)||id===origin){
     const q=all.get(id)?.question
     if(q&&identity(q))stems.add(identity(q)!)
   }
   const rank=(id:string)=>{
     const q=all.get(id)!.question
-    return Number(q.bank?.chapter===source?.bank?.chapter)+Number(q.practice_answer?.kind===source?.practice_answer?.kind)
+    const a=archive(origin),b=archive(id)
+    return 3*Number(q.bank?.chapter===source?.bank?.chapter)+2*Number(q.practice_answer?.kind===source?.practice_answer?.kind&&!!q.multiple===!!source?.multiple)+Number(!!a?.level&&a.level===b?.level)+Number(!!a?.topic&&a.topic===b?.topic)
   }
   return c.ids.filter(id=>{
     const q=all.get(id)?.question

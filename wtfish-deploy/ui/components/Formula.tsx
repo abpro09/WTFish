@@ -13,6 +13,6 @@ export default memo(function Formula({children}:{children:string}){
  return <>{children.split(delimiters).map((v,i)=>{
  if(i%2===0)return <Fragment key={i}>{v}</Fragment>;
  const html=typeset(v);
- return html===null?<code key={i} className="whitespace-pre-wrap">{v}</code>:<span key={i} dangerouslySetInnerHTML={{__html:html}}/>;
+ return html===null?<span key={i} role="note">[Formula unavailable. Check the source or report a rendering issue.]</span>:<span key={i} dangerouslySetInnerHTML={{__html:html}}/>;
  })}</>
 })

@@ -15,12 +15,13 @@ export default function RecallDeck({profile,all,take,locked}:Props){
   const {log,update,warning}=useSolo();
   const {coverage,failed,reload}=useSolutionIndex();
   const [start]=useState(()=>subjects.find(s=>s===new URLSearchParams(location.hash.split('?')[1]).get('due')));
-  const [subject,select]=useState<string>(start||'Physics');
+  const [linked]=useState(()=>cards.find(c=>c.title===new URLSearchParams(location.hash.split('?')[1]).get('card')));
+  const [subject,select]=useState<string>(linked?.subject||start||'Physics');
   const [search,find]=useState('');
   const [unit,choose]=useState(0);
   const [pinnedOnly,setPinned]=useState(false);
   const [dueOnly,setDue]=useState(!!start);
-  const [first,focus]=useState('');
+  const [first,focus]=useState(linked?.title||'');
   const [message,announce]=useState('');
   const pins=log.pinned||[],history=log.recall||{},today=dateKey();
   const due=(c:Card)=>history[c.title]?.due<=today;

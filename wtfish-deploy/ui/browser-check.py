@@ -116,7 +116,7 @@ def examples(browser):
             print("Revision", p.locator(".reef-log").first.inner_text()[:330])
             p.goto(root + "insights")
             p.wait_for_timeout(550)
-            figures = p.locator(".evidence .learn-kpis").inner_text()
+            figures = p.locator(".evidence .learn-kpis").first.inner_text()
             assert ("0% · 0/1" if v == "5" else "0% · 0/2") in figures
             assert ("100% · 1/1" if v == "5" else "100% · 2/2") in figures
             assert "Recovery rate" in figures
@@ -326,7 +326,7 @@ def test_e(p):
 
 def checks(b):
     failures = []
-    for f in [test_d, test_c, test_e]:
+    for f in [test_d, test_c, test_e, learning_cycle, retention]:
         p = setup(b)
         try:
             f(p)
@@ -438,6 +438,88 @@ def probe(b):
         assert p.evaluate("()=>document.documentElement.scrollWidth<=innerWidth+1")
     assert not bad, bad
     print("PASS F")
+
+
+def retention(p):
+    from datetime import datetime, timedelta, timezone
+    base = datetime(2026, 12, 28, 6, 0, tzinfo=timezone.utc)
+    p.clock.set_fixed_time(base)
+    original = "nta26:69112173"
+    solve(p,original)
+    answer(p,"5")
+    btn(p,"View solution")
+    p.locator(".structured").wait_for()
+    p.clock.set_fixed_time(base+timedelta(seconds=30))
+    btn(p,"Try a similar question →")
+    p.get_by_text("Check answer",exact=True).first.wait_for()
+    peer = get(p)["drills"]["Hydrocarbon combustion"]["id"]
+    answer(p,{"main:1ldsch1gp":"C","main:lgZ0ZnOGvoPshY5c2Oqdb":"B","main:lsapf7l1":"14"}[peer])
+    assert get(p)["journal"]["byId"][peer][0]["independent"]
+    close(p)
+    for days in (1,4):
+        p.clock.set_fixed_time(base+timedelta(days=days,minutes=days))
+        solve(p,original)
+        answer(p,"17")
+        event=get(p)["journal"]["byId"][original][-1]
+        assert event["due"] and event["independent"]
+        close(p)
+        p.goto(root+"revision")
+        entry=p.locator(".learn-row").filter(has_text=original).last
+        entry.get_by_text("History and notes",exact=True).click()
+        assert ("Mastered" in entry.inner_text()) == (days==4)
+    print("PASS original miss, independent transfer, two delayed reviews, mastery")
+
+
+def learning_cycle(p):
+    solve(p, "main:lv5gt1ps")
+    btn(p, "Couldn’t start")
+    p.locator(".lesson-hint[open]").wait_for()
+    assert not p.locator(".solo-result,.worked").count()
+    for step in range(3):
+        btn(p, "Next hint")
+    answer(p, "475")
+    assert "Celsius" in p.locator(".diagnosis").inner_text()
+    assert get(p)["journal"]["byId"]["main:lv5gt1ps"][0]["hints"] == 4
+    assert get(p)["journal"]["byId"]["main:lv5gt1ps"][0]["neededStart"]
+    btn(p, "View solution")
+    btn(p, "Explain from basics")
+    assert "calibration" in p.locator(".structured").inner_text()
+    close(p)
+    solve(p, "advanced-2025-p1:22")
+    answer(p, "A")
+    assert "1 / 4 marks" in p.locator(".solo-result").inner_text()
+    p.get_by_text("Check each choice", exact=True).click()
+    assert "B · Missed" in p.locator(".diagnosis").inner_text()
+    close(p)
+    p.goto(root)
+    p.get_by_text("Personalise today’s mix", exact=True).click()
+    scope = p.locator("details").filter(has_text="Personalise today’s mix").last
+    scope.get_by_role("combobox", name="Subject").select_option("Physics")
+    selection=scope.get_by_role("combobox", name="Chapter")
+    selection.select_option(index=1)
+    selected=selection.input_value()
+    launch = scope.get_by_role("button", name="Practise mix")
+    p.set_viewport_size({"width":320,"height":690})
+    assert launch.bounding_box()["height"] >= 44
+    assert p.evaluate("()=>document.documentElement.scrollWidth <= innerWidth")
+    launch.click()
+    p.set_viewport_size({"width":1280,"height":840})
+    p.locator("dialog.solo").wait_for()
+    assert selected in p.locator("dialog.solo").inner_text()
+    close(p)
+    p.goto(root+"formulas?card=Counting+sigma+and+pi+bonds")
+    assert "Counting sigma and pi bonds" in p.locator("article.flash").first.inner_text()
+    p.goto(root+"progress")
+    p.get_by_text("Back up or restore this browser",exact=True).click()
+    backup={"version":2,"records":{"wtfish.practice.v1":json.dumps({"items":{},"name":"","goal":5,"notes":{"good":"retain","bad":2}}),"wtfish.pad.v1.bad":"["}}
+    p.get_by_label("Import progress",exact=True).set_input_files({"name":"broken.json","mimeType":"application/json","buffer":json.dumps(backup).encode()})
+    with p.expect_download() as export:
+        btn(p,"Download recovered copy")
+    data=json.loads(export.value.path().read_text())
+    assert json.loads(data["records"]["wtfish.practice.v1"])["notes"]=={"good":"retain"}
+    assert "wtfish.pad.v1.bad" not in data["records"]
+    assert get(p)["journal"]["byId"]["main:lv5gt1ps"]
+    print("PASS assisted practice, partial credit, filtered session and non-destructive recovery")
 
 
 def main(b):

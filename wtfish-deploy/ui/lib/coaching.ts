@@ -82,3 +82,56 @@ export function planWindow(from:number,length:number,plan:Plan,groups:Group[],p:
 export function lastChecks(p:Profile,all:Map<string,Row>,exam:string){
   return [...p.latest].filter(([id])=>all.get(id)?.exam===exam).sort((a,b)=>b[1].at-a[1].at).slice(0,10);
 }
+
+// Use the selected exam's syllabus, without changing the saved study plan.
+// A review already fixed today waits for its scheduled date. Rotate new items
+// by local day, and interleave subjects within each priority group.
+export function dailyMix(groups:Group[],p:Profile,plan:Plan,minutes:number,dayNumber:number,
+  confident:Set<string>,subject='',chapter=''){
+  const scope=groups.filter(g=>(!subject||g.subject===subject)&&(!chapter||g.label===chapter));
+  const due=new Set(p.due);
+  const stages=['Due','Repeated mistakes','High-confidence misses','Weak areas','Unseen','Other practice'];
+  const queues=stages.map(()=>new Map<string,string[]>());
+  const seconds:number[]=[];
+  const add=(stage:number,g:Group,id:string)=>{
+    const queue=queues[stage];
+    if(!queue.has(g.subject))queue.set(g.subject,[]);
+    queue.get(g.subject)!.push(id);
+  };
+  for(const g of scope){
+    const weak=plan.weak.includes(g.label)||g.done>=5&&g.accuracy<0.6;
+    for(let i=0;i<g.rows.length;i++){
+      const r=g.rows[(dayNumber+i)%g.rows.length],id=r.id,a=p.latest.get(id);
+      if(a?.seconds&&a.seconds>=10&&a.seconds<=900)seconds.push(a.seconds);
+      if(due.has(id))add(0,g,id);
+      else if(a&&!a.ok&&a.misses>1)add(1,g,id);
+      else if(a&&!a.ok&&confident.has(id))add(2,g,id);
+      else if(a&&!a.ok||weak&&!p.known.has(id))add(3,g,id);
+      else if(!p.known.has(id))add(plan.done.includes(g.label)?5:4,g,id);
+      else if(!a&&!p.tasks[id])add(5,g,id);
+    }
+  }
+  seconds.sort((a,b)=>a-b);
+  const mid=Math.floor(seconds.length/2);
+  const pace=seconds.length<5?180:Math.max(60,Math.min(360,(seconds[mid]+seconds[Math.floor((seconds.length-1)/2)])/2));
+  const limit=Math.min(120,Math.max(1,Math.floor(minutes*60/pace)));
+  const ids:string[]=[],reasons:string[]=[];
+  queues.forEach((bucket,stage)=>{
+    if(ids.length>=limit||!bucket.size)return;
+    const start=ids.length;
+    const lists=[...bucket.values()];
+    if(stage===0){
+      ids.push(...lists.flat().sort((a,b)=>p.tasks[a].due-p.tasks[b].due).slice(0,limit));
+    }else{
+      if(stage===1)for(const list of lists)list.sort((a,b)=>p.latest.get(b)!.misses-p.latest.get(a)!.misses);
+      for(let i=0;ids.length<limit&&lists.some(list=>i<list.length);i++){
+        for(let j=0;j<lists.length&&ids.length<limit;j++){
+          const id=lists[(dayNumber+j)%lists.length][i];
+          if(id)ids.push(id)
+        }
+      }
+    }
+    if(ids.length>start)reasons.push(stages[stage]+' '+(ids.length-start));
+  });
+  return {ids,reasons,pace,measured:seconds.length>=5};
+}

@@ -1,4 +1,5 @@
 "use client";
+import {useSolo} from '../lib/solo';
 import {Structured} from './Diagnosis'
 import {lessonFor} from '../lib/diagnosis'
 import {useEffect,useRef,useState} from 'react';
@@ -114,6 +115,20 @@ function SolutionPanel({question,expanded=false}:{question:PaperQuestion;expande
   const [entry,set]=useState<Entry>();
   const [status,change]=useState<'ready'|'busy'|'failed'>('ready');
   const [open,toggle]=useState(expanded);
+  const {update}=useSolo();
+  useEffect(()=>{
+    if(!open||!id||!box.current||typeof IntersectionObserver==='undefined')return;
+    const node=box.current;
+    const tracker=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)&&node.querySelector('.worked-steps,.worked-source')){
+        tracker.disconnect();observer.disconnect();
+        update(p=>({...p,solutions:{...p.solutions,[id]:Date.now()}}));
+      }
+    });
+    const observer=new MutationObserver(()=>{tracker.unobserve(node);tracker.observe(node)});
+    observer.observe(node,{childList:true,subtree:true});tracker.observe(node);
+    return ()=>{tracker.disconnect();observer.disconnect()};
+  },[id,open]);
   const lesson=guide(question),note=lessonFor(question);
   const method=id&&Object.hasOwn(methods,id)?methods[id]:undefined;
   const [retry,refresh]=useState(0);

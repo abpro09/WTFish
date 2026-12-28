@@ -3,7 +3,7 @@ import { concept, type Profile } from '../lib/learning';
 import type { PracticeLog } from '../lib/solo';
 import type { Entry } from '../lib/studyLog';
 import type { TaggedQuestion } from './ChapterTestBuilder';
-import { events, measures, ratio, type EventRow } from '../lib/evidence';
+import { confidenceGroups, recentReason, events, measures, ratio, type EventRow } from '../lib/evidence';
 import { localDate, countText } from '../lib/format';
 import { reasons } from '../lib/review';
 import { lessonFor, diagnosis } from '../lib/diagnosis';
@@ -44,6 +44,8 @@ export function Evidence({ log, history, all, p, locked, take }: Props) {
   const guesses = misses.map(
     (t) => t.suggestion || (t.test ? diagnosis(all.get(t.id)!.question, t.value)?.reason : undefined),
   );
+  const trend = recentReason(scoped);
+  const matrix = confidenceGroups(scoped);
   const high = misses.filter((t) => t.confidence === 'High');
   const practice = high.length ? high : misses.filter((t) => !p.latest.get(t.id)?.ok || t.stuck);
   const ids = [...new Set(practice.map((t) => t.id))].slice(0, 5);
@@ -133,6 +135,34 @@ export function Evidence({ log, history, all, p, locked, take }: Props) {
           in your notebook.
         </p>
       </details>
+      {matrix.some((g) => g.n > 0) && (
+        <div className="learn-kpis" aria-label="Confidence and correctness">
+          {matrix.map((g) => (
+            <div key={g.label}>
+              <strong>
+                {g.n} · {g.level} / {g.ok ? 'correct' : 'incorrect'}
+              </strong>
+              {g.label}
+              {g.n > 0 && (!g.ok || g.level === 'Low') && (
+                <button disabled={locked} onClick={() => take(g.ids, 'Revision · ' + g.label)}>
+                  Revisit · {g.ids.length}
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {trend && (
+        <div className="learn-row">
+          <p>
+            You marked {trend.count} of your last {trend.sample} graded attempts in this selection as “
+            {trend.reason}”. {reasons[trend.reason]}
+          </p>
+          <button disabled={locked} onClick={() => take(trend.ids, 'Revision · ' + trend.reason)}>
+            Practise this pattern · {trend.ids.length}
+          </button>
+        </div>
+      )}
       {!!ids.length && (
         <button disabled={locked} onClick={() => take(ids, 'Revision · Mistake analysis')}>
           {high.length ? 'Check high-confidence mistakes' : 'Retry unresolved questions'} · {ids.length}

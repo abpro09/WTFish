@@ -23,6 +23,7 @@ export type Session = {
 };
 export type Entry = {
   evidenceVersion?:2;
+  recentSolutions?:string[];
   reflections?:Record<string,{decision?:string;detail?:string}>;
   id: string;
   title: string;
@@ -97,6 +98,7 @@ export function checkpoint(
   questions: PaperQuestion[],
   attempt: Attempt,
   now: number,
+  solutions?:Record<string,number>,
 ): Log {
   if (log.history.some((r) => r.id === s.id)) return log;
   if (!attempt.submitted) return { ...log, active: { ...s, attempt } };
@@ -118,6 +120,7 @@ export function checkpoint(
     history: [
       {
         evidenceVersion:2,id: s.id,
+        recentSolutions:solutions?seen.filter(id=>solutions[id]<=now&&now-solutions[id]<86400000):undefined,
         title: s.title,
         at: now,
         ids: s.ids,

@@ -366,7 +366,7 @@ export default function ChapterTestBuilder({
         }}
         kept={log.papers?.some((p) => p.id === session.id)}
         onProgress={(a) =>
-          save(checkpoint(log, session, questions, a, Date.now()))
+          save(checkpoint(log, session, questions, a, Date.now(),solo.solutions||{}))
         }
         onRetry={() => start(session.ids, session.title, session.minutes)}
         onBack={() => {
