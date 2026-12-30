@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const bundle = require('esbuild').buildSync({
-  stdin:{contents:"export * from './lib/learning';export * from './lib/coaching';export * from './lib/archive';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/paperHistory';export * from './lib/learning';export * from './lib/coaching';export * from './lib/archive';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
   write:false,bundle:true,platform:'node',format:'cjs'
 }).outputFiles[0].text;
 const api={};
@@ -398,4 +398,66 @@ test('six early online sets have worked reasoning or a visible review note for e
     if(concerns[r.id])assert.equal(worked[r.id],undefined);
   }
   assert.equal(papers.size,6);
+});
+
+test('practice persists drafts, first answers and timing separately from CBT, including retakes',()=>{
+  const {recordPaper,resumeRun,readLog,paperIndex}=api.exports;
+  const title='April 2 AM';
+  const qs=Array.from({length:75},(_,i)=>q('id'+i,'Optics'));
+  const bank=new Map(qs.map(question=>[question.bank.id,{id:question.bank.id,question,paper:title}]));
+  const base={history:[]};
+  const save=(log,run,draft,end=false,at=100)=>recordPaper(log,run,title,qs,draft,1,end,at,{items:{}});
+  assert.equal(save(base,'one',{}),base);
+  const draft=save(base,'one',{0:{value:'11'}});
+  assert.equal(draft.practicePapers[0].practice.checked,0);
+  const paused=readLog(JSON.stringify(save(draft,'one',{0:{value:'11',at:80,seconds:19,checked:true}})));
+  const resume=resumeRun(paused.practicePapers[0]);
+  assert.equal(resume.cursor,1);
+  assert.equal(resume.runId,'one');
+  assert.equal(resume.drafts[0].value,'11');
+  const log=save(paused,'one',{0:{value:'45',checked:true},1:{value:'45',seconds:10,checked:true}},true,101);
+  const r=log.practicePapers[0];
+  assert.equal(r.practice.finished,true);
+  assert.equal(log.history.length,0);
+  assert.equal(log.practicePapers.length,1);
+  assert.equal(r.mistakes.join(','),'id0');
+  assert.equal(r.score,3);
+  assert.equal(r.maxScore,300);
+  assert.equal(r.skipped,73);
+  assert.equal(percent(r.correct,r.incorrect),'50%');
+  assert.equal(r.result.times[0],19000);
+  const again=readLog(JSON.stringify(save(log,'two',{0:{value:'45',checked:true}},true,102)));
+  assert.equal(again.practicePapers.length,2);
+  assert.equal(again.practicePapers[0].score,4);
+  assert.equal(again.practicePapers[1].score,3);
+  const groups=paperIndex([...again.practicePapers,{...r,ids:r.ids.slice(1)},{...r,ids:[r.ids[0],...r.ids.slice(0,-1)]}],bank);
+  assert.equal(groups.get(title).length,2);
+  again.practicePapers[0].practice.drafts[0].value=null;
+  assert.throws(()=>readLog(JSON.stringify(again)),/Invalid history/);
+});
+
+test('estimates require all IDs of this shift, exclude paused or mixed sessions, and use only published bands',()=>{
+  const {shifts,shiftEstimate,exactPaper,recordPaper}=api.exports;
+  assert.equal(shifts.length,38);
+  assert.equal(new Set(shifts.map(s=>s.date)).size,38);
+  for(const s of shifts){
+    for(const [marks,p] of s.points)assert.equal(shiftEstimate(marks,s),'≈ '+p.toFixed(2),s.date);
+    assert.equal(shiftEstimate(-1,s),'Below '+s.points[0][1]);
+    assert.equal(shiftEstimate(300,s),s.points.at(-1)[1]+'+');
+  }
+  const title='April 2 AM';
+  const qs=Array.from({length:75},(_,i)=>({...q('id'+i,'Optics'),subject:['Physics','Chemistry','Mathematics'][i%3],
+    source:'JEE Main 2026 · 02 April · Shift 1 · Original Q'+(i+1)}));
+  const bank=new Map(qs.map(question=>[question.bank.id,{question,paper:title}]));
+  const log=recordPaper({history:[]},'one',title,qs,{0:{value:'45',checked:true}},0,true,100,{items:{}});
+  const r=log.practicePapers[0];
+  const row=exactPaper(r,bank);
+  assert.equal(row.shift.p99,178);
+  assert.equal(shiftEstimate(178,row.shift),'≈ 99.00');
+  assert.equal(exactPaper({...r,practice:{...r.practice,finished:false}},bank),undefined);
+  assert.equal(exactPaper({...r,ids:r.ids.slice(1),maxScore:296,skipped:73},bank),undefined);
+  qs[74].source=qs[74].source.replace('Shift 1','Shift 2');
+  assert.equal(exactPaper(r,bank),undefined);
+  for(const item of qs)item.source=item.source.replace('Shift 1','Shift 2');
+  assert.equal(exactPaper(r,bank).shift.p99,183);
 });

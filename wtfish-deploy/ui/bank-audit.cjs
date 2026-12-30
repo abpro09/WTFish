@@ -10,6 +10,7 @@ const compiled=require('esbuild').buildSync({
     export {Explanation} from './components/WorkedSolution';
     export * from './lib/mockExam';
     export * from './lib/practiceAnswer';
+    export {shifts,exactPaper} from './lib/projection';
   `},jsx:'automatic',platform:'node',bundle:true,format:'cjs',write:false,
   external:['react','react/*','katex','katex/*'],loader:{'.css':'empty'}
 }).outputFiles[0].text;
@@ -84,12 +85,36 @@ for(let n=0;n<128;n++){
   const entries=JSON.parse(fs.readFileSync(path.join(dir,'worked',n+'.json'),'utf8'));
   for(const [id,entry] of Object.entries(entries)){
     const html=renderToStaticMarkup(React.createElement(api.exports.Explanation,{entry}));
-    assert.doesNotMatch(html,/katex-error|<code\b|\[FIG_\d+\]|<img\b/,id);
-    const links=(entry[3]?.length||0)+Number(!!entry[4]);
-    assert.equal((html.match(/<a /g)||[]).length,links,id);
-    assert.equal((html.match(/rel="noopener noreferrer"/g)||[]).length,links,id);
-    assert.equal((html.match(/referrerPolicy="no-referrer"/gi)||[]).length,links,id);
-    if(entry[1])explanations++;else references++;
+    assert.ok(!/katex-error|<code\b|\[FIG_\d+\]|<a\b|<iframe\b|target="_blank"|Formula unavailable/.test(html),id);
+    const diagrams=Array.from(html.matchAll(/<img [^>]*?src="([^"]+)"/g),m=>m[1].replaceAll('&amp;','&'));
+    assert.deepEqual(diagrams,entry[3]||[],id);
+    for(const diagram of diagrams)assert.match(diagram,/^https:\/\/(?:app-content|imagex|gateclass(?:\.static)?)\.cdn\.examgoal\.net\//,id);
+    assert.equal((html.match(/loading="lazy"/gi)||[]).length,diagrams.length,id);
+    assert.equal((html.match(/referrerPolicy="no-referrer"/gi)||[]).length,diagrams.length,id);
+    if(entry[1])explanations++;
+    else {
+      assert.ok(html.includes('Load ExamSIDE here')||entry[2],id);
+      references++;
+    }
   }
 }
 console.log({explanations,references});
+
+const byId=new Map(bank.map(r=>[r.id,r])),dates=new Set();
+const worked=JSON.parse(fs.readFileSync(path.join(dir,'worked/index.json'),'utf8'));
+let fullyWorked=0;
+for(const [title,group] of papers){
+  const ids=group.map(r=>r.q.bank.id),complete=ids.every(id=>Object.hasOwn(worked,id));
+  if(complete)fullyWorked++;
+  if(title==='JEE Main 2026 · 02 April · Shift 1'){
+    assert.equal(ids.length,75);assert.ok(complete);
+  }
+  if(!/^JEE Main 202[56]/.test(title))continue;
+  const counts=scorePaper(group.map(r=>r.q),group.map(r=>({saved:r.value}))).total;
+  const row=api.exports.exactPaper({...counts,ids,minutes:180,result:{submitted:'manual'}},byId);
+  assert.ok(row,title);
+  assert.ok(!dates.has(row.shift.date),row.shift.date);
+  dates.add(row.shift.date);
+}
+assert.equal(dates.size,api.exports.shifts.length);
+console.log({fullyWorked,matchedShifts:dates.size});

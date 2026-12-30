@@ -1,6 +1,10 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import {calendar} from '../lib/format'
+import {runLabel,runScore} from '../lib/paperHistory'
+import type {Entry} from '../lib/studyLog'
+import {hasSteps,useSolutionIndex} from './WorkedSolution'
 import {practiceAnswer} from '../lib/practiceAnswer';
 import {PaperExceptions} from './QuestionStatus';
 import { subjects } from "../lib/mockExam";
@@ -13,7 +17,7 @@ export function PaperDesk({
   update,
   start,
   locked,
-  attempted,seen,
+  attempted,seen,runs,inspect,resumePaper,
 }: {
   items: TaggedQuestion[];
   completeOnly:boolean;showAll:()=>void;
@@ -21,8 +25,11 @@ export function PaperDesk({
   update: (rows: TaggedQuestion[]) => void;
   start: (ids: string[], title: string, minutes: number) => void;
   locked: boolean;
+  runs:Map<string,Entry[]>; inspect:(entry:Entry)=>void; resumePaper:(entry:Entry)=>void;
   attempted:Map<string,unknown>;seen: Set<string>;
 }) {
+  const [mode,pick]=useState('All papers')
+  const {coverage}=useSolutionIndex()
   const [exam, setExam] = useState("All exams"),
     [year, setYear] = useState("All years"),
     [filter, setFilter] = useState("");
@@ -56,13 +63,18 @@ export function PaperDesk({
     );
   }, [items]);
   const years = Array.from(new Set(papers.map((p) => String(p.year))));
-  const visible = papers.filter(
+  const matching = papers.filter(
     (p) =>
       (!completeOnly||(p.exam==='JEE Main'&&p.year>=2025&&p.rows.length===75&&p.rows.every(r=>practiceAnswer(r.question)))) &&
       (year === "All years" || String(p.year) === year) &&
       (exam === "All exams" || p.exam === exam) &&
       p.title.toLowerCase().includes(filter.toLowerCase().trim()),
   );
+  const touched=(p:typeof papers[number])=>runs.has(p.title)||p.rows.some(q=>attempted.has(q.id))
+  const visible=matching.filter(p=>mode==='Attempted'?touched(p):mode==='Unattempted'?!touched(p):
+    mode==='In progress'?runs.get(p.title)?.some(e=>e.practice&&!e.practice.finished):
+    mode==='Fully worked'?p.rows.every(r=>hasSteps(coverage?.[r.id])):true)
+  if(mode==='Attempted'||mode==='In progress')visible.sort((a,b)=>(runs.get(b.title)?.[0].at||0)-(runs.get(a.title)?.[0].at||0))
   const pool = visible
     .filter((p) => !chosen.length || chosen.includes(p.title))
     .flatMap((p) => p.rows)
@@ -210,14 +222,26 @@ export function PaperDesk({
               }}
             />
           </label>
+          <div className="history-tools" role="group" aria-label="Paper status">
+            {['All papers','Attempted','In progress','Unattempted','Fully worked'].map(label=>
+              <button key={label} aria-pressed={label===mode} disabled={label==='Fully worked'&&!coverage} onClick={()=>{pick(label);select([])}}>{label}{label==='Attempted'?' ('+matching.filter(touched).length+')':''}</button>)}
+          </div>
           <div className="bar">
             <h2>{visible.length} {visible.length===1?"set":"sets"}</h2>
             {!!chosen.length && (
               <button onClick={() => select([])}>Clear selection</button>
             )}
           </div>
-          {visible.map(({ title, rows }) => (
-            <article key={title} className="row">
+          {visible.map(({ title, rows }) => {
+            const meta=rows[0].question.bank!
+            const expected=meta.exam==='JEE Main'&&meta.year?(meta.year===2020||meta.year>=2025?75:90):0
+            const past=runs.get(title)||[],latest=past[0]
+            const ongoing=past.find(e=>e.practice&&!e.practice.finished)
+            const keyed=rows.filter(r=>practiceAnswer(r.question)).length
+            const done=rows.filter(r=>attempted.has(r.id)).length
+            const steps=coverage?rows.filter(r=>hasSteps(coverage[r.id])).length:0
+            return (
+            <article key={title} className="row paper-line">
               <label>
                 <input
                   type="checkbox"
@@ -232,12 +256,13 @@ export function PaperDesk({
                 />
                 {title}
                 <p>
-                  {rows.length} question{rows.length===1?'':'s'} {/^JEE Main 201[45] \(Online\)/.test(title) && "(partial set) "}· {rows.filter(r=>practiceAnswer(r.question)).length} keyed ·{" "}
-                  {rows.filter((r) => attempted.has(r.id)).length} attempted
+                  {rows.length} question{rows.length===1?'':'s'} {rows.length<expected&&"(partial set) "}· {done} attempted{coverage?' · '+steps+' with steps':''}
+                  {keyed!==rows.length?' · '+(rows.length-keyed)+' ungraded':''}
                 </p>
               </label>
               <PaperExceptions title={title} rows={rows}/>
-              <button disabled={locked} onClick={()=>openPractice(rows,title)}>Practise</button>
+              {ongoing?<button disabled={locked} onClick={()=>resumePaper(ongoing)}>Resume · {ongoing.practice!.checked}/{keyed}</button>:
+              <button disabled={locked} onClick={()=>openPractice(rows,title)}>Practise</button>}
               <button
                 disabled={locked}
                 onClick={() =>
@@ -250,10 +275,20 @@ export function PaperDesk({
               >
                 {completeOnly?"Take full paper →":"Take set →"}
               </button>
+              {latest&&<div className="paper-past">
+                <div><span>{runLabel(latest)} · {calendar(latest.at,true)}</span>
+                  <b>{runScore(latest)} · {latest.incorrect} wrong</b></div>
+                <button disabled={locked} onClick={()=>inspect(latest)}>Review</button>
+                {past.length>1&&<details><summary>All {past.length} attempts</summary>
+                  {past.map(e=><div key={e.id}><span>{calendar(e.at,true)} · {runLabel(e)} · {runScore(e)}</span>
+                    {e.practice&&!e.practice.finished&&<button disabled={locked} onClick={()=>resumePaper(e)}>Resume</button>}
+                    <button disabled={locked} onClick={()=>inspect(e)}>Review</button></div>)}
+                </details>}
+              </div>}
             </article>
-          ))}
+          )})}
           {!visible.length && (
-            <p>No matching papers. Change the year or clear the search.</p>
+            <p>No matching papers. Try another filter or clear the search.</p>
           )}
         </section>
         <aside className="panel paper-mix">

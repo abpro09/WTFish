@@ -59,7 +59,7 @@ export function snapshot(s: Storage) {
 export function validate(raw: string) {
   const b = JSON.parse(raw, safe);
   if (b?.version === 1 && Array.isArray(b.history)) {
-    b.records = { [key]: JSON.stringify({ history: b.history, papers: b.papers || [] }) };
+    b.records = { [key]: JSON.stringify({ history: b.history, practicePapers:b.practicePapers, papers: b.papers || [] }) };
     b.version = 2;
   }
   check(b?.version === 2 && object(b.records) && Object.keys(b.records).length);

@@ -2,7 +2,7 @@ import type {PracticeLog} from './solo';
 import type {PaperQuestion} from './mockExam';
 export type Flag='Guessed'|'Couldn’t start';
 export type Draft={neededStart?:boolean;retrying?:boolean;confidence?:string;hints?:number;at?:number;exposed?:boolean;value:string;seconds?:number;hinted?:boolean;checked?:boolean;missed?:boolean;stuck?:boolean};
-export type SessionPlan={title:string;ids:string[];index:number;cursor?:number;review?:boolean;drafts:Record<number,Draft>;chapter:boolean;stepsOnly?:boolean};
+export type SessionPlan={runId?:string;title:string;ids:string[];index:number;cursor?:number;review?:boolean;drafts:Record<number,Draft>;chapter:boolean;stepsOnly?:boolean};
 const resumeKey='wtfish.resume.v1';
 function chapterKey(q:PaperQuestion,stepsOnly=false){
   return resumeKey+(stepsOnly?'.steps.':'.')+JSON.stringify([q.bank?.exam,q.subject,q.bank?.chapter]);
@@ -16,19 +16,19 @@ export function readPlan(question?:PaperQuestion,stepsOnly=false,review=false):S
     return p;
   }catch{return}
 }
-export function savePlan(questions:PaperQuestion[],title:string,chapter:boolean,index:number,drafts:SessionPlan['drafts'],stepsOnly=false,review=false){
+export function savePlan(questions:PaperQuestion[],title:string,chapter:boolean,index:number,drafts:SessionPlan['drafts'],stepsOnly=false,review=false,runId?:string,finish=false){
   const ids=questions.map(q=>q.bank?.id);
   if(!ids.every(Boolean))return;
   try{
     const place=review?resumeKey+'.review':resumeKey;
     const remaining=ids.map((_,i)=>i).filter(i=>!drafts[i]?.checked);
     const key=chapter?chapterKey(questions[0],stepsOnly):undefined;
-    if(!remaining.length){
+    if(!remaining.length||finish){
       localStorage.removeItem(place);
       if(key)localStorage.removeItem(key);
     }else{
       const next=remaining.find(i=>i>=index)??remaining[0];
-      const data=JSON.stringify({ids,title,chapter,drafts,index:next,cursor:index,stepsOnly,review});
+      const data=JSON.stringify({ids,title,chapter,runId,drafts,index:next,cursor:index,stepsOnly,review});
       localStorage.setItem(place,data);
       if(key)localStorage.setItem(key,data);
     }

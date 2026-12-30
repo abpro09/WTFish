@@ -271,3 +271,11 @@ dialog.solo{overflow-x:hidden;scroll-padding:70px 0}
 .worked-content .worked-source:focus-visible{outline:3px solid #186a9a;outline-offset:2px}
 .worked-reference p{margin:6px 0;line-height:1.5}
 .worked-content small{display:block;margin-top:6px;line-height:1.5}
+.worked-reference iframe{width:100%;height:min(68vh,630px);border:1px solid #cedbe8;border-radius:10px;margin-block:10px;background:white}
+.worked-content .worked-diagram,.worked-content .answer-check img{display:block;max-width:100%;height:auto;max-height:540px;object-fit:contain;margin:10px 0}
+.worked .answer-check{padding:12px;border-radius:10px;background:#e2f6ef;color:#124e43;margin-block:10px}
+.worked .answer-check>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px;overflow:auto}
+.worked .answer-check p{color:#355465;font-size:14px}
+.worked-content details>summary{cursor:pointer;padding:12px 4px;color:#154869;font-size:14px;font-weight:650}
+.worked .worked-content{min-width:0;overflow-wrap:anywhere;font-size:16px}
+.worked-content fieldset{min-width:0}

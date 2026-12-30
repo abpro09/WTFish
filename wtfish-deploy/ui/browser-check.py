@@ -116,6 +116,7 @@ def examples(browser):
             print("Revision", p.locator(".reef-log").first.inner_text()[:330])
             p.goto(root + "insights")
             p.wait_for_timeout(550)
+            p.get_by_text("Retries, confidence and mistake causes", exact=True).click()
             figures = p.locator(".evidence .learn-kpis").first.inner_text()
             assert ("0% · 0/1" if v == "5" else "0% · 0/2") in figures
             assert ("100% · 1/1" if v == "5" else "100% · 2/2") in figures
@@ -145,14 +146,16 @@ def test_d(p):
     assert "Key 17" not in p.locator("body").inner_text()
     btn(p, "Submit Test")
     btn(p, "Submit and view score")
-    p.locator(".tide-recovery").wait_for()
+    p.locator(".wt-review").wait_for()
     if p.locator("dialog.wt-reminder[open]").count():
         btn(p, "Close recommendation")
     h = get(p, "chapter")["history"][0]
     assert h["score"] == -2 and h["result"]["responses"]["0"]["review"]
     print("Original score", h["score"])
     p.locator(".wt-answer summary").first.click()
-    print(p.locator(".diagnosis").inner_text()[:150])
+    p.get_by_text("Tag this mistake", exact=True).first.click()
+    print(p.locator(".diagnosis").first.inner_text()[:150])
+    p.get_by_text("Chapter breakdown and mistake patterns", exact=True).click()
     assert (
         "Hypothetical gain if all were fully correct +10"
         in p.locator("body").inner_text()
@@ -211,14 +214,14 @@ def test_c(p):
     assert "Chapter complete" in d.inner_text()
     close(p)
     p.goto(root + "insights")
-    p.locator(".evidence").first.wait_for()
-    print("Chapter analytics", p.locator(".learn-kpis").first.inner_text())
-    assert "2/3" in p.locator(".learn-kpis").first.inner_text()
+    p.get_by_text("Retries, confidence and mistake causes", exact=True).click()
+    print("Chapter analytics", p.locator(".evidence .learn-kpis").first.inner_text())
+    assert "2/3" in p.locator(".evidence .learn-kpis").first.inner_text()
 
 
 def test_e(p):
     p.goto(root + "progress")
-    p.locator(".evidence").first.wait_for()
+    p.get_by_text("Session history", exact=True).first.wait_for()
     q = "nta26:69112173"
     data = {
         "name": "Study",
@@ -293,7 +296,7 @@ def test_e(p):
     )
     for _ in range(2):
         p.reload()
-        p.locator(".evidence").first.wait_for()
+        p.get_by_text("Session history", exact=True).first.wait_for()
         assert data == get(p)
         assert p.evaluate(
             "data=>Object.entries(data).every(([k,v])=>localStorage.getItem(k)===v)",

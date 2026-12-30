@@ -69,3 +69,17 @@
 @media(max-width:400px){
   .fc-metrics>div{display:grid}
 }
+.fc-card .shift-ladder {display:grid;gap:2px;margin-top:10px}
+.fc-card .shift-ladder button{display:grid;grid-template-columns:76px minmax(0,1fr) 96px;gap:10px;align-items:center;min-height:36px;border-radius:8px;padding:3px 7px;font-size:14px;text-align:left;color:var(--fc-ink)}
+.fc-card .shift-ladder button:hover,.fc-card .shift-ladder button[aria-pressed=true]{background:var(--fc-inset)}
+.fc-card .shift-ladder small{font-size:13px;letter-spacing:0;color:var(--fc-muted)}
+.shift-ladder b{text-align:right}
+.shift-ladder i{background:var(--fc-line);height:8px;border-radius:6px;display:block}
+.shift-ladder i i{background:#7095bc}
+.shift-ladder i i[data-met=true]{background:#0ead91}
+.shift-pct{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.shift-pct strong{font-size:25px;color:var(--fc-accent)}
+.fc-card .shift-gap{font-size:15px;color:var(--fc-ink)}
+.fc-card .fc-row label{min-width:0;max-width:100%}
+.fc-card .fc-row select{width:100%;max-width:min(100%,430px)}
+@media(max-width:450px){.fc-card .shift-ladder button{grid-template-columns:54px minmax(0,1fr) 77px;padding:2px;gap:5px}}

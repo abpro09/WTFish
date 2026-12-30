@@ -1,0 +1,616 @@
+{
+  "nta26:6911214": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The off-diagonal equation for $A$ gives $2(1+\\alpha)=8$, and the top left equation for $B$ gives $9+3\\beta=21$. Thus $\\alpha=3,\\ \\beta=4$.\nMultiplying in the specified order gives rows $(13,15)$ and $(7,10)$ before transposition. Transposition exchanges 15 and 7, so S1 is false.\nFor a two by two matrix the adjugate has the same determinant. Here $\\det(A+B)=4(5)-5(5)=-5$. Only S2 holds.",
+    1
+  ],
+  "nta26:6911215": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The lists end at 501 and 499. The first common term is 16, and consecutive common terms differ by $\\operatorname{lcm}(5,7)=35$.\nThus $x=16+35k$ for $0\\le k\\le13$. Modulo 3 this is $1+2k$, so $k=1,4,7,10,13$. There are five terms.",
+    1
+  ],
+  "nta26:6911216": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "There are two extra positions after using each digit once. If a digit occurs three times, the count is $5\\cdot7!/3!=4200$.\nOtherwise choose two digits to occur twice. This gives $\\binom52\\,7!/(2!2!)=12600$. No digit is zero, so all $16800$ arrangements work.",
+    1
+  ],
+  "nta26:6911218": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Use each class midpoint. The total frequency is $90+2k$ and the weighted sum is $1910+40k$.\nSet $1910+40k=21(90+2k)$, giving $k=10$. Substituting in option C gives $200-190-10=0$.",
+    1
+  ],
+  "nta26:6911219": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Add two midpoints and subtract the third to obtain each vertex. The vertices are $(1,5),(4,9),(4,1)$, with opposite sides $8,5,5$.\nSymmetry gives $k=5$. Weight the x-coordinates by the opposite side lengths to get $h=(8+20+20)/18=8/3$. Hence $3h+k=13$.",
+    1
+  ],
+  "nta26:69112112": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Write the product as $(1-\\cos 2x+\\sin 2x)/2$. Its range is $[(1-\\sqrt2)/2,(1+\\sqrt2)/2]$, so only 0 and 1 qualify.\nFor 0, $\\sin x=0$ gives three solutions including both endpoints, and $\\sin x+\\cos x=0$ gives two.\nFor 1 the equation is $\\cos x(\\sin x-\\cos x)=0$, giving two solutions per factor. The total is $3+2+2+2=9$.",
+    1
+  ],
+  "nta26:69112114": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Set $u=|3\\vec a+2\\vec b|$ and $v=|3\\vec a-2\\vec b|$. Both component vectors have length 6, so $u^2+v^2=2(36+36)=144$.\nCauchy gives $3u+4v\\le\\sqrt{9+16}\\sqrt{144}=60$. The ratio $u:v=3:4$ is attained when the angle between the original vectors has cosine $-7/25$.",
+    1
+  ],
+  "nta26:69112115": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The cross product of the two normals is $d=(2,-3,2)$. Write the foot as $P=(1,1,1)+td$.\nPerpendicularity requires $P\\cdot d=1+17t=0$. Thus $a+b+c=3-1/17=50/17$, and multiplying by 34 gives 100.",
+    1
+  ],
+  "nta26:69112117": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Separating variables gives $dy/y=(2+\\ln x)dx$. Integration yields $\\ln y=x+x\\ln x+C$.\nAt $(1,e)$ we have $C=0$. Therefore $\\ln f(e)=2e$, or $f(e)=e^{2e}$.",
+    1
+  ],
+  "nta26:69112118": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "At zero, the expansion $1-x^2/6+\\cdots$ gives derivative zero. The absolute value introduces corners at $x=\\pm\\pi$.\nElsewhere stationary points solve $x\\cos x-\\sin x=0$. Its derivative is $-x\\sin x$, so the expression decreases from zero to $-\\pi$ on $(0,\\pi)$ and increases to $2\\pi$ on $(\\pi,2\\pi)$.\nThere is one positive root and its negative by symmetry. Including zero and both corners gives five critical points.",
+    1
+  ],
+  "nta26:69112119": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The factorial is 1 on $[0,2)$ and 2 on $[2,3)$. The single endpoint at 3 does not affect the integral.\nWith $F(x)=e^x-e^{-x}$, the integral is $F(2)-F(0)+(F(3)-F(2))/2$. Since $F(0)=0$, this is $(e^2+e^3-e^{-2}-e^{-3})/2$.",
+    1
+  ],
+  "nta26:69112120": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The left side is the derivative of $(1+\\sin x)(y+1)$. At zero that product is 1, hence it stays 1.\nSetting $y=-1/2$ gives $1+\\sin\\alpha=2$, so $\\alpha=\\pi/2$ works.",
+    1
+  ],
+  "nta26:69112121": [
+    {
+      "kind": "number",
+      "value": 4
+    },
+    "The base lies below 1. Require $0<\\left|(2x-5)/(x^2-4)\\right|\\le1$. Squaring and factoring gives $(x-1)^2(x^2+2x-9)\\ge0$ with $x\\ne\\pm2,5/2$.\nThe two tails start at $-1\\pm\\sqrt{10}$, with an isolated point at 1. The right tail is split at $5/2$. Thus $a+c=-2$, $b=1$ and $d=e=5/2$. Their sum is 4.",
+    1
+  ],
+  "nta26:69112123": [
+    {
+      "kind": "number",
+      "value": 81
+    },
+    "Since $a>0$, strict positivity means negative discriminant, or $ac>2b^2$. For $b=1$ only $(1,1),(1,2),(2,1)$ fail, so 13 pairs work.\nFor $b=2$ both factors must be 3 or 4, giving four pairs. Larger b cannot work because $ac\\le16$. The probability is $17/64$, so $m+n=81$.",
+    1
+  ],
+  "nta26:69112124": [
+    {
+      "kind": "number",
+      "value": 8
+    },
+    "Equal axis intercepts place the centre at $(t,t)$. The two axes must share one intersection at the origin, hence $r^2=2t^2$.\nThe distance to $x+y=1$ is $|2t-1|/\\sqrt2$. The half-chord satisfies $14/4=2t^2-(2t-1)^2/2$. Therefore $t=2$ and $r^2=8$.",
+    1
+  ],
+  "nta26:69112125": [
+    {
+      "kind": "number",
+      "value": 192
+    },
+    "On $[0,2\\sqrt3]$, $f(x)=\\log_2(x^2+4)$ increases from 2 to 4. Its inverse is $\\sqrt{2^x-4}$.\nThe two areas satisfy $\\int_a^b f+\\int_{f(a)}^{f(b)} f^{-1}=bf(b)-af(a)$. Thus $\\alpha=8\\sqrt3$ and $\\alpha^2=192$.",
+    1
+  ],
+  "nta26:69112126": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The electric energy density is $\\epsilon_0 E^2/2$. Divide energy dimensions $ML^2T^{-2}$ by volume $L^3$ to obtain $ML^{-1}T^{-2}$.\nThus $2a-b+c=2(1)-(-1)-2=1$.",
+    1
+  ],
+  "nta26:69112127": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For a circular wire $Y=4FL/(\\pi d^2\\Delta L)$. In SI units the given values yield $Y=5.97\\times10^{10}$ Pa.\nThe maximum fractional error is $0.1/150+2(0.001/0.08)+0.001/0.5=0.02767$. The diameter error is doubled because the area varies as its square.\nThe absolute error is approximately $1.65\\times10^9$ Pa, giving $\\alpha=1.65$.",
+    1
+  ],
+  "nta26:69112128": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Differentiate along the trajectory. Since $(\\dot x,\\dot y,\\dot z)=(-x,2y,-z)$, the acceleration is $(-\\dot x,2\\dot y,-\\dot z)=(x,4y,z)$.\nAt the stated point this becomes $(1,8,4)$. Its magnitude is $\\sqrt{1+64+16}=9$ metres per second squared.",
+    1
+  ],
+  "nta26:69112129": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "At one second the position is $(10,5)$. Differentiating once gives velocity $(20,15)$ and twice gives acceleration $(20,30)$. Multiplying by 0.1 confirms A and B.\nThe z component of angular momentum is $10(1.5)-5(2)=5$, so C fails. The torque is $10(3)-5(2)=20$ along positive z. Thus A, B and D hold.",
+    1
+  ],
+  "nta26:69112130": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Equate gravity and centripetal force to get $T^2=4\\pi^2r^3/(GM_\\star)$.\nThe orbital radius doubles and the stellar mass doubles. Thus $(T_2/T_1)^2=2^3/2=4$, giving $T_2/T_1=2$.",
+    1
+  ],
+  "nta26:69112131": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Differentiate $\\theta=t^4/8-t^3/3$ to obtain $\\omega=t^3/2-t^2$. One more derivative gives $\\alpha=3t^2/2-2t$.\nAt 10 seconds the result is $150-20=130$ radians per second squared.",
+    1
+  ],
+  "nta26:69112132": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The layers lie along the electric field, so the capacitances add in series. With half the original spacing each, they are $2C$ and $2KC=10C$.\nHence $1/C'=1/(2C)+1/(10C)=3/(5C)$. The increase is $(5/3-1)100\\%=66.67\\%$.",
+    1
+  ],
+  "nta26:69112133": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A diatomic ideal gas with vibration frozen has $C_V=5R/2$ and $C_P=7R/2$.\nAt constant pressure, heat input, internal energy change and work done by the gas are $nC_P\\Delta T$, $nC_V\\Delta T$ and $nR\\Delta T$. Their ratio is $7:5:2$.",
+    1
+  ],
+  "nta26:69112134": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The wire equalises the surface potentials. In the usual well-separated sphere approximation $V=kQ/R$ and the surface field is $E=V/R$.\nThe smaller sphere has the stronger field. The ratio is $R_2/R_1=18/8=9/4$.",
+    1
+  ],
+  "nta26:69112135": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "A fixed phase satisfies $200t-x/150=\\text{constant}$. Differentiating gives $dx/dt=200(150)$ cm/s.\nDivide by 100 to convert centimetres to metres. The wave travels at 300 m/s towards increasing x.",
+    1
+  ],
+  "nta26:69112136": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The observation point is axial for A and equatorial for B. The two perpendicular field magnitudes are $2kp_1/r^3$ and $kp_2/r^3$.\nThe angle to the horizontal line gives $\\tan60^\\circ=p_2/(2p_1)$ in magnitude. Hence $p_2/p_1=2\\sqrt3$.",
+    1
+  ],
+  "nta26:69112137": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "The shown diode and Zener branch limits positive voltage at 5 V. The negative half of the waveform must be clipped at the same magnitude.\nFor current from Y towards X the added ordinary diode must conduct forward and the Zener must be in reverse breakdown. Option B has this orientation. The clipper model assumes current limiting in the source.",
+    1
+  ],
+  "nta26:69112138": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Faraday’s law gives emf proportional to $NA$, so the second emf is four times the first. For similar turns the wire length varies as $N\\sqrt A$ and its cross section as $r^2$.\nThus $R_2/R_1=2\\sqrt2/9$. Since $P=\\mathcal E^2/R$, the power ratio is $16(9)/(2\\sqrt2)=36\\sqrt2$. Therefore $\\alpha=36$.",
+    1
+  ],
+  "nta26:69112139": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "In units of $\\mu_0 I/(4\\pi r)$, each semicircle contributes $\\pi$ and each semi-infinite straight tangent contributes 1. Their directions agree by the right-hand rule.\nAt P there are two tangents. At Q the outgoing segment lies along a radius and contributes zero. Thus $B_1/B_2=(\\pi+2)/(\\pi+1)$.",
+    1
+  ],
+  "nta26:69112140": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "At minimum deviation the entry and exit angles are equal, so $2i=A+\\delta_m$. For a thin prism $\\delta_m=(\\mu-1)A=A/2$.\nThis gives $i=3A/4$ and $i:\\delta_m=3:2$.",
+    1
+  ],
+  "nta26:69112141": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Take the positive direction to the right. Here $u=-40$ cm and $R=-20$ cm. The surface equation gives $1.54/v-1/u=0.54/R$, hence $1.54/v=-0.052$.\nThe lateral magnification is $v/(1.54u)=1/2.08$. The image height is $2/2.08\\simeq0.96$ cm, closest to 1 cm.",
+    1
+  ],
+  "nta26:69112142": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Let $E=hc/\\lambda$ and let $\\phi$ denote the work function. Einstein’s equation gives $E-\\phi=3eV_0$ and $E/2-\\phi=eV_0$.\nSubtract to get $E=4eV_0$. Hence $\\phi=eV_0=E/4$, so the threshold wavelength $hc/\\phi=4\\lambda$.",
+    1
+  ],
+  "nta26:69112143": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The magnetic field of the wave points along z, perpendicular to the velocity, and $B_0=E_0/c$.\nThe ratio is $eE_0/(evB_0)=c/v=(3\\times10^8)/(1.5\\times10^6)=200$.",
+    1
+  ],
+  "nta26:69112144": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Bohr quantisation gives $L=nh/(2\\pi)$. Equating to $3h/\\pi$ gives $n=6$.\nThe hydrogen level is $-13.6/n^2=-13.6/36\\simeq-0.38$ eV.",
+    1
+  ],
+  "nta26:69112145": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "Volume conservation gives each small drop radius $R/8$, since $512=8^3$. The combined surface area is eight times the original.\nWith $R=10^{-3}$ m, the energy increase is $0.08(8-1)4\\pi R^2=7.04\\times10^{-6}$ J. Thus $\\alpha$ rounds to 7.",
+    1
+  ],
+  "nta26:69112146": [
+    {
+      "kind": "number",
+      "value": 36
+    },
+    "The first diffraction minima lie at $\\sin\\theta=\\pm\\lambda/a$. The full central width for small angles is $2\\lambda/a$.\nThis gives $2(628\\times10^{-9})/(2\\times10^{-4})=0.00628$ rad. Multiply by $180/\\pi$ to get $0.36^\\circ$, so $\\alpha=36$.",
+    1
+  ],
+  "nta26:69112147": [
+    {
+      "kind": "number",
+      "value": 120
+    },
+    "For reversible adiabatic expansion, $\\gamma=3/2$ and $P_1V_1^\\gamma=P_2V_2^\\gamma$. Thus $V_2=0.15(8)^{2/3}=0.60$ cubic metres.\nThe work done by the gas is $(P_1V_1-P_2V_2)/(\\gamma-1)$. Using pressures in kPa gives $(800\\cdot0.15-100\\cdot0.60)/0.5=120$ kJ.",
+    1
+  ],
+  "nta26:69112148": [
+    {
+      "kind": "number",
+      "value": 171
+    },
+    "The magnetic force is $q(\\vec v\\times\\vec B)$. Expanding the cross product gives $(10-9,6+5,3+4)=(1,11,7)$.\nFor one microcoulomb the magnitude is $10^{-6}\\sqrt{1+121+49}$ newtons. Therefore $\\alpha=171$.",
+    1
+  ],
+  "nta26:69112149": [
+    {
+      "kind": "number",
+      "value": 3
+    },
+    "A cut one third of the way from the top supports the load W and the lower two thirds of the uniform wire. That part weighs $2w/3$.\nThe tensile stress is $(W+2w/3)/A$. Comparing the wire term with $2w/(\\gamma A)$ gives $\\gamma=3$.",
+    1
+  ],
+  "nta26:69112150": [
+    {
+      "kind": "number",
+      "value": 387
+    },
+    "The coin increases the displaced volume by $10\\times10\\times3.87=387$ cubic centimetres. The cube still floats because its depth increases from 4 to 7.87 cm.\nBy Archimedes’ principle the extra displaced water has the same mass as the coin. At one gram per cubic centimetre this is 387 g.",
+    1
+  ],
+  "nta26:69112151": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Balance the reaction as $\\ce{3Fe + 4H2O -> Fe3O4 + 4H2}$. Eighteen grams of steam is one mole of water.\nThe equation consumes $3/4$ mole of iron per mole of steam. With excess iron the mass reacting is $(3/4)56=42$ g.",
+    1
+  ],
+  "nta26:69112152": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "The ion $\\ce{Li^{2+}}$ has just one electron, so its ground-state binding energy scales as the square of the atomic number.\nLithium has $Z=3$. The ionisation energy is $9(2.18\\times10^{-18})=1.962\\times10^{-17}$ J per ion.",
+    1
+  ],
+  "nta26:69112154": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Heat on the product side gives a negative enthalpy change. Combine (i) with three times (ii) and six times (iii) to cancel hydrogen and HCl.\nReverse (iv) to obtain solid aluminium chloride. The enthalpy is $-1200-3(164)-6(83)+663=-1527$ kJ per mole of $\\ce{Al2Cl6}$.",
+    1
+  ],
+  "nta26:69112155": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The molality is $(19.5/78)/0.5=0.5$. For dissociation into two ions, $1+\\alpha=i=1/(1.86\\times0.5)$, giving $\\alpha\\simeq0.0753$.\nUsing the stated concentration approximation, $K_a=0.5\\alpha^2/(1-\\alpha)\\simeq3.06\\times10^{-3}$. Choose the nearest value, $3\\times10^{-3}$.",
+    1
+  ],
+  "nta26:69112156": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Let the saturated molar solubilities be s and t. For silver chromate, $32x=(2s)^2s=4s^3$, hence $s=2\\sqrt[3]{x}$.\nSilver bromide gives $4y=t^2$, hence $t=2\\sqrt y$. Dividing, $s/t=\\sqrt[3]{x}/\\sqrt y$.",
+    1
+  ],
+  "nta26:69112157": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "AgBr has the higher reduction potential and is reduced. Reverse the iron half-reaction and double the AgBr half-reaction to cancel two electrons.\nThe net reaction is $\\ce{Fe + 2OH- + 2AgBr -> Fe(OH)2 + 2Ag + 2Br-}$. The standard cell voltage is $0.07-(-0.88)=0.95$ V. Voltage is intensive, so the equation in A is the only correct choice.",
+    1
+  ],
+  "nta26:69112158": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "For zero order, $[A]=[A]_0-kt$. Completion needs $[A]_0/k$, twice the half-life.\nFor first order, $[A]=[A]_0e^{-kt}$ stays positive for all finite times. Complete conversion takes infinitely many half-lives. B is the intended choice, interpreting its infinity symbol as a limit.",
+    1
+  ],
+  "nta26:69112159": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "Across period 3 the increasing effective nuclear charge makes removal harder for this set. The actual order is $\\mathrm{Na<Mg<Cl<Ar}$. Statement I reverses it.\nCalcium loses its two 4s electrons to give the argon configuration. The third electron must come from the closed shell, causing a large jump. Statement II holds, giving D.",
+    1
+  ],
+  "nta26:69112160": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "The aqueous oxidising strengths decrease from fluorine to iodine. Chlorine can therefore take electrons from bromide and iodide.\nFor $X=\\mathrm{Br}$ or $\\mathrm I$, the net reaction is $\\ce{Cl2 + 2X- -> 2Cl- + X2}$. The liberated halogen colours the organic layer. Both statements describe this displacement.",
+    1
+  ],
+  "nta26:69112161": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Acidified dichromate changes from orange chromium(VI) to green chromium(III) when a reducing agent supplies electrons.\nIn A, iron(II) and tin(II) can be oxidised to iron(III) and tin(IV), while iodide and sulfide can give iodine and sulfur. The other sets contain iron(III) or tin(IV), which fail this reducing-agent test.",
+    1
+  ],
+  "nta26:69112162": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "All four complexes have the same metal ion and oxidation state. Rank the ligands by field strength, from fluoride through water and ethylenediamine to cyanide.\nThe splitting therefore increases in order B, C, D, A. Assigning the numbers in ascending order gives A–IV, B–I, C–II, D–III.",
+    1
+  ],
+  "nta26:69112163": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The exam treats isolation of glycerol by boiling it at atmospheric pressure as unsuitable because it decomposes near its boiling point. Reduced pressure permits isolation at lower temperature. This reading makes I false. Water can still be boiled off to concentrate glycerol.\nAt an azeotrope the vapour and liquid compositions coincide, so further ordinary fractionation at the same pressure cannot enrich either component. II is true, giving D under the stated interpretation.",
+    1
+  ],
+  "nta26:69112164": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Ionisation to a carbocation controls the rate of an $S_N1$ substitution. In a benzyl cation the positive charge is delocalised over the benzylic carbon and aromatic ring.\nThe primary ethyl cation lacks this resonance stabilisation. Its hyperconjugation is weaker, so benzyl chloride ionises faster. Both statements are true.",
+    1
+  ],
+  "nta26:69112165": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Select the senior group for the suffix. In the listed group set, an amide outranks an aldehyde, which outranks a ketone. A ketone in turn outranks an amine.\nThe triple bond indicates unsaturation. It comes after these groups in the given ordering. This is the sequence in C.",
+    1
+  ],
+  "nta26:69112166": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The ring attached to the carbonyl carbon is deactivated by electron withdrawal. The other ring is attached to the amide nitrogen and receives electron density by resonance at its ortho and para positions.\nThe para position u has less crowding than the ortho position s. Electrophilic substitution is therefore favoured at u.",
+    1
+  ],
+  "nta26:69112167": [
+    {
+      "kind": "option",
+      "value": [
+        "D"
+      ]
+    },
+    "The carbylamine test distinguishes primary ethylamine from secondary diethylamine, giving A–II. Tollens’ reagent distinguishes acetaldehyde from acetone, giving B–IV.\nPhenol gives a coloured complex with neutral ferric chloride, giving C–III. Cinnamic acid contains a carbon-carbon double bond that consumes bromine, giving D–I. This is option D.",
+    1
+  ],
+  "nta26:69112168": [
+    {
+      "kind": "option",
+      "value": [
+        "A"
+      ]
+    },
+    "Azo coupling is electrophilic aromatic substitution. Donation of the nitrogen lone pair into the aromatic ring activates its free para site.\nEach extra ortho methyl crowds the dimethylamino group and twists it away from effective conjugation. Donation is strongest in P and weakest in R. The predicted order is $P>Q>R$.",
+    1
+  ],
+  "nta26:69112169": [
+    {
+      "kind": "option",
+      "value": [
+        "C"
+      ]
+    },
+    "Vitamin B1 is thiamine and B2 is riboflavin, giving A–III and B–IV.\nVitamin B6 corresponds to pyridoxine and vitamin C to ascorbic acid. The remaining matches are C–I and D–II, selecting C.",
+    1
+  ],
+  "nta26:69112170": [
+    {
+      "kind": "option",
+      "value": [
+        "B"
+      ]
+    },
+    "An apple-green flame points to barium. The yellow precipitate with chromate confirms $\\ce{Ba^{2+}}$ through formation of $\\ce{BaCrO4}$.\nThe canary-yellow phosphomolybdate precipitate identifies phosphate. Pairing $\\ce{Ba^{2+}}$ with $\\ce{PO4^{3-}}$ gives B.",
+    1
+  ],
+  "nta26:69112171": [
+    {
+      "kind": "number",
+      "value": 33
+    },
+    "The hydrated complex has molar mass $52+3(35.5)+6(18)=266.5$ g/mol, so $5.33/266.5=0.020$ mol reacts.\nSilver chloride has molar mass $143.5$ g/mol, giving $8.61/143.5=0.060$ mol. Their ratio is $1/3=33.33\\times10^{-2}$, which gives 33.",
+    1
+  ],
+  "nta26:69112172": [
+    {
+      "kind": "number",
+      "value": 14
+    },
+    "The formula requires one degree of unsaturation. Excluding alkenes leaves cycloalkanes. Count inequivalent hydrogen-bearing carbons and ignore stereochemistry.\nCyclopentane gives 1. Methylcyclobutane gives 4 from the methyl group and three ring environments. Ethylcyclopropane gives 4 from two side-chain and two ring environments.\nThe 1,1-dimethylcyclopropane isomer gives 2 and the 1,2 isomer gives 3. Thus the total is $1+4+4+2+3=14$.",
+    1
+  ],
+  "nta26:69112174": [
+    {
+      "kind": "number",
+      "value": 41
+    },
+    "The rate constant triples. The two-temperature Arrhenius equation gives $\\ln3=(60000/8.3)(1/300-1/T)$.\nUse $\\ln3=0.48(2.3)=1.104$. Thus $T=(1/300-1.104(8.3)/60000)^{-1}\\simeq314.4$ K, or about $41^\\circ$C to the nearest degree.",
+    1
+  ],
+  "nta26:69112175": [
+    {
+      "kind": "number",
+      "value": 727
+    },
+    "At the transition the two phases are in equilibrium at the stated standard pressure, so $\\Delta G^\\circ=0$.\nSolving $105-35\\log_{10}T=0$ gives $T=10^3$ K. Subtracting 273.15 yields $726.85^\\circ$C, or 727 to the nearest degree.",
+    1
+  ]
+}
