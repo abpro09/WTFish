@@ -4,38 +4,65 @@ import {subjects,scoringKey,type PaperQuestion} from './mockExam';
 export const candidates=1538468;
 export const scenarios=['All shifts','Tougher','Typical','Easier'] as const;
 export type Scenario=typeof scenarios[number];
-type Shift={date:string; year:number; difficulty:Scenario; p95:number; p98:number; p99:number};
-
-// Published shift estimates, in date/shift order. April 2026 uses the midpoints
-// of reported mark bands. Each row is [day, shift, P95, P98, P99] out of 300.
-// Links and limitations are displayed with the estimate in Projection.tsx.
+export type Shift={date:string; year:number; difficulty:Scenario; p95:number; p98:number; p99:number; points:number[][]; source:string}
+// Each row is a percentile followed by the marks in chronological shift order.
+// Shiksha 2025, Careers360 January 2026 and midpoints of April 2026 ranges.
 function session(year:number,month:string,rows:number[][]):Shift[]{
-  return rows.map(([day,slot,p95,p98,p99])=>({
-    year,date:day+' '+month+' '+year+' · Shift '+slot,p95,p98,p99,
-    difficulty:p99<165?'Tougher':p99>=181?'Easier':'Typical'
-  }));
+  const jan=month==='January'
+  const days=year===2025?(jan?[22,23,24,28,29]:[2,3,4,7,8]):(jan?[21,22,23,24,28]:[2,4,5,6,8])
+  const source=year===2025?'https://www.shiksha.com/engineering/articles/jee-main-2025-shift-wise-marks-vs-percentile-vs-rank-blogId-218422':
+    'https://engineering.careers360.com/articles/'+(jan?'jee-mains-2026-marks-vs-percentile':'jee-main-marks-vs-percentile')
+  return rows[0].slice(1).map((_,i)=>{
+    const points=rows.map(row=>[row[i+1],row[0]])
+    const at=(p:number)=>points.find(pair=>pair[1]===p)![0]
+    const slot=!jan&&i===8?2:i%2+1,p99=at(99)
+    return {year,source,points,date:days[Math.floor(i/2)]+' '+month+' '+year+' · Shift '+slot,
+      p95:at(95),p98:at(98),p99,difficulty:p99<165?'Tougher':p99>=181?'Easier':'Typical'}
+  })
 }
 export const shifts=[
   ...session(2025,'January',[
-    [22,1,101,133,158],[22,2,129,163,186],[23,1,120,154,178],[23,2,132,165,188],
-    [24,1,121,158,183],[24,2,142,177,200],[28,1,96,126,148],[28,2,118,149,170],
-    [29,1,123,153,174],[29,2,127,154,176]
+    [90,74,98,89,101,85,112,70,90,94,101],
+    [92,85,108,101,111,97,121,85,104,109,113],
+    [95,101,129,120,132,121,142,96,118,123,127],
+    [97,120,149,140,152,144,162,114,136,140,144],
+    [98,133,163,154,165,158,177,126,149,153,154],
+    [98.5,143,173,167,175,168,186,136,158,162,165],
+    [99,158,186,178,188,183,200,148,170,174,176]
   ]),
   ...session(2025,'April',[
-    [2,1,117,150,173],[2,2,147,182,203],[3,1,127,152,174],[3,2,142,174,201],
-    [4,1,126,155,175],[4,2,125,156,177],[7,1,128,161,177],[7,2,134,165,183],[8,2,133,162,185]
+    [92,100,125,111,121,109,107,111,117,113],
+    [95,117,147,127,142,126,125,128,134,133],
+    [97,137,169,141,163,145,141,147,151,150],
+    [98,150,182,152,174,155,156,161,165,162],
+    [98.5,159,190,162,186,166,163,169,173,172],
+    [99,173,203,174,201,175,177,177,183,185]
   ]),
   ...session(2026,'January',[
-    [21,1,110,144,167],[21,2,113,157,171],[22,1,101,134,158],[22,2,104,131,155],
-    [23,1,103,135,158],[23,2,106,139,163],[24,1,109,141,162],[24,2,101,137,160],
-    [28,1,109,149,161],[28,2,108,150,162]
+    [90,85,84,74,81,77,79,80,73,82,85],
+    [92,94,93,84,88,86,88,92,81,91,91],
+    [95,110,113,101,104,103,106,109,101,109,108],
+    [97,130,132,120,120,121,126,127,121,126,126],
+    [98,144,147,134,131,135,139,141,137,138,140],
+    [98.5,154,157,144,143,145,150,150,146,149,150],
+    [99,167,171,158,155,158,163,162,160,161,162],
+    [99.5,188,193,180,176,180,184,180,183,181,182],
+    [99.9,227,234,224,223,221,228,219,231,228,226]
   ]),
   ...session(2026,'April',[
-    [2,1,123,158,178],[2,2,128,163,183],[4,1,133,168,188],[4,2,138,173,193],
-    [5,1,118,153,173],[5,2,113,148,168],[6,1,98,133,153],[6,2,108,143,163],[8,2,103,138,158]
+    [90,88,93,98,103,83,78,63,73,68],
+    [95,123,128,133,138,118,113,98,108,103],
+    [98,158,163,168,173,153,148,133,143,138],
+    [99,178,183,188,193,173,168,153,163,158]
   ])
-];
-
+]
+export function shiftEstimate(score:number,s:Shift){
+  const first=s.points[0],last=s.points.at(-1)!
+  if(!Number.isFinite(score))return 'Unavailable'
+  if(score<first[0])return 'Below '+first[1]
+  if(score>last[0])return last[1]+'+'
+  return '≈ '+interpolate(score,s.points).toFixed(2)
+}
 function interpolate(x:number,points:number[][]){
   if(x<=points[0][0])return points[0][1];
   for(let i=1;i<points.length;i++){
@@ -89,7 +116,7 @@ function shiftOf(q:PaperQuestion){
 }
 export function comparable(e:Entry,bank:Bank){
   const {score,max}=marks(e);
-  if(e.path||!e.result?.submitted||!e.ids||e.ids.length<72||e.ids.length>75||
+  if((e.practice&&!e.practice.finished)||e.path||!e.result?.submitted||!e.ids||e.ids.length<72||e.ids.length>75||
      e.minutes!==180||new Set(e.ids).size!==e.ids.length||e.result.invalid||
      !Number.isInteger(score)||score>max||score< -max/4||e.correct+e.incorrect===0)return;
   const graded:PaperQuestion[]=[];
@@ -115,4 +142,17 @@ export function recent(entries:Entry[],bank:Bank){
     if(list.length===5)break;
   }
   return list;
+}
+
+// Never derive a percentile from a title, another shift, or a subset of a paper.
+export function exactPaper(e:Entry,bank:Bank){
+  const row=comparable(e,bank)
+  if(!row?.shift||!e.ids||e.ids.some(id=>id.startsWith('pyq:')))return
+  const first=bank.get(e.ids[0]) as {paper?:string}|undefined
+  if(!first?.paper)return
+  const ids=new Set(e.ids)
+  for(const [id,r] of bank){
+    if(((r as {paper?:string}).paper===first.paper)!==ids.has(id))return
+  }
+  return {...row,shift:row.shift}
 }

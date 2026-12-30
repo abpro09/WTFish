@@ -22,6 +22,7 @@ export type Session = {
   attempt?: Attempt;
 };
 export type Entry = {
+  practice?:import("./paperHistory").PaperRun;
   evidenceVersion?:2;
   recentSolutions?:string[];
   reflections?:Record<string,{decision?:string;detail?:string}>;
@@ -41,7 +42,7 @@ export type Entry = {
   result?: Attempt;
   seen?: string[];
 };
-export type Log = { papers?: Session[]; active?: Session; history: Entry[] };
+export type Log = { practicePapers?:Entry[]; papers?: Session[]; active?: Session; history: Entry[] };
 export const key = "wtfish.chapter.v1";
 export function readLog(raw: string | null): Log {
   if (!raw) return { history: [] };
@@ -56,7 +57,14 @@ export function readLog(raw: string | null): Log {
             typeof p.title !== "string" ||
             !Number.isInteger(p.minutes),
         ))) ||
-    log.history.some(
+    (log.practicePapers!==undefined&&(!Array.isArray(log.practicePapers)||
+      log.practicePapers.some((r:Entry)=>!r?.ids?.length||!Array.isArray(r.ids)||!r.ids.every(id=>typeof id==='string')||
+        typeof r.id!=='string'||r.practice?.version!==1||typeof r.practice?.finished!=='boolean'||
+        !Number.isSafeInteger(r.practice.checked)||!r.practice.drafts||
+        Object.values(r.practice.drafts).some(d=>!d||typeof d.value!=='string')||
+        !r.result?.submitted||!r.result.responses||!Number.isSafeInteger(r.result.index)||
+        r.result.index<0||r.result.index>=r.ids!.length)))||
+    [...log.history,...(log.practicePapers||[])].some(
       (r: Entry) =>
         !r ||
         typeof r.title !== "string" ||

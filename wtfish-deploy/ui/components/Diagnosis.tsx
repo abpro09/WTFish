@@ -263,7 +263,7 @@ export function Report({ q }: { q: PaperQuestion }) {
             'Incorrect chapter classification',
             'Incorrect difficulty',
             'Incorrect mistake diagnosis',
-            'Broken external reference',
+            'Unavailable reference',
             'Other',
           ].map((o) => (
             <option key={o}>{o}</option>

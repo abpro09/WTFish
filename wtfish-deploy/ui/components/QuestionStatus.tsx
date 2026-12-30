@@ -17,7 +17,7 @@ export function QuestionStatus({q,coverage,reveal=false}:{q:PaperQuestion;covera
     {kind&&<span data-tone={!a?'warning':'range'}>{kind}{!a?' · Excluded from scoring':''}</span>}
     {issue&&<span data-tone="warning">Flagged for review</span>}
     {a&&coverage&&id&&!issue&&(hasSteps(coverage[id])?
-      <span data-tone="steps">Worked solution</span>:hasReference(coverage[id])?<span data-tone="plain">External reference</span>:<span data-tone="plain">Answer key only</span>)}
+      <span data-tone="steps">Worked solution</span>:hasReference(coverage[id])?<span data-tone="plain">Answer review</span>:<span data-tone="plain">Answer key only</span>)}
     {reveal&&source&&<span data-tone="plain">{source.basis==='shift'?'NTA key matched by shift and result':source.basis==='provisional'?'NTA provisional final key':'NTA final key'} · ID {source.nta}</span>}
   </div>;
 }

@@ -1,7 +1,11 @@
 "use client";
+import {recordPaper,runLabel,runScore,resumeRun,paperIndex,sameSet} from '../lib/paperHistory';
+import {percent} from '../lib/review';
+import type {Entry} from '../lib/studyLog';
 import type {SessionPlan} from '../lib/revision';
 import {Backup} from './Backup'
 import {calendar,countText} from '../lib/format';
+import {AccuracyTrend} from './PaperCharts';
 import {ScoreHistory} from './Projection';
 import {marks} from '../lib/projection';
 import {Learning,LabLinks} from './Learning';
@@ -79,12 +83,15 @@ export default function ChapterTestBuilder({
   const [ready, setReady] = useState(false),
     [warning, warn] = useState("");
   const version = useRef<string | null>(null);
-  const [practice,setPractice]=useState<{items:TaggedQuestion[];title:string;chapter?:boolean;resume?:SessionPlan;review?:boolean}>();
+  const [practice,setPractice]=useState<{items:TaggedQuestion[];title:string;runId?:string;chapter?:boolean;resume?:SessionPlan;review?:boolean}>();
   const {log:solo}=useSolo();
   const [completeOnly,fullPapers]=useState(()=>initialTab===3&&new URLSearchParams(location.hash.split('?')[1]).has('full'));
 
   const openPractice:OpenPractice=(items,title,chapter,resume,review)=>{
-    if(items.length)setPractice({items,title,chapter,resume,review});
+    if(!items.length)return
+    const paper=!chapter&&!review&&items[0].paper===title&&sameSet(items.map(t=>t.id),Array.from(all.values()).filter(t=>t.paper===title).map(t=>t.id))
+    const runId=paper?(resume?.runId||uid()):undefined
+    setPractice({items,title,chapter,resume,review,runId});
   };
   const [session, play] = useState<Session>();
   const [subject, choose] = useState<Subject>("Physics");
@@ -251,7 +258,26 @@ export default function ChapterTestBuilder({
     find("");
   }
   const { history, active } = log;
-  const local = history.filter((r) => !r.path);
+  const sessions=useMemo(()=>[...history,...(log.practicePapers||[])].sort((a,b)=>b.at-a.at),[history,log.practicePapers])
+  const paperRuns=useMemo(()=>paperIndex(sessions,all),[sessions,all])
+  const local = sessions.filter((r) => !r.path);
+  const [historyFilter,filterHistory]=useState('All')
+  const [historySearch,searchHistory]=useState('')
+  const filteredSessions=sessions.filter(e=>(historyFilter==='All'||(historyFilter==='Practice'?e.practice:historyFilter==='Mistakes'?e.incorrect>0:!e.practice&&!e.path))&&e.title.toLowerCase().includes(historySearch.trim().toLowerCase()))
+  function inspect(e:Entry){
+    if(active||!ready||!e.ids?.every(id=>all.has(id))||!e.result?.submitted)return
+    play({id:e.id,title:e.title,ids:e.ids,minutes:e.minutes||60,attempt:e.result})
+    window.scrollTo(0,0)
+  }
+  function resumePaper(e:Entry){
+    if(!e.practice||!e.ids?.every(id=>all.has(id)))return
+    openPractice(e.ids.map(id=>all.get(id)!),e.title,false,resumeRun(e))
+  }
+  function retake(e:Entry){
+    if(!e.ids)return
+    if(e.practice)openPractice(e.ids.map(id=>all.get(id)!),e.title)
+    else start(e.ids,e.title,e.minutes||60)
+  }
   const answers=combinedLog.latest.size;
   const accuracy = answers
     ? Math.round(
@@ -259,6 +285,9 @@ export default function ChapterTestBuilder({
       ) + "%"
     : "—";
   const analysis = useMemo(() => progress(log.history, all), [log.history, all]);
+  const openMisses=useMemo(()=>Array.from(combinedLog.latest)
+    .filter(([id,r])=>!r.ok&&all.has(id)&&!!practiceAnswer(all.get(id)!.question))
+    .sort((a,b)=>b[1].at-a[1].at).map(([id])=>id),[combinedLog,all])
   const retry = analysis.chapters.flatMap(c => c.wrong).filter(id=>!combinedLog.latest.get(id)?.ok);
   const previousMisses = useMemo(() => {
     if (!session) return new Set<string>();
@@ -321,7 +350,7 @@ export default function ChapterTestBuilder({
     find("");
   }
   if (session) {
-    const entry = log.history.find(r=>r.id===session.id);
+    const entry = sessions.find(r=>r.id===session.id);
     const questions = session.ids.map((id, i) => ({
       ...all.get(id)!.question,
       question_number: i + 1,
@@ -347,7 +376,8 @@ export default function ChapterTestBuilder({
             const reasons={...entry.reasons};
             if(reason)reasons[id]=reason;
             else delete reasons[id];
-            save({...log,history:log.history.map(e=>e===entry?{...e,reasons,reflections:{...e.reflections,[id]:{decision,detail}}}:e)});
+            const field=entry.practice?'practicePapers':'history'
+            save({...log,[field]:log[field]!.map(e=>e===entry?{...e,reasons,reflections:{...e.reflections,[id]:{decision,detail}}}:e)});
           },
         }}
         onKeep={() => {
@@ -365,10 +395,13 @@ export default function ChapterTestBuilder({
           });
         }}
         kept={log.papers?.some((p) => p.id === session.id)}
-        onProgress={(a) =>
+        onProgress={entry?.practice?undefined:(a) =>
           save(checkpoint(log, session, questions, a, Date.now(),solo.solutions||{}))
         }
-        onRetry={() => start(session.ids, session.title, session.minutes)}
+        onRetry={() => {
+          if(entry?.practice){play(undefined);retake(entry)}
+          else start(session.ids, session.title, session.minutes)
+        }}
         onBack={() => {
           play(undefined);
           window.scrollTo(0, 0);
@@ -401,7 +434,7 @@ export default function ChapterTestBuilder({
           </div>
           {tab<4&&<div className="stats">
             <div>
-              <b>{local.length}</b>Tests
+              <b>{local.length}</b>Sessions
             </div>
             <div>
               <b>{answers}</b>Attempted
@@ -450,11 +483,17 @@ export default function ChapterTestBuilder({
           </section>
         )}
         {(tab>=7||tab===2)&&<LabLinks tab={tab}/>}
-        {tab===2&&ready&&<ScoreHistory entries={history} bank={all} papers={()=>switchTab(3,true)}/>}
-        {tab===2&&<PracticePlan profile={combinedLog} all={all} retry={retry} full={tab===2}
-          home={false} locked={!ready||!!active} open={openPractice}
-          chapters={()=>switchTab(4)} papers={()=>switchTab(3,true)}/>}
-        {practice&&<PracticePaper key={practice.items[0].id} tests={history} all={all} follow={(row,label)=>openPractice([row],label,false,undefined,true)} questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={()=>setPractice(undefined)}/>}
+
+        {practice&&<PracticePaper key={practice.runId||practice.items[0].id} runId={practice.runId} historyWarning={warning}
+          record={(drafts,cursor,finish)=>{
+            if(!practice.runId)return
+            const next=recordPaper(log,practice.runId,practice.title,practice.items.map(r=>r.question),drafts,cursor,finish,Date.now(),solo)
+            if(next!==log)save(next)
+          }} tests={history} all={all} follow={(row,label)=>openPractice([row],label,false,undefined,true)} questions={practice.items.map(r=>r.question)} title={practice.title} chapter={practice.chapter} resume={practice.resume} review={practice.review} onBack={showResult=>{
+            setPractice(undefined)
+            const entry=log.practicePapers?.find(e=>e.id===practice.runId)
+            if(showResult&&entry)inspect(entry)
+          }}/>}
 
         {tab === 3 && !!log.papers?.length && (
           <section className="panel">
@@ -495,7 +534,7 @@ export default function ChapterTestBuilder({
           </section>
         )}
         {tab>=7 ? <Learning all={all} history={history} open={openPractice} locked={!ready||!!active} tab={tab} start={start}/> : tab === 3 ? (
-          <PaperDesk attempted={combinedLog.latest} completeOnly={completeOnly} showAll={()=>{window.history.replaceState(window.history.state,"","#/paper-archive");fullPapers(false)}} openPractice={openPractice}
+          <PaperDesk runs={paperRuns} inspect={inspect} resumePaper={resumePaper} attempted={combinedLog.latest} completeOnly={completeOnly} showAll={()=>{window.history.replaceState(window.history.state,"","#/paper-archive");fullPapers(false)}} openPractice={openPractice}
             items={items}
             update={update}
             start={start}
@@ -518,66 +557,39 @@ export default function ChapterTestBuilder({
             <div className="resume">
               <div>
                 <h2>Review mistakes</h2>
-                <p>
-                  {retry.length} unresolved test mistakes · {analysis.chapters.reduce((n,c)=>n+c.wrong.length,0)-retry.length} corrected in practice · {combinedLog.pending.length} scheduled for revision
-                </p>
+                <p>{openMisses.length} unresolved across practice and tests · {combinedLog.pending.length} scheduled for revision</p>
               </div>
-              {!!retry.length&&<button
-                className="cta"
-                disabled={!retry.length || !!active}
-                onClick={() =>
-                  start(
-                    retry.slice(0, 30),
-                    "Mistake review",
-                    Math.min(60, retry.length * 2),
-                  )
-                }
-              >
-                <RotateCcw size={16} /> Retry {Math.min(30, retry.length)}
+              {!!openMisses.length&&<button className="cta" disabled={!ready||!!active}
+                onClick={()=>openPractice(openMisses.slice(0,30).map(id=>all.get(id)!),"Mistake review",false,undefined,true)}>
+                <RotateCcw size={16} /> Retry {Math.min(30,openMisses.length)}
               </button>}
             </div>
-            <ChapterProgress unresolved={new Set(retry)} chapters={analysis.chapters} corrected={analysis.corrected}
-              practice={practiseChapter} retry={retryMisses} locked={!!active||!ready}/>
-            <Backup/>
+            <AccuracyTrend entries={sessions} inspect={inspect} locked={!!active||!ready}/>
+            <details className="paper-fold"><summary>Marks vs percentile by shift</summary>
+            {ready&&<ScoreHistory entries={sessions} bank={all} papers={()=>switchTab(3,true)}/>}</details>
             <div className="bar"><h2>Session history</h2>
             {!!local.length && <button onClick={()=>{
-              const data=JSON.stringify({version:1,history:local,papers:log.papers||[]},null,2);
+              const data=JSON.stringify({version:1,history:history.filter(r=>!r.path),practicePapers:log.practicePapers,papers:log.papers||[]},null,2);
               const a=document.createElement("a");
               a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));
               a.download="WTFish-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
             }}>Export progress</button>}</div>
-            <p>
-              Accuracy uses graded responses. Review a test to see your answers and the available keys.
-            </p>
-            {!history.length && (
-              <p className="panel">
-                Your first completed test will appear here.
-              </p>
-            )}
-            {history.map((r) => (
-              <article key={r.id} className="row">
+            <p>Saved in this browser. Accuracy counts correct answers out of graded attempts.</p>
+            <div className="history-tools"><input type="search" aria-label="Search history" placeholder="Search paper or test" value={historySearch} onChange={e=>searchHistory(e.target.value)}/>
+            {['All','Practice','Timed','Mistakes'].map(f=><button key={f} aria-pressed={historyFilter===f} onClick={()=>filterHistory(f)}>{f}</button>)}</div>
+            {!filteredSessions.length&&<p className="panel">{sessions.length?'No matching attempts.':'Practise a paper or submit a test to see your results here.'}</p>}
+            {filteredSessions.map((r) => (
+              <article key={r.id} className="row paper-record">
                 <div>
+                  <small>{r.path?'Manual':runLabel(r)} · {calendar(r.at,true)}</small>
                   <h3>{r.title}</h3>
-                  {r.advanced&&<p>Advanced section marks · {r.advanced.score} / {r.advanced.max}</p>}
-                  <p>
-                    {calendar(r.at,true)} ·{" "}
-                    {r.path
-                      ? "Earlier manual entry"
-                      : "WTFish · " + marks(r).score + " / " + marks(r).max + " marks"}
-                  </p>
+                  <p>{r.correct} correct · {r.incorrect} wrong · {r.skipped} {r.practice&&!r.practice.finished?'unanswered':'skipped'}{r.ungraded?' · '+r.ungraded+' ungraded':''}</p>
                 </div>
-                <span>
-                  {r.correct} correct · {r.incorrect} wrong · {r.skipped}{" "}
-                  skipped {r.ungraded ? " · "+r.ungraded+" ungraded" : ""}
-                </span>
-                {r.ids && r.result?.submitted && r.ids.every(id=>all.has(id)) && <button disabled={!ready||!!active} onClick={()=>{play({id:r.id,title:r.title,ids:r.ids!,minutes:r.minutes||60,attempt:r.result});window.scrollTo(0,0)}}>Review</button>}
+                <strong>{r.path?percent(r.correct,r.incorrect):runScore(r)}</strong>
+                {r.ids && r.result?.submitted && r.ids.every(id=>all.has(id)) && <button disabled={!ready||!!active} onClick={()=>inspect(r)}>Review</button>}
                 {r.ids && r.ids.every((id) => all.has(id)) && (
-                  <button
-                    disabled={!ready || !!active}
-                    onClick={() => start(r.ids!, r.title, r.minutes || 60)}
-                  >
-                    Retake
-                  </button>
+                  r.practice&&!r.practice.finished?<button className="cta" disabled={!ready||!!active} onClick={()=>resumePaper(r)}>Resume</button>:
+                  <button disabled={!ready || !!active} onClick={()=>retake(r)}>Retake</button>
                 )}
                 {r.path && (
                   <button
@@ -594,6 +606,15 @@ export default function ChapterTestBuilder({
                 )}
               </article>
             ))}
+            <details className="paper-fold"><summary>Practice plan and chapter details</summary>
+        {tab===2&&<PracticePlan profile={combinedLog} all={all} retry={retry} full={tab===2}
+          home={false} locked={!ready||!!active} open={openPractice}
+          chapters={()=>switchTab(4)} papers={()=>switchTab(3,true)}/>}
+            <ChapterProgress unresolved={new Set(retry)} chapters={analysis.chapters} corrected={analysis.corrected}
+              practice={practiseChapter} retry={retryMisses} locked={!!active||!ready}/>
+
+            </details>
+            <Backup/>
           </section>
         ) : (
           <>

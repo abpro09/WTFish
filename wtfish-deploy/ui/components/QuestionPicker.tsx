@@ -166,7 +166,7 @@ export default function QuestionPicker({
          scope === "Ranges" ? hasRange(practiceAnswer(r.question)) :
          scope === "Multiple accepted answers" ? practiceAnswer(r.question)?.kind==='any_of' :
          scope === "Ungraded" ? !practiceAnswer(r.question) :
-         scope === "External references" ? hasReference(steps?.[r.id]) :
+         scope === "Answer reviews" ? hasReference(steps?.[r.id]) :
          scope === "Flagged for review" ? !!guide(r.question).review :
          scope === "Selected"
           ? chosen.has(r.id)
@@ -236,7 +236,7 @@ export default function QuestionPicker({
     {
       label: "All questions",
       value: scope,
-      options: ["Scored only","Unseen","Unattempted", "Attempted","Correct","Incorrect","Bookmarked","Guessed","Repeat misses","Ranges","Multiple accepted answers","External references","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
+      options: ["Scored only","Unseen","Unattempted", "Attempted","Correct","Incorrect","Bookmarked","Guessed","Repeat misses","Ranges","Multiple accepted answers","Answer reviews","Flagged for review","Ungraded", ...(onlyPractice?["Practice mistakes"]:["Selected"])],
       change: view,
     },
   ];
@@ -254,7 +254,7 @@ export default function QuestionPicker({
           <p>Choose a collection to replace the current filters. Worked material includes archive explanations and original examples. Prompt cards and links alone do not count as worked solutions.</p>
           <div className="learn-line">
             <button onClick={()=>apply({withSteps:true})}>{totals.worked.toLocaleString('en-IN')} worked</button>
-            <button onClick={()=>apply({scope:'External references'})}>{totals.external.toLocaleString('en-IN')} external only</button>
+            <button onClick={()=>apply({scope:'Answer reviews'})}>{totals.external.toLocaleString('en-IN')} answer reviews</button>
             <button onClick={()=>apply({scope:'Flagged for review'})}>{totals.flagged} flagged for review</button>
           </div>
         </details>}
@@ -279,7 +279,7 @@ export default function QuestionPicker({
               aria-label={f.label}
               onChange={(e) => {
                 f.change(e.target.value);
-                if(['External references','Flagged for review'].includes(e.target.value))enable(false);
+                if(['Answer reviews','Flagged for review'].includes(e.target.value))enable(false);
                 go(0);
               }}
             >
@@ -322,9 +322,9 @@ export default function QuestionPicker({
         </details>
         {failScan?<p role="alert">Scan search unavailable. <button onClick={()=>reloadScans(n=>n+1)}>Retry scan search</button></p>:query&&!scanTerms&&<p role="status">Adding scanned questions…</p>}
         {!!(activeFilters.length||query)&&<div className="learn-line tide-selected">{activeFilters.join(' · ')}<button onClick={()=>apply()}>Clear filters</button></div>}
-        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['External references','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
+        <label className="wt-filter"><input type="checkbox" checked={withSteps} onChange={e=>{enable(e.target.checked);if(['Answer reviews','Flagged for review'].includes(scope))view('');go(0)}}/> With solutions</label>
         {failed?<p role="status">Solution list unavailable. <button type="button" onClick={reload}>Retry solution list</button></p>:
-          (withSteps||scope==='External references')&&!steps&&<p role="status">Finding questions with solutions…</p>}
+          (withSteps||scope==='Answer reviews')&&!steps&&<p role="status">Finding questions with solutions…</p>}
         <details className="learn-filters batch-run"><summary>Practise or test these results</summary>
           <div className="learn-line">
             <label>Questions (1–100) <input type="number" min="1" max="100" value={limit} onChange={e=>cap(e.target.value)}/></label>

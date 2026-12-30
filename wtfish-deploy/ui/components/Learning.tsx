@@ -284,7 +284,16 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
   }
   const studied=Array.from(p.latest.entries()).filter(([id])=>all.has(id));
   return <section className="learn-block">
-    <Evidence {...{log,history,all,p,locked,take}}/>
+    <h2>Subject accuracy</h2>
+    <div className="insight-subjects">{subjects.map(s=>{
+      const rs=studied.filter(([id])=>all.get(id)?.question.subject===s)
+      const good=rs.filter(([,r])=>r.ok).length
+      return <div key={s}><b>{s}</b><strong>{rs.length?pc(good/rs.length):'—'}</strong>
+        <progress max={rs.length||1} value={good} aria-label={s+' correct'}/><p>{good} of {rs.length} correct</p></div>
+    })}</div>
+    <details className="paper-fold"><summary>Retries, confidence and mistake causes</summary>
+    <Evidence {...{log,history,all,p,locked,take}}/></details>
+    <details className="paper-fold"><summary>Study activity and goals</summary>
     <h2>Activity · 12 weeks</h2>
     <p>Each day counts distinct questions checked or submitted. Older practice records retain only the latest check.</p>
     <div className="learn-heat">{Array.from({length:84},(_,i)=>{
@@ -301,26 +310,18 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
       {target?<><progress value={Math.min(target,lastWeek)} max={target} aria-label="Weekly practice target"/><p>{lastWeek} / {countText(target)} · Last seven days</p></>:<p>Select study days in Planner to set a weekly goal.</p>}
       {milestones.map(([name,t])=><p key={name}>✓ {name} · {dateLabel(dateKey(t.at))} · {t.correct} of {t.size} correct</p>)}
     </div>}
+    </details>
     {!!targeted.length&&<><h2>Weak chapter test</h2><p>Under 60% accuracy on at least five distinct questions. Start with repeat misses in {areas.slice(0,3).map(g=>g.chapter).join(', ')}.</p>
       <button disabled={locked} onClick={()=>start?.(targeted,'Weak chapter test',targeted.length*3)}>Preview {countText(targeted.length,'PYQ')} · {targeted.length*3} min</button></>}
     <h2>Revision progress</h2>
     <p>{reviews.filter(id=>p.tasks[id].stage>0).length} of {reviews.length} scheduled questions have a delayed pass in {plan.exam}. {due.length} {be(due.length)} due now.</p>
     <div className="learn-line"><a href="#/revision">Open revision</a></div>
+    <details className="paper-fold"><summary>Topics and chapter map · {plan.exam}</summary>
     <h2>Concepts and topics · {plan.exam}</h2>
     <p>Latest response on at least five distinct PYQs. Below 60% suggests review. At least 85% is strong. Archive labels are approximate.</p>
     {!evidence.length&&<p>Keep practising to build enough evidence for a comparison.</p>}
     {evidence.slice(0,4).concat(evidence.slice(4).filter(g=>g.accuracy>=.85).slice(-3)).map(g=><div key={g.subject+g.name} className="learn-row"><div><b>{g.name}</b><p>{g.subject} · {g.right}/{g.ids.length} correct · {g.accuracy<.6?'Review':g.accuracy>=.85?'Strong':'Developing'}</p></div>
       {!!g.wrong.length&&<button disabled={locked} onClick={()=>take(g.wrong.slice(0,5),'Revision · '+g.name)}>Retry {Math.min(g.wrong.length,5)}</button>}</div>)}
-    <h2>Recent sessions · {plan.exam}</h2>
-    {sessions.slice(0,5).map(t=><div className="learn-row" key={t.id}><b>{dateLabel(dateKey(t.at))} · {t.title}</b><span>{t.advanced? t.advanced.score+' / '+t.advanced.max+' section marks':marks(t).score+' / '+marks(t).max+' practice marks'} · {pc(t.correct/(t.correct+t.incorrect))} exact</span></div>)}
-    {!sessions.length&&<p>Complete a graded test to see your results here.</p>}
-    <Trends history={history} all={all} profile={p}/>
-    {plan.celebrate&&groups.filter(g=>g.done===g.rows.length).map(g=><p className="badges" key={g.label}>Chapter complete · {g.label}</p>)}
-    <h2>Subject accuracy</h2>
-    {subjects.map(s=>{
-      const rs=studied.filter(([id])=>all.get(id)?.question.subject===s);
-      return <div key={s} className="learn-row"><b>{s}</b>{rs.length?pc(rs.filter(([,r])=>r.ok).length/rs.length)+' · '+countText(rs.length):'No attempts'}</div>;
-    })}
     <h2>Chapter map</h2>
     <p>Latest graded answer per PYQ. With five or more attempts, below 50% needs attention, 50–69% is developing, 70–84% is on track and 85% or more is strong. Includes suggested tags.</p>
     <div className="learn-line">{exam}{tabs}</div>
@@ -336,5 +337,13 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     <div className="learn-grid">{groups.filter(g=>g.subject===subject).map(g=><button key={g.label} data-state={g.state} disabled={locked} onClick={()=>{window.location.hash='/practice?'+new URLSearchParams({subject:g.subject,exam:plan.exam,chapter:g.chapter})}}>
       <b>{g.chapter}</b><span>{g.state} · {g.done}/{g.rows.length} attempted</span><span>{g.done?pc(g.accuracy)+' accuracy · ':''}{pc(g.done/g.rows.length)} complete</span>
     </button>)}</div>
+    </details>
+    <details className="paper-fold"><summary>Test history and trends</summary>
+    <h2>Recent sessions · {plan.exam}</h2>
+    {sessions.slice(0,5).map(t=><div className="learn-row" key={t.id}><b>{dateLabel(dateKey(t.at))} · {t.title}</b><span>{t.advanced? t.advanced.score+' / '+t.advanced.max+' section marks':marks(t).score+' / '+marks(t).max+' practice marks'} · {pc(t.correct/(t.correct+t.incorrect))} exact</span></div>)}
+    {!sessions.length&&<p>Complete a graded test to see your results here.</p>}
+    <Trends history={history} all={all} profile={p}/>
+    {plan.celebrate&&groups.filter(g=>g.done===g.rows.length).map(g=><p className="badges" key={g.label}>Chapter complete · {g.label}</p>)}
+    </details>
   </section>;
 }

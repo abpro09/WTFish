@@ -11,6 +11,7 @@ import {Timing,useTiming} from './Timing';
 import {Compare} from './Reports';
 import {pref,remember} from '../lib/learning';
 import {Share} from './StudyKit';
+import {ScoreChart} from './PaperCharts';
 import {ResultForecast} from './Projection';
 import {MistakeReview,type ReviewTools} from "./MistakeReview";
 import {format} from "../lib/review";
@@ -379,9 +380,16 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
       <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
         <div className="wt-return">
           {onBack ? <button type="button" className={neutral} onClick={onBack}>← Back</button> : <Link href="/paper-archive" className={neutral}>Back to papers</Link>}<p className="text-sm font-semibold text-blue-800">{title}</p></div>
-        <h1 className="mt-2 text-3xl font-bold">Test results</h1>
-        {tools?.entry?.score!==undefined&&<p>Original practice score · {tools.entry.score}/{tools.entry.maxScore}</p>}
-        <p className="mt-2 text-sm text-slate-600">{attempt.submitted === "timeout" ? "Time expired. Your saved responses were submitted automatically." : "Your saved responses have been submitted."}</p>
+        <h1 className="result-heading">{tools?.entry?.practice?'Practice results':'Test results'}
+          <button type="button" className={neutral} onClick={onRestart}>{tools?.entry?.practice?'Practise again':'Retake test'}</button>
+        </h1>
+        {tools?.warning&&<p role="alert">{tools.warning}</p>}
+        {tools?.entry?.practice&&<p>{tools.entry.practice.finished?'First checked answers · Untimed':'In progress · Unanswered questions appear as skipped for now'}</p>}
+        {attempt.submitted==="timeout"&&<p>Time expired. Your saved responses were submitted automatically.</p>}
+        {tools?.entry?.score!==undefined&&tools.entry.score!==total.score&&<p>Original practice score · {tools.entry.score}/{tools.entry.maxScore}. The current key gives a different result.</p>}
+        <ScoreChart questions={questions} attempt={tools?.entry?.result||attempt}/>
+        {tools?.entry&&<ResultForecast entry={tools.entry} bank={tools.bank} score={total.score} max={total.maxScore}/>}
+        <details className="paper-fold"><summary>Scoring, time and question details</summary>
         {adv&&<section className="advanced-score">
           <h2>JEE Advanced · Section marking</h2><b>{adv.score} / {adv.max}</b>
           <p>{adv.partial} marks from partial credit · {adv.negative} penalty marks. Based on the questions included. The practice breakdown below counts exact answers separately.</p>
@@ -389,17 +397,7 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
             {questions.map((q,i)=><p key={i}>Q{i+1} · {q.subject} · Section {rule(q)!.section} · {adv.points[i]===null?'Ungraded':adv.points[i]+' / '+rule(q)!.full}</p>)}
           </details>
         </section>}
-        <div className="my-5 rounded-lg bg-blue-50 p-4 text-blue-950">
-          <p className="text-sm font-semibold">Practice score</p>
-          <p className="mt-1 text-3xl font-bold tabular-nums">{total.score} <span className="text-lg text-blue-800">/ {total.maxScore}</span></p>
-        </div>
-        <div className="score-facts">
-          <span>Gained <b>+{4*total.correct}</b></span>
-          <span>Penalty <b>−{total.incorrect}</b></span>
-          <span>Accuracy <b>{total.incorrect+total.correct?Math.round(100*total.correct/(total.incorrect+total.correct))+'%':'—'}</b></span>
-          <span>Attempted <b>{total.maxScore?Math.round(400*(total.correct+total.incorrect)/total.maxScore)+'%':'—'}</b></span>
-        </div>
-        {tools?.entry&&<ResultForecast entry={tools.entry} bank={tools.bank} score={total.score} max={total.maxScore}/>}
+        <p>Practice score · {total.score} / {total.maxScore}</p>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Score breakdown by subject</caption>
@@ -422,15 +420,12 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
             </tbody>
           </table>
         </div>
-        {tools?.entry&&<Compare entry={tools.entry}/>}
-        {tools?.entry?.result&&<Timing attempt={tools.entry.result} minutes={tools.entry.minutes||180} questions={questions}/>}
+        {tools?.entry&&!tools.entry.practice&&<Compare entry={tools.entry}/>}
+        {tools?.entry?.result&&!tools.entry.practice&&<Timing attempt={tools.entry.result} minutes={tools.entry.minutes||180} questions={questions}/>}
         <p className="my-4 text-xs leading-5 text-slate-600">
           Correct +4, incorrect −1, unanswered 0. The maximum reflects available questions with answer keys.
         </p>
-        <div className="flex flex-wrap gap-2">
-
-          <button type="button" className={primary} onClick={onRestart}>Retake test</button>
-        </div>
+        </details>
         <MistakeReview questions={questions} attempt={attempt} tools={tools}/>
       </section>
     </main>

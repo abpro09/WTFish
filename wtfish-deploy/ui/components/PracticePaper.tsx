@@ -26,8 +26,9 @@ import {feedback,outcome} from '../lib/review';
 import {checked,useSolo} from '../lib/solo';
 
 
-export default function PracticePaper({title,questions,onBack,all,tests=[],follow,chapter=false,resume,review=false}:{
-  all?:Map<string,TaggedQuestion>;tests?:Entry[];follow?:(item:TaggedQuestion,title:string)=>void;title:string;questions:PaperQuestion[];onBack:()=>void;chapter?:boolean;resume?:SessionPlan;review?:boolean;
+export default function PracticePaper({title,questions,onBack,runId,historyWarning,record:storePaper,all,tests=[],follow,chapter=false,resume,review=false}:{
+  runId?:string;historyWarning?:string;record?:(drafts:Record<number,Draft>,cursor:number,finish:boolean)=>void;
+  all?:Map<string,TaggedQuestion>;tests?:Entry[];follow?:(item:TaggedQuestion,title:string)=>void;title:string;questions:PaperQuestion[];onBack:(results?:boolean)=>void;chapter?:boolean;resume?:SessionPlan;review?:boolean;
 }){
   const [index,go]=useState(resume&&Number.isInteger(resume.cursor)&&resume.cursor!>=0&&resume.cursor!<questions.length?resume.cursor!:resume?.index??0);
   const [responses,set]=useState<Record<number,Draft>>(resume?.drafts??{});
@@ -37,6 +38,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
   const {log,update,warning}=useSolo();
   const [saveWarning,warn]=useState(false);
   const touch=useRef<{x:number;y:number;top:number}|null>(null);
+  const ending=useRef(false);
   const back=useRef(onBack);
   back.current=onBack;
   const q=questions[index];
@@ -62,7 +64,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
       if(live.current[index]?.checked)return;
       const progress={...live.current,[index]:{...(live.current[index]||{value:''}),seconds:elapsed(),hinted:assisted.current}};
       live.current=progress;
-      savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review);
+      savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review,runId);
     }
     function visibility(){
       const t=clock.current;
@@ -105,7 +107,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     el.showModal();el.querySelector('h1')?.focus({preventScroll:true});
     // One browser history entry per practice session, never one per swipe.
     if(!history.state?.wtPractice)history.pushState({...history.state,wtPractice:true},'');
-    function pop(){back.current()}
+    function pop(){back.current(ending.current)}
     window.addEventListener('popstate',pop,{once:true});
     const prev=document.body.style.overflow;
     document.body.style.overflow='hidden';
@@ -116,8 +118,10 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     if(submitted)result.current?.scrollIntoView({block:'nearest'});
   },[submitted]);
   useEffect(()=>{
-    warn(savePlan(questions,title,chapter,index,responses,resume?.stepsOnly,review)===false);
-  },[index,responses,title,chapter,questions,review,resume?.stepsOnly]);
+    if(ending.current)return;
+    warn(savePlan(questions,title,chapter,index,responses,resume?.stepsOnly,review,runId)===false);
+    if(runId)storePaper?.(responses,index,false);
+  },[index,responses,title,chapter,review,resume?.stepsOnly,runId,log.journal]);
   function requestHelp(){
     const ladder=dialog.current?.querySelector<HTMLDetailsElement>('.lesson-hint');
     if(!ladder)return stuck();
@@ -144,12 +148,19 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     const seconds=elapsed(),hinted=assisted.current;
     const progress={...responses,[index]:{...draft,seconds,hinted}};
     set(progress);
-    savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review);
+    savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review,runId);
   }
   function close(){
     freeze();
     if(history.state?.wtPractice)history.back();
     else onBack();
+  }
+  function finishPaper(){
+    ending.current=true;
+    storePaper?.(responses,index,true);
+    savePlan(questions,title,chapter,index,responses,false,false,runId,true);
+    if(history.state?.wtPractice)history.back();
+    else onBack(true);
   }
   function move(next:number){
     if(next<0||next>=questions.length||next===index)return;
@@ -253,7 +264,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
     }} aria-label="Untimed practice">
     {zoom&&<div className="fish-zoom"><button autoFocus onClick={()=>magnify('')}>Close image</button><img src={zoom} alt="Enlarged question figure"/></div>}
     <header inert={zoom?true:undefined}><div><button onClick={close}><ArrowLeft size={17}/> Back</button>
-      <b><BookOpen size={17}/> Untimed practice</b><span>{completed} / {questions.length} reviewed{draft.retrying?" · Retrying":""}</span>
+      {runId&&completed?<button className="paper-finish" onClick={finishPaper}>Finish &amp; review</button>:<b><BookOpen size={17}/> Untimed practice</b>}<span>{completed} / {questions.length} reviewed{draft.retrying?" · Retrying":""}</span>
     </div></header>
     <div inert={zoom?true:undefined} className={chapter?'solo-shell chapter-session':'solo-shell'}>
       <main>
@@ -302,7 +313,7 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
             {card&&<section className="proof">
               <strong>Prove it tomorrow · {card.title}</strong>
               <p>{card.formula}</p><p>{card.trap}</p>
-              <a className="worked-source" target="_blank" rel="noopener" href={'#/formulas?'+new URLSearchParams({card:card.title})}>Review this formula in a new tab ↗</a>
+              <a className="worked-source" href={'#/formulas?'+new URLSearchParams({card:card.title})}>Review this formula</a>
               {log.drills?.[card.title]&&<p>{log.drills[card.title].state}</p>}
               {(wrong||draft.stuck)&&candidates.length>0&&<button onClick={transfer}>Try a similar question →</button>}
               {log.drills?.[card.title]?.id&&log.drills[card.title].id!==id&&<p>Check Revision for your follow-up.</p>}
@@ -310,7 +321,9 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
 
           </>}
         {submitted&&wrong&&id&&!candidates.length&&all&&follow&&chapter&&index<questions.length-1&&<button className="worked-source" onClick={()=>move(index+1)}>Broader chapter practice →</button>}
+        {runId&&<p className="paper-rule">First checks count. Back saves your place. Finish to count unanswered questions as skips.</p>}
         {warning&&<p role="alert">{warning}</p>}
+        {runId&&historyWarning&&<p role="alert">{historyWarning}</p>}
         {saveWarning&&<p role="alert">Couldn’t save your place on this device.</p>}
         {chapter&&last&&<div className="chapter-end" role="status">
           <b>{finished===questions.length?'Chapter complete':'Last question in this chapter'}</b>
@@ -322,13 +335,13 @@ export default function PracticePaper({title,questions,onBack,all,tests=[],follo
           {chapter&&!submitted&&answer&&checkButton}
           {submitted&&<button onClick={()=>{assisted.current=false;clock.current={start:Date.now(),ms:0};set(prev=>({...prev,[index]:{value:'',retrying:true,missed:draft.missed}}));flag(false);dialog.current?.scrollTo(0,0)}}><RotateCcw size={15}/> Retry</button>}
           {!last?<button aria-label={chapter?'Next from this chapter':'Next'} className={chapter&&!submitted?'':'solo-primary'} onClick={()=>move(index+1)}>Next <ArrowRight size={16}/></button>:
-            <button className={chapter&&!submitted?'':'solo-primary'} onClick={close}>Done</button>}
+            <button className={chapter&&!submitted?'':'solo-primary'} onClick={runId&&completed?finishPaper:close}>{runId&&completed?"Finish & review":"Done"}</button>}
         </div>
       </main>
       <aside>
         <h2>Practice progress</h2>
         <progress value={completed} max={questions.length} aria-label="Reviewed questions"/>
-        <p>Your practice stays separate from timed test scores.</p>
+        <p>{runId?'First checks count towards your practice score. Back saves your place. Finishing counts unanswered questions as skips.':'Your practice stays separate from timed test scores.'}</p>
         {!!missed.length&&<button onClick={()=>move(missed.find(i=>i>index)??missed[0])}>Review mistakes ({missed.length})</button>}
         {!chapter&&<div className="solo-jump">{questions.map((item,i)=>{
           const response=responses[i];
