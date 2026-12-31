@@ -64,6 +64,14 @@ function record(file,paper,number,subject,raw,scan,local){
   if(matrix)question.scan.columns=columns;
   return {id,exam:test,paper,chapter,suggested:false,question};
 }
+// Several printed items share a passage across a page break. In 2014
+// Paper 1 the answer alone is on the following page.
+const leadPages={'2009-1':{53:15,54:15,55:15},'2011-1':{35:15,36:15,37:15},'2014-1':{38:17},'2014-2':{31:19,32:19}};
+function crop(pages,page,slot){
+  const [height,masks]=pages[page-1];
+  const start=slot?masks[slot-1][1]:0;
+  return [page,Math.round(start*10000/height),Math.round((masks[slot]?.[0]??height)*10000/height)];
+}
 function rows(){
   const result=[];
   for(const [file,doc] of Object.entries(data)){
@@ -88,7 +96,13 @@ function rows(){
       masks.forEach(([top,end],k)=>assert(top>(masks[k-1]?.[1]||0)&&end>top&&end<=height));
       for(let j=0;j<n;j++){
         const subject=names[(order[year]||'PCM')[Math.floor(i/size)]];
-        result.push(record(file,paper,i+1,subject,answers[i],{page:p+1,slot:year<2015?j:0},i%size+1));
+        const scan={page:p+1,slot:year<2015?j:0};
+        const lead=leadPages[file]?.[i+1];
+        if(lead){
+          scan.parts=[crop(doc.pages,lead,doc.pages[lead-1][1].length)];
+          if(file!=='2014-1')scan.parts.push(crop(doc.pages,p+1,j));
+        }
+        result.push(record(file,paper,i+1,subject,answers[i],scan,i%size+1));
         i++;
       }
     });

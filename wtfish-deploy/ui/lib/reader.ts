@@ -77,7 +77,7 @@ export async function paint(book:Book,pageNo:number,canvas:HTMLCanvasElement,slo
       ctx.fillRect(0,y,sheet.width,Math.ceil(sheet.height*end/height)-y)
     }
   }
-  const x=slice?Math.floor(sheet.width*.084):0
+  const x=slice&&!info?Math.floor(sheet.width*.084):0
   const y=Math.floor(a*sheet.height)
   canvas.width=sheet.width-2*x
   canvas.height=Math.max(1,Math.ceil(b*sheet.height)-y)

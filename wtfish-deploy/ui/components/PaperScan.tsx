@@ -19,14 +19,14 @@ function Sheet({scan,context=false}:{scan:Scan;context?:boolean}){
       try{
         const book=await ref.task
         const n=scan.page||1
-        const pages=scan.parts?.map(s=>s[0])||(context?[n-1,n,n+1].filter(p=>p>=1&&p<=book.layout.pages!.length):[n])
+        const pages=context?[n-1,n,n+1].filter(p=>p>=1&&p<=book.layout.pages!.length):scan.parts?.map(s=>s[0])||[n]
         const result=document.createDocumentFragment()
         for(const [i,p]of pages.entries()){
           if(!active)return
           const c=document.createElement('canvas')
           c.setAttribute('role','img')
           c.setAttribute('aria-label','Original question '+scan.number+', paper page '+p)
-          const part=scan.parts?.[i]
+          const part=context?undefined:scan.parts?.[i]
           await paint(book,p,c,context?undefined:scan.slot,part?[part[1]/10000,part[2]/10000]:undefined)
           if(context){
             const label=document.createElement('small')
@@ -58,11 +58,11 @@ export function PaperScan({scan,multiple}:{scan:Scan;multiple?:boolean}){
   const [context,expand]=useState(false)
   return <div className="scan-panel">
     <div className="scan-bar"><strong>Original Q{scan.number}</strong>
-      <span>{scan.parts?'NTA · 30 July 2022':(+scan.file.slice(0,4)<2013?'IIT-JEE':'JEE Advanced')+' · '+scan.file.slice(0,4)+' · Paper '+scan.file.slice(-1)}</span>
+      <span>{!scan.page?'NTA · 30 July 2022':(+scan.file.slice(0,4)<2013?'IIT-JEE':'JEE Advanced')+' · '+scan.file.slice(0,4)+' · Paper '+scan.file.slice(-1)}</span>
     </div>
     <details className="scan-zoom"><summary>Zoom</summary></details>
     <Sheet scan={scan}/>
-    {!scan.parts&&<details className="scan-context" onToggle={e=>expand(e.currentTarget.open)}>
+    {scan.page&&<details className="scan-context" onToggle={e=>expand(e.currentTarget.open)}>
       <summary>See passage and nearby pages</summary>
       {context&&<Sheet scan={scan} context/>}
     </details>}

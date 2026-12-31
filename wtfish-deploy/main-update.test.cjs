@@ -415,6 +415,9 @@ test('range and alternative keys have local steps, an explicit dispute or an ind
 
 test('all new question numbers have a source page, grading status and unique paper position',()=>{
   assert.equal(imports.size,1332);
+  assert.deepEqual(imports.get('iit-2014-1:38').question.scan.parts.map(p=>p[0]),[17]);
+  assert.deepEqual(imports.get('iit-2014-2:31').question.scan.parts.map(p=>p[0]),[19,20]);
+  assert.deepEqual(imports.get('iit-2009-1:55').question.scan.parts.map(p=>p[0]),[15,16]);
   const layouts=require('./archive/papers.json');
   const config=require('../vercel.json');
   assert.deepEqual(config,require('./vercel.template.json'));
