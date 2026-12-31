@@ -1,0 +1,10 @@
+IIT-JEE / JEE Advanced 2007–2016 · 1,242 positions across 20 original papers
+Questions, figures and published keys by the organising IITs. The reader displays the archived pages on demand. WTFish indexed the question and answer regions and transcribed the keys. Four marks-to-all and two zero-to-all items are excluded from scores. The 2015 Paper 2 key gives Q48 as 9 with credit to all. For 2011 Paper 1 Q64 the numeric input accepts 3 or 9.
+https://jeeadv.ac.in/archive.html
+
+JEE Main 30 July 2022 Shift 2 · 90 questions
+National Testing Agency, Government of India. B.E./B.Tech. Set 30, English. Matched by NTA question ID to page 11 of the Session 2 provisional final key. Practice scores do not reproduce the historical optional-section rules.
+https://nta.ac.in/Download/ExamPaper/Paper_20230323142211.pdf
+
+The reader checks each document against the SHA-256 digest used for indexing. If the publisher is unavailable, a matching copy may be loaded from the Aldtor/Jee archive, revision e1b0758df00ce7537018b0cb464a8d4c79527aa3. No third-party explanations were imported with these sets. The printed answers have been transcribed for study and may contain errors. Report discrepancies using the original paper and question number.
+Reader software · Mozilla PDF.js 5.6.205 · Apache License 2.0, see reader/5.6.205/LICENSE.txt

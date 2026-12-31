@@ -43,7 +43,21 @@ for(const row of bank){
     }
     if(Object.keys(q.options||{}).length){
       const letters=Object.keys(q.options);
-      for(let mask=1;mask<2**letters.length;mask++){
+      // Exercise all standard selections. For a 4×5 matrix test every pair
+      // alone and every single change to each accepted combination.
+      const masks=new Set();
+      if(letters.length<=4)for(let i=1;i<2**letters.length;i++)masks.add(i);
+      else {
+        assert.ok(q.scan?.columns&&[16,20].includes(letters.length));
+        for(let i=0;i<letters.length;i++){
+          masks.add(1<<i);
+          for(const answer of examples){
+            const exact=answer.split(',').reduce((n,v)=>n|(1<<letters.indexOf(v)),0);
+            masks.add(exact);masks.add(exact^(1<<i));
+          }
+        }
+      }
+      for(const mask of masks){
         const s=letters.filter((v,n)=>mask&(1<<n)).join(',');
         assert.equal(isCorrectResponse(q,s),examples.some(r=>r.split(',').sort().join(',')===s.split(',').sort().join(',')),s);checks++;
       }

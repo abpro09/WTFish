@@ -44,8 +44,9 @@ test('preserves every historical position, label, choice and existing key',()=>{
     }
   }
   assert.equal(added,700);
-  assert.equal(rows.length-base.length,740+213);
-  const bad=[...rows];
+  assert.equal(rows.length-base.length,740+213+1332);
+  const bad=rows.slice(0,base.length+740+213);
+  checkEdition(bad);
   bad[0]={...rows[0],question:{...rows[0].question,practice_answer:null}};
   assert.throws(()=>checkEdition(bad),/Unexpected missing/);
 });
@@ -228,7 +229,9 @@ test('all keys resolve to a possible response and ranges include both endpoints'
     }
   }
   console.log('Effective grading coverage',counts);
-  assert.equal(counts.ungraded,1);
+  assert.equal(counts.ungraded,7);
+  assert.deepEqual(rows.filter(r=>!scoringKey(r.question)&&r.question.scan).map(r=>r.id),
+    ['iit-2011-1:55','iit-2011-1:66','iit-2011-2:53','iit-2012-2:23','iit-2012-2:60','iit-2015-2:48']);
   assert.ok(isCorrectResponse(questions.get('main:7X0pxzOenCqz3yDKKljgy2xukfchqtep'),'84290'));
   assert.equal(isCorrectResponse(questions.get('advanced-2025-p1:12'),'88'),false);
 });
@@ -341,12 +344,19 @@ test('corrected option explanations follow the displayed order',()=>{
   }
 });
 
-test('every graded record has worked steps, a reference, or an explicit concern',()=>{
+const imports=new Map(require('./archive.cjs').rows().map(r=>[r.id,r]));
+function printedKey(id,q){
+  const indexed=imports.get(id)?.question;
+  if(!indexed)return false;
+  assert.deepEqual(q,indexed,id);
+  return true;
+}
+test('every graded record has worked steps, a reference, an explicit concern or a printed key',()=>{
   const concerns=require('./ui/lib/concerns.json');
   const load=name=>JSON.parse(fs.readFileSync(path.join(dir,'worked',name+'.json')));
   const coverage=load('coverage'),worked=load('index');
   for(const [id,q] of questions){
-    if(api.exports.scoringKey(q))assert.ok(Number.isInteger(coverage[id])||Object.hasOwn(concerns,id),id);
+    if(api.exports.scoringKey(q))assert.ok(Number.isInteger(coverage[id])||Object.hasOwn(concerns,id)||printedKey(id,q),id);
   }
   for(const id of Object.keys(require('./worked/solutions.json')))assert.ok(Number.isInteger(worked[id]),id);
   assert.ok(Object.keys(worked).length>=13171);
@@ -369,13 +379,13 @@ test('worked explanations preserve discrete alternatives in practice and CBT',()
   }
 });
 
-test('range and alternative keys always have local steps or an explicit dispute',()=>{
+test('range and alternative keys have local steps, an explicit dispute or an indexed printed key',()=>{
   const concerns=require('./ui/lib/concerns.json');
   const worked=JSON.parse(fs.readFileSync(path.join(dir,'worked/index.json')));
   for(const [id,q] of questions){
     const key=api.exports.scoringKey(q);
     if(key?.kind!=='range'&&key?.kind!=='any_of')continue;
-    assert.ok(Object.hasOwn(worked,id)||Object.hasOwn(concerns,id),id);
+    assert.ok(Object.hasOwn(worked,id)||Object.hasOwn(concerns,id)||printedKey(id,q),id);
     const parts=key.kind==='any_of'?key.value:[key];
     const intervals=[];
     const check=(saved,expected)=>{
@@ -399,6 +409,54 @@ test('range and alternative keys always have local steps or an explicit dispute'
     if(intervals.length){
       check(String(intervals[0][0]-0.001),false);
       check(String(end+0.001),false);
+    }
+  }
+});
+
+test('all new question numbers have a source page, grading status and unique paper position',()=>{
+  assert.equal(imports.size,1332);
+  assert.deepEqual(imports.get('iit-2014-1:38').question.scan.parts.map(p=>p[0]),[17]);
+  assert.deepEqual(imports.get('iit-2014-2:31').question.scan.parts.map(p=>p[0]),[19,20]);
+  assert.deepEqual(imports.get('iit-2009-1:55').question.scan.parts.map(p=>p[0]),[15,16]);
+  const layouts=require('./archive/papers.json');
+  const config=require('../vercel.json');
+  assert.deepEqual(config,require('./vercel.template.json'));
+  for(const [file,layout] of Object.entries(layouts)){
+    const links=config.rewrites.filter(r=>r.source.endsWith('/'+file+'.pdf'));
+    assert.equal(links.length,2);
+    assert.match(links[0].destination,/^https:\/\/(jeeadv|nta)\.ac\.in\//);
+    assert.match(links[1].destination,/^https:\/\/raw\.githubusercontent\.com\/Aldtor\/Jee\/[a-f0-9]{40}\//);
+    const items=rows.filter(r=>r.question.scan?.file===file);
+    const n=layout.questions?90:layout.answers[0].split(' ').length*3;
+    assert.equal(items.length,n);
+    for(const [pos,item]of items.entries()){
+      assert.deepEqual(item,imports.get(item.id));
+      const {scan,question_number:num}=item.question;
+      assert.equal(num,pos+1);assert.equal(scan.number,num);
+      if(layout.pages)assert.ok(layout.pages[scan.page-1][1][scan.slot]);
+      else assert.ok(scan.parts.length);
+    }
+  }
+});
+test('IIT-JEE partial selections cannot earn exact credit and alternatives stay separate',()=>{
+  for(const [id,yes,no] of [
+    ['iit-2007-1:1',['A'],['B']],
+    ['iit-2007-2:2',['A','B'],['A,B']],
+    ['iit-2007-2:22',['A-s,B-q,C-p,D-r','A-q,A-s,B-q,C-p,C-q,D-q,D-r'],['A-q,B-q,C-p,D-r']],
+    ['iit-2014-1:18',['2','8'],['3','4']],
+    ['iit-2016-2:7',['A','A,C'],['C','B']],
+    ['nta22:154771545635',['B','D'],['C','B,D']]
+  ]){
+    for(const response of [...yes,...no])assert.equal(isCorrectResponse(questions.get(id),response),yes.includes(response),id);
+  }
+  assert.equal([...imports.values()].filter(r=>r.question.scan.columns).length,57);
+});
+test('2022 through 2026 Main and Advanced set counts and legacy coverage',()=>{
+  for(let y=2007;y<=2026;y++){
+    for(const exam of ['JEE Main','JEE Advanced']){
+      if(y<2022&&exam==='JEE Main')continue;
+      const sets=new Set(rows.filter(r=>r.exam===exam&&r.question.bank.year===y).map(r=>r.paper));
+      assert.equal(sets.size,exam==='JEE Main'?[24,24,20,19,19][y-2022]:2,exam+' '+y);
     }
   }
 });

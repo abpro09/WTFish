@@ -120,7 +120,7 @@ function inventory(rows) {
     const s=['Physics','Chemistry','Mathematics'].indexOf(r.question.subject);
     assert(s>=0);
     counts[0]++;
-    if(r.question.practice_answer)counts[1]++;
+    if(r.question.practice_answer&&!['bonus','dropped'].includes(r.question.practice_answer.kind))counts[1]++;
     counts[s+2]++;
     papers.set(r.paper,counts);
   }

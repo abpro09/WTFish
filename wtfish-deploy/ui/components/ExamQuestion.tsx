@@ -1,6 +1,7 @@
 "use client";
 
 import "katex/dist/katex.min.css";
+import {PaperScan} from './PaperScan';
 import Latex from "./Formula";
 import { Fragment, useId, useMemo } from "react";
 import { parseMatching, type MatchTable } from "../lib/matching";
@@ -117,7 +118,7 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
   return (
     <div className="text-slate-900">
       <QuestionStatus q={question} reveal={revealAnswer}/>
-      {match && "rows" in match
+      {question.scan?<PaperScan key={question.qid} scan={question.scan} multiple={question.multiple}/>:match && "rows" in match
         ? <MatchingLists table={match} content={content} alt={alt} />
         : <Content content={content} alt={alt} />}
       {lesson.stem&&<details className="original-scan">
@@ -126,7 +127,7 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
         {original.map(([k,o],i)=><div key={k}><b>{k}.</b><Content content={typeof o==='string'?{text:o,img_url:null}:o} alt={'Scanned option '+k+' · '+lesson.options?.[i]}/></div>)}
       </details>}
       {options.length ? (
-        <fieldset className="mt-6 min-w-0 space-y-3">
+        <fieldset className={question.scan?"scan-choices scan-grid"+(question.scan.columns?.length||0):"mt-6 min-w-0 space-y-3"}>
           <legend className="sr-only">{question.multiple ? "Select all correct options" : "Choose one answer"}</legend>
           {options.map(([key, option]) => {
             const note = choiceNote(answer, key, selected.includes(key));
@@ -134,7 +135,7 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
             <label
               key={key}
               data-choice={note ? (note.startsWith("Your") ? "wrong" : "right") : undefined}
-              className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 ${selected.includes(key) ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white hover:bg-slate-50"}`}
+              className={question.scan?undefined:`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 ${selected.includes(key) ? "border-blue-600 bg-blue-50" : "border-slate-200 bg-white hover:bg-slate-50"}`}
             >
               <input
                 type={question.multiple ? "checkbox" : "radio"}
@@ -142,13 +143,13 @@ export default function ExamQuestion({ question, value, onChange, invalid, revea
                 value={key}
                 checked={selected.includes(key)}
                 onChange={() => selectOption(key)}
-                className="mt-2 h-4 w-4 shrink-0 accent-blue-700"
+                className={question.scan?undefined:"mt-2 h-4 w-4 shrink-0 accent-blue-700"}
               />
-              <span className="mt-1 shrink-0 text-sm font-semibold text-slate-700">{key}.</span>
-              <span className="min-w-0 flex-1">
+              {question.scan?<span>{key}</span>:<span className="mt-1 shrink-0 text-sm font-semibold text-slate-700">{key}.</span>}
+              {!question.scan&&<span className="min-w-0 flex-1">
                 {note && <strong className="choice-note">{note}</strong>}
                 <Content content={typeof option === "string" ? { text: option, img_url: null } : option} alt={`Option ${key} diagram`} />
-              </span>
+              </span>}
             </label>
           );})}
         </fieldset>

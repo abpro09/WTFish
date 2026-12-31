@@ -1,0 +1,19 @@
+.scan-panel{min-width:0;position:relative;margin:8px 0 12px;color:#10263a;border:1px solid #d6e0e7;border-radius:13px;background:white;overflow:hidden}
+.scan-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;background:#eff8f8;padding:10px 72px 10px 13px;min-height:44px}
+.scan-bar strong{font-size:15px;color:#055d5a}.scan-bar span,.scan-panel small{font-size:13px;line-height:1.5}
+.scan-panel small,.scan-panel [role=status],.scan-panel [role=alert]{display:block;padding:8px 12px;color:#375064}
+.scan-panel summary,.scan-panel [role=button]{cursor:pointer;padding:9px 13px;color:#076861;font-size:14px;font-weight:650;list-style:revert}
+.scan-panel .scan-zoom{position:absolute;right:4px;top:2px;background:transparent;margin:0;padding:0;border:none}
+.scan-panel .scan-zoom summary{list-style:none}.scan-zoom[open] summary{background:#d5efeb;border-radius:9px}
+.scan-sheet{min-height:12px;overflow:auto;max-width:100%;overscroll-behavior-x:contain}
+.scan-panel .scan-sheet canvas{display:block;width:100%;height:auto;max-width:none}
+.scan-zoom[open]~.scan-sheet canvas,.scan-zoom[open]~.scan-context canvas{min-width:980px}
+.scan-panel .scan-context{background:#f4f9fb;border:0;margin:0;padding:0}
+.scan-context .scan-sheet{max-height:65vh}.scan-context .scan-sheet small{position:sticky;top:0;background:#e7f5f6}
+.scan-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:0;padding:0;margin:12px 0;min-width:0}
+.scan-choices.scan-grid5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.scan-choices label{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;border-radius:10px;padding:9px 2px;min-height:44px;cursor:pointer;font-size:14px;font-weight:650;border:1px solid #cbdbe3;color:#173146;background:#fff}
+.scan-choices input{accent-color:#056b64;width:16px;height:16px;margin:0}
+.scan-choices label:has(input:checked),.scan-choices [data-choice=right]{background:#e2f7ee;border-color:#0f8271}
+.scan-choices [data-choice=wrong]{background:#fff1eb;border-color:#c14b2a}
+@media(max-width:530px){.scan-choices.scan-grid5 label,.scan-choices.scan-grid4 label{flex-direction:column;font-size:13px}}

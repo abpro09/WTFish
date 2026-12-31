@@ -890,7 +890,7 @@ export default function ChapterTestBuilder({
           </>
         )}
         <details className="sources"><summary>Sources and scoring</summary>
-        <p>JEE Main 2013–2025 comes from the HostServer001 v007 archive, with ExamGoal transcriptions and figures. Additional numerical keys come from the ruh-ai Grafite dataset. The January and April 2026 Main questions and final keys come from the National Testing Agency, Government of India. JEE Advanced 2017–2026 uses propar2750’s transcriptions of the organising IITs’ papers.</p>
+        <p>JEE Main 2013–2025 comes from the HostServer001 v007 archive, with ExamGoal transcriptions and figures. Additional numerical keys come from the ruh-ai Grafite dataset. The January and April 2026 Main questions and final keys come from the National Testing Agency, Government of India. The July 30, 2022 set uses the NTA paper and provisional final key. IIT-JEE and JEE Advanced 2007–2016 use the organising IITs’ archived papers and printed keys. JEE Advanced 2017–2026 uses propar2750’s transcriptions of the organising IITs’ papers.</p>
         <p>Selected worked solutions use the same v007 archive and original WTFish notes. Archived explanations have not all been independently verified. Untimed attempts and timed tests have separate records.</p>
         <p>Dates and shifts follow the source where available. Record IDs identify transcriptions. A practice question number may differ from its original position. Some sessions are incomplete. Scores use +4 and −1 for practice. Unkeyed questions are excluded. Check disputed answers against the official key.</p>
         </details>
