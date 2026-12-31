@@ -1,5 +1,6 @@
 "use client";
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {SameType} from './TopicReview'
 import {Diagnosis,Report} from './Diagnosis'
 import {marksLost} from '../lib/evidence'
 import {advancedScore} from '../lib/advanced'
@@ -20,6 +21,8 @@ import SaveQuestion from './SaveQuestion';
 import './review.css';
 
 export type ReviewTools={
+  view:(d:import('./TopicReview').Deck)=>void;
+  results:import('../lib/topicReview').Results;
   bank:Map<string,TaggedQuestion>;
   profile:Profile;
   recover:(ids:string[])=>void;
@@ -131,9 +134,8 @@ export function MistakeReview({questions,attempt,tools}:{
     {unsaved.length>0&&<p className="wt-unsaved">{unsaved.length} unsaved changes · Only saved answers counted.</p>}
     {focus&&chapterHint()&&<p className="wt-muted">Start with {focus.chapter} · {focus.wrong.length} wrong in {focus.subject}.</p>}
     <div className="wt-actions">
-      {!!mistakes.length&&<button className="wt-main" onClick={()=>review()}>Review mistakes ({mistakes.length})</button>}
       {tools&&!!mistakes.length&&<button onClick={()=>tools.recover(mistakes.slice(0,30).map(r=>r.id))}><RotateCcw size={15}/> Retry {Math.min(30,mistakes.length)} missed</button>}
-      {tools&&revisit.length>0&&<button onClick={()=>tools.recover(revisit.map(r=>r.id))}>{revisit[0].type===4?'Recall':'Recovery'} · {revisit.length} PYQs</button>}
+      {tools&&revisit.length>0&&<button onClick={()=>tools.recover(revisit.map(r=>r.id))}>Practise {revisit.length} priority questions</button>}
     </div>
     <details className="paper-fold"><summary>Chapter breakdown and mistake patterns</summary>
     {tools&&!!mistakes.length&&<button className="wt-more" onClick={()=>tools.retry(mistakes.map(r=>r.id),'Mistake review')}>Timed retry · {Math.min(30,mistakes.length)}</button>}
@@ -220,6 +222,8 @@ export function MistakeReview({questions,attempt,tools}:{
              {similar&&<button onClick={()=>tools.recover([similar])}>Try a similar question</button>}
             </div>}
             {card&&<details><summary>Formula · {card.title}</summary><p>{card.formula}</p><p>{card.trap}</p><a href={'#/formulas?'+new URLSearchParams({card:card.title})}>Open related PYQs</a></details>}
+            {key&&tools&&<SameType q={q} bank={tools.bank} results={tools.results} view={tools.view}
+              tryOne={r=>tools.recover([r.id])} avoid={new Set(tools.entry?.ids)}/>}
             <Report q={q}/>
             <p className="wt-muted">{q.source}</p>
             <fieldset disabled><ExamQuestion revealAnswer question={q} value={saved||''} onChange={()=>{}}/></fieldset>

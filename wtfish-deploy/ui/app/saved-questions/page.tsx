@@ -1,7 +1,12 @@
 "use client";
 
 import SiteNav from "../../components/SiteNav";
-import { useState } from "react";
+import { useMemo,useState } from "react";
+import {useSolo} from '../../lib/solo'
+import {latestResults} from '../../lib/topicReview'
+import {type Log,key,readLog} from '../../lib/studyLog'
+import type {TaggedQuestion} from '../../components/ChapterTestBuilder'
+import {ReviewDeck,type Deck} from '../../components/TopicReview'
 
 import PracticePaper from "@/components/PracticePaper";
 import { type PaperQuestion } from "@/lib/mockExam";
@@ -9,16 +14,33 @@ import { useSavedQuestions } from "@/lib/savedQuestions";
 
 export default function SavedQuestionsPage() {
   const saved = useSavedQuestions();
+  const {log}=useSolo()
+  const [deck,view]=useState<Deck>()
+  const [drill,openDrill]=useState<TaggedQuestion>()
+  const [history]=useState<Log>(()=>{try{return readLog(localStorage.getItem(key))}catch{return {history:[]}}})
+  const bank=useMemo(()=>{
+    const rows=(window as Window & {bank?:TaggedQuestion[]}).bank||[]
+    const all=new Map(rows.map(row=>[row.id,row]))
+    for(const {question:q} of saved||[]){
+      if(!q.bank||all.has(q.bank.id))continue
+      all.set(q.bank.id,{id:q.bank.id,paper:q.source||'Saved',chapter:q.bank.chapter||'',exam:q.bank.exam,question:q} as TaggedQuestion)
+    }
+    return all
+  },[saved])
+  const results=useMemo(()=>latestResults(log,[...history.history,...(history.practicePapers||[])],bank),[log,history,bank])
   const [tag, setTag] = useState("");
   const [practice, setPractice] = useState<PaperQuestion[]>();
   const tags = Array.from(new Set(saved?.map((item) => item.tag).filter(Boolean))).sort();
   const entries = saved?.filter((item) => !tag || item.tag === tag) ?? [];
 
   if (practice?.length) {
-    return <PracticePaper title="Saved questions" questions={practice} onBack={() => {
+    return <><PracticePaper title="Saved questions" questions={practice} all={bank} tests={history.history}
+      results={results} view={view} follow={row=>openDrill(row)} onBack={() => {
       setPractice(undefined);
       if (!tags.includes(tag)) setTag("");
-    }} />;
+    }} />
+    {deck&&<ReviewDeck deck={deck} bank={bank} results={results} close={()=>view(undefined)} retry={openDrill}/>}
+    {drill&&<PracticePaper title="Quick practice" quick review all={bank} questions={[drill.question]} tests={history.history} onBack={()=>openDrill(undefined)}/>}</>
   }
 
   function practiseShuffled() {

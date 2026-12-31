@@ -17,7 +17,7 @@ import type {OpenPractice} from './PracticePlan';
 import {Share} from './StudyKit';
 import {Calendar,Trends} from './Reports';
 import {dailyMix,budget,session,patterns,recentSessions,targetGap,planWindow,lastChecks} from '../lib/coaching';
-import {mainUnit,unitNames,syllabusUrl} from '../lib/catalogue';
+import {mainUnit,unitNames} from '../lib/catalogue';
 import {marks} from '../lib/projection';
 import {practiceAnswer} from '../lib/practiceAnswer';
 
@@ -326,7 +326,7 @@ export function Learning({homeExam,all,history,open,locked,tab,start}:Inputs){
     <p>Latest graded answer per PYQ. With five or more attempts, below 50% needs attention, 50–69% is developing, 70–84% is on track and 85% or more is strong. Includes suggested tags.</p>
     <div className="learn-line">{exam}{tabs}</div>
     {plan.exam==='JEE Main'&&<details className="unit-map"><summary>2027 Main syllabus · {subject}</summary>
-      <p>Broad associations to the <a href={syllabusUrl} target="_blank" rel="noreferrer">official syllabus ↗</a>. Check older topics individually. {units.get('')?.total||0} scored Main records across subjects have no clear unit match.</p>
+      <p>Broad associations to the official syllabus. Check older topics individually. {units.get('')?.total||0} scored Main records across subjects have no clear unit match.</p>
       <div className="learn-grid">{unitNames.filter(k=>k.startsWith(subject+' · ')).map(key=>{
         const {total,done,right}=units.get(key)||{total:0,done:0,right:0};
         const state=!done?'Not started':done<5?'Building evidence':right/done<.5?'Needs attention':right/done<.7?'Developing':right/done<.85?'On track':'Strong';

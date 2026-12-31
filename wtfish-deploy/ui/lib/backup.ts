@@ -18,6 +18,7 @@ export function readPractice(raw: string): PracticeLog {
     check(typeof r?.correct === 'boolean' && Number.isFinite(r.at) && typeof r.value === 'string');
   for (const k of ['notes', 'levels', 'confidence', 'flags'])
     if (v[k]) check(object(v[k]) && Object.values(v[k]).every((s) => typeof s === 'string'));
+  if(v.skippedAt!==undefined)check(object(v.skippedAt)&&Object.values(v.skippedAt).every(Number.isSafeInteger));
   if (v.days)
     for (const d of Object.values<any>(v.days))
       check(Array.isArray(d?.ids) && Number.isFinite(d.seconds));

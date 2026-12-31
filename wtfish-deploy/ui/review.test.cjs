@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const bundle = require('esbuild').buildSync({
-  stdin:{contents:"export * from './lib/paperHistory';export * from './lib/learning';export * from './lib/coaching';export * from './lib/archive';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
+  stdin:{contents:"export * from './lib/topicReview';export * from './lib/paperHistory';export * from './lib/learning';export * from './lib/coaching';export * from './lib/archive';export * from './lib/catalogue';export * from './lib/methods';export * from './lib/advanced';export * from './lib/projection';export * from './lib/review';export * from './lib/studyLog';export {scorePaper} from './lib/mockExam'",resolveDir:__dirname},
   write:false,bundle:true,platform:'node',format:'cjs'
 }).outputFiles[0].text;
 const api={};
@@ -460,4 +460,76 @@ test('estimates require all IDs of this shift, exclude paused or mixed sessions,
   assert.equal(exactPaper(r,bank),undefined);
   for(const item of qs)item.source=item.source.replace('Shift 1','Shift 2');
   assert.equal(exactPaper(r,bank).shift.p99,183);
+});
+
+test('topic summaries combine different questions, keep subjects separate and avoid unknown pairs',()=>{
+ const {groupTypes,prioritise,counts,practiceSelection,latestResults}=api.exports;
+ const ids=['nta26:69112117','nta26:69112120','nta26:69112172','nta26:69112173','unlabelled1','unlabelled2'];
+ const bank=new Map(ids.map((id,i)=>[id,{question:{...q(id,'One chapter'),subject:i<2?'Mathematics':'Chemistry'}}]));
+ const items=Object.fromEntries(ids.map((id,i)=>[id,{at:i+12,correct:i%2===0,value:i%2===0?'45':'1',misses:0}]));
+ const log={items,skippedAt:{[ids[2]]:40},journal:{version:2,byId:{[ids[3]]:[{at:30,stuck:true,value:'',ok:false}]}}};
+ const latest=latestResults(log,[],bank);
+ assert.equal(latest.size,6);
+ const types=prioritise(groupTypes(latest,bank));
+ assert.equal(types.length,2);
+ assert.equal(types[0].n.Correct,1);
+ assert.equal(types[0].n.Incorrect,1);
+ assert.equal(types[1].n.Skipped,2);
+ assert.equal(practiceSelection(types[0].rows)[0].state,'Incorrect');
+ assert.equal(practiceSelection(types[1].rows,'Correct').length,0);
+ bank.get(ids[1]).question.subject='Chemistry';
+ assert.equal(prioritise(groupTypes(latest,bank)).length,1);
+ assert.equal(counts(latest.values()).Incorrect,2);
+});
+test('topic history ignores untouched paused questions and preserves a correction after the initial check',()=>{
+ const {recordPaper,latestResults,sessionResults}=api.exports;
+ const qs=[q('a','Optics'),q('b','Optics'),q('c','Optics'),q('d','Optics',null)];
+ const bank=new Map(qs.map(question=>[question.bank.id,{question}]));
+ const first={0:{at:10,checked:true,value:'7'},1:{value:'',skippedAt:15},2:{value:'1'}};
+ const solo={items:{a:{at:20,value:'45',correct:true,misses:1}},skippedAt:{b:15}};
+ const saved=recordPaper({history:[]},'one','Topic check',qs,first,1,false,25,solo);
+ const paused=saved.practicePapers[0];
+ const entries=latestResults(solo,[paused],bank);
+ assert.equal(entries.get('a').state,'Correct');
+ assert.equal(entries.get('b').state,'Skipped');
+ assert.equal(entries.size,2);
+ const view=sessionResults(qs,paused.result,paused);
+ assert.equal(view.get('a').state,'Incorrect');
+ assert.equal(view.size,2);
+ const done=recordPaper(saved,'one','Topic check',qs,first,1,true,30,solo).practicePapers[0];
+ assert.equal(latestResults(solo,[done],bank).size,3);
+ assert.equal(sessionResults(qs,done.result,done).size,3);
+ const timed=checkpoint({history:[]},{id:'test',ids:['a','b','c','d'],title:'test',minutes:60},qs,
+  {submitted:'manual',responses:{0:{saved:'6'},1:{saved:'45'}},deadline:0,index:2},40).history[0];
+ const last=latestResults(solo,[timed,done,timed],bank);
+ assert.equal(last.get('a').state,'Incorrect');
+ assert.equal(last.get('b').state,'Correct');
+ assert.equal(last.get('c').state,'Skipped');
+ assert.equal(last.size,3);
+ assert.equal(latestResults({items:{}},[{...timed,result:{...timed.result,invalid:true}}],bank).size,0);
+});
+test('student screens keep links inside WTFish, with embedded references restricted to their frame',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ for(const dir of ['components','app/saved-questions']){
+   for(const name of fs.readdirSync(path.join(__dirname,dir)).filter(n=>n.endsWith('.tsx'))){
+     const text=fs.readFileSync(path.join(__dirname,dir,name),'utf8');
+     assert.ok(!/window\.open\(|target=['"]_blank|href=\{?['"]https?:/.test(text),name);
+     if(text.includes('<iframe'))assert.ok(text.includes('sandbox="allow-scripts"')&&!text.includes('allow-top-navigation'));
+   }
+ }
+});
+
+test('a blank retake preserves earlier graded practice in quick review and attempted topics rank above untouched ones',()=>{
+ const {latestResults,prioritise}=api.exports;
+ const bank=new Map(questions.map(question=>[question.bank.id,{question}]));
+ const log={items:{a:{at:3,value:'12',correct:false},b:{at:4,value:'45',correct:true}}};
+ const entry=checkpoint({history:[]},{id:'blank',title:'Paper',ids:['a','b','c'],minutes:60},questions.slice(0,3),
+   {index:0,deadline:0,submitted:'manual',responses:{}},30).history[0];
+ const map=latestResults(log,[entry],bank);
+ assert.equal(map.get('a').state,'Incorrect');
+ assert.equal(map.get('b').state,'Correct');
+ assert.equal(map.get('c').state,'Skipped');
+ const attempted={key:'attempted',rows:[map.get('b'),map.get('c')]};
+ const skipped={key:'skipped',rows:[map.get('c'),{id:'z',at:50,state:'Skipped'},{id:'y',at:80,state:'Skipped'}]};
+ assert.equal(prioritise(new Map([['first',skipped],['second',attempted]]))[0].key,'attempted');
 });

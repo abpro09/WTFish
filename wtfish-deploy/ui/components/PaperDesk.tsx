@@ -28,14 +28,16 @@ export function PaperDesk({
   runs:Map<string,Entry[]>; inspect:(entry:Entry)=>void; resumePaper:(entry:Entry)=>void;
   attempted:Map<string,unknown>;seen: Set<string>;
 }) {
-  const [mode,pick]=useState('All papers')
+  const previous=window.history.state?.paperFilters
+  const [mode,pick]=useState<string>(previous?.mode||'All papers')
   const {coverage}=useSolutionIndex()
-  const [exam, setExam] = useState("All exams"),
-    [year, setYear] = useState("All years"),
-    [filter, setFilter] = useState("");
-  useEffect(() => {
-    setFilter(completeOnly?"":new URLSearchParams(location.hash.split("?")[1]).get("set") || new URLSearchParams(window.location.search).get("set") || "");
-  }, []);
+  const [exam,setExam]=useState<string>(previous?.exam||"All exams"),
+    [year,setYear]=useState<string>(previous?.year||"All years"),
+    [filter,setFilter]=useState<string>(()=>previous?.filter??(completeOnly?"":new URLSearchParams(location.hash.split("?")[1]).get("set")||new URLSearchParams(window.location.search).get("set")||""));
+  useEffect(()=>{
+    const h=window.history
+    if(!h.state?.wtLayer)h.replaceState({...h.state,paperFilters:{mode,exam,year,filter}},'')
+  },[mode,exam,year,filter])
   const [mixOpen,toggleMix]=useState(false);
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");

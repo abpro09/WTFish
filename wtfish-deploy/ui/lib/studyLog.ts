@@ -61,7 +61,7 @@ export function readLog(raw: string | null): Log {
       log.practicePapers.some((r:Entry)=>!r?.ids?.length||!Array.isArray(r.ids)||!r.ids.every(id=>typeof id==='string')||
         typeof r.id!=='string'||r.practice?.version!==1||typeof r.practice?.finished!=='boolean'||
         !Number.isSafeInteger(r.practice.checked)||!r.practice.drafts||
-        Object.values(r.practice.drafts).some(d=>!d||typeof d.value!=='string')||
+        Object.values(r.practice.drafts).some(d=>!d||typeof d.value!=='string'||(d.skippedAt!==undefined&&!Number.isSafeInteger(d.skippedAt)))||
         !r.result?.submitted||!r.result.responses||!Number.isSafeInteger(r.result.index)||
         r.result.index<0||r.result.index>=r.ids!.length)))||
     [...log.history,...(log.practicePapers||[])].some(

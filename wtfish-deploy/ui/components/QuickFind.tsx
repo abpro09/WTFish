@@ -41,6 +41,8 @@ export default function QuickFind({items}:{items?:TaggedQuestion[]}){
   const catalog=useMemo(()=>{
     if(!visible)return [];
     const options=new Map<string,Hit>();
+    options.set('progress',{title:'Quick review',detail:'Wrong answers, skipped questions, repeated topics and history',url:'#/progress',kind:'bank'})
+    options.set('revision',{title:'Revision',detail:'Mistakes and notes',url:'#/revision',kind:'bank'})
     const bank:TaggedQuestion[]=items??savedCatalog??(window as any).bank??[];
     for(const r of bank){
       if(!options.has(r.paper))options.set(r.paper,{title:r.paper,detail:'Open paper',url:'#/paper-archive?'+new URLSearchParams({set:r.paper}),kind:'paper'});
@@ -64,7 +66,7 @@ export default function QuickFind({items}:{items?:TaggedQuestion[]}){
       return tokens[j-1]!=='shift'||!words.includes('shift');
     }));
   }).sort((a,b)=>Number(b.title.toLowerCase().startsWith(term.toLowerCase()))-Number(a.title.toLowerCase().startsWith(term.toLowerCase()))).slice(0,9):
-    ['Current Electricity','Chemical Bonding and Molecular Structure','Quadratic Equation and Inequalities'].flatMap(title=>catalog.filter(o=>o.title===title&&o.detail.includes('Main')).slice(0,1));
+    [...catalog.filter(r=>r.url==='#/progress'),...['Current Electricity','Chemical Bonding and Molecular Structure','Quadratic Equation and Inequalities'].flatMap(title=>catalog.filter(o=>o.title===title&&o.detail.includes('Main')).slice(0,1))];
   if(term)results.push({title:'Search the question bank',detail:term,url:'#/pyqs?'+new URLSearchParams({q:term}),kind:'bank'});
   return <>
     <button className="find-open" aria-label="Search WTFish" title="Search (Ctrl or ⌘ K)" onClick={open}><Search size={17}/><span>Search</span><kbd>{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'}</kbd></button>
