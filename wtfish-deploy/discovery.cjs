@@ -24,7 +24,7 @@ const routes = [
 const outputs = new Set([...routes.map(r=>r.file),'sitemap.xml','robots.txt','llms.txt','wtfish-share.png']);
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const count = n => n.toLocaleString('en-US');
-const keyed = r => !!r.question.practice_answer || typeof r.question.correct_answer==='number';
+const keyed = r => !!r.question.practice_answer&&!['bonus','dropped'].includes(r.question.practice_answer.kind) || typeof r.question.correct_answer==='number';
 const paperLink = filter => '/?set='+encodeURIComponent(filter)+'#/paper-archive';
 
 function head(page) {
@@ -207,10 +207,11 @@ function mainGuide(rows) {
 
 function advancedGuide(rows) {
   return `<h1>JEE Advanced previous year questions</h1>
-<p>Practise ${count(rows.length)} questions from JEE Advanced. Open either paper for a given year and choose <strong>Take set</strong>. Each link shows the number of questions in that paper.</p>
+<p>Practise ${count(rows.length)} questions from 20 years of JEE Advanced and IIT-JEE (2007–2026). Open either paper for a given year and choose <strong>Take set</strong>. Each link shows the number of questions in that paper.</p>
 <table><caption>Open Paper 1 or Paper 2 by year</caption>
 <thead><tr><th scope="col">Year</th><th scope="col">Paper 1</th><th scope="col">Paper 2</th></tr></thead>
 <tbody>${byYear(rows,true)}</tbody></table>
+<p>The 2007–2016 sets show the organising IITs’ paper scans with answer checking. Practice marks use +4 and −1. Bonuses and cancelled questions are excluded. Some later sets omit those questions. Worked solutions are available for selected questions.</p>
 <h2>Review a pair of papers together</h2>
 <p>Attempt both papers before looking up solutions. Keep separate notes for questions you skipped because of time and those where you could not choose a method. If the same concept caused trouble twice, make it the first topic in your next session.</p>
 <h2>Diagnose a multi-correct answer</h2>
@@ -274,7 +275,7 @@ function about(rows) {
 <h2>Where the questions come from</h2>
 <p>This edition includes ${count(rows.length)} questions. WTFish can score ${count(rows.filter(keyed).length)} of them. The evening set of 16 March 2021 retains one question dropped by NTA. It is excluded from scores and mistakes.</p>
 <ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The January and April 2026 sets use NTA question and option IDs matched to final keys. Earlier papers include additional keys and 213 questions from PYQ Studio. The 2026 chapter tags are editorial suggestions.</li>
-<li><a href="/jee-advanced-pyqs">JEE Advanced</a> uses English transcriptions by propar2750 of papers set by the organising IITs. See the <a href="/CREDITS.txt">source credits</a> for details.</li></ul>
+<li><a href="/jee-advanced-pyqs">JEE Advanced</a> uses the organising IITs’ archived papers for 2007–2016 and English transcriptions by propar2750 for 2017–2026. The 30 July 2022 Main set uses NTA’s paper and provisional final key. See the <a href="/CREDITS.txt">source credits</a> for details.</li></ul>
 <h2>Checking a question</h2>
 <p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. NTA and the organising IITs publish the official exam information. WTFish is independent of NTA and the IITs.</p>
 <h2>What stays on this device?</h2>

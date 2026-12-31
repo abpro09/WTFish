@@ -38,6 +38,9 @@ export function PaperDesk({
     const h=window.history
     if(!h.state?.wtLayer)h.replaceState({...h.state,paperFilters:{mode,exam,year,filter}},'')
   },[mode,exam,year,filter])
+  function preset(test:string,range:string){
+    setYear(range);setExam(test);setFilter('');pick('All papers');select([]);
+  }
   const [mixOpen,toggleMix]=useState(false);
   const [busy, setBusy] = useState(false),
     [message, setMessage] = useState("");
@@ -68,7 +71,7 @@ export function PaperDesk({
   const matching = papers.filter(
     (p) =>
       (!completeOnly||(p.exam==='JEE Main'&&p.year>=2025&&p.rows.length===75&&p.rows.every(r=>practiceAnswer(r.question)))) &&
-      (year === "All years" || String(p.year) === year) &&
+      (year === "All years" || (year==="2022–2026"&&p.year>=2022&&p.year<=2026) || String(p.year) === year) &&
       (exam === "All exams" || p.exam === exam) &&
       p.title.toLowerCase().includes(filter.toLowerCase().trim()),
   );
@@ -159,7 +162,7 @@ export function PaperDesk({
           by the original paper number. Only text and LaTeX are supported.
         </p>
         <p>
-          Required fields: exam (JEE Main or JEE Advanced), year (2013 onwards),
+          Required fields: exam (JEE Main or JEE Advanced), year (Main from 2013, Advanced from 2007),
           paper (date and shift or paper number), number (one-based, unique
           within that paper), subject (Physics, Chemistry or Mathematics),
           chapter, text, answer, source, permission (reference to your written
@@ -187,6 +190,12 @@ export function PaperDesk({
       </details>
       <div className="layout paper-layout">
         <section>
+          {!completeOnly&&<div className="history-tools paper-shortcuts" role="group" aria-label="Paper collections">
+            <button aria-pressed={year==="2022–2026"&&exam==="JEE Main"&&!filter} onClick={()=>preset("JEE Main","2022–2026")}>Main · Last 5 years</button>
+            <button aria-pressed={year==="2022–2026"&&exam==="JEE Advanced"&&!filter} onClick={()=>preset("JEE Advanced","2022–2026")}>Advanced · Last 5 years</button>
+            <button aria-pressed={exam==="JEE Advanced"&&year==="All years"&&!filter} onClick={()=>preset("JEE Advanced","All years")}>Advanced + IIT-JEE · 20 years</button>
+            {(filter||year!=="All years"||exam!=="All exams")&&<button onClick={()=>preset("All exams","All years")}>Reset</button>}
+          </div>}
           {completeOnly?<div className="resume"><div><h2>Full JEE Main papers</h2><p>2025–26 · 75 scored questions · 180 minutes</p></div><button onClick={showAll}>Show all papers</button></div>:<div className="pair filters">
             <select
               aria-label="Exam"
@@ -208,7 +217,7 @@ export function PaperDesk({
                 select([]);
               }}
             >
-              {["All years", ...years].map((s) => (
+              {["All years", "2022–2026", ...years].map((s) => (
                 <option key={s}>{s}</option>
               ))}
             </select>
@@ -229,14 +238,16 @@ export function PaperDesk({
               <button key={label} aria-pressed={label===mode} disabled={label==='Fully worked'&&!coverage} onClick={()=>{pick(label);select([])}}>{label}{label==='Attempted'?' ('+matching.filter(touched).length+')':''}</button>)}
           </div>
           <div className="bar">
-            <h2>{visible.length} {visible.length===1?"set":"sets"}</h2>
+            <h2>{visible.length} {visible.length===1?"set":"sets"} · {visible.reduce((n,p)=>n+p.rows.length,0).toLocaleString("en-US")} questions</h2>
             {!!chosen.length && (
               <button onClick={() => select([])}>Clear selection</button>
             )}
           </div>
           {visible.map(({ title, rows }) => {
             const meta=rows[0].question.bank!
-            const expected=meta.exam==='JEE Main'&&meta.year?(meta.year===2020||meta.year>=2025?75:90):0
+            const next=rows[0].question.scan
+            const expected=meta.exam==='JEE Main'&&meta.year?(meta.year===2020||meta.year>=2025?75:90):meta.exam==='JEE Advanced'&&meta.year&&meta.year>=2017?
+              (meta.year===2021?57:meta.year===2023||meta.year===2024?51:meta.year===2025||meta.year===2026&&title.endsWith('1')?48:54):0
             const past=runs.get(title)||[],latest=past[0]
             const ongoing=past.find(e=>e.practice&&!e.practice.finished)
             const keyed=rows.filter(r=>practiceAnswer(r.question)).length
@@ -258,7 +269,7 @@ export function PaperDesk({
                 />
                 {title}
                 <p>
-                  {rows.length} question{rows.length===1?'':'s'} {rows.length<expected&&"(partial set) "}· {done} attempted{coverage?' · '+steps+' with steps':''}
+                  {rows.length}{rows.length<expected?' of '+expected:''} question{rows.length===1?'':'s'} {rows.length<expected&&"(partial set) "}· {done} attempted{coverage&&steps?' · '+steps+' with steps':next?' · Original scan + key':''}
                   {keyed!==rows.length?' · '+(rows.length-keyed)+' ungraded':''}
                 </p>
               </label>

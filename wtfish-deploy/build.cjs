@@ -5,6 +5,7 @@ const {createHash} = require('node:crypto');
 const manifest = require('./files.json');
 const update = require('./main-update.cjs');
 const supplement=require('./supplement.cjs');
+const archive=require('./archive.cjs');
 const worked=require('./worked.cjs');
 const discovery = require('./discovery.cjs');
 const project = path.dirname(__dirname);
@@ -15,7 +16,7 @@ function verifyTarget(dir, prefix='') {
   for(const item of fs.readdirSync(dir,{withFileTypes:true})) {
     const relative = prefix + item.name;
     if(item.isDirectory()) verifyTarget(path.join(dir,item.name),relative+'/');
-    else check(item.isFile() && (relative==='scan-terms.json' || Object.hasOwn(manifest,relative) || worked.outputs.has(relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
+    else check(item.isFile() && (relative==='scan-terms.json' || Object.hasOwn(manifest,relative) || archive.outputs.has(relative) || worked.outputs.has(relative) || discovery.outputs.has(relative) || update.images.has(relative)), 'Unexpected output file. Move it before building: '+relative);
   }
 }
 function build() {
@@ -68,6 +69,7 @@ function build() {
       supplement.tag2026(bank);
       supplement.restore(bank,write);
       update.checkEdition(bank);
+      archive.publish(bank,write);
       continue;
     }
     if(/^(n26|jee-advanced|pics)\//.test(name)) images++;
@@ -75,7 +77,7 @@ function build() {
     else if(name==='app.js') app=bytes.toString('utf8');
     else if(name==='papers.csv') continue;
     else if(name==='sources26.json') write(name,update.sources(bytes));
-    else if(name==='CREDITS.txt') write(name,bytes.toString().replace('No worked explanations are included.','Selected questions have separately loaded worked explanations from the same v007 archive or original WTFish notes. Archived explanations are study aids and have not all been independently verified.')+'\n\n'+fs.readFileSync(path.join(__dirname,'main-data/credits.txt'),'utf8'));
+    else if(name==='CREDITS.txt') write(name,bytes.toString().replace('No worked explanations are included.','Selected questions have separately loaded worked explanations from the same v007 archive or original WTFish notes. Archived explanations are study aids and have not all been independently verified.')+'\n\n'+fs.readFileSync(path.join(__dirname,'main-data/credits.txt'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'archive/credits.txt'),'utf8'));
     else write(name,bytes);
   }
   const terms=require('./main-data/scan-terms.json');
@@ -103,7 +105,7 @@ function build() {
     write(name,body);
   }
   write('papers.csv',update.inventory(bank));
-  console.log(bank.length+' questions, 202 paper sets, one documented NTA drop.');
+  console.log(bank.length+' questions, 223 paper sets including 20 years of JEE Advanced / IIT-JEE.');
   const share=path.join(__dirname,'wtfish-share.png');
   check(fs.lstatSync(share).isFile(), 'Missing share image');
   const png=fs.readFileSync(share);

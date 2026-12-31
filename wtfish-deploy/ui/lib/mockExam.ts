@@ -24,6 +24,7 @@ export type PaperQuestion = {
   multiple?: boolean;
   practice_answer?: PracticeAnswer;
   answer_format?: string;
+  scan?: {file:string;number:number;page?:number;slot?:number;columns?:string;parts?:[number,number,number][]};
 };
 
 export const subjects = ["Physics", "Chemistry", "Mathematics"] as const;
@@ -43,7 +44,7 @@ export function getOptions(question: PaperQuestion) {
 }
 
 export function isTextOnly(question: PaperQuestion) {
-  return Boolean(question.question_value.text?.trim()) && !question.question_value.img_url && !Object.keys(question.question_value.figures ?? {}).length &&
+  return !question.scan && Boolean(question.question_value.text?.trim()) && !question.question_value.img_url && !Object.keys(question.question_value.figures ?? {}).length &&
     getOptions(question).every(([, option]) => typeof option === "string"
       ? Boolean(option.trim()) : Boolean(option.text?.trim()) && !option.img_url && !Object.keys(option.figures ?? {}).length);
 }

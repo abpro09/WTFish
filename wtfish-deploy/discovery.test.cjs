@@ -85,7 +85,7 @@ test('application, bank and style sheets retain original integrity checks',()=>{
 });
 
 test('the 2026 guide and chapter directory select exactly the published groups',()=>{
-  const rows=JSON.parse(read('bank.js').slice(12,-1)).filter(r=>r.exam==='JEE Main'&&r.question.practice_answer);
+  const rows=JSON.parse(read('bank.js').slice(12,-1)).filter(r=>r.exam==='JEE Main'&&r.question.practice_answer&&!r.chapter.startsWith('Mixed ·'));
   for(const year of [null,'2026']){
     const page=read(year?'jee-main-2026-question-papers.html':'chapter-wise-jee-pyqs.html');
     const expected=new Map();

@@ -105,6 +105,189 @@
           "value": "noindex"
         }
       ]
+    },
+    {
+      "source": "/reader/(source|mirror)/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/reader/source/2007-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2007_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2007-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2007/Paper-1/Question-Paper/JEE_Advanced_2007_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2007-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2007_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2007-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2007/Paper-2/Question-Paper/JEE_Advanced_2007_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2008-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2008_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2008-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2008/Paper-1/Question-Paper/JEE_Advanced_2008_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2008-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2008_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2008-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2008/Paper-2/Question-Paper/JEE_Advanced_2008_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2009-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2009_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2009-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2009/Paper-1/Question-Paper/JEE_Advanced_2009_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2009-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2009_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2009-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2009/Paper-2/Question-Paper/JEE_Advanced_2009_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2010-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2010_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2010-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2010/Paper-1/Question-Paper/JEE_Advanced_2010_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2010-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2010_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2010-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2010/Paper-2/Question-Paper/JEE_Advanced_2010_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2011-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2011_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2011-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2011/Paper-1/Question-Paper/JEE_Advanced_2011_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2011-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2011_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2011-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2011/Paper-2/Question-Paper/JEE_Advanced_2011_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2012-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2012_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2012-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2012/Paper-1/Question-Paper/JEE_Advanced_2012_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2012-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2012_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2012-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2012/Paper-2/Question-Paper/JEE_Advanced_2012_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2013-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2013_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2013-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2013/Paper-1/Question-Paper/JEE_Advanced_2013_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2013-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2013_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2013-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2013/Paper-2/Question-Paper/JEE_Advanced_2013_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2014-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2014_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2014-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2014/Paper-1/Question-Paper/JEE_Advanced_2014_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2014-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2014_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2014-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2014/Paper-2/Question-Paper/JEE_Advanced_2014_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2015-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2015_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2015-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2015/Paper-1/Question-Paper/JEE_Advanced_2015_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2015-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2015_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2015-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2015/Paper-2/Question-Paper/JEE_Advanced_2015_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/2016-1.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2016_1.pdf"
+    },
+    {
+      "source": "/reader/mirror/2016-1.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2016/Paper-1/Question-Paper/JEE_Advanced_2016_Paper-1.pdf"
+    },
+    {
+      "source": "/reader/source/2016-2.pdf",
+      "destination": "https://jeeadv.ac.in/past_qps/2016_2.pdf"
+    },
+    {
+      "source": "/reader/mirror/2016-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Advanced_PYQ_Archive/2016/Paper-2/Question-Paper/JEE_Advanced_2016_Paper-2.pdf"
+    },
+    {
+      "source": "/reader/source/main-2022-0730-2.pdf",
+      "destination": "https://nta.ac.in/Download/ExamPaper/Paper_20230323142211.pdf"
+    },
+    {
+      "source": "/reader/mirror/main-2022-0730-2.pdf",
+      "destination": "https://raw.githubusercontent.com/Aldtor/Jee/e1b0758df00ce7537018b0cb464a8d4c79527aa3/JEE_Main_PYQ_Archive/2022/Session-2/Question-Papers/JEE_Main_2022_Session-2_Paper1_2022-07-30_Shift-2.pdf"
     }
   ]
 }

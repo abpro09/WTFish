@@ -68,7 +68,7 @@ function AnswerCheck({question:q}:{question:PaperQuestion}){
     })}
     {q.multiple&&key.kind==='option'&&<p>For full credit select all {letters.length} listed options and no others.</p>}
     {key.kind==='any_of'&&<p>Each listed alternative is accepted separately.</p>}
-    <p>Worked steps for this question are still missing.</p>
+    <p>{q.scan?(q.scan.parts?'NTA provisional final key · Matched by question ID':'Transcribed from the organising IIT’s printed key')+' · Worked steps unavailable.':'Worked steps for this question are still missing.'}</p>
   </div>
 }
 function Related({q}:{q:PaperQuestion}){
@@ -193,7 +193,7 @@ function SolutionPanel({question,expanded=false,example=false}:{question:PaperQu
   const remaining=progressive&&shown<parts.length;
 
   useEffect(()=>{
-    if(!id||!key||entry||lesson.review)return;
+    if(!id||!key||entry||lesson.review||question.scan)return;
     let active=true;
     if(open)change('busy');
     (async()=>{
@@ -223,6 +223,10 @@ function SolutionPanel({question,expanded=false,example=false}:{question:PaperQu
   },[open,entry]);
   if(!id)return null
   if(!practiceAnswer(question))return <div className="worked-content" role="note">{keyLabel(question)} · Excluded from marks and accuracy.</div>
+  if(question.scan)return <div className="worked" ref={box}>
+    {!expanded&&<button type="button" aria-expanded={open} onClick={()=>toggle(!open)}>{open?'Hide answer':'Review answer key'}</button>}
+    {open&&<div className="worked-content"><AnswerCheck question={question}/></div>}
+  </div>
   if(lesson.review)return <div className="worked"><div className="worked-content" role="note"><h4>Flagged for review</h4><Formula>{lesson.review}</Formula>
     <p>The recorded key remains in the score. Check the wording before relying on this result.</p>
 </div></div>;

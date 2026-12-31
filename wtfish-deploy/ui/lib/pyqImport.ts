@@ -41,7 +41,7 @@ export function parseBank(input: unknown, existing: TaggedQuestion[]) {
     if (!subjects.includes(subject)) invalid("subject");
     if (
       !Number.isInteger(year) ||
-      year < 2013 ||
+      year < (exam === "JEE Advanced" ? 2007 : 2013) ||
       year > new Date().getFullYear()
     )
       invalid("year");
