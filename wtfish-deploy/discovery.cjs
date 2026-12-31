@@ -178,7 +178,7 @@ function main2026(main) {
   });
   return `<h1>JEE Main 2026 question papers by shift</h1>
 <p>Practise ${count(rows.length)} questions from both sessions for free. Choose a shift and select <strong>Take set</strong>, or <a href="#topics">practise one chapter</a>. Opening a link lets you review your selection before starting the clock.</p>
-<p>Each correct answer earns 4 marks and each wrong answer costs 1 mark. The maximum below reflects the questions included in that practice set. Dropped or unrestricted questions are omitted. Check the NTA final keys for <a href="${require('./main-update.cjs').keyURL}">January</a> and <a href="https://nta.gov.in/cms/uploads/Notice_20260420132025_be7324c2bd.pdf">April</a> by question ID, since option order can vary.</p>
+<p>Each correct answer earns 4 marks and each wrong answer costs 1 mark. The maximum below reflects the questions included in that practice set. Dropped or unrestricted questions are omitted. The answer review identifies the NTA key by question ID because option order can vary.</p>
 ${sessions.join('')}
 <h2 id="topics">Chapter-wise JEE Main 2026 practice</h2>
 <p>Choose a chapter to open a test with the 2026 filter applied. Each question has one suggested primary chapter. A question can involve several concepts, so these counts describe the practice collection and cannot predict next year’s paper.</p>
@@ -197,12 +197,12 @@ function mainGuide(rows) {
 <thead><tr><th scope="col">Year</th><th scope="col">Sets</th><th scope="col">PYQs</th><th scope="col">With key</th></tr></thead>
 <tbody>${byYear(rows,false)}</tbody></table>
 <p>For <a href="/jee-main-2026-question-papers">2026 shift and chapter counts</a>, choose <a href="${paperLink('January · Shift')}">January (10 shifts)</a> or <a href="${paperLink('April · Shift')}">April (9 shifts)</a>. The January sets contain 740 scored questions. Nine dropped questions and one with every option accepted are omitted. Older sets may be incomplete or use practice numbering.</p>
-<p>The online sets for <a href="${paperLink('2014 (Online)')}">2014</a> and <a href="${paperLink('2015 (Online)')}">2015</a> contain 29 to 48 questions each. Use them as short practice sets. For full papers and answer keys, see the MathonGo archives for <a href="https://www.mathongo.com/iit-jee/jee-main-previous-year-question-paper-2014">2014</a> and <a href="https://www.mathongo.com/iit-jee/jee-main-previous-year-question-paper-2015">2015</a>.</p>
+<p>The online sets for <a href="${paperLink('2014 (Online)')}">2014</a> and <a href="${paperLink('2015 (Online)')}">2015</a> contain 29 to 48 questions each. Use them as short practice sets. The paper library shows the number of questions and worked steps for each set.</p>
 <h2>How to use two shifts for revision</h2>
 <ol><li>Keep one shift unseen. On the first, mark any question you could solve but spent too long on. Record where the time went, such as choosing a formula or finishing arithmetic.</li>
 <li>Use <a href="/chapter-wise-jee-pyqs">chapter practice</a> for the step that slowed you down. For example, if converting units cost marks in Current Electricity, write the resistance and current in SI units before calculating power.</li>
 <li>Try the reserved shift under the same time limit. Compare correct answers per attempted question and the number you skipped. Check the scored totals before comparing raw marks.</li></ol>
-<p>Use the <a href="https://jeemain.nta.nic.in/">official JEE Main website</a> to verify exam notices and final keys.</p>`;
+<p>NTA publishes the official exam notices and final keys.</p>`;
 }
 
 function advancedGuide(rows) {
@@ -215,7 +215,7 @@ function advancedGuide(rows) {
 <p>Attempt both papers before looking up solutions. Keep separate notes for questions you skipped because of time and those where you could not choose a method. If the same concept caused trouble twice, make it the first topic in your next session.</p>
 <h2>Diagnose a multi-correct answer</h2>
 <p>For each option, write a reason to accept it or a counterexample that rules it out. If you chose A and C and the key lists A, C and D, focus on why you missed D. Test whether you assumed a special case, such as a positive variable when the question allows zero.</p>
-<p>WTFish uses exact matching with no partial credit. Check the paper’s marking rules in the <a href="https://jeeadv.ac.in/archive.html">official JEE Advanced archive</a> before interpreting your practice score. See <a href="/jee-mock-tests">how saved answers are scored</a>.</p>`;
+<p>Accuracy uses exact matches. Where section rules are available, the results also show marks for partial credit. See <a href="/jee-mock-tests">how saved answers are scored</a>.</p>`;
 }
 
 function chapterGuide(rows) {
@@ -276,7 +276,7 @@ function about(rows) {
 <ul><li><a href="/jee-main-pyqs">JEE Main</a> uses the HostServer001 archive for 2013–2025, including ExamGoal transcriptions and additional numerical keys from Grafite. The January and April 2026 sets use NTA question and option IDs matched to final keys. Earlier papers include additional keys and 213 questions from PYQ Studio. The 2026 chapter tags are editorial suggestions.</li>
 <li><a href="/jee-advanced-pyqs">JEE Advanced</a> uses English transcriptions by propar2750 of papers set by the organising IITs. See the <a href="/CREDITS.txt">source credits</a> for details.</li></ul>
 <h2>Checking a question</h2>
-<p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. Use the <a href="https://jeemain.nta.nic.in/">NTA JEE Main site</a> or <a href="https://jeeadv.ac.in/archive.html">JEE Advanced archive</a> for authoritative exam information. WTFish is independent of NTA and the IITs.</p>
+<p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. NTA and the organising IITs publish the official exam information. WTFish is independent of NTA and the IITs.</p>
 <h2>What stays on this device?</h2>
 <p>Practice history is stored in your browser. Switching devices or clearing website data can leave you without your history. Use <a href="/#/progress">Progress</a> to download a backup before changing browsers.</p>`;
 }

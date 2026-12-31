@@ -55,7 +55,7 @@ export function recordPaper(log:Log,runId:string,title:string,questions:PaperQue
     if(!scoringKey(q))return
     if(!d?.checked){
       remaining++
-      if(d?.value||d?.seconds)frozen[i]=d
+      if(d?.value||d?.seconds||d?.skippedAt)frozen[i]=d
       else delete frozen[i]
       return
     }
@@ -67,7 +67,7 @@ export function recordPaper(log:Log,runId:string,title:string,questions:PaperQue
     responses[i]={saved:d.stuck?undefined:d.value,confidence:d.confidence,guessed:d.confidence==='Guess'}
     times[i]=(d.seconds||0)*1000
   })
-  if(!checked&&!prior&&!Object.values(frozen).some(d=>d.value))return log
+  if(!checked&&!prior&&!Object.values(frozen).some(d=>d.value||d.skippedAt))return log
   const finished=finish||!remaining||!!prior?.practice?.finished
   const result:Attempt={index:cursor,deadline:0,times,responses,submitted:'manual'}
   const entry=checkpoint({history:[]},{id:runId,title,ids,minutes:180},questions,result,now).history[0]

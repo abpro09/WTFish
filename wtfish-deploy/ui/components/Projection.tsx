@@ -37,7 +37,7 @@ function Forecast({shift,score,row,compact}:{compact?:boolean;shift:Shift;score?
     </details>
     <details><summary>How this is estimated</summary>
       <p>Each bar is a published benchmark for this date and shift. We interpolate between adjacent marks and show only a bound beyond the data. Untimed practice, hints and retakes can raise your score.</p>
-      <div className="fc-refs"><a href={shift.source} target="_blank" rel="noreferrer">{shift.year===2025?'Shiksha':'Careers360'} shift data</a></div>
+      <div className="fc-refs"><p>Source · {shift.year===2025?'Shiksha':'Careers360'} shift benchmarks for {shift.date}. These estimates are unofficial.</p></div>
     </details>
   </>
 }

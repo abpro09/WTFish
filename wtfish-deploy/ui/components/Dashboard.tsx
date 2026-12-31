@@ -80,7 +80,7 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
           <div className="sea-actions">
             {paused&&<button className="start" aria-label={'Continue '+paused.title+' · Question '+((paused.cursor??paused.index)+1)+' of '+paused.ids.length} onClick={()=>open(paused.ids.map(id=>all.get(id)!),paused.title,paused.chapter,paused)}>Continue practice <ArrowRight size={17}/></button>}
             <button className={paused||profile.latest.size?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
-            {(wrong.length>0||revision.ids.length>0)&&<button className="more" onClick={()=>go(7)}>Fix my mistakes</button>}
+            {(profile.latest.size>0||revision.ids.length>0||!!Object.keys(log.skippedAt||{}).length)&&<button className="more" onClick={()=>go(2)}>Quick review</button>}
             <button className="more" onClick={()=>go(3,true)}>Take a mock test</button>
           </div>
         </div>

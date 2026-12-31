@@ -7,10 +7,10 @@ import type {Entry,Attempt} from '../lib/studyLog'
 import {calendar} from '../lib/format'
 import './paperCharts.css'
 
-export function ScoreChart({questions,attempt}:{questions:PaperQuestion[];attempt:Attempt}){
+export function ScoreChart({questions,attempt,pending=0,review}:{questions:PaperQuestion[];attempt:Attempt;pending?:number;review?:(state?:import('../lib/topicReview').Graded,subject?:string)=>void}){
   const {total:t,bySubject}=scorePaper(questions,attempt.responses)
   const adv=advancedScore(questions,attempt.responses)
-  const parts=[['Correct',t.correct,'#65ebcb'],['Wrong',t.incorrect,'#ff8c85'],['Skipped',t.skipped,'#7391b1'],['Ungraded',t.ungraded,'#f8cb77']] as const
+  const parts=[['Correct',t.correct,'#65ebcb'],['Wrong',t.incorrect,'#ff8c85'],['Skipped',t.skipped-pending,'#7391b1'],['Ungraded',t.ungraded,'#f8cb77'],['Pending',pending,'#becbda']] as const
   const attempted=t.correct+t.incorrect
   const sum=Object.values(attempt.times||{}).reduce((a,b)=>a+b,0)
   return <section className="score-board" aria-label="Score and accuracy">
@@ -27,7 +27,8 @@ export function ScoreChart({questions,attempt}:{questions:PaperQuestion[];attemp
         </svg>
         <div><b>{percent(t.correct,t.incorrect)}</b><span>Accuracy</span></div>
       </div>
-      <div className="chart-key">{parts.map(([label,v,c])=>(v>0||label!=='Ungraded')&&<div key={label}><i style={{background:c}}/>{label}<b>{v}</b></div>)}</div>
+      <div className="chart-key">{parts.map(([label,v,c],i)=>(v>0||i<3)&&<div key={label}><i style={{background:c}}/>
+        {review&&v>0&&i<3?<button aria-label={'Review '+label.toLowerCase()+' questions'} onClick={()=>review(i===0?'Correct':i===1?'Incorrect':'Skipped')}>{label}</button>:label}<b>{v}</b></div>)}</div>
     </div>
     <div className="subject-summary">{subjects.map(s=>{
       const b=bySubject[s],size=b.correct+b.incorrect+b.skipped+b.ungraded
@@ -35,7 +36,7 @@ export function ScoreChart({questions,attempt}:{questions:PaperQuestion[];attemp
       const qs=questions.flatMap((q,i)=>getSubject(q)===s?[i]:[])
       const sub=adv&&advancedScore(qs.map(i=>questions[i]),qs.map(i=>attempt.responses[i]))
       return <div key={s}>
-        <div><b>{s}</b><span>{sub?.score??b.score}/{sub?.max??b.maxScore}</span></div>
+        <div><b>{review&&(b.correct+b.incorrect>0||(!pending&&b.skipped>0))?<button aria-label={'Review '+s} onClick={()=>review(undefined,s)}>{s} ›</button>:s}</b><span>{sub?.score??b.score}/{sub?.max??b.maxScore}</span></div>
         <div className="score-track" aria-hidden="true">
           {[b.correct,b.incorrect,b.skipped,b.ungraded].map((v,i)=><i key={i} style={{width:100*v/size+'%',background:parts[i][2]}}/>)}
         </div>

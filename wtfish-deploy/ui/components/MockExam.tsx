@@ -11,6 +11,8 @@ import {Timing,useTiming} from './Timing';
 import {Compare} from './Reports';
 import {pref,remember} from '../lib/learning';
 import {Share} from './StudyKit';
+import {TopicPanel} from './TopicReview'
+import {sessionResults,practiceSelection} from '../lib/topicReview'
 import {ScoreChart} from './PaperCharts';
 import {ResultForecast} from './Projection';
 import {MistakeReview,type ReviewTools} from "./MistakeReview";
@@ -164,7 +166,7 @@ export default function MockExam({
           <label className="reef-theme"><input type="checkbox" checked={dark} onChange={toggleTheme}/> Dark reading mode during test</label>
           <ul className="my-6 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
             {onProgress && <li>{storageWarning || "This browser saves your test. The timer keeps running if you leave."}</li>}
-            {advancedScore(questions,{})&&<li>Also scored by each original JEE Advanced section. For multi-correct questions, a proper subset earns one point per correct selection only when no wrong option is marked. Unanswered questions earn zero. See <a className="underline" target="_blank" rel="noreferrer" href="https://jeeadv.ac.in/archive.html">original marking instructions</a>.</li>}
+            {advancedScore(questions,{})&&<li>Also scored by each original JEE Advanced section. For multi-correct questions, a proper subset earns one point per correct selection only when no wrong option is marked. Unanswered questions earn zero. The result includes a question-by-question breakdown of the original section rules.</li>}
             <li>Use Save &amp; Next or Mark for Review &amp; Next to save your response.</li>
             <li>Saved responses count even when marked for review. The test submits when time expires.</li>
             {ungraded>0 && <li className="font-semibold text-amber-800">{ungraded} ungraded. Dropped, bonus and unkeyed questions do not affect your score or mistakes.</li>}<li>Practice scoring uses exact answers, including all selected options. No partial credit. Correct +4, incorrect −1, unanswered 0.</li>
@@ -375,6 +377,14 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
 }) {
   const { total, bySubject } = scorePaper(questions, attempt.responses);
   const adv=advancedScore(questions,attempt.responses);
+  useEffect(()=>{
+    const frame=requestAnimationFrame(()=>window.scrollTo(0,0))
+    return ()=>cancelAnimationFrame(frame)
+  },[])
+  const reviewed=sessionResults(questions,attempt,tools?.entry)
+  const list=[...reviewed.values()]
+  const wrong=practiceSelection(list,'Incorrect'),skips=practiceSelection(list,'Skipped')
+  const omitted=tools?.entry?.practice&&!tools.entry.practice.finished?total.skipped-skips.length:0
   return (
     <main className="wt-results min-h-screen bg-slate-100 px-4 py-10 text-slate-900">
       <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
@@ -384,10 +394,20 @@ function Results({ title, questions, attempt, onRestart, onBack, tools }: {
           <button type="button" className={neutral} onClick={onRestart}>{tools?.entry?.practice?'Practise again':'Retake test'}</button>
         </h1>
         {tools?.warning&&<p role="alert">{tools.warning}</p>}
-        {tools?.entry?.practice&&<p>{tools.entry.practice.finished?'First checked answers · Untimed':'In progress · Unanswered questions appear as skipped for now'}</p>}
+        {tools?.entry?.practice&&<p>{tools.entry.practice.finished?'First checked answers · Untimed':'In progress · Unanswered questions stay separate until you finish'}</p>}
         {attempt.submitted==="timeout"&&<p>Time expired. Your saved responses were submitted automatically.</p>}
         {tools?.entry?.score!==undefined&&tools.entry.score!==total.score&&<p>Original practice score · {tools.entry.score}/{tools.entry.maxScore}. The current key gives a different result.</p>}
-        <ScoreChart questions={questions} attempt={tools?.entry?.result||attempt}/>
+        <ScoreChart questions={questions} attempt={tools?.entry?.result||attempt} pending={omitted}
+          review={tools?(state,subject)=>{
+            const rows=practiceSelection(list.filter(r=>!subject||tools.bank.get(r.id)?.question.subject===subject),state)
+            if(rows.length)tools.view({label:subject||((state==='Incorrect'?'Wrong':state)+' questions'),rows})
+          }:undefined}/>
+        {tools&&!!list.length&&<div className="tr-fast">
+          {!!wrong.length&&<button className="tr-primary" onClick={()=>tools.view({label:'Wrong answers',rows:wrong})}>Review {wrong.length} wrong</button>}
+          {!!skips.length&&<button onClick={()=>tools.view({label:'Skipped questions',rows:skips})}>Review {skips.length} skipped</button>}
+          <button onClick={()=>tools.view({label:'All answers',rows:list})}>All {list.length} answers</button>
+        </div>}
+        {tools&&<TopicPanel session results={reviewed} bank={tools.bank} view={tools.view}/>}
         {tools?.entry&&<ResultForecast entry={tools.entry} bank={tools.bank} score={total.score} max={total.maxScore}/>}
         <details className="paper-fold"><summary>Scoring, time and question details</summary>
         {adv&&<section className="advanced-score">

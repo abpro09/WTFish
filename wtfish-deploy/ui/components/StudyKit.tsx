@@ -81,7 +81,6 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
       <div className="kit-buttons">
         <button onClick={()=>{update(p=>({...p,tasks:{...p.tasks,[id]:{...schedule(p.tasks?.[id],Date.now()),status:'Marked for revision'}}}));notify('Scheduled for tomorrow')}}>Revise tomorrow</button>
         <Share ids={[id]}/>
-        {!id.startsWith('pyq:')&&<a href={'https://github.com/abpro09/WTFish/issues/new?title='+encodeURIComponent('Check question '+id)} rel="noreferrer" target="_blank">Report on GitHub ↗</a>}
       </div>
       <Report q={q}/>
       {message&&<p role="status">{message}</p>}

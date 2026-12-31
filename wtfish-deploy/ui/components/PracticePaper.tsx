@@ -1,4 +1,7 @@
 "use client";
+import {SameType,Segments,type Deck} from './TopicReview'
+import {useStudyLayer} from '../lib/useStudyLayer'
+import {counts,practiceSelection,states,type Results,type Result} from '../lib/topicReview'
 import {advancedScore,rule} from '../lib/advanced';
 import {countText} from '../lib/format'
 import {Confidence,Diagnosis} from './Diagnosis'
@@ -26,8 +29,8 @@ import {feedback,outcome} from '../lib/review';
 import {checked,useSolo} from '../lib/solo';
 
 
-export default function PracticePaper({title,questions,onBack,runId,historyWarning,record:storePaper,all,tests=[],follow,chapter=false,resume,review=false}:{
-  runId?:string;historyWarning?:string;record?:(drafts:Record<number,Draft>,cursor:number,finish:boolean)=>void;
+export default function PracticePaper({title,questions,onBack,runId,quick,results,view,historyWarning,record:storePaper,all,tests=[],follow,chapter=false,resume,review=false}:{
+  quick?:boolean;results?:Results;view?:(d:Deck)=>void;runId?:string;historyWarning?:string;record?:(drafts:Record<number,Draft>,cursor:number,finish:boolean)=>void;
   all?:Map<string,TaggedQuestion>;tests?:Entry[];follow?:(item:TaggedQuestion,title:string)=>void;title:string;questions:PaperQuestion[];onBack:(results?:boolean)=>void;chapter?:boolean;resume?:SessionPlan;review?:boolean;
 }){
   const [index,go]=useState(resume&&Number.isInteger(resume.cursor)&&resume.cursor!>=0&&resume.cursor!<questions.length?resume.cursor!:resume?.index??0);
@@ -39,11 +42,11 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
   const [saveWarning,warn]=useState(false);
   const touch=useRef<{x:number;y:number;top:number}|null>(null);
   const ending=useRef(false);
-  const back=useRef(onBack);
-  back.current=onBack;
+  const leave=useStudyLayer(()=>onBack(ending.current))
   const q=questions[index];
   const id=q.bank?.id;
   const record=id?log.items[id]:undefined;
+  const previous=id?results?.get(id):undefined;
   const [focus,setFocus]=useState(false);
   const [zoom,magnify]=useState('');
   const live=useRef(responses);live.current=responses;
@@ -61,7 +64,7 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
     clock.current={start:document.hidden?0:Date.now(),ms:saved*1000};
     if(id&&!log.viewed?.[id])update(p=>({...p,viewed:{...p.viewed,[id]:1}}));
     function checkpoint(){
-      if(live.current[index]?.checked)return;
+      if(quick||live.current[index]?.checked)return;
       const progress={...live.current,[index]:{...(live.current[index]||{value:''}),seconds:elapsed(),hinted:assisted.current}};
       live.current=progress;
       savePlan(questions,title,chapter,index,progress,resume?.stepsOnly,review,runId);
@@ -94,6 +97,15 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
   const credit=scheme?advancedScore([q],{0:{saved:value}})?.points[0]:undefined;
   const missed=questions.flatMap((_,i)=>responses[i]?.missed||responses[i]?.stuck?[i]:[]);
   const completed=reviewState(responses);
+  const reviewed:Result[]=[]
+  for(const [i,d] of Object.entries(responses)){
+    const item=questions[Number(i)]
+    if(!item?.bank||!practiceAnswer(item)||(!d.checked&&!d.skippedAt))continue
+    const state=d.stuck||!d.checked?'Skipped':outcome(item,{saved:d.value})
+    if(state!=='Ungraded')reviewed.push({id:item.bank.id,at:d.at??d.skippedAt??0,state,value:d.checked?d.value:undefined})
+  }
+  const readyToFinish=!!runId&&!!(completed||reviewed.length)
+  const tally=counts(reviewed)
   const finished=Object.values(responses).filter(d=>d.checked).length;
   const last=index===questions.length-1;
   const skipped=questions.findIndex((_,i)=>!responses[i]?.checked&&i!==index);
@@ -105,20 +117,16 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
     const el=dialog.current!;
     const wasFull=!!document.fullscreenElement;
     el.showModal();el.querySelector('h1')?.focus({preventScroll:true});
-    // One browser history entry per practice session, never one per swipe.
-    if(!history.state?.wtPractice)history.pushState({...history.state,wtPractice:true},'');
-    function pop(){back.current(ending.current)}
-    window.addEventListener('popstate',pop,{once:true});
     const prev=document.body.style.overflow;
     document.body.style.overflow='hidden';
-    return ()=>{window.removeEventListener('popstate',pop);el.close();if(!wasFull&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.style.overflow=prev};
+    return ()=>{el.close();if(!wasFull&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.style.overflow=prev};
   },[]);
   useEffect(()=>{
     if(submitted)result.current?.focus({preventScroll:true});
     if(submitted)result.current?.scrollIntoView({block:'nearest'});
   },[submitted]);
   useEffect(()=>{
-    if(ending.current)return;
+    if(ending.current||quick)return;
     warn(savePlan(questions,title,chapter,index,responses,resume?.stepsOnly,review,runId)===false);
     if(runId)storePaper?.(responses,index,false);
   },[index,responses,title,chapter,review,resume?.stepsOnly,runId,log.journal]);
@@ -137,6 +145,14 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
     update(prev=>append(tryRow(mark(prev,id,'Couldn’t start'),id,false,true,seconds,at),id,
       {at,value:'',ok:false,stuck:true,seconds,hints:draft.hints,reason:'Could not start'}))
   }
+  function skipQuestion(){
+    if(!id||!answer||value.trim()||submitted)return
+    const skippedAt=Date.now(),seconds=elapsed()
+    const next=questions.findIndex((item,i)=>i>index&&practiceAnswer(item)&&!responses[i]?.checked&&!responses[i]?.skippedAt)
+    if(next>=0)move(next)
+    set(prev=>({...prev,[index]:{...draft,skippedAt,seconds}}))
+    update(p=>({...p,skippedAt:{...p.skippedAt,[id]:skippedAt}}))
+  }
   function hintUsed(n:number){
     if(!id)return
     assisted.current=true
@@ -144,7 +160,7 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
     update(p=>({...p,help:{...p.help,[id]:1}}))
   }
   function freeze(){
-    if(submitted)return;
+    if(submitted||quick)return;
     const seconds=elapsed(),hinted=assisted.current;
     const progress={...responses,[index]:{...draft,seconds,hinted}};
     set(progress);
@@ -152,15 +168,13 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
   }
   function close(){
     freeze();
-    if(history.state?.wtPractice)history.back();
-    else onBack();
+    leave()
   }
   function finishPaper(){
     ending.current=true;
     storePaper?.(responses,index,true);
     savePlan(questions,title,chapter,index,responses,false,false,runId,true);
-    if(history.state?.wtPractice)history.back();
-    else onBack(true);
+    leave()
   }
   function move(next:number){
     if(next<0||next>=questions.length||next===index)return;
@@ -264,10 +278,16 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
     }} aria-label="Untimed practice">
     {zoom&&<div className="fish-zoom"><button autoFocus onClick={()=>magnify('')}>Close image</button><img src={zoom} alt="Enlarged question figure"/></div>}
     <header inert={zoom?true:undefined}><div><button onClick={close}><ArrowLeft size={17}/> Back</button>
-      {runId&&completed?<button className="paper-finish" onClick={finishPaper}>Finish &amp; review</button>:<b><BookOpen size={17}/> Untimed practice</b>}<span>{completed} / {questions.length} reviewed{draft.retrying?" · Retrying":""}</span>
+      {readyToFinish?<button className="paper-finish" onClick={finishPaper}>Finish &amp; review</button>:<b><BookOpen size={17}/> Untimed practice</b>}<span>{completed} / {questions.length} reviewed{draft.retrying?" · Retrying":""}</span>
     </div></header>
     <div inert={zoom?true:undefined} className={chapter?'solo-shell chapter-session':'solo-shell'}>
       <main>
+        {!quick&&view&&questions.length>1&&!!reviewed.length&&<section className="tr-live" aria-label="This practice">
+          <div><b>This practice</b>{states.map(s=><button key={s} data-grade={s} disabled={!tally[s]}
+            onClick={()=>view({label:(s==='Incorrect'?'Wrong':s)+' in practice',rows:practiceSelection(reviewed,s)})}>
+            <i/>{s==='Incorrect'?'Wrong':s} {tally[s]}</button>)}</div>
+          <Segments n={tally}/>
+        </section>}
         <div className="solo-heading">
           <div><small>{title}</small><h1 tabIndex={-1} aria-live="polite" aria-atomic="true">Question {index+1} of {questions.length}</h1></div>
           <SaveQuestion key={id||index} question={q}/>
@@ -276,7 +296,10 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
         <Kit key={'kit-'+index} q={q} focus={focus} toggle={()=>setFocus(!focus)} submitted={submitted} elapsed={submitted?()=>draft.seconds||0:elapsed}/>
         {q.question_value.img_url&&<button className="tide-zoom" onClick={()=>magnify('.'+q.question_value.img_url)}>Enlarge question scan</button>}
         {chapter&&<p className="swipe-tip" >Swipe left for next · Right for previous</p>}
-        {!submitted&&record&&!record.correct&&<p className="solo-note">You missed this before. Try it again from scratch.</p>}
+        {!submitted&&!draft.retrying&&!draft.skippedAt&&previous&&<p className="solo-note">
+          {previous.state==='Correct'?'Previously correct':previous.state==='Incorrect'?'Previously wrong':'Previously skipped'} · Try this question again.
+        </p>}
+        {!submitted&&!previous&&record&&!record.correct&&<p className="solo-note">You missed this before. Try it again from scratch.</p>}
         <fieldset disabled={submitted||!answer} className="solo-question">
           <ExamQuestion key={index} question={q} value={value} invalid={invalid&&incomplete} revealAnswer={submitted} onChange={edit}/>
         </fieldset>
@@ -292,6 +315,7 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
           !submitted?<div className="solo-controls">
             {!chapter&&checkButton}
             {id&&!value.trim()&&<button onClick={requestHelp}>Couldn’t start</button>}
+            {id&&!quick&&!value.trim()&&(draft.skippedAt?<span>Skipped · You can still answer</span>:<button onClick={skipQuestion}>Skip</button>)}
           </div>:<>
             <div className="solo-result wt-check" data-celebrate={celebration} data-state={draft.stuck?undefined:status} role="status" tabIndex={-1} ref={result}>
               {draft.stuck?<b>Unanswered · {keyLabel(q)} {answerText(q)}</b>:<>
@@ -301,6 +325,14 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
               {!wrong&&attempt&&<p>{attempt.reportedGuess?'Guessed correctly':attempt.confidence==='Guess'?'Guessed correctly':attempt.exposed?'Solved after viewing the solution':attempt.hints?'Solved with hints':attempt.due&&attempt.independent?'Correct on delayed review':attempt.independent?'Solved independently':'Corrected on retry'}</p>}
               {!wrong&&!!record?.misses&&<p>You corrected an earlier practice mistake.</p>}</>}
             </div>
+            <WorkedSolution key={index} question={q} expanded={!!draft.stuck}/>
+            {results&&all&&view&&<SameType key={'similar-'+index} q={q} bank={all} results={results}
+              avoid={chapter?undefined:new Set(questions.map(t=>t.bank!.id))} view={view}
+              tryOne={follow?r=>{
+                const next=chapter?questions.findIndex(item=>item.bank?.id===r.id):-1
+                if(next>=0)move(next)
+                else follow(r,'Similar question')
+              }:undefined}/>}
             {celebration&&<div role="status" className="tide-finish"><Check size={18}/> All {completed} reviewed · {missed.length} to revisit</div>}
             {!draft.stuck&&wrong&&id&&<Diagnosis key={'reason-'+index} q={q} value={value} reason={attempt?.reason} detail={attempt?.detail} decision={attempt?.decision}
               onReason={(reason,decision,detail)=>update(p=>label(p,id,draft.at||record?.at||0,reason,decision,detail))}/>}
@@ -308,12 +340,10 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
               <p>{attempt.seconds}s · {attempt.confidence||'Unrated'} confidence before checking · {countText(attempt.hints||0,'hint')}{attempt.exposed?' · Viewed a solution in the past 24 hours':''}</p>
               {log.journal?.byId[id]?.filter(a=>a.at<attempt.at&&!a.ok).slice(-2).map(a=><p key={a.at}>Earlier · {a.value||'No answer'} · {a.reason||'Unclassified'}</p>)}
             </details>}
-            <WorkedSolution key={index} question={q} expanded={!!draft.stuck}/>
             {id&&<RevisionFlags id={id} at={draft.at}/>}
-            {card&&<section className="proof">
+            {!quick&&card&&<section className="proof">
               <strong>Prove it tomorrow · {card.title}</strong>
-              <p>{card.formula}</p><p>{card.trap}</p>
-              <a className="worked-source" href={'#/formulas?'+new URLSearchParams({card:card.title})}>Review this formula</a>
+              <details><summary>Review this formula</summary><p>{card.formula}</p><p>{card.trap}</p></details>
               {log.drills?.[card.title]&&<p>{log.drills[card.title].state}</p>}
               {(wrong||draft.stuck)&&candidates.length>0&&<button onClick={transfer}>Try a similar question →</button>}
               {log.drills?.[card.title]?.id&&log.drills[card.title].id!==id&&<p>Check Revision for your follow-up.</p>}
@@ -335,7 +365,7 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
           {chapter&&!submitted&&answer&&checkButton}
           {submitted&&<button onClick={()=>{assisted.current=false;clock.current={start:Date.now(),ms:0};set(prev=>({...prev,[index]:{value:'',retrying:true,missed:draft.missed}}));flag(false);dialog.current?.scrollTo(0,0)}}><RotateCcw size={15}/> Retry</button>}
           {!last?<button aria-label={chapter?'Next from this chapter':'Next'} className={chapter&&!submitted?'':'solo-primary'} onClick={()=>move(index+1)}>Next <ArrowRight size={16}/></button>:
-            <button className={chapter&&!submitted?'':'solo-primary'} onClick={runId&&completed?finishPaper:close}>{runId&&completed?"Finish & review":"Done"}</button>}
+            <button className={chapter&&!submitted?'':'solo-primary'} onClick={readyToFinish?finishPaper:close}>{readyToFinish?"Finish & review":"Done"}</button>}
         </div>
       </main>
       <aside>
@@ -345,7 +375,7 @@ export default function PracticePaper({title,questions,onBack,runId,historyWarni
         {!!missed.length&&<button onClick={()=>move(missed.find(i=>i>index)??missed[0])}>Review mistakes ({missed.length})</button>}
         {!chapter&&<div className="solo-jump">{questions.map((item,i)=>{
           const response=responses[i];
-          const state=response?.stuck?'Skipped':response?.checked?outcome(item,{saved:response.value}):undefined;
+          const state=response?.stuck||response?.skippedAt&&!response.checked?'Skipped':response?.checked?outcome(item,{saved:response.value}):undefined;
           return <button key={i} aria-label={'Question '+(i+1)+(state?' · '+state:'')} aria-current={index===i?'step':undefined}
             data-state={state} className="wt-check" onClick={()=>move(i)}>{i+1}{state==='Incorrect'?' ×':state==='Correct'?' ✓':''}</button>
         })}</div>}

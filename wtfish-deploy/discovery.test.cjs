@@ -104,3 +104,11 @@ test('the 2026 guide and chapter directory select exactly the published groups',
     if(year)assert.equal((page.match(/<a href="\/\?set=JEE%20Main%202026%20/g)||[]).length,19);
   }
 });
+
+test('guide navigation keeps readers on WTFish',()=>{
+ for(const url of urls){
+   for(const [,href]of html(url).matchAll(/<a [^>]*href="([^"]+)"/g)){
+     assert.equal(new URL(href,url).origin,origin,href);
+   }
+ }
+});

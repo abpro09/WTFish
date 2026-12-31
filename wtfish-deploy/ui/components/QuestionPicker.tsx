@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, useMemo } from "react";
 import {archive,tagLine} from '../lib/archive';
-import {mainUnit,unitNames,levels,unitOf,syllabusUrl,textFor,cue} from '../lib/catalogue';
+import {mainUnit,unitNames,levels,unitOf,textFor,cue} from '../lib/catalogue';
 import {Share} from './StudyKit';
 import {combined,concept,pref,remember,cards} from '../lib/learning';
 import {useSolo} from '../lib/solo';
@@ -309,7 +309,7 @@ export default function QuestionPicker({
             <select value={subtopic} aria-label="Topic keyword" onChange={e=>{focus(e.target.value);go(0)}}><option value="">All topic keywords</option>{facets.map(v=><option key={v}>{v}</option>)}</select>
             <select value="" aria-label="Include another year" onChange={e=>{if(e.target.value)addYears([...years,e.target.value]);go(0)}}><option value="">Include another year</option>{filters[2].options.filter(v=>v!==year&&!years.includes(v)).map(v=><option key={v}>{v}</option>)}</select>
             {years.map(v=><button key={v} onClick={()=>{addYears(years.filter(y=>y!==v));go(0)}}>{v} ×</button>)}
-            <p className="tide-context">Class and <a href={syllabusUrl} target="_blank" rel="noreferrer">2027 Main units ↗</a> use broad chapter tags. Check individual syllabus details. Archive flags are historical and may differ from the current syllabus. Archive topics and difficulty come from ExamGoal. Suggested matches use similar stems from the same paper. Your own ratings stay separate. Scan search uses OCR and can miss words or symbols.</p>
+            <p className="tide-context">Class and 2027 Main units use broad chapter tags. Check individual syllabus details. Archive flags are historical and may differ from the current syllabus. Archive topics and difficulty come from ExamGoal. Suggested matches use similar stems from the same paper. Your own ratings stay separate. Scan search uses OCR and can miss words or symbols.</p>
             <input placeholder="Name this search" aria-label="Search name" maxLength={36} value={preset} onChange={e=>setPreset(e.target.value)}/>
             <button disabled={!preset.trim()} onClick={()=>{
               const name=preset.trim(),next=[{name,sourceLevel,detail,grade,unit,level,subtopic,years,query,subject,exam,year,scope,chapters,withSteps,kind,month,shift,topic},...presets.filter(d=>d.name!==name)].slice(0,15);
