@@ -460,3 +460,17 @@ test('2022 through 2026 Main and Advanced set counts and legacy coverage',()=>{
     }
   }
 });
+
+test('scans keep the full label column and mask nearby answers before drawing',async()=>{
+  const code=buildSync({entryPoints:[path.join(__dirname,'ui/lib/reader.ts')],bundle:true,platform:'node',format:'cjs',write:false}).outputFiles[0].text;
+  const mod={};
+  const calls=[];
+  const ctx={fillRect(...args){calls.push(['mask',...args])},drawImage(_, ...args){calls.push(['draw',...args])}};
+  const canvas=()=>({getContext:()=>ctx});
+  new Function('module','document',code)(mod,{createElement:canvas});
+  const pdf={getPage:async()=>({getViewport:()=>({width:1520,height:2000}),render:()=>({promise:Promise.resolve()})})};
+  await mod.exports.paint({pdf,layout:{}},1,canvas(),undefined,[.1,.5]);
+  assert.deepEqual(calls.shift(),['draw',0,200,1520,800,0,0,1520,800]);
+  await mod.exports.paint({pdf,layout:{pages:[[1000,[[250,300],[700,750]],2]]}},1,canvas(),1);
+  assert.deepEqual(calls,[['mask',0,500,1520,100],['mask',0,1400,1520,100],['draw',0,600,1520,800,0,0,1520,800]]);
+});

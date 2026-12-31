@@ -77,10 +77,10 @@ export async function paint(book:Book,pageNo:number,canvas:HTMLCanvasElement,slo
       ctx.fillRect(0,y,sheet.width,Math.ceil(sheet.height*end/height)-y)
     }
   }
-  const x=slice&&!info?Math.floor(sheet.width*.084):0
+  // NTA prints the option letters in a separate column near the left edge.
   const y=Math.floor(a*sheet.height)
-  canvas.width=sheet.width-2*x
+  canvas.width=sheet.width
   canvas.height=Math.max(1,Math.ceil(b*sheet.height)-y)
-  canvas.getContext('2d')!.drawImage(sheet,x,y,canvas.width,canvas.height,0,0,canvas.width,canvas.height)
+  canvas.getContext('2d')!.drawImage(sheet,0,y,canvas.width,canvas.height,0,0,canvas.width,canvas.height)
   sheet.width=sheet.height=0
 }
