@@ -70,11 +70,7 @@ html[data-study-theme=dark] .solo :is(.solo-controls button,aside button,.solo-h
 html[data-study-theme=dark] .solo .solo-question label:has(input:checked):not([data-choice]){border-color:#62eaca;background:#103f46}
 html[data-study-theme=dark] .solo :is(.solo-controls button.solo-primary,aside button[aria-current]){background:#66ecd0;color:#052a30}
 html[data-study-theme=dark] .solo .solo-primary span{color:#052a30}
-html[data-study-theme=dark] .solo :is(.solo-question input:not([type=radio]):not([type=checkbox]),.worked-content,.match-table,.match-explanation,.wt-reflect,.lesson-hint,.revision-flags,.chapter-end,.solo-result,.solo-question label[data-choice],.original-scan[open]){color:#172942;background-color:#f0f6fc;color-scheme:light}
-html[data-study-theme=dark] .solo .solo-question label[data-choice] span{color:#14273e}
 html[data-study-theme=dark] .solo :is(.wt-reflect,.revision-flags,.chapter-end,.lesson-hint){padding:12px;border-radius:12px}
-html[data-study-theme=dark] .solo .solo-result[data-state=Incorrect]{background:#ffe7e6;color:#8e2525}
-html[data-study-theme=dark] .solo .solo-result[data-state=Correct]{background:#d9f8ec;color:#055940}
 html[data-study-theme=dark] .solo img{background:white;border-radius:6px;padding:3px}
 html[data-study-theme=light] :is(.learn-block,.learn-kit,.lab-links,.proof,.first-dive,.learn-filters,.studio,.saved-page){
  --surface:white;--lift:#f0f6fa;--ink:#142942;--edge:#c9d8e5;--tone:#086457;--sub:#40586f;--muted:#4b647c;--panel:white;--line:#c8d8e7;
@@ -124,8 +120,6 @@ html[data-study-theme=light] .studio .lab-links [aria-current]{background:#9cf0d
 @media(prefers-reduced-motion:reduce){.studio *,.solo *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html[data-study-theme=dark] .solo .source-row>span,html[data-study-theme=dark] .solo .source-row details>div{color:#b0c2dc}
 html[data-study-theme=light] .studio .daily-numbers>div{color:#435875}
-html[data-study-theme=dark] .solo .solo-result.wt-check[data-state=Incorrect]{background:#ffe7e6;color:#912624;border-color:#f19792}
-html[data-study-theme=dark] .solo .solo-result.wt-check[data-state=Correct]{background:#c8f6eb;color:#154635;border-color:#35e7a2}
 .score-facts,.timing>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:8px;margin:12px 0}
 .score-facts>span,.timing>div>div{display:grid;gap:5px;border-radius:10px;padding:11px;background:#eff5fa;font-size:13px;color:#385169}
 .score-facts b{font-weight:700;color:#163659;font-size:16px}
@@ -184,9 +178,6 @@ main[data-exam=dark] :is(section,aside,nav) .border-slate-200{border-color:#3248
 main[data-exam=dark] nav button[aria-pressed=false],main[data-exam=dark] article p.text-slate-600{color:#b9cbdf}
 main[data-exam=dark] nav button:hover{color:#12283b}
 main[data-exam=dark] article :is(.text-slate-900,.text-slate-800,.text-slate-700,legend){color:#e4effe}
-main[data-exam=dark] article :is(label,input:not([type=radio]):not([type=checkbox]),.match-table,.match-explanation){background:#f1f6fb;color:#10283c}
-main[data-exam=dark] article :is(label,.match-table) *{color:#10283c}
-main[data-exam=dark] article label:has(input:checked){background:#b4f9e6;outline:2px solid #66ecd0}
 main[data-exam=dark] article img{background:white;border-radius:5px}
 main[data-exam=dark] aside :is(p,li,h2){color:#d8e7f9}
 main[data-exam=dark] article button{color:#195083;background:#edf6ff}

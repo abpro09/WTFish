@@ -5,6 +5,7 @@ esbuild.build({
   import {enterStudy} from './lib/milestones';
   import Studio from './components/ChapterTestBuilder';
   import Saved from './app/saved-questions/page';
+  import './components/weekly.css';
   if(document.readyState==='complete')enterStudy();else addEventListener('DOMContentLoaded',enterStudy,{once:true});
   const landing=new URLSearchParams(location.search).get('view');
   const views={'practice':'/practice','papers':'/paper-archive','questions':'/pyqs','progress':'/progress','saved':'/saved-questions'};

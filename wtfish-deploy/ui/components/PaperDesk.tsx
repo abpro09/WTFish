@@ -11,6 +11,14 @@ import { subjects } from "../lib/mockExam";
 import { parseBank, privateBank } from "../lib/pyqImport";
 import type { TaggedQuestion } from "./ChapterTestBuilder";
 
+function expectedLength(exam:string,year:number,title:string){
+  if(exam==='JEE Main')return year===2020||year>=2025?75:90;
+  if(exam!=='JEE Advanced'||year<2017)return 0;
+  if(year===2021)return 57;
+  if(year===2023||year===2024)return 51;
+  return year===2025||(year===2026&&title.endsWith('1'))?48:54;
+}
+
 export function PaperDesk({
   items,
   openPractice,completeOnly,showAll,
@@ -30,7 +38,7 @@ export function PaperDesk({
 }) {
   const previous=window.history.state?.paperFilters
   const [mode,pick]=useState<string>(previous?.mode||'All papers')
-  const {coverage}=useSolutionIndex()
+  const {coverage,failed,reload}=useSolutionIndex()
   const [exam,setExam]=useState<string>(previous?.exam||"All exams"),
     [year,setYear]=useState<string>(previous?.year||"All years"),
     [filter,setFilter]=useState<string>(()=>previous?.filter??(completeOnly?"":new URLSearchParams(location.hash.split("?")[1]).get("set")||new URLSearchParams(window.location.search).get("set")||""));
@@ -56,6 +64,7 @@ export function PaperDesk({
     }
     return Array.from(map, ([title, rows]) => ({
       title,
+      expected:expectedLength(rows[0].exam,rows[0].question.bank!.year!,title),
       rows: rows.sort(
         (a, b) => a.question.question_number - b.question.question_number,
       ),
@@ -78,8 +87,11 @@ export function PaperDesk({
   const touched=(p:typeof papers[number])=>runs.has(p.title)||p.rows.some(q=>attempted.has(q.id))
   const visible=matching.filter(p=>mode==='Attempted'?touched(p):mode==='Unattempted'?!touched(p):
     mode==='In progress'?runs.get(p.title)?.some(e=>e.practice&&!e.practice.finished):
+    mode==='Full length'?p.expected>0&&p.rows.length===p.expected:
     mode==='Fully worked'?p.rows.every(r=>hasSteps(coverage?.[r.id])):true)
   if(mode==='Attempted'||mode==='In progress')visible.sort((a,b)=>(runs.get(b.title)?.[0].at||0)-(runs.get(a.title)?.[0].at||0))
+  const partial=visible.filter(p=>p.rows.length<p.expected).length;
+  const fullSteps=coverage?visible.filter(p=>p.rows.every(r=>hasSteps(coverage[r.id]))).length:null;
   const pool = visible
     .filter((p) => !chosen.length || chosen.includes(p.title))
     .flatMap((p) => p.rows)
@@ -150,7 +162,7 @@ export function PaperDesk({
 
         <p>
           {items.length.toLocaleString("en-US")} questions ·{" "}
-          {papers.length} paper sets. Sets may be partial or reordered. Year and shift labels follow each source. Practice tests use
+          {papers.length} paper sets. Sets may be partial or reordered. Full length checks the expected question count where known. Fully worked means every question listed has steps, including in partial sets. Year and shift labels follow each source. Practice tests use
           +4 / −1 with exact matching and no partial credit.
         </p>
         <Link href="/pyqs">Pick individual questions →</Link>
@@ -234,7 +246,7 @@ export function PaperDesk({
             />
           </label>
           <div className="history-tools" role="group" aria-label="Paper status">
-            {['All papers','Attempted','In progress','Unattempted','Fully worked'].map(label=>
+            {['All papers','Attempted','In progress','Unattempted',...(!completeOnly?['Full length']:[]),'Fully worked'].map(label=>
               <button key={label} aria-pressed={label===mode} disabled={label==='Fully worked'&&!coverage} onClick={()=>{pick(label);select([])}}>{label}{label==='Attempted'?' ('+matching.filter(touched).length+')':''}</button>)}
           </div>
           <div className="bar">
@@ -243,11 +255,12 @@ export function PaperDesk({
               <button onClick={() => select([])}>Clear selection</button>
             )}
           </div>
-          {visible.map(({ title, rows }) => {
-            const meta=rows[0].question.bank!
+          {visible.length>0&&<p className="paper-scope">
+            {partial>0&&<>{partial} shorter than the original paper · </>}
+            {fullSteps!==null?fullSteps+' with steps for every listed question':failed?<button onClick={reload}>Reload solution coverage</button>:'Checking solution coverage…'}
+          </p>}
+          {visible.map(({ title, rows, expected }) => {
             const next=rows[0].question.scan
-            const expected=meta.exam==='JEE Main'&&meta.year?(meta.year===2020||meta.year>=2025?75:90):meta.exam==='JEE Advanced'&&meta.year&&meta.year>=2017?
-              (meta.year===2021?57:meta.year===2023||meta.year===2024?51:meta.year===2025||meta.year===2026&&title.endsWith('1')?48:54):0
             const past=runs.get(title)||[],latest=past[0]
             const ongoing=past.find(e=>e.practice&&!e.practice.finished)
             const keyed=rows.filter(r=>practiceAnswer(r.question)).length
@@ -269,7 +282,7 @@ export function PaperDesk({
                 />
                 {title}
                 <p>
-                  {rows.length}{rows.length<expected?' of '+expected:''} question{rows.length===1?'':'s'} {rows.length<expected&&"(partial set) "}· {done} attempted{coverage&&steps?' · '+steps+' with steps':next?' · Original scan + key':''}
+                  {rows.length}{rows.length<expected?' of '+expected:''} question{rows.length===1?'':'s'} {rows.length<expected&&"(partial set) "}· {done} attempted{next?' · Original scan + key':coverage?' · '+steps+' with steps':''}
                   {keyed!==rows.length?' · '+(rows.length-keyed)+' ungraded':''}
                 </p>
               </label>

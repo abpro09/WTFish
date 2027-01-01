@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import {ArrowRight,ArrowUpRight,Atom,BookOpen,ChartNoAxesColumn,Check,ChevronRight,Clock,FileText,FlaskConical,Layers,Library,RotateCcw,Settings2,Sigma,Target,X} from 'lucide-react';
+import {ArrowRight,Atom,BookOpen,Check,ChevronRight,FlaskConical,RotateCcw,Settings2,Sigma,Target,X} from 'lucide-react';
 import type {TaggedQuestion} from './ChapterTestBuilder';
 import type {OpenPractice} from './PracticePlan';
 import {useSolo} from '../lib/solo';
@@ -7,18 +7,12 @@ import {combined,dateKey} from '../lib/learning';
 import {queue,readPlan} from '../lib/revision';
 import {subjects} from '../lib/mockExam';
 import {chapterRows} from '../lib/chapterPractice';
-import {Learning} from './Learning';
+import {Weekly} from './Weekly';
 import type {Entry} from '../lib/studyLog';
 import Ocean from './Ocean';
 
 const format=(n:number)=>n.toLocaleString('en-US');
 const icons=[Atom,FlaskConical,Sigma];
-const tools=[
-  ['Question bank','Find a specific PYQ',Library,1],
-  ['Build a test','Set chapters and time',Clock,0],
-  ['Papers & mix','Browse years and shifts',Layers,3],
-  ['Progress','Marks, accuracy & mistakes',ChartNoAxesColumn,2]
-] as const;
 function SubjectArt({i}:{i:number}){
   return <svg className="subject-art" viewBox="0 0 138 120" aria-hidden="true" fill="none" stroke="currentColor">
     {i===0?<g transform="rotate(-24 80 65)">
@@ -42,8 +36,8 @@ function SubjectArt({i}:{i:number}){
   </svg>
 }
 
-export default function Dashboard({items,all,open,locked,retry,go,historyEntries}:{
-  historyEntries:Entry[];items:TaggedQuestion[];all:Map<string,TaggedQuestion>;open:OpenPractice;locked:boolean;retry:string[];
+export default function Dashboard({items,all,open,locked,go,historyEntries}:{
+  historyEntries:Entry[];items:TaggedQuestion[];all:Map<string,TaggedQuestion>;open:OpenPractice;locked:boolean;
   go:(tab:number,complete?:boolean)=>void;
 }){
   const {log,update,warning}=useSolo();
@@ -55,7 +49,6 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
   const [exam,choose]=useState(()=>history.state?.homeExam??(resume?all.get(resume.ids[0])!.exam:'JEE Main'));
   useEffect(()=>{if(!history.state?.homeExam&&log.plan?.exam)choose(log.plan.exam)},[log.plan?.exam]);
   const revision=queue(log,all);
-  const wrong=retry.flatMap(id=>all.has(id)?[all.get(id)!]:[]).slice(0,30);
   const rows=Object.entries(log.items).filter(([id])=>all.has(id));
   const profile=useMemo(()=>combined(log,historyEntries,all),[log,historyEntries,all]);
   const done=profile.days.get(dateKey())?.size||0;
@@ -75,12 +68,11 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
         <div className="sea-copy">
           <div className="sea-tag"><BookOpen size={16}/> JEE Main &amp; Advanced</div>
           <h1>{log.name?'Hi, '+log.name:'Study room'}</h1>
-          {paused?<p><b>{paused.title}</b> <br/>Question {(paused.cursor??paused.index)+1} of {paused.ids.length} · Untimed practice</p>:
-            <p>{format(all.size)} questions across {papers} paper sets. <br/>Understand your mistakes and revisit weak concepts. Free, with no login.</p>}
+          {paused?<p><b>{paused.title}</b> <br/>Question {(paused.cursor??paused.index)+1} of {paused.ids.length} · Practice</p>:
+            <p>{format(all.size)} questions across {papers} paper sets.</p>}
           <div className="sea-actions">
             {paused&&<button className="start" aria-label={'Continue '+paused.title+' · Question '+((paused.cursor??paused.index)+1)+' of '+paused.ids.length} onClick={()=>open(paused.ids.map(id=>all.get(id)!),paused.title,paused.chapter,paused)}>Continue practice <ArrowRight size={17}/></button>}
-            <button className={paused||profile.latest.size?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
-            {(profile.latest.size>0||revision.ids.length>0||!!Object.keys(log.skippedAt||{}).length)&&<button className="more" onClick={()=>go(2)}>Quick review</button>}
+            <button className={paused?'more':'start'} onClick={()=>go(4)}>Practice by chapter {!paused&&<ArrowRight size={17}/>}</button>
             <button className="more" onClick={()=>go(3,true)}>Take a mock test</button>
           </div>
         </div>
@@ -111,22 +103,20 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
         <div><h2>Personalise your study room</h2><button type="button" aria-label="Close" onClick={()=>prefs.current?.close()}><X size={19}/></button></div>
         <label>First name (optional)<input autoFocus name="name" maxLength={28} defaultValue={log.name}/></label>
         <label>Daily PYQs<input name="goal" type="number" min={1} max={100} required defaultValue={log.goal}/></label>
-        <p>Each question counts once per day. Your preferences and progress stay in this browser.</p>
+        <p>Each question counts once per day. Progress is saved in this browser by default.</p>
         <button className="start">Save preferences</button>
       </form>}
     </dialog>
     {warning&&<p role="alert">{warning}</p>}
-    {(revision.ids.length>0||wrong.length>0||paused||reviewReady)&&<div className="dash-retry">
+    {(revision.ids.length>0||reviewReady)&&<div className="dash-retry">
       {reviewReady&&<button disabled={locked} onClick={()=>open(reviewReady.ids.map(id=>all.get(id)!),reviewReady.title,false,reviewReady,true)}>Resume review · {reviewReady.title}</button>}
       {revision.ids.length>0&&<button disabled={locked} onClick={()=>open(revision.ids.map(id=>all.get(id)!),'Revision',false,undefined,true)}><RotateCcw size={16}/> Retry {revision.label} <ChevronRight size={15}/></button>}
-      {wrong.length>0&&<button disabled={locked} onClick={()=>open(wrong,'Test mistakes · Untimed',false,undefined,true)}><RotateCcw size={16}/> Practise test mistakes ({wrong.length})</button>}
-      {paused&&<button onClick={()=>go(3,true)}><FileText size={16}/>Take a full paper</button>}
     </div>}
     {!rows.length&&!historyEntries.length&&!paused&&<div className="first-dive">
       <span>New here? Try one PYQ from each subject.</span>
       <button disabled={locked} onClick={()=>open(subjects.map(subject=>items.find(r=>r.exam===exam&&r.question.subject===subject&&r.question.practice_answer&&!['dropped','bonus'].includes(r.question.practice_answer.kind))!).filter(Boolean),'First dive')}>Try 3 questions →</button>
     </div>}
-    <Learning homeExam={exam} all={all} history={historyEntries} open={open} locked={locked} tab={5}/>
+    <Weekly log={log} history={historyEntries} bank={all} open={open} locked={locked} home={()=>go(2)}/>
     <section className="by-subject">
       <div className="dash-title">
         <h2>Practice by subject</h2>
@@ -147,13 +137,5 @@ export default function Dashboard({items,all,open,locked,retry,go,historyEntries
       </div>
     </section>
 
-    <section className="dash-tools">
-      <div className="dash-title"><h2>Study tools</h2></div>
-      <div>{tools.map(([name,detail,Icon,tab])=>
-        <button key={name} aria-label={name} onClick={()=>go(tab)}>
-          <Icon size={21}/><div><strong>{name}</strong><span>{detail}</span></div><ArrowUpRight size={16}/>
-        </button>)}</div>
-    </section>
-    <p className="dash-note"><Check size={15}/> Progress stays in this browser. Practice and test scores are tracked separately.</p>
   </div>;
 }

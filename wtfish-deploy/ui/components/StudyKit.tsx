@@ -1,7 +1,7 @@
 import {Report} from './Diagnosis'
 import {RoughWork} from './RoughWork';
 import {useState,useRef,useEffect} from 'react';
-import {BookOpen,Timer,PenLine,Maximize2,Minimize2} from 'lucide-react';
+import {BookOpen,PenLine,Maximize2,Minimize2} from 'lucide-react';
 import {useSolo} from '../lib/solo';
 import {options,pref,remember,schedule} from '../lib/learning';
 import type {PaperQuestion} from '../lib/mockExam';
@@ -20,7 +20,7 @@ export function Appearance(){
     return ()=>{media.removeEventListener('change',apply);window.removeEventListener('fish-theme',apply)};
   },[theme]);
   return <label className="appearance">Appearance<select value={theme} onChange={e=>{
-    remember('theme',e.target.value);change(e.target.value);dispatchEvent(new Event('fish-theme'));
+    remember('theme',e.target.value);remember('examTheme','Auto');change(e.target.value);dispatchEvent(new Event('fish-theme'));
   }}>{options.map(v=><option key={v}>{v}</option>)}</select></label>;
 }
 export function Share({ids,minutes=0}:{ids:string[];minutes?:number}){
@@ -33,11 +33,9 @@ export function Share({ids,minutes=0}:{ids:string[];minutes?:number}){
     {link&&link!=='Copied'&&<input readOnly aria-label="Copy link" value={link} onFocus={e=>e.target.select()}/>}</span>;
 }
 
-export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:boolean;toggle:()=>void;elapsed:()=>number;submitted:boolean}){
+export function Kit({q,focus,toggle}:{q:PaperQuestion;focus:boolean;toggle:()=>void}){
   const {log,update,warning}=useSolo();
   const id=q.bank?.id;
-  const [timer,time]=useState(()=>pref('timer','off')==='on');
-  const [seconds,tick]=useState(0);
   const [size,scale]=useState(()=>Number(pref('size','17')));
   const [guided,steps]=useState(()=>pref('guided','off')==='on');
   const [canvas,draw]=useState(false);
@@ -45,11 +43,6 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
   useEffect(()=>{
     box.current?.closest<HTMLElement>('.solo')?.style.setProperty('--q-size',size+'px');
   },[size]);
-  useEffect(()=>{
-    if(!timer)return;
-    tick(elapsed());
-    if(!submitted){const handle=setInterval(()=>tick(elapsed()),1000);return ()=>clearInterval(handle)}
-  },[timer,submitted]);
   const [full,screen]=useState(!!document.fullscreenElement);
   useEffect(()=>{
     const sync=()=>screen(!!document.fullscreenElement);
@@ -60,7 +53,6 @@ export function Kit({q,focus,toggle,elapsed,submitted}:{q:PaperQuestion;focus:bo
   if(!id)return null;
   return <div className="learn-kit">
     <div className="kit-buttons">
-      <button aria-label="Show timer" aria-pressed={timer} onClick={()=>{remember('timer',timer?'off':'on');time(!timer)}}><Timer size={15}/>{timer?Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Timer'}</button>
       <button onClick={toggle} aria-pressed={focus}>{focus?<Minimize2 size={15}/>:<Maximize2 size={15}/>}Focus</button>
       {document.fullscreenEnabled&&<button aria-pressed={full} onClick={async()=>{
         try{

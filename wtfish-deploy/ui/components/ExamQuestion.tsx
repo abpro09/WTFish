@@ -37,7 +37,7 @@ function Content({ content, alt, inline }: { content: QuestionContent; alt: stri
           <Fragment key={index}>
             {index % 2 === 1 ? (
               content.figures?.[part] ? <Picture src={content.figures[part]} alt={`${alt} (${part})`} /> : <span>[Figure unavailable]</span>
-            ) : part && <Latex>{part.replace(/\$\$([\s\S]*?)\$\$/g, "\\($1\\)")}</Latex>}
+            ) : part && <Latex>{part}</Latex>}
           </Fragment>
         ))}
       </span>

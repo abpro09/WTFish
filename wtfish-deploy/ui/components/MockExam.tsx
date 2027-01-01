@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import ExamQuestion from "@/components/ExamQuestion";
 import {Confidence} from './Diagnosis'
 import {advancedScore,rule} from '../lib/advanced';
-import {Timing,useTiming} from './Timing';
+import {QuestionClock,Timing,useTiming} from './Timing';
 import {Compare} from './Reports';
 import {pref,remember} from '../lib/learning';
 import {Share} from './StudyKit';
@@ -67,7 +67,10 @@ export default function MockExam({
   allowTextOnly?: boolean;
   onBack?: () => void;
 }) {
-  const [dark,setDark]=useState(()=>pref('examTheme','Classic')==='Dark');
+  const [dark,setDark]=useState(()=>{
+    const choice=pref('examTheme','Auto'),theme=pref('theme','Dark');
+    return choice==='Auto'?theme==='Dark'||(theme==='System'&&!matchMedia('(prefers-color-scheme: light)').matches):choice==='Dark';
+  });
   const toggleTheme=()=>{remember('examTheme',dark?'Classic':'Dark');setDark(!dark)};
   const [textOnly, setTextOnly] = useState(false);
   const cleanQuestions = allowTextOnly ? paper.filter(isTextOnly) : [];
@@ -78,7 +81,7 @@ export default function MockExam({
   const [paletteOpen, setPaletteOpen] = useState(false);
   const confirmation = useRef<HTMLDialogElement>(null);
   const questionPanel = useRef<HTMLElement>(null);
-  useTiming(attempt,onProgress);
+  const questionTime=useTiming(attempt,onProgress);
   const deadline = attempt?.deadline;
   const index = attempt?.index;
   const submitted = attempt?.submitted;
@@ -223,8 +226,9 @@ export default function MockExam({
         <div className="flex flex-wrap items-center gap-3 text-sm sm:gap-6">
           {onProgress ? <button className="underline" onClick={onBack}>← Back · {storageWarning || "Timer continues"}</button> : <span className="inline-flex items-center gap-2 text-blue-100"><UserRound size={16} aria-hidden="true" /> Candidate <strong className="text-white">Guest</strong></span>}
           {document.fullscreenEnabled&&<button onClick={()=>{const action=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();action.catch(()=>{})}}>Toggle full screen</button>}
+          <QuestionClock key={attempt.index} read={questionTime} initial={Math.floor((attempt.times?.[attempt.index]||0)/1000)}/>
           <span role="timer" aria-label="Time remaining" className={`inline-flex items-center gap-2 rounded-md px-3 py-2 font-mono font-semibold tabular-nums ${remaining <= 300 ? "bg-red-800" : "bg-[#233d61]"}`}>
-            <Clock size={16} aria-hidden="true" /> {clockText(remaining)}
+            <Clock size={16} aria-hidden="true" /> Left {clockText(remaining)}
           </span>
         </div>
       </header>
