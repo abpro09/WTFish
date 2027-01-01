@@ -279,7 +279,7 @@ function about(rows) {
 <h2>Checking a question</h2>
 <p>Some transcriptions, chapter tags and practice question numbers may differ from the originals. Match the year, date, shift or paper and the question text before checking the official key. NTA and the organising IITs publish the official exam information. WTFish is independent of NTA and the IITs.</p>
 <h2>What stays on this device?</h2>
-<p>Practice history is stored in your browser. Switching devices or clearing website data can leave you without your history. Use <a href="/#/progress">Progress</a> to download a backup before changing browsers.</p>`;
+<p>Practice history is stored in your browser. Switching devices or clearing website data can leave you without your history. Use <a href="/#/progress">Progress</a> to download a backup or connect an encrypted file in a private cloud-synced desktop folder. This optional feature merges practice answers, review schedules and completed test history while the site is open. Your folder provider handles transfer. Keep the passphrase safe and reconnect after reloading.</p>`;
 }
 
 function render(rows,template) {

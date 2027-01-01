@@ -12,6 +12,8 @@ import {AccuracyTrend} from './PaperCharts';
 import {ScoreHistory} from './Projection';
 import {marks} from '../lib/projection';
 import {Learning,LabLinks} from './Learning';
+import {CloudSync,useSyncGate} from './CloudSync';
+import {Weekly} from './Weekly';
 import Dashboard from './Dashboard';
 import {combined} from '../lib/learning';
 import ChapterPractice from './ChapterPractice';
@@ -99,6 +101,7 @@ export default function ChapterTestBuilder({
   const [session, play] = useState<Session>();
   const [deck,setDeck]=useState<Deck>()
   const [drill,showDrill]=useState<{row:TaggedQuestion;label:string}>()
+  useSyncGate(!ready||!!warning||!!log.active||!!practice||!!session||!!drill);
   const returnPosition=useRef(0)
   const backSession=useStudyLayer(()=>{
     play(undefined)
@@ -561,7 +564,7 @@ export default function ChapterTestBuilder({
         ) : tab===4 ? (
           <ChapterPractice attempted={combinedLog.latest} entries={history} items={items} log={solo} seen={seen} open={openPractice} locked={!ready||!!active}/>
         ) : tab===5 ? (
-          <Dashboard historyEntries={history} items={items} all={all} retry={retry} go={switchTab} open={openPractice} locked={!ready||!!active}/>
+          <Dashboard historyEntries={history} items={items} all={all} go={switchTab} open={openPractice} locked={!ready||!!active}/>
         ) : tab === 1 ? (
           <QuestionPicker entries={history} key={tab} openPractice={openPractice} onlyPractice={false} practiced={solo.items}
             items={items}
@@ -575,10 +578,12 @@ export default function ChapterTestBuilder({
               <button onClick={()=>switchTab(3)}>Papers</button>
               <button onClick={()=>document.getElementById('session-list')?.scrollIntoView()}>History</button>
               <button onClick={()=>{const d=document.getElementById('shift-detail') as HTMLDetailsElement;d.open=true;d.scrollIntoView()}}>Percentile</button>
+              <button onClick={()=>{const box=document.getElementById('sync') as HTMLDetailsElement;box.open=true;box.scrollIntoView()}}>Sync</button>
             </nav>
-            <div id="quick-overview">
+            <Weekly log={solo} history={history} bank={all} open={openPractice} locked={!!active||!ready}/>
+            <details className="paper-fold" id="quick-overview"><summary>Similar questions and skipped topics</summary>
               <TopicPanel results={results} bank={all} view={setDeck} locked={!!active||!ready}/>
-            </div>
+            </details>
             <div className="resume tr-retry">
               <div>
                 <h2>{openMisses.length?'Review mistakes':results.size?'No wrong answers to retry':'Start practising'}</h2>
@@ -641,6 +646,7 @@ export default function ChapterTestBuilder({
 
             </details>
             <LabLinks tab={tab}/>
+            <CloudSync locked={!ready||!!warning||!!active||!!practice||!!session}/>
             <Backup/>
           </section>
         ) : (

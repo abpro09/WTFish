@@ -12,6 +12,7 @@ import {archive,tagLine} from '../lib/archive';
 import recapTopics from '../lib/recapTopics.json';
 import {methods} from '../lib/methods';
 import Formula from './Formula';
+import LocalSteps from './LocalSteps';
 import ExamQuestion from './ExamQuestion';
 
 type Entry=[PracticeAnswer,string,number,string[]?,string?,string?];
@@ -69,6 +70,7 @@ function AnswerCheck({question:q}:{question:PaperQuestion}){
     {q.multiple&&key.kind==='option'&&<p>For full credit select all {letters.length} listed options and no others.</p>}
     {key.kind==='any_of'&&<p>Each listed alternative is accepted separately.</p>}
     <p>{q.scan?(!q.scan.page?'NTA provisional final key · Matched by question ID':'Transcribed from the organising IIT’s printed key')+' · Worked steps unavailable.':'Worked steps for this question are still missing.'}</p>
+    <LocalSteps question={q}/>
   </div>
 }
 function Related({q}:{q:PaperQuestion}){

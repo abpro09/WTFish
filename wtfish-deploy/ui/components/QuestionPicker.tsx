@@ -383,7 +383,7 @@ export default function QuestionPicker({
               {practiced[r.id]?(practiced[r.id].correct?'Practice correct':'Practice mistake'):''}</p>
             <details onToggle={e=>{if(e.currentTarget.open&&!log.viewed?.[r.id])changeLog(l=>({...l,viewed:{...l.viewed,[r.id]:1}}))}}>
               <summary>Full preview</summary>
-              <div className="rounded-xl bg-white p-4 text-slate-900 [color-scheme:light]">
+              <div className="preview-question rounded-xl bg-white p-4 text-slate-900 [color-scheme:light]">
                 <fieldset disabled>
                   <ExamQuestion
                     question={r.question}

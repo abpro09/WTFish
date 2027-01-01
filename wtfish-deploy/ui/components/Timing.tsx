@@ -1,5 +1,6 @@
 import {TestPlots} from './Reports';
-import {useEffect,useRef} from 'react';
+import {Timer} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
 import {getSubject,subjects,type PaperQuestion} from '../lib/mockExam';
 import {outcome} from '../lib/review';
 import type {Attempt} from '../lib/studyLog';
@@ -31,6 +32,29 @@ export function useTiming(attempt:Attempt|null,save?:(v:Attempt)=>void){
     window.addEventListener('pagehide',flush);
     return ()=>{document.removeEventListener('visibilitychange',flush);window.removeEventListener('pagehide',flush)};
   },[attempt]);
+  return ()=>{
+    if(!attempt)return 0;
+    const active=previous.current;
+    const delta=active?.index===attempt.index?Math.max(0,Math.min(Date.now(),attempt.deadline)-active.ms):0;
+    return Math.floor(((totals.current[attempt.index]||0)+delta)/1000);
+  };
+}
+
+// Only this small component ticks. The underlying session owns all timing.
+export function QuestionClock({read,initial=0,frozen=false}:{read:()=>number;initial?:number;frozen?:boolean}){
+  const latest=useRef(read);
+  latest.current=read;
+  const [seconds,set]=useState(initial);
+  useEffect(()=>{
+    if(frozen)return;
+    const tick=()=>set(latest.current());
+    const timer=setInterval(tick,250);
+    return ()=>clearInterval(timer);
+  },[frozen]);
+  const value=frozen?initial:seconds;
+  return <time role="timer" aria-label="Time on this question" aria-live="off" className="q-clock" title="Time on this question">
+    <Timer size={16} aria-hidden="true"/><small>Question</small> {Math.floor(value/60)}:{String(value%60).padStart(2,'0')}
+  </time>;
 }
 
 const duration=(ms:number)=>Math.floor(ms/60000)+'m '+Math.floor(ms/1000%60)+'s';

@@ -7,6 +7,7 @@ import {countText} from '../lib/format'
 import {Confidence,Diagnosis} from './Diagnosis'
 import {diagnosis,lessonFor} from '../lib/diagnosis'
 import {append,label,reviewState} from '../lib/evidence';
+import {QuestionClock} from './Timing';
 import {Kit} from './StudyKit';
 import {concept,tryRow,drillOption,combined} from '../lib/learning';
 import type {TaggedQuestion} from './ChapterTestBuilder';
@@ -57,7 +58,7 @@ export default function PracticePaper({title,questions,onBack,runId,quick,result
   const hint=guide(q).hint||card?.hint
   const hints=note?.hints|| (note?[note.concept,note.formula]:hint?[hint]:[])
 
-  const elapsed=()=>Math.round((clock.current.ms+(clock.current.start?Date.now()-clock.current.start:0))/1000);
+  const elapsed=()=>Math.floor((clock.current.ms+(clock.current.start?Date.now()-clock.current.start:0))/1000);
   useEffect(()=>{
     assisted.current=!!(id&&log.help?.[id]&&!log.items[id])||!!responses[index]?.hinted;
     const saved=responses[index]?.seconds||0;
@@ -278,6 +279,7 @@ export default function PracticePaper({title,questions,onBack,runId,quick,result
     }} aria-label="Untimed practice">
     {zoom&&<div className="fish-zoom"><button autoFocus onClick={()=>magnify('')}>Close image</button><img src={zoom} alt="Enlarged question figure"/></div>}
     <header inert={zoom?true:undefined}><div><button onClick={close}><ArrowLeft size={17}/> Back</button>
+      <QuestionClock key={index+'-'+submitted} read={elapsed} initial={draft.seconds} frozen={submitted}/>
       {readyToFinish?<button className="paper-finish" onClick={finishPaper}>Finish &amp; review</button>:<b><BookOpen size={17}/> Untimed practice</b>}<span>{completed} / {questions.length} reviewed{draft.retrying?" · Retrying":""}</span>
     </div></header>
     <div inert={zoom?true:undefined} className={chapter?'solo-shell chapter-session':'solo-shell'}>
@@ -293,7 +295,7 @@ export default function PracticePaper({title,questions,onBack,runId,quick,result
           <SaveQuestion key={id||index} question={q}/>
         </div>
         <div className="solo-meta">{q.subject}{!chapter&&' · '+q.bank?.chapter}<Source key={id} q={q}/></div>
-        <Kit key={'kit-'+index} q={q} focus={focus} toggle={()=>setFocus(!focus)} submitted={submitted} elapsed={submitted?()=>draft.seconds||0:elapsed}/>
+        <Kit key={'kit-'+index} q={q} focus={focus} toggle={()=>setFocus(!focus)}/>
         {q.question_value.img_url&&<button className="tide-zoom" onClick={()=>magnify('.'+q.question_value.img_url)}>Enlarge question scan</button>}
         {chapter&&<p className="swipe-tip" >Swipe left for next · Right for previous</p>}
         {!submitted&&!draft.retrying&&!draft.skippedAt&&previous&&<p className="solo-note">

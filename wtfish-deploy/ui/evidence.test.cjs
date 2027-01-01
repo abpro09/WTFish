@@ -12,6 +12,9 @@ const contents = [
   'advanced',
   'format',
   'backup',
+  'week',
+  'sync',
+  'draft',
 ]
   .map((s) => "export * from './lib/" + s + "'")
   .join(';');
@@ -22,7 +25,9 @@ const source = require('esbuild').buildSync({
   format: 'cjs',
   write: false,
 }).outputFiles[0].text;
-require('node:vm').runInNewContext(source, { module: a });
+const env = { module:a, TextEncoder, TextDecoder, atob, btoa, crypto: require('node:crypto').webcrypto,
+  window:{dispatchEvent(){}}, StorageEvent:class {} };
+require('node:vm').runInNewContext(source, env);
 const x = a.exports;
 const bank = new Map(
   JSON.parse(
@@ -505,4 +510,102 @@ test('salvage keeps unrelated notes, settings and valid attempts without writing
 });
 test('future backup versions are not silently repaired', () => {
   assert.throws(() => x.salvage('{"version":3,"records":{"wtfish.theme":"Dark"}}'));
+});
+
+test('week across New Year, same weekdays, repeat history, corrected questions and empty week',()=>{
+  const mon=new Date(2026,11,28,10).getTime(), start=x.monday(mon);
+  const friday=new Date(2027,0,1,17).getTime();
+  eq(start,x.monday(friday));
+  eq(start,x.monday(new Date(2027,0,3,23).getTime()));
+  eq(start+7,x.monday(new Date(2027,0,4).getTime()));
+  const d=(day,ok,id=chem)=>({id,at:mon+day*86400000,ok,seconds:12});
+  const rows=[d(-7,true),d(-2,false),d(0,false),d(1,true),d(2,false,math),d(3,false,math),d(5,true,math)];
+  const w=x.report(rows,start,bank,friday);
+  eq(w.length,5);eq(w.checked,4);eq(w.correct,1);eq(w.unique,2);
+  eq(w.delta,-75);eq(w.active,4);eq(w.seconds,48);
+  eq(w.recovered,1);eq(w.again.join(','),math);
+  eq(x.report(rows,start+7,bank,friday).accuracy,null);
+  eq(x.report([...rows,d(6,false)],start,bank,mon+8*86400000).recovered,1);
+});
+test('weekly report counts one grade across practice paper, journal, trials and latest summary',()=>{
+  const p={...log,items:{[chem]:{at:2,value:'5',correct:false}},
+    trials:{[chem]:[{at:1,ok:false},{at:2,ok:false}]},
+    journal:{byId:{[chem]:[{...t,at:2},{...t,at:3,stuck:true}]}}};
+  const entry={id:'a',at:5,seen:[chem],ids:[chem],incorrect:1,correct:0,mistakes:[chem],
+    result:{submitted:'manual',responses:{0:{saved:'5'}},times:{0:7500}}};
+  const rows=x.graded(p,[{...entry,practice:{}},entry,entry],bank);
+  eq(rows.length,3);eq(rows[0].at,1);eq(rows[1].at,2);eq(rows[2].seconds,7.5);
+  eq(x.priorities(rows,bank).misses.get(chem),3);
+});
+test('weak chapters use distinct questions with latest results, no mixed chapter guessing',()=>{
+  const src={...q(chem),bank:{...q(chem).bank,chapter:'Solutions'}};
+  const two=new Map(['i','j'].map(id=>[id,{question:src}]));
+  const rows=[{id:'i',ok:false,at:1},{id:'i',ok:false,at:2}];
+  eq(x.priorities(rows,two).weak.length,0);
+  rows.push({id:'j',ok:true,at:3});
+  eq(x.priorities(rows,two).weak[0].correct,1);
+  rows.push({id:'i',ok:true,at:4});
+  eq(x.priorities(rows,two).repeat.length,0);
+  eq(x.priorities(rows,two).weak.length,0);
+});
+const demo=(id,at,ok=false)=>[JSON.stringify({...log,name:'local name',notes:{[id]:'private'},
+  items:{[id]:{at,correct:ok,misses:ok?0:1,value:'5'}},
+  journal:{version:2,byId:{[id]:[{at,ok,value:'5'}]}}}),null];
+test('sync merges two journals, keeps local fields, detects a same-time conflict',()=>{
+  const local=demo(chem,5);
+  const remote=x.syncProgress(demo(chem,6,true));
+  assert.doesNotMatch(JSON.stringify(remote),/private|local name/);
+  const merged=x.mergeProgress(local,remote);
+  const p=JSON.parse(merged[0]);
+  eq(p.items[chem].correct,true);eq(p.items[chem].misses,1);eq(p.notes[chem],'private');
+  eq(p.journal.byId[chem].length,2);
+  eq(x.mergeProgress(merged,remote),merged);
+  assert.throws(()=>x.mergeProgress(local,x.syncProgress(demo(chem,5,true))),/Conflicting/);
+  assert.throws(()=>x.mergeProgress(local,{...remote,practice:{...remote.practice,items:{bad:{}}}}));
+});
+test('sync stops on concurrent changes and rolls back a partial write',()=>{
+  let value='before';
+  const storage={getItem:k=>k.includes('practice')?value:null,setItem:(k,v)=>{
+    if(k.includes('practice'))value=v;else throw Error('quota');
+  }};
+  assert.throws(()=>x.apply(storage,['changed',null],['new','new']),/Another tab/);
+  assert.throws(()=>x.apply(storage,['before',null],['new','new']),/quota/);
+  eq(value,'before');
+});
+test('encrypted sync file round trips between two devices, rejects an incorrect passphrase and honours pause',async()=>{
+  let disk='',allowed=true;
+  const file={getFile:async()=>({size:disk.length,text:async()=>disk}),createWritable:async()=>{
+    let tmp;return {write:async t=>{tmp=t},abort:async()=>{},close:async()=>{disk=tmp}};
+  }};
+  const device=([p])=>{
+    const map=new Map([['wtfish.practice.v1',p]]);
+    return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+  };
+  const one=device(demo(chem,1)),two=device(demo(math,2));
+  const pass='long enough for the test';
+  const sync=await x.connect(file,pass,true,()=>allowed);
+  env.localStorage=one;eq(await sync(),true);
+  assert.ok(disk&&!disk.includes(chem)&&!disk.includes('private')&&!disk.includes(pass));
+  const original=disk;
+  env.localStorage=two;
+  const wrong=await x.connect(file,'a different passphrase',false,()=>true);
+  await assert.rejects(wrong(),/passphrase/);
+  eq(disk,original);
+  const fromTwo=await x.connect(file,pass,false,()=>allowed);
+  allowed=false;eq(await fromTwo(),false);eq(disk,original);
+  allowed=true;eq(await fromTwo(),true);
+  env.localStorage=one;eq(await sync(),true);
+  for(const d of [one,two]){
+    const p=JSON.parse(d.getItem('wtfish.practice.v1'));
+    eq(Object.keys(p.items).length,2);eq(Object.keys(p.notes).length,1);
+  }
+  await assert.rejects(x.connect(file,pass,true,()=>true),/new, empty/);
+});
+test('a model draft needs a matching final line and never accepts links or short guesses',()=>{
+  const sample={practice_answer:{kind:'option',value:['A','C']}};
+  const text='First derive an intermediate result. Then compare each option against it.';
+  eq(x.matchedDraft(sample,text+'\nANSWER: C, A'),text);
+  eq(x.matchedDraft(sample,text+'\nANSWER: B'),undefined);
+  eq(x.matchedDraft(sample,text+' https://example.org\nANSWER: A,C'),undefined);
+  eq(x.matchedDraft(sample,'Guess\nANSWER: A,C'),undefined);
 });

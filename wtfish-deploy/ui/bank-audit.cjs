@@ -7,6 +7,7 @@ const bank=JSON.parse(fs.readFileSync(path.join(dir,'bank.js'),'utf8').slice(12,
 const compiled=require('esbuild').buildSync({
   stdin:{resolveDir:__dirname,contents:`
     export {default as ExamQuestion} from './components/ExamQuestion';
+    export {default as Formula} from './components/Formula';
     export {Explanation} from './components/WorkedSolution';
     export * from './lib/mockExam';
     export * from './lib/practiceAnswer';
@@ -17,6 +18,13 @@ const compiled=require('esbuild').buildSync({
 const api={};
 new Function('module','require',compiled)(api,n=>n.endsWith('.css')?{}:require(n));
 const {ExamQuestion,scoringKey,isCorrectResponse,scorePaper,specialStatus,answerText}=api.exports;
+const renderFormula=children=>renderToStaticMarkup(React.createElement(api.exports.Formula,null,children));
+assert.match(renderFormula(String.raw`Some $$x^2$$ units`),/class="formula-inline"/);
+assert.match(renderFormula(String.raw`$$\int_0^1 x\,dx$$`),/class="formula-block"/);
+assert.match(renderFormula(String.raw`\[\frac12\]`),/katex-display/);
+assert.match(renderFormula(String.raw`\$5 and \(a\)`),/^\$5 and <span class="formula-inline"/);
+assert.match(renderFormula(String.raw`$\badMacro{<script>}$`),/formula-source.*&lt;script&gt;/);
+assert.doesNotMatch(renderFormula(String.raw`$\badMacro{<script>}$`),/<script>/);
 const problems=[],assets=new Set(),papers=new Map(),seen=new Set();
 let checks=0,views=0,rangeChecks=0;
 function responses(a){
